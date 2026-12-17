@@ -1,0 +1,8 @@
+source,model,effort,attempts,passes,solver_usd_per_attempt,minutes_per_attempt,fallbacks
+sep-gpt;sep-price,GPT-6 Astra,low,23,22,1.7217,4.2187,0
+sep-gpt;sep-price,GPT-5.6 Sol,high,23,20,2.0453,12.0160,0
+sep-opus,Claude Opus 5.5,low,23,17,1.6953,13.6903,0
+sep-opus,Claude Opus 5.5,medium,23,23,2.8422,18.6446,3
+sep-opus,Claude Opus 5.5,high,23,22,3.2694,21.4192,7
+sep-opus,Claude Opus 5.5,extra-high,23,22,4.1116,20.7470,8
+sep-opus,Claude Opus 5.5,max,23,21,8.7480,37.5113,12

@@ -1,0 +1,8 @@
+source,url,sha256
+sep-gpt,https://raw.githubusercontent.com/morganlinton/VulcanBench/ac06dc815d3fd053bae334d838d34b19fa0158b2/docs/results/swe-v4-openai-family-2026-09/openai-family-efforts.csv,c33658c3f14e7519ca8fae84aba5439e438bd743e34388e2e8bc678f19f22557
+sep-price,https://raw.githubusercontent.com/morganlinton/VulcanBench/ac06dc815d3fd053bae334d838d34b19fa0158b2/docs/results/swe-v4-openai-family-2026-09/openai-family-economics-efforts.csv,7295473dadac2b59aa1ce64d45ac2220d687f55ff1eab560d1365912e4e492ca
+sep-opus,https://raw.githubusercontent.com/morganlinton/VulcanBench/ba01f039549aebd16c10f053e77b2ff27087eb54/docs/results/swe-v4-opus55-2026-09/opus55-astra-fable-efforts.csv,1fde207b0c12819d5bec7867d1c92dd3ee678d01b443defdf2e1054e4e784f90
+sol62,https://raw.githubusercontent.com/morganlinton/VulcanBench/3a3068ce44c4b05a4b03340ed106b6db83422f22/docs/results/swe-v4-gpt62-sol-2026-11/comparison.json,811f455e0f811dfa20b9f2cc1af0290d8dd48cbd2a190dbdce6e717ef1be8450
+astra62,https://raw.githubusercontent.com/morganlinton/VulcanBench/b4e419bc72a5614dc16a7bf418896c34616d65a6/docs/results/swe-v4-gpt62-astra-2026-11/comparison.json,867bca70ab44e2e22594a08115b83c9e0c2ebc879db3634dfa385e60733995aa
+nov-license,https://raw.githubusercontent.com/morganlinton/VulcanBench/b4e419bc72a5614dc16a7bf418896c34616d65a6/LICENSE,4082b4299b2036dbae3eafc9b942486afd0a697077a238f0e3938e1ab89e0fae
+nov-notice,https://raw.githubusercontent.com/morganlinton/VulcanBench/b4e419bc72a5614dc16a7bf418896c34616d65a6/NOTICE,79c9c06ce1b22a8a1355df49f3a2358b1f8d1532c7beb5d04dff40d9ab3c90c6
