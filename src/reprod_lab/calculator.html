@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>套餐生产力 · 长期满载读榜器</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f4;--ink:#152e32;--muted:#4b6367;--line:#dbe4e0;--accent:#00736b;--active:#e7f6f0;--paper:#fff;--faint:#e2ece9;--rust:#8b4a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,95%);margin:26px auto 44px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.35}
+h2{font-size:18px}
+small,.small{font-size:13px;color:var(--muted)}
+.top,.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{margin-bottom:20px}
+.top p{margin-top:5px;color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.11em;color:var(--accent);font-weight:700}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:22px;align-items:start}
+label{display:block;color:var(--muted);font-size:13px;font-weight:600;min-width:0}
+button,input,select{font:inherit;accent-color:var(--accent);color:var(--ink)}
+button,select,input[type=range],summary{cursor:pointer}
+select,input[type=number]{background:var(--paper);border-radius:8px;border:1px solid #aebfbb;padding:7px;min-height:38px;max-width:100%;font-size:14px}
+select{margin-top:6px;width:100%}
+input[type=range]{width:100%;margin:12px 0 0;height:20px}
+input[type=number]{width:83px;text-align:right;font-size:16px}
+output{font-size:20px;line-height:38px;color:var(--accent)}
+.rangehead{display:flex;align-items:center;justify-content:space-between}
+input:disabled{opacity:.42}
+.inline{display:inline-flex;align-items:center;gap:5px;font-weight:400;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px}
+#basis{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;margin:16px 0;align-items:start}
+#detail{position:sticky;top:14px}
+button{background:none;border:0;text-align:inherit}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #be7600;outline-offset:3px}
+.row{display:grid;grid-template-columns:minmax(134px,1.5fr) minmax(60px,1.7fr) 66px 65px;align-items:center;gap:12px;padding:12px 10px;width:100%;border-radius:9px;min-width:0;text-align:left}
+button.row{border:1px solid transparent}
+button.row:hover{background:var(--bg)}
+button.row[aria-pressed=true]{background:var(--active);border-color:#75afa3}
+.row>*{min-width:0;overflow-wrap:anywhere}
+.row strong{font-size:14px;line-height:1.4;display:block}
+.row .value,.row .percent{text-align:right}
+.row .value{font-weight:700;font-size:18px}
+.row .percent{font-size:14px}
+.row .miss{font-size:12px;color:var(--rust)}
+.row.title{font-size:12px;color:var(--muted);padding-block:14px 7px;border-bottom:1px solid var(--line);margin-bottom:5px;border-radius:0}
+.track{background:var(--bg);border-radius:3px;overflow:hidden;height:14px;position:relative}
+.track i{position:absolute;left:0;top:0;height:100%;background:#c2d6d1}
+.track b{position:absolute;left:0;top:0;height:100%;background:var(--accent)}
+.legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:10px 0}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px;background:var(--accent)}
+.legend span+span:before{background:#c2d6d1}
+.big{font-size:38px;font-weight:650;color:var(--accent);line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:14px 0}
+.stats strong{display:block;font-size:19px}
+hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+.mix{margin:13px 0}
+.mix .split{gap:4px}
+.mix b{font-size:14px;overflow-wrap:anywhere}
+.mix strong{font-size:15px;color:var(--accent)}
+.mix small{display:block}
+a{color:var(--accent);text-underline-offset:2px}
+.mix a{display:inline-block;margin-right:12px}
+.explain{color:var(--muted);font-size:13px}
+.notice{color:var(--rust);margin-top:12px}
+details{margin-top:8px}
+summary{font-weight:600}
+details p,details ul{margin:10px 0;color:var(--muted);font-size:14px}
+ul{padding-left:20px}
+li{margin:6px 0}
+#tips{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}#detail{position:static}.card{padding:16px}main{max-width:750px}}
+.modes{display:flex;gap:4px;padding:4px;background:var(--faint);border-radius:11px;width:max-content;max-width:100%;margin-bottom:14px}
+.modes button{padding:7px 16px;font-weight:650;font-size:14px;border-radius:8px;min-height:39px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.replayctrl{display:grid;grid-template-columns:minmax(220px,1fr) minmax(160px,.74fr) 2fr;gap:20px;align-items:center}
+.replayctrl #target{margin-top:5px}
+.replayctrl #targetBlock{align-self:start}
+.decision{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:12px 16px}
+.decision select{width:auto;margin:0 4px;min-height:34px;padding:4px}
+.decision p{flex:1 1 270px;color:var(--ink);font-size:14px}
+.service{display:flex;gap:1px;height:60px;margin-top:8px;align-items:flex-end;border-bottom:1px solid var(--line);background:linear-gradient(to bottom,transparent 49%,var(--line) 49% 51%,transparent 51%)}
+.service i{flex:1;background:#a0cfc3;min-width:0}
+.service i.target{background:var(--accent);outline:1px solid var(--accent)}
+.serviceaxis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.serviceaxis span:nth-child(2){font-weight:600;color:var(--accent)}
+.bands .row .track{height:17px;background:linear-gradient(to bottom,transparent 45%,var(--line) 45% 55%,transparent 55%)}
+.bands .track:before{content:"";position:absolute;left:min(calc(100% - 1px),var(--goal,60%));top:0;height:100%;width:1px;background:#77928b;z-index:1}
+.bands .track i{border-radius:4px;height:9px;top:4px;background:#a0cfc3}
+.bands .track b{width:4px;transform:translateX(-2px);border-radius:2px}
+.bands .legend span+span:before{background:#a0cfc3}
+.bands .row{grid-template-columns:minmax(124px,1.35fr) minmax(84px,1.5fr) 62px 66px 72px;gap:10px}
+.bands .interval{font-size:13px;text-align:right}
+.bands .row.title span:not(:first-child){text-align:right}
+#weekInfo .mix{margin-block:8px}
+#weekInfo .mix small{display:inline}
+@media(min-width:981px){#weekInfo{position:sticky;top:14px}}
+@media(max-width:800px){.replayctrl{grid-template-columns:1.2fr 1fr;gap:10px}.replayctrl>div:last-child{grid-column:1/-1}}
+@media(max-width:520px){.replayctrl{grid-template-columns:1fr}}
+@media(max-width:560px){
+main{margin-top:15px;width:96%}.top{padding:0 6px}.controls{gap:10px 14px}.card{padding:13px}.grid{gap:10px;margin:10px 0}.controls label:nth-child(-n+2){grid-column:span 2}
+.row{grid-template-columns:minmax(0,1fr) 70px 61px;gap:5px 7px;padding:10px 7px}.row .track{grid-row:2;grid-column:1/-1;height:8px}.row.title span:nth-child(2){display:none}
+.row strong{font-size:13px}.row .value{font-size:17px}.row small{font-size:12px}.rangehead{flex-wrap:wrap;font-size:12px}.rangehead input{width:63px;font-size:15px;padding:1px}output{font-size:16px}
+.legend{gap:9px}.inline{min-height:32px}.top .eyebrow{font-size:11px}
+.bands .row{grid-template-columns:minmax(0,1fr) 48px 45px 56px;gap:4px}
+.bands .row .value{font-size:15px}.bands .row .percent,.bands .row .interval{font-size:12px}
+.bands .row.title{font-size:11px}.modes button{padding-inline:10px}
+}
+.modes{flex-wrap:wrap}
+.sat-controls{display:grid;grid-template-columns:1.15fr 1.15fr 1fr 1fr;gap:14px;align-items:end}
+.sat-controls input[type=range]{margin:0;height:26px}
+#sat .pill{background:var(--active);border:1px solid #a6cac1;color:var(--accent);border-radius:8px;font-size:13px;font-weight:650;padding:7px 12px}
+#sat .pill:hover{background:#d7eee6}
+.sat-table .row{grid-template-columns:minmax(122px,1.35fr) minmax(32px,1fr) repeat(3,minmax(60px,.62fr));padding-block:10px;gap:8px}
+.sat-table .row>span:not(:first-child){text-align:right}
+.sat-table .row .value{color:var(--accent);font-size:16px}
+.sat-table .row .track{height:9px}
+#sat h2,#sat b,#sat strong{overflow-wrap:anywhere}
+#satRows .row span{font-size:14px}
+#satRows .row .value{font-size:16px}
+#sat .inline{font-size:13px}
+#sat .stats strong{font-size:17px}
+#sat .stats{gap:7px}
+#sat .meta{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#pair .card+.card,#pair .pair-tiers,#pair .pair-tiers+section{margin-top:14px}
+#pair .pair-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#pair .pair-tiers .card{margin-top:0}
+#pair .pair-floor{display:grid;grid-template-columns:minmax(210px,1fr) 2fr;align-items:center;gap:18px;margin:12px 0}
+#pair .pair-floor input[type=range]{margin:0}
+#pair table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:14px}
+#pair th,#pair td{border-bottom:1px solid var(--line);text-align:right;padding:8px 6px}
+#pair th:first-child,#pair .recipe{text-align:left;overflow-wrap:anywhere}
+#pair th{font-weight:600}
+#pair thead th{color:var(--muted);font-size:13px;font-weight:500}
+#pair .emphasis{color:var(--accent);font-weight:700}
+#pair .winner{background:var(--active)}
+#pair .recipe{width:37%}
+#pair .portion{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#pair .reading{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+#pair .reading b{font-size:24px;color:var(--accent)}
+#pair .reading strong{color:var(--ink)}
+#pair .effort td,#pair .effort th{white-space:nowrap}
+#pair .pair-note{margin-top:8px}
+#pair h2{overflow-wrap:anywhere}
+#pair .pair-jobs{font-weight:650;font-size:16px}
+@media(max-width:980px){
+ #pair .pair-tiers{grid-template-columns:1fr}
+}
+@media(max-width:660px){
+ #pair .pair-floor{grid-template-columns:1fr;gap:8px}
+ #pair .comparison tr{display:grid;grid-template-columns:minmax(0,1fr) repeat(4, minmax(0,.66fr));align-items:center}
+ #pair .comparison thead .recipe{display:none}
+ #pair .comparison tbody tr{border-top:1px solid var(--line)}
+ #pair .comparison td,#pair .comparison th{border-bottom:0}
+ #pair .comparison td.recipe{grid-column:1/-1;width:auto;color:var(--muted);padding-top:0}
+ #pair table,#pair thead th,#pair .pair-jobs{font-size:12px}
+ #pair td,#pair th{padding:7px 3px;overflow-wrap:anywhere}
+ #pair .effort th,#pair .effort td{white-space:normal}
+ #pair .loss .recipe{width:46%}
+}
+@media(max-width:395px){
+ #pair .card{padding:10px}
+ #pair .sat-controls{grid-template-columns:1fr}
+ #pair table,#pair thead th,#pair .pair-jobs{font-size:11px}
+ #pair td,#pair th{padding-inline:1px}
+}
+.sat-list,.entry{display:grid;gap:6px;grid-template-columns:minmax(90px,2fr) 1fr 1fr 1fr 30px;align-items:center;margin:5px 0}
+.entry input,.sat-list input,textarea{width:100%;min-width:0;font:inherit;color:var(--ink);border:1px solid #aebfbb;padding:6px;border-radius:6px}
+.entry button{color:var(--rust);font-size:19px;text-align:center;padding:2px}
+.entry input[aria-invalid=true]{border-color:#b55c27;background:#fff2e9}
+#sat textarea{display:block;font-size:14px;margin:6px 0;resize:vertical}
+#satFee{width:100px}
+#satCurrency{width:auto;margin:0}
+#satSummary{font-size:13px;color:var(--muted);margin:8px 0}
+.bandRow{display:grid;grid-template-columns:minmax(75px,2fr) 1fr .95fr .95fr;gap:5px;border-top:1px solid var(--line);padding:6px 0;font-size:13px;overflow-wrap:anywhere}
+.bandRow span:not(:first-child){text-align:right}
+.bandRow.active{color:var(--accent);font-weight:650;background:var(--active)}
+.dataRow{font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.dataRow a{margin-right:12px}
+#sat .stats div{min-width:0}
+.marginal{position:relative;display:flex;align-items:end;height:90px;background:linear-gradient(to bottom,transparent 49%,var(--line) 49% 51%,transparent 51%);border-bottom:1px solid var(--line);margin:7px 0}
+.marginal i{display:block;background:var(--faint);box-shadow:inset 0 2px var(--muted)}
+.marginal i.live{background:#c9e8e1;box-shadow:inset 0 2px var(--accent)}
+.marginal b{position:absolute;width:100%;border-top:1.5px dashed var(--rust)}
+.marginal em{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translate(-50%,50%);box-shadow:0 0 0 2px var(--paper)}
+@media(max-width:980px){.sat-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+.modes button{font-size:13px;padding:6px 8px}
+.sat-controls{gap:10px}
+.sat-controls select{font-size:13px}
+.sat-table .row{grid-template-columns:minmax(70px,1fr) 54px 52px 49px;gap:4px;padding-inline:5px}
+#satRows .row span,#satRows .row .value{font-size:12px}
+.sat-table .row.title{font-size:11px}
+.sat-list,.entry{grid-template-columns:minmax(48px,1.35fr) 1fr 1fr 1fr 24px;gap:3px;font-size:12px}
+.entry input{padding:5px 3px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div><div class="eyebrow">REPROD LAB　/　订阅套餐实验</div><h1>一份套餐，能做多少事？</h1><p>先看长期满载，再按你的任务量和返工负担选档。</p></div>
+<small>公开数据快照　2026.12.17<br>离线计算 · 额度与榜单联合估算</small>
+</header>
+<nav class="modes" id="modes" aria-label="分析方式">
+<button id="satTab" aria-controls="sat" aria-pressed="true">长期满载</button>
+<button id="pairTab" aria-controls="pair" aria-pressed="false">模型对读</button>
+<button id="curveTab" aria-controls="frontier" aria-pressed="false">产能前沿</button>
+<button id="weekTab" aria-controls="replay" aria-pressed="false" hidden>模拟回放 · 20 件</button>
+</nav>
+<section id="sat">
+<section class="card">
+<div class="sat-controls">
+<label>任务集<select id="satPanel"></select></label>
+<label>对比范围<select id="satScope"></select></label>
+<label>排序依据<select id="satOrder">
+<option value="index">综合指数 I</option><option value="quick">单档速算 H</option><option value="two">双档速算 H₂</option><option value="raw">满载通过 R</option><option value="net">扣返工后净值</option><option value="USD">每美元指数</option><option value="CNY">每元指数</option>
+</select></label>
+<div><div class="rangehead"><label for="loss">失败一次损失 λ</label><input id="loss" type="number" step="any" min="0" value="1"></div><input id="lossSlider" type="range" min="0" max="3" step="0.05" value="1" aria-label="调整失败损失"></div>
+</div>
+<div class="split meta"><span class="small" id="satSource"></span><button class="pill" id="editBoard" aria-controls="satEditor" aria-expanded="false">＋ 自填榜单</button></div>
+<section id="satEditor" hidden>
+<hr>
+<div class="split"><h2>自填套餐 · 同一个共享额度池</h2><label class="inline">月费 <select id="satCurrency" aria-label="币种"><option>USD</option><option>CNY</option></select><input id="satFee" type="number" step="any" min="0" placeholder="选填"></label></div>
+<p class="small">每档输入通过率 p、平均成本和全用该档时的可持续周额度 B。每行的成本与 B 用同一单位。若一次平均消耗 0.6 个周额度百分点，填 0.6 和 100。</p>
+<label class="inline"><input type="checkbox" id="perPass">榜单成本按每次成功计算（总消耗 ÷ 成功数）</label>
+<div class="sat-list small"><span>模型或档位</span><span>p（%）</span><span id="costHeading">单次 c</span><span>周额 B</span><span></span></div>
+<div id="entries"></div>
+<div class="split"><button id="addRow" class="pill">＋ 添加档位</button><button id="copyBoard" class="pill">用所选方案替换输入</button></div>
+<p id="entryNotice" class="notice" role="status"></p>
+<details><summary>批量粘贴</summary>
+<label>每行四列：名称、p、c、B。用制表符、逗号或空格分隔。p 可写 65%、65 或 0.65；1 表示 100%。</label>
+<textarea id="bulk" rows="3" placeholder="低档, 50%, 1, 100&#10;高档, 90%, 3, 100" aria-label="粘贴多档数据"></textarea>
+<button class="pill" id="importBoard">替换为粘贴数据</button><p class="notice" id="importNotice" role="status"></p>
+</details>
+</section>
+</section>
+<div class="grid">
+<section class="card sat-table">
+<div class="split"><h2 id="satHeading">满载生产力</h2><label class="inline" id="satAllWrap"><input id="satAll" type="checkbox">全部套餐</label></div>
+<div id="satSummary"></div>
+<div class="row title" id="satHead"></div>
+<div id="satRows"></div>
+<p class="small meta">R 是满载周通过量。I 用边际通过率加权，单位是每周等效完美任务，用于比较；预测件数看 R。点选一行查看档位和来源。</p>
+</section>
+<aside class="card" id="satDetail" aria-live="polite"></aside>
+</div>
+<details class="card"><summary>从榜单到指数：怎么算，怎么选？</summary>
+<p><b>单档速算。</b> 每周可试 N = B / c 次，预计通过 S = N × p 件。再乘一次 p，得到质量折算分 N × p²。所有实测档中取最高分，记为 H。若只有一个档位，综合指数 I 就是 H。若榜单提供的是每次成功成本 C，直接算 B × p / C。</p>
+<p><b>直接从榜单积分。</b> 计算每档的单次周额占比 d = c / B。在 (d, p) 平面从原点出发，保留向右上方走、斜率递减的上边界。连接相邻档位，每段取「通过率增量的平方 ÷ 额度占比增量」，相加就是 I。如果各档周额相同，可先按成本 c 做差，最后统一乘 B。比例用 0 至 1 的小数。</p>
+<p><b>双档速算。</b> 在效率边界选一个快档 a、一个准档 b，令 d = 1 / N 是单次占用的周额度比例。两档指数 = Nₐ pₐ² + (pᵦ − pₐ)² / (dᵦ − dₐ)。取所有可行对中的最大值 H₂，单档就够时沿用 H。它表示只保留这一对时能获得的指数，不要求两档各用一半。</p>
+<p><b>多档汇总。</b> 在「尝试数 N、通过数 S」平面从原点沿可行上边界走到最高通过量，仅保留提升交付的区段。每段新增 ΔN 次尝试，新增 ΔS 件交付，边际通过率 m = ΔS / ΔN。R = Σ ΔS，I = Σ m × ΔS，等效质量 = I / R。I − H 是多档选择的指数增量。重复或劣势档位对 I 没有贡献。</p>
+<p><b>为什么出现平方？</b> 把每次启动的外部成本记作一件成功价值的 t 倍。对每个 t，选使 S − tN 最高的档位，也可以暂停。令 t 从 0 到 1 均匀变化，每一段新增交付只在 t 小于 m 时值得做，因而它在平均结果里的贡献为 m × ΔS。曲线下的质心高度乘二就是 I / R。这个统一比较口径把不同档位的选择价值也算了进去。</p>
+<p><b>计入失败成本。</b> 若失败一次需花成功一件价值的四分之一来返工，设置 λ = 0.25。净值为 S − λ × (N − S)，与暂停执行的零值比较。λ 超过 m / (1 − m) 时，应舍弃对应区段。改变 λ 只影响净值与选档，指数独立于 λ。</p>
+<p><b>口径。</b> 假设持续有足够多同分布新任务，验收、时间和短窗调度充足。月额年化折周，其他个人用量会占用可用余额。套餐按已配对的模型和额度约束合算；按模型展开时每行独占同一套餐，不能把各行产能相加。每元指数 = I × 365.2425 / 84 ÷ 月费，分币种比较。自填行只在本页面内处理。</p>
+<p>原厂额度来自社区测量或推算，跨平台按可匹配的费率迁移；用户所用智能体、缓存及版本会影响结果。Claude 默认按后台模式，OpenCode 按低峰计价，DeepSeek 要求启用 Global，Muse 等受地区限制。不同任务集分开解读。</p>
+</details>
+</section>
+<section id="pair" hidden>
+ <section class="card">
+  <div class="sat-controls">
+   <label>任务集<select id="pairPanel"></select></label>
+   <label>同一份套餐<select id="pairPlan"></select></label>
+   <label>模型 A<select id="pairA"></select></label>
+   <label>模型 B<select id="pairB"></select></label>
+  </div>
+  <p id="pairScope" class="pair-note small"></p>
+ </section>
+ <section class="card">
+  <div class="split"><h2>一个额度池，三种用法</h2><small>各用一种模型，或允许跨模型混用</small></div>
+  <div class="pair-floor">
+   <div class="rangehead"><label for="pairFloor">最低平均通过率（%）</label><input id="pairFloor" type="number" step="any" min="0" max="100" value="62.5"></div>
+   <input id="pairSlider" aria-label="最低平均通过率，百分比" type="range" min="0" max="100" step="0.1" value="62.5">
+  </div>
+  <table class="comparison"><thead><tr><th>选项</th><th>指数 I</th><th>满载 R</th><th>最高 p</th><th>达标 / 周</th><th class="recipe">达标时的任务配比</th></tr></thead><tbody id="pairOut"></tbody></table>
+  <p class="small" role="status" id="pairGain"></p>
+  <p class="small pair-note">I 是按可靠性折算的指数。R 是只追求数量时每周最多通过的件数。达标列对整批新任务的平均通过率设下限，每档按任务数分配。三行分别使用同一份套餐。</p>
+ </section>
+ <div class="pair-tiers" id="pairTiers"></div>
+ <section class="card">
+  <div class="split"><h2>换个决策标准：失败一次，代价多大？</h2><small>按净值选档 · 独立于上方平均通过率</small></div>
+  <table class="loss"><thead><tr><th>失败代价 λ 区间</th><th class="recipe">最优分配</th><th>通过 / 周</th><th>失败 / 周</th></tr></thead><tbody id="pairLoss"></tbody></table>
+  <p class="small">λ = 一次失败额外损失 ÷ 一次成功价值。每周净值 = 通过件数 − λ × 失败件数。区间交界的两种选择等价，表中数值为近似值。</p>
+ </section>
+</section>
+<section id="replay" hidden>
+<div class="card replayctrl">
+<label>分配策略<select id="method"></select></label>
+<div id="targetBlock">
+<label for="target" class="rangehead">每周交付目标<output id="kLabel">12 件</output></label>
+<input id="target" type="range" min="1" max="20" value="12" step="1">
+</div>
+<div>
+<strong>每周 20 件不同任务 · 5 个窗口各执行 4 小时 · 验收 3 小时</strong>
+<p id="methodNote" class="small"></p>
+<p class="small" id="population"></p>
+</div>
+</div>
+<div class="card decision">
+<label>至少 <select id="confidence" aria-label="达标周占比"><option value="50">50%</option><option value="80">80%</option><option value="90" selected>90%</option><option value="95">95%</option></select> 的周能达标</label>
+<p id="bestFits" aria-live="polite"></p>
+</div>
+<div class="grid">
+<section class="card bands">
+<div class="split"><h2>一周能通过几件？</h2><label class="inline"><input type="checkbox" id="every">展开全部套餐</label></div>
+<div class="legend"><span>周均值</span><span>第 10–90 百分位</span><small>0–20 件 · 竖线标出目标</small></div>
+<div class="row title"><span>套餐 · 月费</span><span></span><span>区间</span><span>均值</span><span id="kHeader">≥12 件</span></div>
+<div id="weekRows"></div>
+<p class="explain" id="tipsReplay">按周均交付量排序，最右列是达到目标的模拟周占比。拖动目标查看不同交付要求下的达标率。点选套餐查看配比。</p>
+</section>
+<aside id="weekInfo" class="card" aria-live="polite"></aside>
+</div>
+<details class="card"><summary>回放设计、可比范围与数据来源</summary>
+<p>达标曲线的每根柱表示至少交付该件数的周占比。柱高之和等于周平均交付量，柱高的平方和等于从回放分布中独立抽取两周、取较低交付数的期望。它能体现波动代价。实际连续两周可能受同一个月度余额影响。目标只改变读数，选档和来单维持原设定。平均缺口按达标周缺口为零计算。最低月费按所有匹配套餐、当前策略、币种分别比较，允许并列。可用模型、地区和订阅条件详见各套餐的计量来源。</p>
+<p>每个配置来自 <a href="https://www.tbench.ai/?efforts=all" target="_blank" rel="noopener noreferrer">Terminal-Bench 4.1 原榜单</a> 的 66 题 × 每题 5 次。每轮留出 20 题，用其余 46 题学习选档。默认实验抽取 2,112 组任务，每组随机排序、抽取记录 4 次。模拟周重复使用这些记录，反映给定题库与计量假设下的波动。各套餐共用同一批留出任务，按轨迹中的用量和时长，套用各自的套餐规则，按队列顺序处理，允许跨窗口续做。</p>
+<p>每次验收 3 分钟，失败另加 8 分钟，假设能准确识别成败。首轮之后，每道失败题最多补试一次，每题最多计一件。普通补试按同档抽取另一次已有执行；「择档补试」先用训练题估计各配置挽回首轮失败的概率与成本，再按剩余资源选择同档或其他配置。两种补试都从原题独立重新开始。月额按全年周数摊分。每件费用是月费除以每月预期交付量。</p>
+<p>主样本只含可完整核对资源消耗和用时的配置；校正了 18 个配置的重评分用时。逐题结果与榜单汇总有少量差异，例如 Opus 5.5 按记录通过 216/330，榜单为 217/330。使用 Claude 订阅后台模式。Google 此处可比的是 Hydrogen 和 Carbon，Neon 缺少部分用量记录。</p>
+<p>原厂按相应智能体的轨迹估算；跨平台套餐将公开轨迹按供应商费率重新计量。OpenCode Go 的 DeepSeek 和 Kimi 记录来自 Claude Code，采用低峰价，DeepSeek 要求启用 Global。高峰、缓存策略和客户端差异都会改变实际使用量。</p>
+</details>
+</section>
+<section id="frontier" hidden>
+<section class="card" aria-label="任务与约束">
+<div class="controls">
+<label>任务集<select id="panel"></select></label>
+<label>可用资源<select id="scenario"></select></label>
+<div>
+<div class="rangehead"><label for="count">每周任务数</label><input id="count" type="number" min="1" value="20" step="1" aria-description="拖动或输入数量，例如 20、50、100"></div>
+<input id="demand" type="range" min="1" max="200" value="20" aria-label="每周任务数量">
+</div>
+<div>
+<label for="floor" class="rangehead">接手后通过率下限<output id="percentage">60%</output></label>
+<input id="floor" type="range" min="0" max="100" step="0.5" value="60">
+</div>
+</div>
+<div class="split" id="basis"><span id="description" class="small"></span><label class="inline"><input id="saturate" type="checkbox">任务充足，计算满载产能</label></div>
+<div id="conditions" class="small"></div>
+</section>
+<div class="grid">
+<section class="card">
+<div class="split"><h2>每周交付预估</h2><label class="inline"><input type="checkbox" id="all">展开全部套餐</label></div>
+<div class="legend"><span>通过验收</span><span>已接手但失败</span><small id="scale"></small></div>
+<div class="row title"><span>套餐 · 月费</span><span>接手的任务</span><span style="text-align:right">通过数</span><span style="text-align:right">通过率</span></div>
+<div id="ranking"></div>
+<p class="explain" id="tips"></p>
+</section>
+<aside id="detail" class="card" aria-live="polite"></aside>
+</div>
+<details class="card">
+<summary>如何读数？　模型、限制与来源</summary>
+<p>这里比较的是固定题集上每周通过验收的任务当量。通过数 = 接手数 × 平均通过率。最低通过率约束的是接手的任务；如果目标是处理整个队列，请同时查看「来单完成率」。可直接输入每周任务数（如 20、50、100）。名次随题集、需求和额度规则变化。</p>
+<p>每档的价格按一次尝试计算，包含失败消耗。共用额度池按各模型的消耗比例相加。持续周产能按月额 × 84 / 365.2425 换算，并同时满足周限额。档位混合按任务数分配，各档的成本与成功率分别加权。策略预先分配任务，不使用逐题答案。小数表示长期均值，额度余量、跨窗中断和波动均可能改变单周交付。</p>
+<ul>
+<li>套餐数据来自公开测量与定价。ChatGPT Plus 采用社区实测外推，Pro 采用 ModelDial 推计；可比模型范围有别。Claude 采用订阅后台模式，Google 是 Antigravity 的 Gemini 额度池。默认排除另领额度、赠金及额外充值。</li>
+<li>OpenCode Go 使用持续月额与低峰费率，部分模型受地区和隐私设置限制；DeepSeek 高峰计费可翻倍。GitHub Copilot 按含弹性额度的月费方案，Kilo 按连续订阅满八个月。各套餐价格按标示币种或每席计。</li>
+<li>榜单的智能体、版本、缓存和上下文与实际渠道可能不同。这里按可配对的模型和费率迁移测评结果。相同终端题集的三种测评记录、可选档位、用时和价格口径也会有差异。跨题集切换时，请分别解读数量。</li>
+<li>「达不到」：已匹配档位的最高平均通过率低于门槛。「缺数据」：这个题集缺少可配对的计量和成绩。点击套餐可查看配比、已覆盖档位与原始来源。</li>
+</ul>
+<p>资料：<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener noreferrer">AA 评测方法</a>　<a href="https://www.tbench.ai/?efforts=all" target="_blank" rel="noopener noreferrer">Terminal-Bench</a>　<a href="https://www.vals.ai/benchmarks/terminal-bench-4-1" target="_blank" rel="noopener noreferrer">Vals AI</a>　<a href="https://opencode.ai/docs/console/go/#usage-limits" target="_blank" rel="noopener noreferrer">OpenCode</a>　<a href="https://zapier.com/benchmarks" target="_blank" rel="noopener noreferrer">Zapier</a></p>
+</details>
+</section>
+</main>
+<script type="application/json" id="snapshot">{{FROZEN}}</script>
+<script>
+"use strict";
+const DB = JSON.parse(document.getElementById("snapshot").textContent);
+const el = id => document.getElementById(id);
+const fmt = (v,places=1) => v.toLocaleString("zh-CN",{minimumFractionDigits:places,maximumFractionDigits:places});
+const pct = v => fmt(v*100)+"%";
+const money = ([currency,v]) => (currency==="USD"?"$":"¥")+fmt(v,Number.isInteger(v)?0:2);
+const safe = v => String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const panels = {
+ terminal:"Terminal-Bench 4.1 · 66 题 · mini-swe-agent · 多推理档位",
+ native:"Terminal-Bench 4.1 · 66 题 · 原榜单多种智能体 · 已还原 18 个配置的原始用时",
+ vals:"Terminal-Bench 4.1 · 66 题 · Vals AI 统一框架 · 原始用时 · 每模型一个档位",
+ science:"Terminal-Bench-Science · 70 题 · mini-swe-agent",
+ automation:"AutomationBench 1.5.3 · 100 题 · 单次流程通过率",
+ documents:"GDP.pdf · 100 题 · 每题须通过全部细则",
+ rebench:"SWE-rebench · 110 道 Python 问题 · 共用 swelike-py 框架 · 历史档位"
+};
+const scenarios = {
+ base:["长期平均 · 窗口充足","仅考虑订阅计量；假设能充分利用各时段，执行与验收工时充足。"],
+ five:["每周 5 个五小时窗口","按五个可充分使用的五小时窗口合计额度；另受周、月额度限制。"],
+ work:["五窗口 + 工时和验收","每周五个窗口、20 智能体小时、3 小时验收。验收每次 3 分钟，失败另加 8 分钟。"]
+};
+let selected=DB.main[0];
+function selectMenu(){
+ const select=el("scenario"), before=select.value;
+ select.replaceChildren(...Object.keys(DB.data[el("panel").value]).map(k=>new Option(scenarios[k][0],k)));
+ if([...select.options].some(o=>o.value===before))select.value=before;
+}
+// The server-generated hull vertices are in (reward, weekly cost per job).
+// Interpolate adjacent recipes in this space; never blend jobs/week directly.
+function choose(offer,q,demand){
+ const a=offer.knots, last=a.at(-1);
+ if(q>last.p+1e-12)return null;
+ const by=(key,v)=>{
+   const j=a.findIndex(k=>k[key]>=v || (key==="p"&&Math.abs(k.p-v)<=1e-12));
+   if(j<0)return last;
+   if(!j||a[j][key]===v||(key==="p"&&Math.abs(a[j].p-v)<=1e-12))return a[j];
+   const lo=a[j-1],hi=a[j],t=(v-lo[key])/(hi[key]-lo[key]),shares={};
+   for(const [k,f] of [[lo,1-t],[hi,t]])for(const [id,w] of Object.entries(k.shares))shares[id]=(shares[id]||0)+f*w;
+   // Each interior point of a frontier edge binds only the resources
+   // exhausted at both endpoints (a quota-weighted convex combination).
+   const binding=lo.binding.filter(k=>hi.binding.includes(k));
+   return {p:(1-t)*lo.p+t*hi.p,c:(1-t)*lo.c+t*hi.c,shares,binding};
+ };
+ let mix=by("p",q);
+ if(demand<1/mix.c)mix=by("c",Math.min(last.c,1/demand));
+ const jobs=Math.min(demand,1/mix.c);
+ const binding=jobs*mix.c>=1-1e-7?[...mix.binding]:[];
+ if(Math.abs(jobs-demand)<1e-7)binding.push("demand");
+ return {jobs,solved:jobs*mix.p,p:mix.p,shares:mix.shares,binding};
+}
+function detail(r,demand,q){
+ const {name,offer,result:v}=r, side=el("detail");
+ let text=`<div class="eyebrow">策略明细</div><h2>${safe(name)}</h2>`;
+ if(!offer){side.innerHTML=text+'<p class="notice">这个题集缺少可配对的档位或额度数据。可切换到终端任务。</p>';return;}
+ const limit=offer.knots.at(-1).p;
+ text+=`<small>${money(offer.fee)} / 月 · 匹配 ${offer.actions.length} 个配置 · 最高 ${pct(limit)}</small><hr>`;
+ if(v){
+   const fee=offer.fee[1]/DB.weeks/v.solved;
+   const names={week:"周额度",month:"月额折周",window:"五小时额度",fable:"Fable 子配额","agent-hours":"智能体时间","review-hours":"验收时间",demand:"来单量"};
+   const single=Math.max(0,...offer.actions.filter(a=>a[1]+1e-12>=q).map(a=>a[1]*Math.min(1/a[2],demand)));
+   text+=`<div><span class="big">${fmt(v.solved,2)}</span> 件 / 周</div>
+   <div class="stats">
+    <div><small>接手数 / 周</small><strong>${fmt(v.jobs,2)}</strong></div>
+    <div><small>接手后通过率</small><strong>${pct(v.p)}</strong></div>
+    <div><small>来单完成率</small><strong>${Number.isFinite(demand)?pct(v.solved/demand):"—"}</strong></div>
+    <div><small>每项交付分摊月费</small><strong>${isFinite(fee)?money([offer.fee[0],fee]):"—"}</strong></div>
+   </div>
+   <p class="explain">主要约束：${v.binding.map(k=>names[k]||safe(k)).join("、")}。</p>
+   <p class="explain">同一门槛下，最佳单档每周通过 ${fmt(single,2)} 件。${v.solved-single>=0.005?"混用约多交付 "+fmt(v.solved-single,2)+" 件。":"单档已能达到相近产出。"}</p><hr>
+   <b>按接手的任务分配</b>`;
+ }else{
+   text+=`<p class="notice">观测上限 ${pct(limit)}，低于当前门槛 ${pct(q)}。以下是最高通过率方案，仅供比较。</p>`;
+ }
+ const recipe=v?v.shares:offer.knots.at(-1).shares;
+ for(const [idx,w] of Object.entries(recipe).filter(([,p])=>p>1e-9).sort((a,b)=>b[1]-a[1])){
+   const [label,p,,bench,meter,harness]=offer.actions[idx];
+   text+=`<div class="mix"><div class="split"><b>${safe(label)}</b><strong>${pct(w)}</strong></div>
+   <small>${safe(harness)} · 单次通过 ${pct(p)}</small>
+   <small><a target="_blank" rel="noopener noreferrer" href="${safe(DB.urls[bench])}">评测来源 ↗</a><a target="_blank" rel="noopener noreferrer" href="${safe(DB.urls[meter])}">额度来源 ↗</a></small></div>`;
+ }
+ if(name.startsWith("OpenCode"))text+='<p class="explain">按低峰费率估算，Muse Ember 1.1 等模型受地区限制，DeepSeek 还取决于工作区设置。</p>';
+ if(name.startsWith("Claude"))text+='<p class="explain">按后台使用模式估算，交互式使用的消耗系数可有差异。</p>';
+ side.innerHTML=text;
+}
+function render(){
+ const suite=el("panel").value, scenario=el("scenario").value, current=DB.data[suite][scenario];
+ const q=Number(el("floor").value)/100;
+ const demand=el("saturate").checked?Infinity:Math.max(1,el("count").valueAsNumber||1);
+ el("percentage").value=fmt(100*q,Number.isInteger(q*100)?0:1)+"%";
+ el("description").textContent=panels[suite];
+ el("conditions").textContent=scenarios[scenario][1];
+ el("count").disabled=el("demand").disabled=!Number.isFinite(demand);
+ const names=el("all").checked?Object.keys(DB.data.terminal.base):DB.main;
+ if(!names.includes(selected))selected=names[0];
+ const items=names.map(name=>({name,offer:current[name],result:current[name]?choose(current[name],q,demand):null}));
+ items.sort((a,b)=>(b.result?.solved??(b.offer?-1:-2))-(a.result?.solved??(a.offer?-1:-2)));
+ const bound=Math.max(1,...items.map(r=>r.result?.jobs??0));
+ const chosen=items.find(r=>r.name===selected);
+ el("scale").textContent="条长上限 "+fmt(bound,1)+" 件";
+ const rank=el("ranking"), prev=rank.contains(document.activeElement)?document.activeElement.dataset.plan:null;
+ rank.replaceChildren(...items.map(r=>{
+   const card=document.createElement("button"), v=r.result;
+   card.className="row";card.dataset.plan=r.name;card.setAttribute("aria-pressed",String(r===chosen));
+   card.innerHTML=`<span><strong>${safe(r.name)}</strong><small>${money(DB.data.terminal.base[r.name].fee)} / 月</small></span>
+   <span class="track" aria-hidden="true">${v?'<i style="width:'+100*v.jobs/bound+'%"></i><b style="width:'+100*v.solved/bound+'%"></b>':""}</span>
+   <span class="value ${v?"":"miss"}">${v?fmt(v.solved,2):r.offer?"达不到":"缺数据"}</span><span class="percent">${v?pct(v.p):r.offer?"≤"+pct(r.offer.knots.at(-1).p):"—"}</span>`;
+   card.onclick=()=>{
+      selected=r.name;
+      for(const row of rank.children)row.setAttribute("aria-pressed",String(row===card));
+      detail(r,demand,q);
+      if(matchMedia("(max-width:980px)").matches)el("detail").scrollIntoView({block:"nearest"});
+   };
+   return card;
+ }));
+ if(prev)[...rank.children].find(r=>r.dataset.plan===prev)?.focus({preventScroll:true});
+ el("tips").textContent="点套餐看策略。通过率以接手数为分母，≤ 表示观测上限。当前 "+items.filter(r=>r.result).length+" / "+items.length+" 款可满足门槛。";
+ detail(chosen,demand,q);
+}
+el("panel").replaceChildren(...Object.entries(DB.labels).map(([k,v])=>new Option(v,k)));
+el("panel").onchange=()=>{selectMenu();render()};
+el("scenario").onchange=el("all").onchange=el("saturate").onchange=el("floor").oninput=render;
+el("demand").oninput=()=>{el("count").value=el("demand").value;render()};
+el("count").oninput=()=>{if(el("count").validity.valid&&el("count").value){el("demand").max=Math.max(200,el("count").valueAsNumber);el("demand").value=el("count").value;render()}};
+el("count").onchange=()=>{if(!el("count").validity.valid||!el("count").value)el("count").value=el("demand").value;render()};
+selectMenu();render();
+const methods={
+ feedback_then_retry:["按余量调档 + 补试","随剩余资源与队列长度重新选档，先处理新任务，再用余量补试。"],
+ feedback_then_recover:["按余量调档 + 择档补试","按余量调档。对已确认的失败，根据训练题上哪些配置能解出首档失败的题、还要花多少资源再选一次。"],
+ rate_then_recover:["单位额度优先 + 择档补试","首轮用训练题上单位额度通过最多的配置，再按剩余额度和同题补救表现择档。"],
+ feedback:["按余量调档 · 仅首试","根据当前可用资源和待办量实时调整选档，每题尝试一次。"],
+ mixed_for_week:["周初固定混合 · 仅首试","根据训练题估算整周配比，各任务按预定概率随机选档。"],
+ maximum_pass_rate:["最高通过率 · 仅首试","全周固定使用训练题上平均通过率最高的配置。"],
+ maximum_pass_then_retry:["最高通过率 + 补试","在训练题上选首次通过率最高的一档，用完新任务后，再以同档补试。"],
+ rate_then_retry:["单位额度通过数优先 + 补试","选择训练题上每单位额度通过最多的配置，先处理新任务，再补试。"]
+};
+let focused=DB.main[0];
+function frequency(x){
+ return x>0&&x<.001?"<0.1%":x<1&&x>.999?">99.9%":pct(x);
+}
+function reached(r,k){
+ return r.reaches?r.reaches[k-1]/r.n:r.pr;
+}
+function weekDetail(name,r){
+ const side=el("weekInfo");
+ const fee=DB.data.terminal.base[name].fee;
+ const rate=r.mean>0?money([fee[0],fee[1]/DB.weeks/r.mean]):"—";
+ const k=el("target").valueAsNumber;
+ let info=`<div class="eyebrow">留出任务回放</div><h2>${safe(name)}</h2>
+ <small>${money(fee)} / 月 · 匹配 ${r.k} 个配置</small><hr>
+ <div><span class="big">${fmt(r.mean,2)}</span> 件 / 周</div>
+ <div class="stats">
+ <div><small>至少 ${k} 件的周占比</small><strong>${frequency(reached(r,k))}</strong></div>
+ <div><small>分摊费用 / 件</small><strong>${rate}</strong></div>
+ <div><small>每周验收次数</small><strong>${fmt(r.checks)}</strong></div>
+ <div><small>每周验收工时</small><strong>${fmt(r.hours,2)} h</strong></div>
+ </div>`;
+ if(r.reaches){
+   const gap=k-r.reaches.slice(0,k).reduce((a,b)=>a+b,0)/r.n;
+   const bars=r.reaches.map((n,i)=>'<i class="'+(k===i+1?'target':'')+'" style="height:'+100*n/r.n+'%"></i>').join("");
+   info+=`<hr><b>每个目标的达标率</b>
+     <div class="service" aria-hidden="true">${bars}</div>
+     <div class="serviceaxis"><span>1 件</span><span>≥ ${k} 件 · ${frequency(reached(r,k))}</span><span>20 件</span></div>
+     <p class="explain">按当前目标，每周平均差 ${fmt(gap,2)} 件。至少九成模拟周能交付 ${r.at90} 件。</p>
+     <p class="explain">独立抽两周，取较低一周：平均 ${fmt(r.steady,2)} 件。</p>`;
+ }
+ if(r.unmetered!=null)
+   info+=`<p class="notice">固定配比与补试：只看成绩 ${fmt(r.unconstrained,2)} 件 → 计入工时 ${fmt(r.unmetered,2)} 件 → 再计套餐限额 ${fmt(r.mean,2)} 件。</p>`;
+ info+='<hr><b>计划首试配比</b><p class="explain">各周首试选档的汇总份额，补试另计。</p>';
+ const actions=DB.data.native.base[name]?.actions||[];
+ for(const [label,w] of Object.entries(r.shares).sort((a,b)=>b[1]-a[1])){
+  const action=actions.find(a=>a[0]===label);
+  const links=action?`<small>${safe(action[5])}　<a href="${safe(DB.urls[action[3]])}" target="_blank" rel="noopener noreferrer">评测 ↗</a><a href="${safe(DB.urls[action[4]])}" target="_blank" rel="noopener noreferrer">计量 ↗</a></small>`:"";
+  info+=`<div class="mix"><div class="split"><b>${safe(label)}</b><strong>${frequency(w)}</strong></div>${links}</div>`;
+ }
+ if(Object.keys(r.retry||{}).length){
+    info+='<b>择档补试配比</b>';
+    for(const [label,w] of Object.entries(r.retry).sort((a,b)=>b[1]-a[1])){
+      info+='<div class="mix"><div class="split"><b>'+safe(label)+'</b><strong>'+frequency(w)+'</strong></div></div>';
+    }
+ }
+ const foot=name.startsWith("ChatGPT")?"Codex 轨迹；Plus 按社区短窗估算，Pro 按套餐比例推算。":
+ name.startsWith("Claude")?"Claude Code 后台模式，只覆盖 max 档。Opus 5.5 逐题通过 216/330，榜单为 217/330。更多推理档见「产能前沿 → 终端任务 · AA 统一框架」。":
+ name.startsWith("Google")?"Antigravity CLI 轨迹。仅 Hydrogen、Carbon 资源记录齐全，Neon 未计入。":
+ name.startsWith("OpenCode")?"按 OpenCode 低峰价迁移计量，DeepSeek 与 Kimi 取自 Claude Code 轨迹。DeepSeek 须启用 Global。":
+ "按本套餐费率估算公开轨迹，实际客户端和可用档位可能不同。";
+ info+=`<p class="explain">${foot}</p>`;
+ if(name==="Claude Pro"&&el("method").value==="feedback_then_retry"&&DB.replay.interactive!=null)
+  info+=`<p class="notice">同一策略按交互模式计量：${fmt(DB.replay.interactive,2)} 件 / 周。</p>`;
+ side.innerHTML=info;
+}
+function priceForTarget(entries,k,minimum){
+ const bills={};
+ for(const [name,r] of Object.entries(entries)){
+   const [currency,price]=DB.data.terminal.base[name].fee;
+   const item=bills[currency]??={price:Infinity,names:[]};
+   if(reached(r,k)<minimum)continue;
+   if(price<item.price){item.price=price;item.names=[];}
+   if(price===item.price)item.names.push(name);
+ }
+ return bills;
+}
+function renderWeeks(){
+ const method=el("method").value, entries=DB.replay.base[method];
+ const names=el("every").checked?Object.keys(entries):DB.main.filter(k=>entries[k]);
+ if(!names.includes(focused))focused=names[0];
+ const sorted=[...names].sort((a,b)=>entries[b].mean-entries[a].mean);
+ const list=el("weekRows");
+ const k=el("target").valueAsNumber;
+ list.style.setProperty("--goal",(5*k)+"%");
+ el("kLabel").value=k+" 件";el("kHeader").textContent="≥"+k+" 件";
+ const bids=priceForTarget(entries,k,Number(el("confidence").value)/100);
+ el("bestFits").textContent="全部套餐中，达到 "+k+" 件目标的最低月费："+Object.entries(bids).map(([currency,r])=>
+    r.names.length?money([currency,r.price])+" · "+r.names.join(" / "):currency+" 组暂无匹配").join("；")+"。";
+ el("methodNote").textContent=methods[method][1];
+ el("population").textContent=`${fmt(entries[focused].n,0)} 个模拟周 · 66 题 × 5 次 · 假设验收准确，3 分钟 / 次，失败另加 8 分钟。`;
+ list.replaceChildren(...sorted.map(name=>{
+  const r=entries[name], button=document.createElement("button");
+  button.className="row";button.dataset.plan=name;button.setAttribute("aria-pressed",String(name===focused));
+  button.innerHTML=`<span><strong>${safe(name)}</strong><small>${money(DB.data.terminal.base[name].fee)} / 月</small></span>
+   <span class="track" aria-hidden="true"><i style="left:${r.p10*5}%;width:${(r.p90-r.p10)*5}%"></i><b style="left:${r.mean*5}%"></b></span>
+   <span class="interval">${r.p10}–${r.p90}</span><span class="value">${fmt(r.mean,2)}</span><span class="percent">${frequency(reached(r,k))}</span>`;
+  button.onclick=()=>{
+   focused=name;
+   for(const node of list.children)node.setAttribute("aria-pressed",String(node===button));
+   weekDetail(name,r);
+   if(matchMedia("(max-width:980px)").matches)el("weekInfo").scrollIntoView({block:"nearest"});
+  };
+  return button;
+ }));
+ weekDetail(focused,entries[focused]);
+}
+// The common-meter case needs only normalized standalone costs. Retain the
+// original offer indices so an allocation still points at its actual tier.
+function manualKnots(actions,ids){
+ const points=actions.map((a,i)=>({n:1/a[2],s:a[1]/a[2],p:a[1],c:a[2],shares:{[ids?.[i]??i]:1},binding:[]}));
+ points.sort((a,b)=>a.n-b.n||b.s-a.s);
+ const line=[{n:0,s:0}];
+ for(const pt of points){
+   if(pt.n===line.at(-1).n||pt.s<=line.at(-1).s)continue;
+   while(line.length>=2){
+     const x=line.at(-2),y=line.at(-1);
+     if((y.s-x.s)*(pt.n-y.n)>(pt.s-y.s)*(y.n-x.n))break;
+     line.pop();
+   }
+   line.push(pt);
+ }
+ return line.length===1&&points.length?[points.at(-1)]:line.slice(1).reverse();
+}
+function modelPair(offer,left,right){
+ const a=offer.models[left],b=offer.models[right];
+ const ids=[...a.ids,...b.ids], key=[a.ids[0],b.ids[0]].sort((x,y)=>x-y).join(":");
+ // When the limiting pool depends on the action, the Python exporter
+ // projects the selected pair together, including mixed subcap vertices.
+ const knots=offer.joint[key]??manualKnots(ids.map(i=>offer.actions[i]),ids);
+ return [a,b,{ids,knots}].map(({ids,knots})=>{
+   const actions=ids.map(i=>offer.actions[i]);
+   return {ids,knots,actions,...scoreFlow(actions,knots,0)};
+ });
+}
+function scoreFlow(actions,knots,lambda){
+ let raw=0,index=0,n=0,net=0,chosen=null,quick=0,best=null;
+ const bands=[];
+ for(const a of actions){
+   const h=a[1]**2/a[2];
+   if(!best||h>quick){quick=h;best=a}
+ }
+ for(const v of [...knots].reverse()){
+   const N=1/v.c,S=v.p/v.c,ds=S-raw,dn=N-n;
+   if(dn<=0||ds<=0)continue;
+   const m=ds/dn, credit=m*ds;
+   const gain=(v.p-lambda*(1-v.p))/v.c;
+   const item={N,S,m,credit,threshold:m>=1?Infinity:m/(1-m),v};
+   if(gain>net&&gain-net>1e-13*gain&&gain>1e-14*S){net=gain;chosen=item}
+   bands.push(item);
+   n=N;raw=S;index+=credit;
+ }
+ let two=quick,pair=[];
+ for(const [i,a] of knots.entries()){
+   for(let j=i+1;j<knots.length;j++){
+     const b=knots[j], candidate=a.p**2/a.c+(b.p-a.p)**2/(b.c-a.c);
+     if(candidate>two){two=candidate;pair=[a,b]}
+   }
+ }
+ // The two endpoint net ratios bind a maximin commitment. A zero
+ // informed value permits abstention and never enters a denominator.
+ let fixed=null,preserved=null,center=null,atCenter=null;
+ if(raw>0){
+   const top=knots.at(-1).p;
+   const floor=lambda===0?0:net===0?top:Math.min(top,1/(1+(Math.max(0,raw-chosen.S)/lambda+chosen.N-chosen.S)/raw));
+   fixed=choose({knots},floor,Infinity);
+   preserved=Math.min(1,fixed.solved/raw);
+   const shares={};
+   for(const [j,b] of bands.entries()){
+     const w=b.N*(b.m-(bands[j+1]?.m??0))/raw;
+     for(const [key,f] of Object.entries(b.v.shares))shares[key]=(shares[key]||0)+w*f;
+   }
+   center={shares,solved:index/top};
+   atCenter=choose({knots},Math.min(top,index/raw),Infinity);
+ }
+ return {index,quick,two,pair,fixed,preserved,center,atCenter,raw,quality:raw?index/raw:null,net,chosen,bands,best};
+}
+function satPrice(values){
+ const [currency,fee]=values.fee||[];
+ return fee!=null&&fee>0?{[currency]:values.index*DB.weeks/fee}:{};
+}
+const titles={index:"指数 I",quick:"速算 H",two:"双档 H₂",raw:"通过 R",net:"净值",USD:"I / $",CNY:"I / 元"};
+const digits=x=>x==null?"—":!isFinite(x)?"∞":x>0&&x<.01?x.toPrecision(2):x>=1e5?x.toPrecision(3):fmt(x,2);
+let satSelected=DB.main[0], edited=null, previousChoice=null;
+function refreshScopes(){
+ const active=DB.data[el("satPanel").value].base, selector=el("satScope"), old=selector.value;
+ selector.replaceChildren(new Option("各套餐 · 综合所有档位",""),...Object.keys(active).sort().map(k=>new Option(k+" · 分模型",k)));
+ if(active[old])selector.value=old;
+}
+function drawSat(){
+ const panel=el("satPanel").value, scope=el("satScope").value, board=DB.data[panel].base;
+ const charge=Math.max(0,el("loss").valueAsNumber||0), order=el("satOrder").value;
+ const all=el("satAll").checked, list=el("satRows"), custom=!el("satEditor").hidden&&edited;
+ const menu=[];
+ function add(name,offer,ids,knots){
+   const actions=ids.map(i=>offer.actions[i]);
+   const item={name,offer,ids,fee:offer.fee,actions,...scoreFlow(actions,knots,charge)};
+   menu.push(Object.assign(item,satPrice(item)));
+ }
+ if(scope){
+   const o=board[scope];
+   for(const [name,model] of Object.entries(o.models))add(name,o,model.ids,model.knots);
+ }else{
+   for(const name of all?Object.keys(board):DB.main){
+     const offer=board[name];
+     if(offer)add(name,offer,Object.keys(offer.actions),offer.knots);
+   }
+ }
+ if(custom)add("自填套餐",custom,Object.keys(custom.actions),custom.knots);
+ el("satAllWrap").hidden=!!scope;
+ el("satSource").textContent=panels[panel]+" · 每次接新任务";
+ el("satHeading").textContent=scope?scope+" · 各模型独占额度":"满载生产力 · 以周为单位";
+ const perMoney=order==="USD"||order==="CNY";
+ const display=menu.filter(x=>x[order]!=null).sort((a,b)=>b[order]-a[order]);
+ if(!display.some(r=>r.name===satSelected))satSelected=display[0]?.name;
+ const bound=display[0]?.[order]||1;
+ const secondary=charge===0?["index","quick","raw"]:["index","net","raw"];
+ const columns=[order,...secondary.filter(k=>k!==order).slice(0,2)];
+ el("satHead").innerHTML=`<span>${scope?"模型":"套餐 · 月费"}</span><span></span>${columns.map(k=>"<span>"+titles[k]+"</span>").join("")}`;
+ el("satSummary").textContent=`${display.length} 个方案 · ${perMoney?"仅比较 "+order+" 计价方案":"按"+titles[order]+"排序"}。速算 H = 最佳单档的周尝试数 × 通过率²。λ = ${digits(charge)} 表示失败一次抵消 ${digits(charge)} 件成功的价值。`;
+ const chosen=display.find(r=>r.name===satSelected);
+ function inspect(item){
+   satSelected=item.name;
+   if(item.name!=="自填套餐")previousChoice=item;
+   for(const row of list.children)row.setAttribute("aria-pressed",String(row.dataset.name===satSelected));
+   flowDetail(item,charge,scope);
+ }
+ list.replaceChildren(...display.map(item=>{
+   const row=document.createElement("button");
+   row.className="row";row.dataset.name=item.name;
+   const subtitle=scope?item.actions.length+" 个配置":item.fee?money(item.fee)+" / 月":"月费未填";
+   row.innerHTML=`<span><strong>${safe(item.name)}</strong><small>${subtitle}</small></span><span class="track" aria-hidden="true"><b style="width:${100*item[order]/bound}%"></b></span>${columns.map((k,i)=>`<span class="${i===0?"value":""}">${digits(item[k])}</span>`).join("")}`;
+   row.onclick=()=>{inspect(item);if(matchMedia("(max-width:980px)").matches)el("satDetail").scrollIntoView({block:"nearest"})};
+   return row;
+ }));
+ if(chosen)inspect(chosen);
+ else el("satDetail").textContent="当前选择缺少同币种的付费方案。可更换排序依据或展开全部套餐。";
+}
+function flowDetail(item,charge,scope){
+ const side=el("satDetail"), chosen=item.chosen;
+ const opened=[...side.querySelectorAll("details")].map(d=>d.open);
+ const formatChoice=v=>Object.entries(v.shares).filter(([,w])=>w>1e-8).map(([id,w])=>safe(item.offer.actions[id][0])+(w<.99999?" "+pct(w):"")).join(" + ");
+ const original=scope||item.name;
+ let html=`<div class="eyebrow">长期满载　/　${item.actions.length} 个配置</div><div class="split"><h2>${safe(item.name)}</h2>${scope||item.name==="自填套餐"?"":'<button class="pill" id="expandModels">拆分模型 →</button>'}</div>
+ <div><span class="big">${digits(item.index)}</span> 综合指数 I</div>
+ <div class="stats">
+ <div><small>满载通过 R / 周</small><strong>${digits(item.raw)}</strong></div>
+ <div><small>等效质量 I / R</small><strong>${item.quality==null?"—":pct(item.quality)}</strong></div>
+ <div><small>最佳单档 H</small><strong>${digits(item.quick)}</strong></div>
+ <div><small>选择增量 I − H</small><strong>+${digits(Math.max(0,item.index-item.quick))}</strong></div>
+ </div>
+ <p class="explain">速算取最高 N × p²：${safe(item.best[0])}，${digits(1/item.best[2])} 次 × ${pct(item.best[1])}²。</p>
+ <p class="explain"><b>双档 H₂ = ${digits(item.two)}</b> · ${item.pair.length?item.pair.map(formatChoice).join(" ＋ "):"单档已足够"}。与完整指数相差 ${digits(Math.max(0,item.index-item.two))}。</p>
+ <hr><b>λ = ${digits(charge)} · 净值 ${digits(item.net)} / 周</b>`;
+ if(chosen){
+   html+=`<p>${formatChoice(chosen.v)}</p><p class="small">${digits(chosen.N)} 次尝试，预计通过 ${digits(chosen.S)} 件，失败 ${digits(chosen.N-chosen.S)} 件。</p>`;
+   if(item.fee&&chosen.S>0)html+=`<p class="small">月费 ${money(item.fee)}，平均每件通过分摊 ${money([item.fee[0],item.fee[1]/DB.weeks/chosen.S])}。</p>`;
+ }else html+='<p class="notice">按这项失败代价，暂停执行与最佳方案持平或更优。</p>';
+ if(item.bands.length){
+   let lastCost=0,lastPass=0;
+   const stepsByCost=[];
+   for(const e of [...item.bands].reverse()){
+     const dc=e.v.c-lastCost,dp=e.v.p-lastPass;
+     stepsByCost.push({v:e.v,dc,dp,rate:dp/dc,value:dp*dp/dc});
+     lastCost=e.v.c;lastPass=e.v.p;
+   }
+   html+='<details><summary>看手算：每次升级在指数里值多少？</summary><p class="explain">从原点起按成本排序，先取有效上边界，再把每段 Δp² / Δd 相加，d 是一次启动占周额的比例。</p>';
+   for(const e of stepsByCost)html+='<div class="dataRow"><strong>'+formatChoice(e.v)+'</strong><br>'+e.dp.toPrecision(4)+'² / '+e.dc.toPrecision(4)+' = <b>'+digits(e.value)+'</b>　边际回报 '+digits(e.rate)+'</div>';
+   html+='<p class="explain">右侧结果用未舍入数据计算。两个方向的分段贡献不同，合计都是 '+digits(item.index)+'。</p></details>';
+   const threshold=charge/(1+charge);
+   const maxN=item.bands.at(-1).N;
+   let x0=0,cx=0,steps="";
+   for(const b of item.bands){
+     const w=b.N-x0;
+     cx+=w*b.m*(b.N+x0)/2;
+     steps+='<i class="'+(b.m>threshold?"live":"")+'" style="width:'+100*w/maxN+'%;height:'+100*b.m+'%"></i>';
+     x0=b.N;
+   }
+   html+=`<hr><b>边际产出谱</b><div class="marginal" aria-hidden="true">${steps}<b style="bottom:${100*threshold}%"></b><em style="left:${100*cx/item.raw/maxN}%;bottom:${50*item.quality}%"></em></div>
+    <div class="split small"><span>0 次</span><span>虚线：盈亏平衡 ${pct(threshold)}</span><span>${digits(maxN)} 次</span></div>
+    <p class="explain">每一段的宽度是新增尝试数，高度是边际通过率。深色圆点是面积质心，质心高度的两倍为 ${pct(item.quality)}。绿色区段值得投入。</p>`;
+   html+=`<div class="bandRow small"><span>效率边界</span><span>边际 m</span><span>退出 λ</span><span>贡献 I</span></div>`;
+   for(const b of item.bands)html+=`<div class="bandRow ${chosen===b?"active":""}"><span>${formatChoice(b.v)}</span><span>${pct(b.m)}</span><span>${digits(b.threshold)}</span><span>${digits(b.credit)}</span></div>`;
+   html+='<p class="explain">λ 从 0 往上调，按表格从下向上切换。每行贡献 = 该段新增通过数 × 边际通过率。</p>';
+ }
+ if(item.fixed){
+   html+=`<details><summary>质心怎样换成实际选档？</summary>
+    <p>按各档在启动代价 t 轴上的最优区间长度分配使用时间，折算成任务配比：${formatChoice(item.center)}。活跃时段满载，周通过 ${digits(item.center.solved)} 件，平均通过率 ${pct(item.quality)}。</p>
+    <p>把这一通过率当作目标，在同一套餐内重新分配：<b>${formatChoice(item.atCenter)}</b>，可达 <b>${digits(item.atCenter.solved)} 件 / 周</b>。</p>
+   </details>`;
+   html+=`<details><summary>提前锁定配比 · 至少保留 ${pct(item.preserved)} 净值</summary>
+    <p><b>按任务分配：</b>${formatChoice(item.fixed)}。</p>
+    <p>当失败损失在 0 到 ${digits(charge)} 之间时，预先固定这个配比，至少能保留每次知道损失后再选档的最优净值的 ${pct(item.preserved)}。这是一项模型内保证，依赖同一任务分布和额度；允许暂停，并只在最优净值为正时比较。</p>
+   </details>`;
+ }
+ html+='<details><summary>逐档速算与来源</summary>';
+ for(const [label,p,c,b,m,h,api] of item.actions){
+   html+=`<div class="dataRow"><strong>${safe(label)}</strong> · ${pct(p)}<br>N = ${digits(1/c)}　S = ${digits(p/c)}　H = ${digits(p*p/c)}`;
+   if(b!=null)html+=`<br>${safe(h)} · 榜单 $${digits(api)} / 次 · 按该价反推周额 $${digits(api/c)}<br><a href="${safe(DB.urls[b])}" target="_blank" rel="noopener noreferrer">评测 ↗</a><a href="${safe(DB.urls[m])}" target="_blank" rel="noopener noreferrer">额度 ↗</a>`;
+   html+="</div>";
+ }
+ html+="</details>";
+ if(original.startsWith("OpenCode"))html+='<p class="small">按低峰费率。DeepSeek 须启用 Global，Muse 等存在地区限制。</p>';
+ side.innerHTML=html;
+ [...side.querySelectorAll("details")].forEach((d,i)=>{d.open=!!opened[i]});
+ if(el("expandModels"))el("expandModels").onclick=()=>{el("satScope").value=item.name;drawSat();el("satScope").scrollIntoView({block:"nearest"})};
+}
+function numeric(raw){
+ const s=raw.trim().replaceAll(/[$¥￥%％,\s]/g,"");
+ return s?Number(s):NaN;
+}
+function readEditor(){
+ const actions=[], issues=[];
+ for(const [i,row] of [...el("entries").children].entries()){
+   const cells=[...row.querySelectorAll("input")];
+   const [label,p0,c0,b0]=cells.map(k=>k.value);
+   const p=numeric(p0)/100,c=numeric(c0)*(el("perPass").checked?p:1),B=numeric(b0);
+   const valid=[true,p>=0&&p<=1,c>0&&Number.isFinite(c),B>0&&Number.isFinite(B)];
+   cells.forEach((v,j)=>v.setAttribute("aria-invalid",String(!valid[j])));
+   if(!valid.every(Boolean)||!Number.isFinite(B/c)||B/c===0){issues.push(i+1);continue;}
+   actions.push([label.trim()||"档位 "+(i+1),p,c/B,null,null,"",c]);
+ }
+ const fee=el("satFee").valueAsNumber;
+ edited=actions.length&&!issues.length?{actions,knots:manualKnots(actions),fee:fee>=0?[el("satCurrency").value,fee]:null}:null;
+ el("entryNotice").textContent=issues.length?"请核对第 "+issues.join("、")+" 行：成本、周额为正；通过率 "+(el("perPass").checked?"高于 0，最高 100%。":"0–100%。"):"自填按单一共享池计算，使用同一题集比较。";
+ if(edited){
+   satSelected="自填套餐";
+   if(["USD","CNY"].includes(el("satOrder").value)&&edited.fee?.[0]!==el("satOrder").value)el("satOrder").value="index";
+ }
+ drawSat();
+}
+function addEntry(values=["","","",""]){
+ const row=document.createElement("div");row.className="entry";
+ values.forEach((value,i)=>{
+   const box=document.createElement("input");box.type="text";if(i)box.inputMode="decimal";
+   box.value=value;box.setAttribute("aria-label",["档位名称","通过率百分比","单次平均成本","可持续周额度"][i]);box.oninput=readEditor;row.append(box);
+ });
+ const button=document.createElement("button");button.textContent="×";button.setAttribute("aria-label","删除此档");
+ button.onclick=()=>{row.remove();readEditor()};row.append(button);
+ el("entries").append(row);
+}
+function pasteTable(text){
+ const next=[];
+ for(const [i,line] of text.trim().split(/\r?\n/).entries()){
+   if(!line.trim())continue;
+   const parts=line.trim().split(line.includes("\t")?/\t/:/[,，;；]/.test(line)?/[,，;；]/:/\s+/);
+   const [raw,c,b]=parts.slice(-3);
+   const p=numeric(raw||"");
+   if(i===0&&Number.isNaN(p)&&/通过率|成功率|^p$|pass/i.test(raw||""))continue;
+   if(parts.length<4||!(p>=0&&p<=100&&numeric(c)>0&&numeric(b)>0)){
+     el("importNotice").textContent="第 "+(i+1)+" 行需要名称、通过率、单次平均成本、可持续周额度。";return;
+   }
+   next.push([parts.slice(0,-3).join(" "),p<=1&&!/[%％]/.test(raw)?p*100:p,c,b]);
+ }
+ if(next.length){
+   el("entries").replaceChildren();next.forEach(addEntry);el("importNotice").textContent="";readEditor();
+ }
+}
+el("satPanel").replaceChildren(...Object.entries(DB.labels).map(([k,v])=>new Option(v,k)));
+el("perPass").onchange=()=>{el("costHeading").textContent=el("perPass").checked?"成功 C":"单次 c";readEditor()};
+el("satPanel").onchange=()=>{refreshScopes();drawSat()};
+el("satScope").onchange=el("satAll").onchange=drawSat;
+el("satOrder").onchange=()=>{
+ if(el("satOrder").value==="CNY"&&!el("satScope").value)el("satAll").checked=true;
+ drawSat();
+};
+el("loss").oninput=()=>{if(el("loss").validity.valid&&el("loss").value){el("lossSlider").value=el("loss").value;drawSat()}};
+el("loss").onchange=()=>{el("loss").value=Math.max(0,el("loss").valueAsNumber||0);drawSat()};
+el("lossSlider").oninput=()=>{el("loss").value=el("lossSlider").value;drawSat()};
+el("editBoard").onclick=()=>{
+ const editor=el("satEditor");editor.hidden=!editor.hidden;
+ el("editBoard").textContent=editor.hidden?"＋ 自填榜单":"收起自填项";el("editBoard").setAttribute("aria-expanded",String(!editor.hidden));
+ if(!editor.hidden&&!el("entries").children.length){addEntry();el("entries").querySelector("input").focus()}
+ drawSat();
+};
+el("satFee").oninput=el("satCurrency").onchange=readEditor;
+el("addRow").onclick=()=>{addEntry();el("entries").lastChild.firstChild.focus();readEditor()};
+el("importBoard").onclick=()=>pasteTable(el("bulk").value);
+el("entries").onpaste=e=>{
+ const text=e.clipboardData.getData("text");
+ if(/[\n\t]/.test(text.trim())){e.preventDefault();pasteTable(text)}
+};
+el("copyBoard").onclick=()=>{
+ if(!previousChoice)return;
+ el("perPass").checked=false;el("costHeading").textContent="单次 c";
+ el("entries").replaceChildren();
+ for(const [name,p,c,,,,api] of previousChoice.actions)addEntry([name,Number((p*100).toPrecision(10)),api,Number((api/c).toPrecision(12))]);
+ el("satFee").value=previousChoice.fee[1];el("satCurrency").value=previousChoice.fee[0];
+ readEditor();
+ el("entryNotice").textContent="已换算到榜单计价单位 B = c × N。单池编辑保留各档独占产能；多重子限额以原套餐结果为准。";
+};
+refreshScopes();drawSat();
+// Compare the two standalone menus and their union on the same plan.
+// The quality control changes the operating point, never the price integral.
+const pairBoards=Object.fromEntries(Object.entries(DB.data).map(([panel,scenarios])=>[
+ panel,Object.fromEntries(Object.entries(scenarios.base).filter(([,v])=>Object.keys(v.models).length>=2))
+]).filter(([,offers])=>Object.keys(offers).length));
+const pc2=x=>fmt(100*x,2)+"%";
+function pairedChoices(id,options,preferred,labels={}){
+ const field=el(id);
+ field.replaceChildren(...options.map(k=>new Option(labels[k]??k,k)));
+ if(options.includes(preferred))field.value=preferred;
+}
+function pairedPlan(){
+ return pairBoards[el("pairPanel").value][el("pairPlan").value];
+}
+function loadPairPlan(){
+ const models=Object.keys(pairedPlan().models).sort();
+ const a=el("pairA").value||"GPT-6.2 Sol",b=el("pairB").value||"GPT-6.2 Astra";
+ pairedChoices("pairA",models,a);
+ pairedChoices("pairB",models,b);
+ if(el("pairA").value===el("pairB").value)el("pairB").value=models.find(v=>v!==el("pairA").value);
+ drawPair();
+}
+function loadPairPanel(){
+ const panel=el("pairPanel").value;
+ pairedChoices("pairPlan",Object.keys(pairBoards[panel]).sort(),el("pairPlan").value||"ChatGPT Plus");
+ loadPairPlan();
+}
+function pairMix(offer,solution,model=""){
+ const active=Object.entries(solution.shares).filter(([,w])=>w>1e-8).sort((a,b)=>b[1]-a[1]);
+ return active.map(([i,w])=>{
+   const label=offer.actions[i][0];
+   const tier=label.startsWith(model+" / ")?label.slice(model.length+3):label;
+   return '<span class="portion">'+safe(tier)+(active.length>1?" × "+pc2(w):"")+"</span>";
+ }).join(model?" ＋ ":"<br>");
+}
+function tierTable(offer,item,name){
+ const order=["none","low","medium","high","xhigh","max","unspecified"];
+ const title=["None","Low","Medium","High","XHigh","Max","默认"];
+ const rank=row=>order.indexOf(row[0].split(" / ").at(-1));
+ const rows=[...item.actions].sort((a,b)=>rank(a)-rank(b)).map(row=>{
+   const [label,p,d,link,,,usd]=row;
+   const cell=[pc2(p),"$"+fmt(usd,3),pc2(d),digits(p/d),digits(p*p/d)].map(v=>`<td>${v}</td>`).join("");
+   return `<tr class="${item.best===row?"winner":""}"><th scope="row"><a href="${safe(DB.urls[link])}" target="_blank" rel="noopener noreferrer">${safe(title[rank(row)]??label)}</a></th>${cell}</tr>`;
+ }).join("");
+ const meter=item.actions[0][4], harness=[...new Set(item.actions.map(r=>r[5]))].map(safe).join(" · ");
+ const center=item.center?`质心按任务分配：${pairMix(offer,item.center,name)}。周通过 ${digits(item.center.solved)} 件，平均通过率 ${pc2(item.quality)}。`:"";
+ const budgets=item.actions.map(r=>r[6]/r[2]);
+ const budget=budgets[0]>0&&budgets.every(b=>Math.abs(b/budgets[0]-1)<1e-6)?"折合榜单周额 $"+digits(budgets[0])+" · ":"";
+ return `<section class="card">
+   <h2>${safe(name)}</h2>
+   <div class="reading"><b>${digits(item.index)}</b><small>综合 I</small><span>单档 H <strong>${digits(item.quick)}</strong></span><span>双档 H₂ <strong>${digits(item.two)}</strong></span></div>
+   <table class="effort"><thead><tr><th>档位</th><th>通过率</th><th>单次成本</th><th>单次占额</th><th>周通过</th><th>单档分</th></tr></thead><tbody>${rows}</tbody></table>
+   <p class="small">${center}</p>
+   <p class="pair-note small">${harness} · ${budget}<a href="${safe(DB.urls[meter])}" target="_blank" rel="noopener noreferrer">额度依据 ↗</a></p>
+  </section>`;
+}
+let pairView=null;
+function drawPair(){
+ const names=[el("pairA").value,el("pairB").value],offer=pairedPlan();
+ const values=modelPair(offer,...names);
+ pairView={values,offer,names};
+ el("pairScope").textContent=panels[el("pairPanel").value]+" · 周度满载 · 成本按榜单美元计，单次占额取各项限额中的最高占比。底色标出单档分最高的档位。";
+ el("pairTiers").innerHTML=values.slice(0,2).map((v,i)=>tierTable(offer,v,names[i])).join("");
+ let low=0;
+ const edges=[...values[2].bands].reverse().map(b=>{
+   const interval=`${digits(low)} – ${digits(b.threshold)}`;
+   low=b.threshold;
+   return `<tr><th scope="row">${interval}</th><td class="recipe">${pairMix(offer,b.v)}</td><td>${digits(b.S)}</td><td>${digits(b.N-b.S)}</td></tr>`;
+ });
+ if(Number.isFinite(low))edges.push(`<tr><th scope="row">${digits(low)} 以上</th><td class="recipe">暂停</td><td>0</td><td>0</td></tr>`);
+ el("pairLoss").innerHTML=edges.join("");
+ updatePairFloor();
+}
+function updatePairFloor(){
+ const {names,values,offer}=pairView;
+ const q=el("pairFloor").valueAsNumber/100;
+ if(!Number.isFinite(q)||q<0||q>1){
+   el("pairOut").replaceChildren();
+   el("pairGain").textContent="平均通过率取值为 0 至 100%。";
+   return;
+ }
+ const solutions=values.map(v=>choose(v,q,Infinity));
+ el("pairOut").innerHTML=values.map((v,i)=>{
+   const chosen=solutions[i];
+   const peak=v.knots.at(-1).p;
+   return `<tr${i===2?' class="winner"':""}><th scope="row">${safe(names[i]??"两者共用")}</th><td class="emphasis">${digits(v.index)}</td><td>${digits(v.raw)}</td><td>${pc2(peak)}</td>
+    <td class="pair-jobs">${chosen?digits(chosen.solved):"—"}</td><td class="recipe">${chosen?pairMix(offer,chosen,names[i]):"超过最高通过率"}</td></tr>`;
+ }).join("");
+ const base=Math.max(values[0].index,values[1].index), both=values[2], chosen=solutions[2];
+ const single=Math.max(solutions[0]?.solved??0,solutions[1]?.solved??0);
+ const index=base>0?`开放两种模型后，指数比两者中较高的一方增加 ${pc2(Math.max(0,both.index/base-1))}。`:"";
+ const bonus=chosen&&single>0?`比达标的最佳单模型多 ${pc2(Math.max(0,chosen.solved/single-1))}。`:"";
+ el("pairGain").textContent=index+(chosen?`按 ${pc2(q)} 的要求，预计每周尝试 ${digits(chosen.jobs)} 次，通过 ${digits(chosen.solved)} 件，平均通过率 ${pc2(chosen.p)}。`+bonus:`两者最高通过率为 ${pc2(both.knots.at(-1).p)}。`);
+}
+function initPair(){
+ if(!Object.keys(pairBoards).length){el("pairTab").hidden=true;return}
+ pairedChoices("pairPanel",Object.keys(pairBoards),"terminal",DB.labels);
+ el("pairPanel").onchange=loadPairPanel;
+ el("pairPlan").onchange=loadPairPlan;
+ for(const [self,peer,last] of [["pairA","pairB",0],["pairB","pairA",1]]){
+   el(self).onchange=()=>{
+     if(el(self).value===el(peer).value)el(peer).value=pairView.names[last];
+     drawPair();
+   };
+ }
+ el("pairSlider").oninput=()=>{el("pairFloor").value=el("pairSlider").value;updatePairFloor()};
+ el("pairFloor").oninput=()=>{if(el("pairFloor").value)el("pairSlider").value=el("pairFloor").value;updatePairFloor()};
+ loadPairPanel();
+}
+initPair();
+function mode(next){
+ for(const [page,button] of [["replay","weekTab"],["frontier","curveTab"],["sat","satTab"],["pair","pairTab"]]){
+   el(page).hidden=page!==next;
+   el(button).setAttribute("aria-pressed",String(page===next));
+ }
+}
+el("satTab").onclick=()=>mode("sat");
+el("pairTab").onclick=()=>mode("pair");
+if(location.hash==="#pair"&&pairView)mode("pair");
+el("curveTab").onclick=()=>mode("frontier");
+if(DB.replay){
+ el("weekTab").hidden=false;
+ el("weekTab").onclick=()=>mode("replay");
+ el("method").replaceChildren(...Object.keys(methods).filter(k=>DB.replay.base[k]).map(k=>new Option(methods[k][0],k)));
+ if(!DB.replay.base.feedback_then_retry[focused]?.reaches){
+    el("target").disabled=true;
+    el("tipsReplay").textContent="最右列是至少交付 12 件的模拟周占比。点击套餐查看首试配比。";
+ }
+ el("method").onchange=el("every").onchange=el("target").oninput=el("confidence").onchange=renderWeeks;
+ renderWeeks();
+}
+</script>
+</body>
+</html>
