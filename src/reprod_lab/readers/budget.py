@@ -1,4 +1,4 @@
-"""Export an offline reader for exact budget bands and fixed optimization studies."""
+"""Export an offline reader for budget, quality and constrained purchase studies."""
 
 from __future__ import annotations
 
@@ -13,6 +13,46 @@ from reprod_lab.market.ledger import PANELS_ZH
 
 type Data = dict[str, Any]
 type Item = tuple[str, str, str, str]
+
+
+def _quality(path: Path, lanes: Mapping[str, Data]) -> dict[str, dict[str, list[Data]]]:
+    """Keep the original precision on both sides of every purchase switch."""
+    curves: dict[str, dict[str, list[Data]]] = {}
+    if not path.is_file():
+        return curves  # Older publications contain only the budget and scenario views.
+    for r in rows(path):
+        panel: str = r["panel"]
+        budget: float = float(r["budget"])
+        plans: list[str] = json.loads(r["plans"])
+        amount: str = str(int(budget)) if budget.is_integer() else str(budget)
+        bands: list[Data] = curves.setdefault(panel, {}).setdefault(amount, [])
+        row: Data = {
+            key: float(r[key])
+            for key in (
+                "q_lo",
+                "q_hi",
+                "d_lo",
+                "d_hi",
+                "passes_lo",
+                "passes_hi",
+                "subscriptions",
+                "api",
+            )
+        }
+        fee: float = fsum(lanes[panel][plan]["fee"] for plan in plans)
+        if (
+            not isclose(fee, row["subscriptions"], abs_tol=1e-8)
+            or not isclose(fee + row["api"], budget, abs_tol=1e-8)
+            or not isclose(
+                row["q_lo"], bands[-1]["q_hi"] if bands else 0.0, abs_tol=1e-12
+            )
+            or row["q_hi"] <= row["q_lo"]
+        ):
+            raise ValueError(
+                f"Inconsistent quality band: {panel} {budget} {row['q_lo']}"
+            )
+        bands.append({**row, "plans": plans})
+    return curves
 
 
 def _snapshot(portfolio: Path, market: Path) -> Data:
@@ -122,6 +162,8 @@ def _snapshot(portfolio: Path, market: Path) -> Data:
         "labels": labels,
         "fees": fees,
         "schedules": schedules,
+        "quality": _quality(portfolio / "quality.csv", lanes),
+        "qualitySPI": _quality(portfolio / "quality_spi.csv", lanes),
         "lanes": lanes,
         "cases": cases,
         "specs": specs,

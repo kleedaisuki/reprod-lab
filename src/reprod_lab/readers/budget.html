@@ -35,11 +35,29 @@ input:not([type=range]),select{background:white;border:1px solid #aebfbb;border-
 label{color:var(--lite);font-size:13px;min-width:0;display:block}
 label select{margin-top:5px}
 .scopes{display:grid;grid-template-columns:1.15fr 1fr 1.2fr;gap:18px;align-items:end}
-#amount{width:102px;font-size:18px;font-weight:700;text-align:right;padding:4px 8px}
-#slider{width:100%;margin:7px 0 0}
+#amount,#qualityInput{width:102px;font-size:18px;font-weight:700;text-align:right;padding:4px 8px}
+#qualityInput{width:169px}
+#quality label[for="qualityInput"]{flex:1;min-width:72px}
+#slider,#qualityRange{width:100%;margin:7px 0 0}
+#quality .scopes{grid-template-columns:1.15fr .7fr 1.45fr}
+#qualityCommand,#rotationCommand{margin:8px 0 0;user-select:all;line-height:1.65}
+#alternatives{margin:14px 0;padding:14px 19px}
+#alternatives .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#alternatives strong{font-size:20px;line-height:1.35;color:var(--green)}
+#alternatives .pair>div{min-width:0;overflow-wrap:anywhere}
+#alternatives .note{margin-top:3px}
+#phases .phase{background:var(--soft);padding:11px 14px;border-radius:10px;margin-top:8px}
+.key.rotate:before{background:none;border-top:2px dashed #79539d}
+#transfer input{width:88px}
+#transfer .inline{margin:10px 0}
+#qualityBands{max-height:300px;overflow:auto}
+#qualityBands .subrow{justify-content:flex-start;align-items:flex-start;gap:12px}
+#qualityBands .button{flex:none;padding-inline:8px}
+#qualityBands .subrow.current{color:var(--green)}
+.key.switch:before{width:0;height:13px;border-left:2px dotted #66817b;background:none}
 #fixed{grid-template-columns:1.75fr 1fr}
-#shortcuts button{padding:3px 8px;border-radius:5px;color:var(--green);font-size:13px;background:var(--soft)}
-#shortcuts button[aria-pressed=true]{background:var(--ink);color:white}
+#shortcuts button,#qualitySteps button{padding:3px 8px;border-radius:5px;color:var(--green);font-size:13px;background:var(--soft)}
+#shortcuts button[aria-pressed=true],#qualitySteps button[aria-pressed=true]{background:var(--ink);color:white}
 .section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 #ribbon{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0}
 #ribbon article{padding:13px 18px}
@@ -76,8 +94,8 @@ summary{font-weight:600}
 details p{font-size:13px;margin-top:8px;color:var(--lite)}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:12px;background:var(--bg);border-radius:8px}
 [hidden]{display:none!important}
-@media(max-width:900px){main{padding:14px 2%}.card{padding:14px}.grid{grid-template-columns:1fr}.scopes{grid-template-columns:1fr 1fr;gap:10px}.scopes>div{grid-column:span 2}#controls{justify-content:flex-start}.heading{margin-bottom:12px}}
-@media(max-width:650px){#fixed{grid-template-columns:1fr}#ribbon{grid-template-columns:1fr 1fr;gap:8px}#ribbon article{padding:11px}#ribbon article:first-child{grid-column:1/-1}#ribbon article:first-child strong{display:inline;margin-right:10px;font-size:26px}
+@media(max-width:900px){main{padding:14px 2%}.card{padding:14px}.grid{grid-template-columns:1fr}.scopes,#quality .scopes{grid-template-columns:1fr 1fr;gap:10px}.scopes>div{grid-column:span 2}#controls{justify-content:flex-start}.heading{margin-bottom:12px}}
+@media(max-width:650px){#fixed,#alternatives .pair{grid-template-columns:1fr}#alternatives .pair{gap:9px}#alternatives{padding:12px}#ribbon{grid-template-columns:1fr 1fr;gap:8px}#ribbon article{padding:11px}#ribbon article:first-child{grid-column:1/-1}#ribbon article:first-child strong{display:inline;margin-right:10px;font-size:26px}
 #ribbon article:first-child small:first-child{display:block}.route{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:13px}.route span:nth-child(-n+2){grid-column:span 2}.route span:nth-child(2){text-align:right}.route.head span:nth-child(-n+2){display:none}.route span:nth-child(n+3):before{content:attr(data-caption);display:block;color:var(--lite);font-size:11px}.route.head{display:none}.tabs button{padding-inline:10px}.scopes label select{font-size:13px}
 #controls [type=number]{width:65px}#graph{height:170px}.grid{gap:10px}
 }
@@ -88,7 +106,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:12px;back
 <header class="bar heading"><div><div class="eyebrow">REPROD LAB 　/　 BUDGET</div>
 <h1>给定月预算，怎么买最划算？</h1>
 <p class="note">持续满载 · 以美元计月支出，以周为单位看产出。</p></div>
-<nav class="tabs" aria-label="分析方式"><button id="sweepTab" aria-pressed="true" aria-controls="sweep">预算选购</button><button id="casesTab" aria-pressed="false" aria-controls="cases">约束方案</button></nav>
+<nav class="tabs" aria-label="分析方式"><button id="sweepTab" aria-pressed="true" aria-controls="sweep">预算选购</button><button id="qualityTab" aria-pressed="false" aria-controls="quality" hidden>质量门槛</button><button id="casesTab" aria-pressed="false" aria-controls="cases">约束方案</button></nav>
 </header>
 <section class="card" id="sweep">
 <div class="scopes">
@@ -101,12 +119,37 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:12px;back
 </div>
 <div class="bar section"><p class="small" id="context"></p><div id="shortcuts" class="inline"></div></div>
 </section>
+<section class="card" id="quality" hidden>
+<div class="scopes">
+<label>任务集<select id="qualitySuite"></select></label>
+<label>固定月预算 · USD<select id="qualityBudget"></select></label>
+<div>
+<div class="bar"><label for="qualityInput">整体平均通过率至少为</label><div class="inline"><input id="qualityInput" type="number" step="any" min="0" max="100" value="60" aria-label="最低平均通过率，百分数"><b>%</b></div></div>
+<input type="range" min="0" max="100" step="0.1" value="60" id="qualityRange" aria-label="调整最低平均通过率，百分数">
+</div>
+</div>
+<div class="bar section"><p class="small">固定月预算，最大化每周通过数。个人美元套餐，每家族至多一档，余额可投直连 API。</p><div id="qualitySteps" class="inline"></div></div>
+<details id="transfer"><summary>迁移压力 · <span id="qualityScaleTitle">保留榜单通过率的 100%</span></summary>
+<div class="inline"><label for="qualityScale">通过率保留比例 α</label><input id="qualityScale" type="number" step="any" min="0" max="100" value="100" aria-label="通过率保留比例，百分数"><b>%</b>
+<button id="stress90" class="button">试算 90%</button><button id="stress100" class="button">恢复 100%</button></div>
+<p>假设换到手头任务后，每个模型的通过率都乘同一比例 α（0 ≤ α ≤ 1），单次扣费和套餐额度维持原值。α 大于零时，要达到平均通过率 q，先查原榜 q / α，再把通过数乘 α。</p>
+<p id="transferNote"></p></details>
+</section>
 <section class="card" id="cases" hidden>
 <div class="scopes" id="fixed"><label>预设情景 · 含固定月预算<select id="case"></select></label><label>优化目标<select id="goal"></select></label></div>
 <div id="conditions"></div>
 <div class="bar section"><small>此处展示按指定约束独立求解的结果，与预算选购页分开。</small><button class="button" id="save">导出方案 JSON</button></div>
 </section>
 <section id="ribbon" aria-label="方案摘要" aria-live="polite"></section>
+<section class="card" id="alternatives" hidden>
+<div class="pair"><div id="rotationSummary"></div><div id="spiSummary"></div></div>
+<details id="rotationDetails"><summary>续费轮换的条件与分配</summary>
+<p>每个月的支出均在预算内，允许续费时更换套餐，且只对跨月汇总的尝试数考核通过率。月份份额是长期时间比例；月内调度仍使用完整席位。需要每月单独达标时，采用下方固定采购。</p>
+<div class="pair" id="phases"></div>
+<p id="renewalYear"></p>
+<div class="bar section"><b>复算续费轮换</b><button id="rotationCopy" class="button">复制命令</button></div><pre id="rotationCommand"></pre>
+</details>
+</section>
 <div class="grid">
 <section class="card" id="analysis"></section>
 <section class="card" id="purchase"></section>
@@ -126,6 +169,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:12px;back
 <p>SPI 是质量折算的生产力指数，单位为每周完美任务当量。单档且每周可尝试 N 次，单次通过率为 p，则 SPI = Np²。组合以同一批购买项目，在不同损失下求最优调度，沿效率边界将新增通过数乘以边际通过率再求和。预计通过数请看调度表。最大通过量只计通过数；净值按通过 +1、失败 −1 计。</p>
 <p>预算图按每月实际支出计算。固定一组订阅时，目标值随余款按直连 API 的单位价值线性增加。枚举每个品牌可行购买并保留性价比边界后，选择各段最优组合。图中跳跃表示新组合刚好可支付，区间包括左端点、排除右端点。「纯 API」采用同目标下可计量的直连报价，部分价格基于公开榜单近似。</p>
 <p>SPI 调度默认按活跃价格区间上的均匀分布混合。价格 t = λ / (1 + λ)，λ 是失败一次相对成功一次的损失。切换为指定 λ 可以查看固定采购下的工作点，值归零时允许暂停。套餐间相同任务数的价值假定相同。活跃压力、质量底线、地区报价与月费均为本研究的输入假设。</p>
+<p id="qualityGuide" hidden>质量门槛按全部尝试合并计算：预计周通过数除以总尝试数。允许一部分任务用便宜的档位，另一部分用高通过率档位。每个月购买完整订阅，在同一采购组合内混用不同渠道。换购边界由可行方案逐段比较得出，区间含右端点，起始段包含 0%。切换组合的瞬间，通过数可能跳降；虚线列出同样预算只用 API 的结果。滑块和图形方便探索，数字框支持精确输入。</p>
 <p>约束方案可导出完整参数，用 <code>uv run reprod-lab plan 方案文件.json</code> 复算。各情景的月费、档位上限、汇率与任务构成独立，参照对应参数解读。</p>
 </details>
 <div class="bar section small"><span>2026.12.17 · 本地离线研究快照</span><a href="../market/atlas.html" target="_blank" rel="noopener">配套文件：模型与套餐生产力图谱 ↗</a></div>
@@ -198,6 +242,86 @@ function combine(sources,t){
  }
  return [...counts].filter(([,n])=>n>1e-10);
 }
+// Purchase is discrete, whereas dispatch is divisible. Never interpolate
+// between carts: d(q) is affine only within one published piece.
+function floorPasses(b,q){
+ if(q<=b.q_lo)return b.passes_lo;
+ if(q>=b.q_hi)return b.passes_hi;
+ const t=(q-b.q_lo)/(b.q_hi-b.q_lo);
+ return q/(b.d_lo*(1-t)+b.d_hi*t);
+}
+function floorAt(bands,q){
+ const band=bands.find(b=>q<=b.q_hi);
+ return band?{band,value:floorPasses(band,q)}:null;
+}
+function purchaseRegions(bands){
+ const runs=[];
+ for(const b of bands){
+   const key=JSON.stringify(b.plans);
+   if(runs.at(-1)?.key===key)runs.at(-1).hi=b.q_hi;
+   else runs.push({key,lo:b.q_lo,hi:b.q_hi,plans:b.plans,api:b.api});
+ }
+ return runs;
+}
+// The same supporting price t acts on all purchased meters at once. Their
+// joint operating points are the Minkowski sum, ordered by average quality.
+function operatingPoints(lanes,plans,api){
+ const sources=plans.map(name=>[lanes[name].policy,1]);
+ if(api>0&&lanes.API)sources.push([lanes.API.policy,api]);
+ const prices=new Set(sources.flatMap(([p])=>p.flatMap(([lo,hi])=>[lo,hi])));
+ const points=[];
+ for(const t of [...prices].sort((a,b)=>a-b)){
+   const choices=combine(sources,t);
+   const n=choices.reduce((a,[,x])=>a+x,0);
+   if(n===0)continue;
+   const s=choices.reduce((a,[i,x])=>a+x*D.items[i][4],0);
+   points.push({n,s,p:s/n,choices});
+ }
+ return points;
+}
+function floorDispatch(points,q){
+ let prev=null;
+ for(const point of points){
+   if(point.p+1e-12<q){prev=point;continue}
+   if(!prev||point.p<=q)return point;
+   // Blend in starts/successes, not in average pass rates. The positive
+   // slack of one point exactly pays for the other point's shortfall.
+   const debt=q*prev.n-prev.s,slack=point.s-q*point.n;
+   const w=debt/(slack+debt);
+   const counts=new Map();
+   for(const [vertex,factor] of [[prev,1-w],[point,w]]){
+     for(const [i,n] of vertex.choices)counts.set(i,(counts.get(i)||0)+factor*n);
+   }
+   return {n:(1-w)*prev.n+w*point.n,s:(1-w)*prev.s+w*point.s,p:q,choices:[...counts].filter(([,n])=>n>1e-10)};
+ }
+ return null;
+}
+// Renewals time-share whole purchases. The lower convex hull belongs in
+// (pass fraction, inverse starts), not in (pass fraction, weekly passes).
+function renewalHull(bands){
+ const result=[{q_hi:0,d_hi:0}];
+ for(const b of bands){
+   while(result.length>1){
+     const x=result.at(-2),y=result.at(-1);
+     if((y.d_hi-x.d_hi)*(b.q_hi-y.q_hi)<(b.d_hi-y.d_hi)*(y.q_hi-x.q_hi))break;
+     result.pop();
+   }
+   result.push(b);
+ }
+ return result;
+}
+function renewalAt(hull,q,fixed){
+ if(!fixed)return null;
+ const high=hull.findIndex((b,i)=>i>0&&q<=b.q_hi);
+ const a=hull[high-1],b=hull[high];
+ const span=b.q_hi-a.q_hi,left=(b.q_hi-q)/span,t=(q-a.q_hi)/span;
+ const d=left*a.d_hi+t*b.d_hi;
+ const value=high===1?b.passes_hi:q/d;
+ if(high===1||value<=fixed.value*(1+2e-13))return {value:fixed.value,phases:[]};
+ // t is the fraction of tasks, so convert it to calendar time using
+ // each policy's inverse capacity before displaying a monthly split.
+ return {value,phases:[{...a,time:left*a.d_hi/d,share:left},{...b,time:t*b.d_hi/d,share:t}]};
+}
 function getPolicy(objective){
  $("controls").hidden=objective!=="spi";
  const manual=$("pressure").value==="given";
@@ -207,15 +331,16 @@ function getPolicy(objective){
  const lambda=Math.max(0,$("lambda").valueAsNumber||0);
  return manual?lambda/(1+lambda):null;
 }
-function dispatch(items,objective,t,fx=null){
+function dispatch(items,objective,t,fx=null,scale=1){
  const rowData=items.map(([i,n])=>{
    const [suite,plan,model,effort,p,cost,direct,lane]=D.items[i];
    const rate=D.fees[plan]?.[0]==="CNY"?fx:1;
    const ratio=direct&&cost&&rate?direct/(cost*rate):null;
-   return {suite,plan:lane==="main"?plan:plan+" · "+lane,model,effort,p,n,s:n*p,ratio};
+   return {suite,plan:lane==="main"?plan:plan+" · "+lane,model,effort,p:p*scale,n,s:n*p*scale,ratio};
  }).sort((a,b)=>b.n-a.n);
  const n=rowData.reduce((x,r)=>x+r.n,0),s=rowData.reduce((x,r)=>x+r.s,0);
- const legend=objective==="spi"?(t==null?"固定采购，在有效价格范围内均匀混合。":"按指定 λ 选择当前采购下的最优执行档位。"):
+ const legend=objective==="quality"?"合并所有渠道计总通过率，按下列任务份额调度。":
+   objective==="spi"?(t==null?"固定采购，在有效价格范围内均匀混合。":"按指定 λ 选择当前采购下的最优执行档位。"):
    objective==="net"?"按成功一件、失败扣一件调度。":"以每周通过数最大为目标。";
  $("interpretation").textContent=legend+(n?`本周尝试 ${fmt(n)} 次，预计通过 ${fmt(s)} 件，平均通过率 ${pct(s/n)}。`:"在当前预算与目标下暂停执行。");
  $("dispatch").innerHTML=`<div class="route head"><span>模型 · 档位</span><span>来源</span><span>任务份额</span><span>单次通过</span><span>周通过</span><span>同档倍率</span></div>`+rowData.map(a=>
@@ -291,6 +416,197 @@ function showBudget(){
  if(api>0)sources.push([lanes.API.policy,api]);
  dispatch(combine(sources,t),objective,t);
 }
+let qualityFloor=.6,qualityScale=1;
+function qLabel(q,digits=4){
+ const n=100*q,k=Math.floor(n);
+ if(Math.abs(n-k-2/3)<1e-10)return k+"⅔%";
+ if(Math.abs(n-k-1/3)<1e-10)return k+"⅓%";
+ return Number(n.toFixed(digits))+"%";
+}
+const cartLabel=r=>[...r.plans,r.api>0?money(r.api)+" 直连 API":""].filter(Boolean).join(" + ");
+function floorChart(bands,runs,cash,q,hull){
+ const node=$("graph"),w=Math.max(225,node.clientWidth),h=node.clientHeight;
+ const L=50,R=18,T=17,B=30;
+ const peak=bands[0].passes_lo,cap=bands.at(-1).q_hi;
+ const max=Math.min(1,Math.ceil(Math.max(cap,q)*10-1e-10)/10);
+ const x=v=>L+v/max*(w-L-R),y=v=>h-B-v/peak*(h-T-B);
+ const text=(x,y,n,align="middle")=>`<text x="${x}" y="${y}" fill="#51676a" text-anchor="${align}" font-size="11">${esc(n)}</text>`;
+ const compact=n=>n>=1e6?fmt(n/1e6,1)+"M":n>=1000?fmt(n/1000,1)+"k":fmt(n,n>20?0:1);
+ let axis="",path="",apiLine="",renewal="";
+ for(let i=0;i<=4;i++){
+   const v=i*peak/4,px=x(max*i/4),py=y(v);
+   axis+=`<path d="M${L},${py} H${w-R}" stroke="#dbe4df"/>`+text(L-7,py+4,compact(v),"end");
+   if(w>410||i%2===0)axis+=text(px,h-8,qLabel(max*i/4),i===4?"end":"middle");
+ }
+ // Draw one side of each endpoint explicitly. A cart that only just meets
+ // q can disappear at q+epsilon, producing a real jump in weekly passes.
+ const curve=b=>{
+   const steps=Math.max(3,Math.ceil((x(b.q_hi)-x(b.q_lo))/2));
+   let line="";
+   for(let i=0;i<=steps;i++){
+     const v=b.q_lo+(b.q_hi-b.q_lo)*i/steps;
+     line+=`L${x(v)},${y(floorPasses(b,v))}`;
+   }
+   return line;
+ };
+ for(const b of bands)path+=curve(b);
+ for(let i=1;i<hull.length;i++){
+   const a=hull[i-1],b=hull[i];
+   const line=curve({q_lo:a.q_hi,q_hi:b.q_hi,d_lo:a.d_hi,d_hi:b.d_hi,passes_lo:a.passes_hi??b.passes_hi,passes_hi:b.passes_hi});
+   if(b.q_lo>a.q_hi||b.d_lo>a.d_hi+1e-12)renewal+="M"+line.slice(1);
+ }
+ $("rotateKey").hidden=!renewal;
+ let prior=null;
+ for(const p of cash){
+   if(!prior||p.p>prior.p)apiLine+=curve({q_lo:prior?.p||0,q_hi:p.p,d_lo:prior?1/prior.n:0,d_hi:1/p.n,passes_lo:prior?.s??p.s,passes_hi:p.s});
+   prior=p;
+ }
+ const markers=runs.slice(0,-1).map(r=>`<path d="M${x(r.hi)},${T} V${h-B}" stroke="#66817b" stroke-dasharray="2 3"/>`).join("");
+ const point=floorAt(bands,q),px=x(q),py=point?y(point.value):h-B;
+ node.innerHTML=axis+`<path d="M${path.slice(1)} V${h-B} H${L} Z" fill="#e6f4ee" opacity=".8"/>
+ ${markers}<path d="M${path.slice(1)}" fill="none" stroke="#008473" stroke-width="2.3" stroke-linejoin="round"/>`+
+ (renewal?`<path d="${renewal}" fill="none" stroke="#79539d" stroke-width="2.2" stroke-dasharray="4 3"/>`:"")+
+ (apiLine?`<path d="M${apiLine.slice(1)}" fill="none" stroke="#95571d" stroke-width="2" stroke-dasharray="6 4"/>`:"")+
+ `<path d="M${px},${T} V${h-B}" stroke="#163b37" stroke-dasharray="4 3"/>`+
+ (point?`<circle cx="${px}" cy="${py}" r="5" fill="#00675e" stroke="#fff" stroke-width="2"/>`:"")+
+ text(px,Math.max(11,py-10),qLabel(q),px<L+45?"start":px>w-R-45?"end":"middle");
+ node.style.cursor="crosshair";
+ node.onclick=e=>setFloor(Math.min(max,Math.max(0,Math.round((e.clientX-node.getBoundingClientRect().left-L)/(w-L-R)*max*10000)/10000)));
+}
+function setFloor(q,typing=false){
+ if(!Number.isFinite(q)||q<0||q>1)return;
+ qualityFloor=q;
+ if(!typing)$("qualityInput").value=Number((100*q).toFixed(10));
+ $("qualityRange").value=q*100;
+ if(view==="quality")showQuality();
+}
+function qualityBudgets(){
+ const select=$("qualityBudget"),preferred=select.value||"20";
+ const amounts=Object.keys(D.quality[$("qualitySuite").value]).sort((a,b)=>a-b);
+ select.replaceChildren(...amounts.map(n=>new Option(money(Number(n)),n)));
+ if(amounts.includes(preferred))select.value=preferred;
+}
+async function copyCommand(prefix){
+ const code=$(prefix+"Command"),button=$(prefix+"Copy");
+ try{
+   await navigator.clipboard.writeText(code.textContent);
+   button.textContent="已复制";
+ }catch{
+   const range=document.createRange(),selection=window.getSelection();
+   range.selectNodeContents(code);
+   selection.removeAllRanges();selection.addRange(range);
+   button.textContent="已选中 · 请复制";
+ }
+}
+function alternatives(spi,hull,q,point,command,vertices){
+ $("alternatives").hidden=!point;
+ if(!point)return;
+ const renew=renewalAt(hull,q,point),changed=renew.phases.length>0;
+ $("rotationSummary").innerHTML=`<div class="bar"><h3>续费时可换购</h3><strong>${fmt(renew.value)} 件 / 周</strong></div>
+ <p class="note">${changed?"按跨月平均考核，可达固定采购的 "+fmt(renew.value/point.value)+" 倍。":"当前门槛下，固定采购即可达到同样的通过数。"}</p>`;
+ const picked=spi.length?floorAt(spi,q):null;
+ $("spiSummary").hidden=!spi.length;
+ if(spi.length){
+   const original=cartLabel(spi[0]);
+   $("spiSummary").innerHTML=`<div class="bar"><h3>按 SPI 选购后再调度</h3><strong>${picked?fmt(picked.value)+" 件 / 周":"超出范围"}</strong></div>
+   <p class="note">${esc(original)}，${picked?"同门槛下保留固定最优的 "+pct(picked.value/point.value)+"。":"最高可达 "+qLabel(spi.at(-1).q_hi)+"。"}</p>`;
+ }
+ $("phases").innerHTML=renew.phases.map((p,k)=>{
+   const samples=floorDispatch(vertices(p.plans,p.api),p.q_hi);
+   const routes=samples.choices.map(([i,n])=>`${esc(D.items[i][1])} · ${esc(D.items[i][2])} ${esc(D.items[i][3])} ${pct(n/samples.n)}`);
+   return `<div class="phase"><div class="bar"><b>${k?"B":"A"} · ${fmt(p.time*100,2)}% 的月份</b><span>${pct(p.share)} 的尝试</span></div>
+   <p><b>${esc(cartLabel(p))}</b></p><p>通过率 ${qLabel(p.q_hi)} · 每周通过 ${fmt(p.passes_hi)} 件</p>
+   <p>${routes.join("<br>")}</p></div>`;
+ }).join("");
+ if(changed){
+   const low=renew.phases[0].time;
+   const schedule=Array.from({length:12},(_,i)=>Math.floor((i+1)*low)>Math.floor(i*low)?"A":"B");
+   $("renewalYear").textContent=`等长计费周期 · 前 12 期示例：${schedule.join("　")}。先用高通过率方案 B，再按累计份额安排 A。上方每周产能按长期比例计算。`;
+ }else $("renewalYear").textContent="按照固定采购方案续费即可。";
+ $("rotationCommand").textContent=command+" --rotation";
+ $("rotationCopy").textContent="复制命令";
+ $("rotationCopy").onclick=()=>copyCommand("rotation");
+}
+function qualityCommand(suite,budget,q,a){
+ const flag=n=>{
+   const percent=Number((100*n).toFixed(10));
+   return percent/100===n?percent+"%":String(n);
+ };
+ return `uv run reprod-lab quality --panel ${suite} --budget ${budget} --floor ${flag(q)}`+(a===1?"":" --realization "+flag(a));
+}
+function showQuality(){
+ const suite=$("qualitySuite").value,budget=$("qualityBudget").value,q=qualityFloor;
+ const a=qualityScale;
+ const command=qualityCommand(suite,budget,q,a);
+ $("qualityScaleTitle").textContent="保留榜单通过率的 "+qLabel(a);
+ $("qualitySteps").hidden=a===0;
+ if(a===0){
+   $("transferNote").textContent="通过率保留比例为零，每次尝试的预期通过量为零。";
+   $("ribbon").innerHTML=chip("预计每周通过数",q?"门槛超出范围":"0 件","所有档位的通过率为零");
+   $("operations").hidden=$("alternatives").hidden=true;
+   $("analysis").innerHTML='<h2>所有档位的通过率均为零</h2><p class="note">恢复到榜单通过率后可继续比较不同方案。</p><button id="restoreScale" class="button section">恢复 100%</button>';
+   $("restoreScale").onclick=()=>setScale(100);
+   $("purchase").innerHTML=`<div class="bar"><b>复算当前门槛</b><button id="qualityCopy" class="button">复制命令</button></div><pre id="qualityCommand">${esc(command)}</pre>`;
+   $("qualityCopy").onclick=()=>copyCommand("quality");
+   return;
+ }
+ // Under a uniform transfer of probabilities the capacity constraints do
+ // not move. Transform the two axes, leaving starts and normalized costs fixed.
+ const scaled=b=>({...b,q_lo:b.q_lo*a,q_hi:b.q_hi*a,passes_lo:b.passes_lo*a,passes_hi:b.passes_hi*a});
+ const bands=D.quality[suite][budget].map(scaled),hull=renewalHull(bands);
+ const spi=(D.qualitySPI?.[suite]?.[budget]||[]).map(scaled);
+ const lanes=D.lanes[suite],cap=bands.at(-1).q_hi;
+ const vertices=(plans,api)=>operatingPoints(lanes,plans,api).map(v=>({...v,s:v.s*a,p:v.p*a}));
+ const point=floorAt(bands,q),runs=purchaseRegions(bands),index=runs.findIndex(r=>q<=r.hi);
+ const current=runs[index],next=current?runs[index+1]:null,prior=current?runs[index-1]:runs.at(-1);
+ const cash=vertices([],Number(budget)),apiOnly=floorDispatch(cash,q);
+ const mix=current?floorDispatch(vertices(current.plans,current.api),q):null;
+ const threshold=q/a;
+ $("transferNote").textContent=threshold>1?"当前门槛需要原榜通过率超过 100%。":`当前实际门槛 ${qLabel(q)}，对应原榜门槛 ${qLabel(threshold)}。周通过数按原榜的 ${qLabel(a)} 计算。`;
+ const steps=[0,.5,.6,.625].filter(n=>n<cap).concat([cap]);
+ const shortcuts=$("qualitySteps");
+ if(shortcuts.dataset.limit!==String(cap)){
+   shortcuts.dataset.limit=String(cap);
+   shortcuts.replaceChildren(...steps.map(n=>{
+     const button=document.createElement("button");
+     button.textContent=n===cap?"最高 "+qLabel(cap):qLabel(n);
+     button.dataset.n=n;
+     button.onclick=()=>setFloor(n);
+     return button;
+   }));
+ }
+ for(const b of shortcuts.children)b.setAttribute("aria-pressed",String(+b.dataset.n===q));
+ $("ribbon").innerHTML=chip("固定采购 · 预计每周通过数",point?fmt(point.value)+" 件":"门槛超出范围",point?"平均通过率 "+pct(mix.p)+" · 每周尝试 "+fmt(mix.n)+" 次":"最高可达 "+qLabel(cap))+
+   chip("纯 API · 相同预算与门槛",apiOnly?fmt(apiOnly.s)+" 件":"超出范围",apiOnly&&point?"最优组合达到 "+fmt(point.value/apiOnly.s)+" 倍":"直连 API 最高 "+qLabel(cash.at(-1)?.p||0))+
+   chip(next?"提高门槛后的换购点":"最高可达通过率",next?qLabel(current.hi):qLabel(cap),next?"超过此值后更换订阅":"当前预算的最高平均通过率");
+ const prevValue=next?floorAt(bands,current.hi).value:0;
+ const nextValue=next?bands.find(b=>b.q_lo===current.hi).passes_lo:0;
+ const jump=prevValue-nextValue>1e-8*Math.max(prevValue,1)?` 刚超过换购点时，周通过数从 ${fmt(prevValue)} 降至 ${fmt(nextValue)} 件。`:"";
+ const caption=current?`当前采购区间　${index?"(":"["}${qLabel(current.lo)}, ${qLabel(current.hi)}]`:"降至 "+qLabel(cap)+" 即有可行方案";
+ $("analysis").innerHTML=`<div class="bar"><h2>最低平均通过率与每周通过数</h2><div class="inline"><span class="key">固定采购</span><span class="key api">纯 API</span><span class="key rotate" id="rotateKey">跨月增益</span>${runs.length>1?'<span class="key switch">换购点</span>':""}</div></div>
+ <svg id="graph" role="img" aria-label="最低平均通过率 ${qLabel(q)}，${point?'每周通过 '+fmt(point.value)+' 件':'超出可达范围'}"></svg>
+ <div class="bar"><b>${caption}</b><small>共 ${runs.length} 个采购区间</small></div>
+ <p class="note">横轴为全部任务的平均通过率门槛，纵轴为每周通过数。点击曲线可以调整门槛。</p>
+ <div class="next"><div class="bar"><b>${!current?"恢复可行方案":next?"门槛超过 "+qLabel(current.hi):"已到最高门槛区间"}</b><div class="inline"><button class="button" id="qualityPrev" ${prior?"":"disabled"}>${current?"上一组合":"查看最高可达"}</button><button class="button" id="qualityNext" ${next?"":"disabled"}>下一组合</button></div></div>
+ <p>${next?"换为 "+esc(cartLabel(next))+"。"+jump:current?"在此区间内，采购保持一致，调度随门槛变化。":"当前预算下，"+esc(panel(suite))+" 的最高平均通过率为 "+qLabel(cap)+"。"}</p></div>`;
+ $("qualityPrev").onclick=()=>setFloor(prior.hi);
+ $("qualityNext").onclick=()=>setFloor((next.lo+next.hi)/2);
+ floorChart(bands,runs,cash,q,hull);
+ alternatives(spi,hull,q,point,command,vertices);
+ $("purchase").innerHTML=(current?`<div class="bar"><h2>固定采购 · 本月买什么</h2><span class="tag">${current.plans.length} 份订阅</span></div>`+
+ current.plans.map(name=>itemRow(name,money(lanes[name].fee))).join("")+
+ itemRow("订阅合计",money(point.band.subscriptions))+itemRow("直连 API 余额",money(current.api),"可按实际调度使用")+
+ `<div class="bar section"><b>固定月预算</b><h2>${money(Number(budget))}</h2></div>`:
+ `<h2>最高可达时的采购</h2><p class="note">${esc(cartLabel(prior))}</p>`)+
+ `<div class="bar section"><b>复算当前门槛</b><button class="button" id="qualityCopy">复制命令</button></div><pre id="qualityCommand">${esc(command)}</pre>
+ <p class="note">将命令中的预算改为任意美元金额，即可求解自己的预算。去掉 <code>--floor</code> 及其数值可查全部区间。</p>
+ <details><summary>查看 ${runs.length} 个采购区间</summary><div id="qualityBands">${runs.map((r,i)=>`<div class="subrow ${i===index?"current":""}"><button class="button" data-limit="${i}">≤ ${qLabel(r.hi)}</button><div>${esc(cartLabel(r))}<br><small>区间终点每周通过 ${fmt(floorAt(bands,r.hi).value)} 件</small></div></div>`).join("")}</div></details>`;
+ $("qualityCopy").onclick=()=>copyCommand("quality");
+ for(const b of $("purchase").querySelectorAll("[data-limit]"))b.onclick=()=>setFloor(runs[+b.dataset.limit].hi);
+ $("controls").hidden=true;
+ $("operations").hidden=!mix;
+ if(mix)dispatch(mix.choices,"quality",null,null,a);
+}
 function constraints(spec){
  const text=Object.entries(spec.workload).map(([k,v])=>panel(k)+" "+pct(v));
  if(spec.floor)text.push("平均通过率 ≥ "+pct(spec.floor));
@@ -360,7 +676,11 @@ function preset(){
  };
  dispatch(effective,objective,t,spec.usd_per_cny);
 }
-function redraw(){if(view==="sweep")showBudget();else preset()}
+function redraw(){
+ if(view==="sweep")showBudget();
+ else if(view==="quality")showQuality();
+ else preset();
+}
 function setAmount(amount,edit=false){
  if(!isFinite(amount)||amount<0)return;
  moneyInput=amount;
@@ -371,10 +691,49 @@ function setAmount(amount,edit=false){
 }
 function tab(key){
  view=key;
- for(const id of ["sweep","cases"]){
+ for(const id of ["sweep","quality","cases"]){
    $(id).hidden=key!==id;$(id+"Tab").setAttribute("aria-pressed",String(key===id));
  }
+ $("operations").hidden=false;
+ $("alternatives").hidden=key!=="quality";
  $("pressure").value="center";redraw();
+}
+function setScale(value,typing=false){
+ if(!(value>=0&&value<=100))return;
+ qualityScale=value/100;
+ if(!typing)$("qualityScale").value=value;
+ if(view==="quality")showQuality();
+}
+function openQuality(){
+ const [section,query]=location.hash.slice(1).split("?");
+ if(section!=="quality"||$("qualityTab").hidden)return false;
+ const params=new URLSearchParams(query);
+ const name=params.get("panel"),amount=params.get("budget");
+ if(name&&Object.hasOwn(D.quality,name))$("qualitySuite").value=name;
+ qualityBudgets();
+ if(amount&&Object.hasOwn(D.quality[$("qualitySuite").value],String(Number(amount))))$("qualityBudget").value=Number(amount);
+ if(params.has("alpha"))setScale(Number(params.get("alpha")));
+ if(qualityScale!==1)$("transfer").open=true;
+ if(params.has("floor"))setFloor(Number(params.get("floor"))/100);
+ tab("quality");
+ return true;
+}
+if(Object.keys(D.quality||{}).length){
+ $("qualityTab").hidden=$("qualityGuide").hidden=false;
+ $("qualitySuite").replaceChildren(...Object.keys(D.quality).map(id=>new Option(panel(id),id)));
+ if(D.quality.terminal)$("qualitySuite").value="terminal";
+ qualityBudgets();
+ $("qualityTab").onclick=()=>tab("quality");
+ $("qualitySuite").onchange=()=>{qualityBudgets();showQuality()};
+ $("qualityBudget").onchange=showQuality;
+ $("qualityRange").oninput=()=>setFloor($("qualityRange").valueAsNumber/100);
+ $("qualityInput").oninput=()=>setFloor($("qualityInput").valueAsNumber/100,true);
+ $("qualityInput").onchange=()=>{$("qualityInput").value=Number((100*qualityFloor).toFixed(10))};
+ $("qualityScale").oninput=()=>setScale($("qualityScale").valueAsNumber,true);
+ $("qualityScale").onchange=()=>{$("qualityScale").value=Number((100*qualityScale).toFixed(10))};
+ $("stress90").onclick=()=>setScale(90);
+ $("stress100").onclick=()=>setScale(100);
+ window.addEventListener("hashchange",openQuality);
 }
 $("sweepTab").onclick=()=>tab("sweep");
 $("casesTab").onclick=()=>tab("cases");
@@ -388,8 +747,11 @@ for(const value of [10,20,50,100,200,500]){
  const button=document.createElement("button");button.dataset.n=value;button.textContent=money(value);button.onclick=()=>setAmount(value);
  $("shortcuts").append(button);
 }
-window.addEventListener("resize",()=>{if(view==="sweep")graph(D.schedules[$("suite").value][$("objective").value],moneyInput)});
-redraw();
+window.addEventListener("resize",()=>{
+ if(view==="sweep")graph(D.schedules[$("suite").value][$("objective").value],moneyInput);
+ if(view==="quality")showQuality();
+});
+if(!openQuality())redraw();
 </script>
 </body>
 </html>
