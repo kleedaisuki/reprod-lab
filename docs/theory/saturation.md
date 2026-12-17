@@ -239,6 +239,59 @@ use its own price law. In particular **an area under a hard-floor supply
 curve** and this price integral coincide for one row, but price and floor
 generally produce different policies and different areas for a menu.
 
+### What must a new setting earn?
+
+A ranking becomes independent of the buyer's preferences when one menu can
+replace another: it matches every target throughput with at most as many
+failures. To see the equivalence with dominance in $F(q)$, choose the
+competitor's realized rate $q=S/N$, match its passes at that floor, and
+scale down to the same $S$. The replacement uses at most $N$ starts.
+
+For a new setting on a common pool, price the work it would displace.
+With pass fraction $p$ and debit $d$, it increases surplus at price $t$
+exactly when $p>t+dU(t)$. A strict win at one price improves SPI; a
+strict win at every price supporting the incumbent's positive target
+throughput improves that throughput. The dispatcher's service floor
+and the entry threshold of a component are distinct. The
+[matched calculation](../../paper/analysis/price_figures.py) holds
+Terminal, Sol High on Plus and the 60% service floor fixed. Changing the
+available Astra menu from 6.2 to 6.3 raises the pass rate required of the
+same proposed route from 51.69% to 69.22%.
+
+### What changes when the target is a quality floor?
+
+**17 December 2026 · reprod-lab 0.2.0.** The paper's §3.5 and Appendices
+C and I recover the exact difference. For cumulative passes $s(n)$ up to
+$n$ starts, extend the curve flat after the first throughput maximum.
+Let $m=s'$ and $Q=s/n$. A marginal increment $m(n)\,dn$ qualifies at price
+$t$ for $t\le m(n)$ and under a pooled quality floor $q$ for $q\le Q(n)$.
+Hence the two uniform sweeps return
+
+$$
+I=\int m^2\,dn,\qquad A_{\rm pool}=\int_0^1 F(q)\,dq=\int mQ\,dn.
+$$
+
+On an edge $s(n)=mn+b$ over $[l,r]$ the second integral adds
+$mb\log(r/l)$ above SPI; use zero for the first edge. The ratio
+$\beta=A_{\rm pool}/I-1$ measures what a dispatcher gains by spending the
+quality surplus that the equal-number price policy leaves unused. When
+$H=\max s(n)^2/n$ is the strongest standalone point, the sharp inequality
+$(H/I)^2+\beta^2\le1$ gives a summary screen: a higher SPI than
+$I+\sqrt{I^2-H^2}$ also wins on the pooled area. For two positive edges
+the premium is at most 27.8465%; at fixed volume span it peaks when the
+standalone scores tie.
+
+The [reconstruction](../../paper/analysis/pooling.py) compares the closed
+form with independent integration over quality. [All 27,178 menus](../../paper/data/pooling.csv)
+include the area ratio, edge count, standalone fraction and knots. The
+[sharp limits](../../paper/analysis/pooling_limits.py) recover both the
+finite-step and fixed-range bounds. The table counts 26,519 positive menus
+with 3,360 different shapes after removing a common price scale. The best
+point screen alone decides 33,303 of 34,400 within-panel API model pairs
+and 1,723 of 1,979 equal-fee subscription pairs on binary workloads.
+If the team knows its actual price or floor, use that operating point
+instead of either average.
+
 ### Why the multi-tier extension is pinned down
 
 For any two genuinely independent credit pools facing a common price,
