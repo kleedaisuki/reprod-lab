@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import Future, ProcessPoolExecutor, as_completed
+from contextlib import ExitStack
 from pathlib import Path
 from time import perf_counter
 
@@ -27,6 +30,7 @@ from reprod_lab.market.ledger import (
 from reprod_lab.market.sources import market, snapshot
 from reprod_lab.readers import atlas
 from reprod_lab.readers import tiers as tier_view
+from reprod_lab.research import _init_worker
 
 
 def inventory(book: Mapping[Shelf, Sequence[Listing]]) -> Record:
@@ -49,8 +53,65 @@ def inventory(book: Mapping[Shelf, Sequence[Listing]]) -> Record:
     return counts
 
 
-def publish(data: Path, destination: Path, *, studies: bool = False) -> Record:
-    """Run prices before downstream experiments so each sees identical input."""
+def _properties(data: Path, market: Path) -> None:
+    from reprod_lab.research import properties
+
+    analytics: Path = market.parent / "properties"
+    properties.run(market, analytics)
+    properties.native_clusters(data, analytics)
+
+
+def _sparse(_data: Path, market: Path) -> None:
+    from reprod_lab.research import compression
+
+    compression.run(market, market)
+
+
+def _portfolio(data: Path, market: Path) -> None:
+    from reprod_lab.readers import budget
+    from reprod_lab.research import portfolios
+
+    portfolio: Path = market.parent / "portfolio"
+    portfolios.run(data, portfolio)
+    budget.build(portfolio, portfolio / "chooser.html", market=market)
+
+
+def _robust(_data: Path, market: Path) -> None:
+    from reprod_lab.planning import robust_menu
+
+    robust_menu.run(market / "rows.csv", market.parent / "robust")
+
+
+def _atlas(_data: Path, market: Path) -> None:
+    atlas.build(market, market / "atlas.html")
+
+
+type Study = tuple[str, Callable[[Path, Path], None]]
+
+
+def _run(study: Study, data: Path, market: Path) -> None:
+    label, run = study
+    start: float = perf_counter()
+    try:
+        run(data, market)
+    except Exception as error:
+        error.add_note(f"market | {label}, data={data}, market={market}")
+        raise
+    print(
+        f"market | {label}: {perf_counter() - start:.2f}s", file=sys.stderr, flush=True
+    )
+
+
+def publish(
+    data: Path, destination: Path, *, studies: bool = False, jobs: int | None = 1
+) -> Record:
+    """Run prices before downstream experiments so each sees identical input.
+
+    The process budget includes the caller. The CLI passes None for automatic
+    scheduling; direct callers keep serial behavior in interactive sessions.
+    """
+    if jobs is not None and jobs < 1:
+        raise ValueError("jobs must be positive")
     last: float = perf_counter()
 
     def finished(label: str) -> None:
@@ -63,37 +124,55 @@ def publish(data: Path, destination: Path, *, studies: bool = False) -> Record:
     book: dict[Shelf, list[Listing]] = market(data, catalog=catalog)
     export(book, destination)
     finished("published rates and frontiers")
-    market_economics.run(catalog, book, destination)
-    finished("price thresholds and break-evens")
-    market_shocks.run(data, catalog, book, destination)
-    finished("availability, tariffs and cache repricing")
-    tiers: Path = destination.parent / "tiers"
-    tier_study.run(data, book, tiers)
-    tier_effects.run(book, tiers)
-    finished("tier subsidy and renewal choices")
-    atlas.build(destination, destination / "atlas.html")
-    tier_view.build(tiers, tiers / "index.html", market=destination)
-    finished("offline tariff and tier readers")
+    # Each worker gets only immutable input paths. The multi-MB object graph
+    # stays local to the parent, including all work that reuses it. Start the
+    # longest jobs first for small pools; the readers follow their own inputs.
+    independent: list[Study] = []
     if studies:
-        from reprod_lab.planning import robust_menu, robust_purchase
-        from reprod_lab.readers import budget as budget_view
-        from reprod_lab.research import compression as sparse_study
-        from reprod_lab.research import portfolios as portfolio_study
-        from reprod_lab.research import properties as spi_properties
+        independent.extend(
+            [
+                ("cross-panel, price and transfer experiments", _properties),
+                ("sparse and uniform portfolios", _sparse),
+                ("procurement, budget map and offline chooser", _portfolio),
+                ("unknown workload portfolios", _robust),
+            ]
+        )
+    independent.append(("offline tariff reader", _atlas))
+    workers: int = min(
+        len(independent), (jobs or min(5, os.process_cpu_count() or 1)) - 1
+    )
+    with ExitStack() as stack:
+        pending: list[Future[None]] = []
+        if workers:
+            pool: ProcessPoolExecutor = stack.enter_context(
+                ProcessPoolExecutor(workers, initializer=_init_worker)
+            )
+            pending = [
+                pool.submit(_run, task, data, destination) for task in independent
+            ]
 
-        sparse_study.run(destination, destination)
-        finished("sparse and uniform portfolios")
-        analytics: Path = destination.parent / "properties"
-        spi_properties.run(destination, analytics)
-        spi_properties.native_clusters(data, analytics)
-        finished("cross-panel, price and transfer experiments")
-        robust_menu.run(destination / "rows.csv", destination.parent / "robust")
-        robust_purchase.run(destination, tiers)
-        finished("unknown workload portfolios")
-        portfolio: Path = destination.parent / "portfolio"
-        portfolio_study.run(data, portfolio)
-        budget_view.build(portfolio, portfolio / "chooser.html", market=destination)
-        finished("procurement, budget map and offline chooser")
+        market_economics.run(catalog, book, destination)
+        finished("price thresholds and break-evens")
+        market_shocks.run(data, catalog, book, destination)
+        finished("availability, tariffs and cache repricing")
+        tiers: Path = destination.parent / "tiers"
+        tier_study.run(data, book, tiers)
+        tier_effects.run(book, tiers)
+        finished("tier subsidy and renewal choices")
+        tier_view.build(tiers, tiers / "index.html", market=destination)
+        finished("offline tier reader")
+        if studies:
+            from reprod_lab.planning import robust_purchase
+
+            robust_purchase.run(destination, tiers)
+            finished("robust purchases")
+
+        if workers:
+            for future in as_completed(pending):
+                future.result()
+        else:
+            for task in independent:
+                _run(task, data, destination)
     stats: Record = {
         "snapshot": "2026-12-17",
         "panels": len(catalog.observations),

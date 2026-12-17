@@ -41,7 +41,17 @@ def register(steps: Any, rate: Callable[[str], float]) -> None:
     build: argparse.ArgumentParser = steps.add_parser(
         "market", help="Recompute all prices, SPI, break-evens and the offline atlas"
     )
-    build.add_argument("--output", type=Path, default=Path("results/market"))
+    build.add_argument(
+        "--output",
+        type=Path,
+        default=Path("results"),
+        help="Root for market/, tiers/ and optional study folders (default: results)",
+    )
+    build.add_argument(
+        "--jobs",
+        type=int,
+        help="Maximum concurrent study processes including this one; use 1 for a serial build",
+    )
     build.add_argument(
         "--studies",
         action="store_true",
@@ -498,7 +508,9 @@ def dispatch(args: argparse.Namespace, data: Path) -> None:
     if args.command == "market":
         from reprod_lab.research.publish import publish
 
-        _print(publish(data, args.output, studies=args.studies))
+        _print(
+            publish(data, args.output / "market", studies=args.studies, jobs=args.jobs)
+        )
         return
     if args.command == "plan":
         text: str = (
