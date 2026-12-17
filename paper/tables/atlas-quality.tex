@@ -1,0 +1,19 @@
+\begin{table}[b]
+\caption{A tighter quality floor can raise the number of subscriptions that beat direct APIs at equal spend.}\label{tab:atlas-quality}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$q$ & Active & Retained & API & Ahead & Tied \\
+\midrule
+0\% & 78 & 100.0\% & 17.864 & 32 & 0 \\
+40\% & 62 & 98.4\% & 17.864 & 29 & 0 \\
+50\% & 53 & 89.1\% & 17.864 & 27 & 0 \\
+55\% & 45 & 52.4\% & 8.750 & 21 & 0 \\
+60\% & 41 & 29.4\% & 2.421 & 29 & 4 \\
+65\% & 41 & 18.0\% & 1.177 & 30 & 4 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\columnwidth}\footnotesize
+Terminal-Bench 4.1 (Artificial Analysis). Active: products with $F(q)>0$ out of 78. Retained: median $F(q)/R$ within the same 41 active at 65\%. API: direct passes per week at USD 20 monthly. Ahead and Tied: products with greater and equal passes per dollar, respectively.
+\end{minipage}
+\end{table}
