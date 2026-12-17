@@ -14,8 +14,8 @@ def test_pre_quality_publication_remains_readable(tmp_path: Path) -> None:
     assert _quality(tmp_path / "quality.csv", {}) == {}
 
 
-def test_offline_budget_bands(tmp_path: Path) -> None:
-    directory: Path = Path(__file__).resolve().parents[2] / "results/portfolio"
+def test_offline_budget_bands(tmp_path: Path, publication: Path) -> None:
+    directory: Path = publication / "portfolio"
     destination: Path = tmp_path / "chooser.html"
     build(directory, destination)
     html: str = destination.read_text(encoding="utf-8")

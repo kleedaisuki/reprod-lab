@@ -10,8 +10,8 @@ from reprod_lab.catalog import rows
 from reprod_lab.readers.robust import build
 
 
-def test_standalone_shared_menu(tmp_path: Path) -> None:
-    source: Path = Path(__file__).resolve().parents[2] / "results/robust"
+def test_standalone_shared_menu(tmp_path: Path, publication: Path) -> None:
+    source: Path = publication / "robust"
     folder: Path = tmp_path / "robust"
     folder.mkdir()
     for name in ("coverage.csv", "menus.csv", "panels.csv"):

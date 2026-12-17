@@ -161,7 +161,7 @@ provider documentation and preserve historical releases as separate cases.
 ## Checks
 
 ```powershell
-uv run pytest -q -W error --basetemp .temp/pytest
+uv run pytest -q -W error
 uv run ruff check src scripts data tests
 uv run ruff format --check src scripts data tests
 uvx ty@1.4.0 check src

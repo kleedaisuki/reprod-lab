@@ -116,7 +116,10 @@ def test_standalone_listings(tmp_path: Path) -> None:
 
 
 def test_purchase_from_installed_data(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    publication: Path,
 ) -> None:
     """The CLI can quote a personal seat without published tables or a checkout cwd."""
     monkeypatch.chdir(tmp_path)
@@ -127,25 +130,13 @@ def test_purchase_from_installed_data(
     live: dict[str, Any] = json.loads(capsys.readouterr().out)
     assert live["worlds"] > 1 and live["robust"]["plans"]
     assert not list(tmp_path.iterdir())
-    root: Path = Path(__file__).resolve().parents[2] / "results"
-    if (root / "tiers/scenarios.csv").is_file() and (
-        root / "market/plans.csv"
-    ).is_file():
-        monkeypatch.setattr(sys, "argv", [*sys.argv, "--results", str(root)])
-        main()
-        assert json.loads(capsys.readouterr().out) == live
+    monkeypatch.setattr(sys, "argv", [*sys.argv, "--results", str(publication)])
+    main()
+    assert json.loads(capsys.readouterr().out) == live
 
 
-def test_real_menus() -> None:
-    root: Path = Path(__file__).resolve().parents[2] / "results"
-    if (
-        not (root / "tiers/scenarios.csv").exists()
-        or not (root / "market/plans.csv").exists()
-    ):
-        pytest.skip(
-            "Optional generated tier ledgers are available after running the market study."
-        )
-    book: _Book = _Book.load(root / "market", root / "tiers")
+def test_real_menus(publication: Path) -> None:
+    book: _Book = _Book.load(publication / "market", publication / "tiers")
     real: _Problem = book.problem(
         "science", 40.0, families=("ChatGPT", "Claude", "Google AI")
     )
