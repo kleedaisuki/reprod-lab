@@ -69,10 +69,11 @@ def _sparse(_data: Path, market: Path) -> None:
 
 def _portfolio(data: Path, market: Path) -> None:
     from reprod_lab.readers import budget
-    from reprod_lab.research import portfolios
+    from reprod_lab.research import portfolios, quality_map
 
     portfolio: Path = market.parent / "portfolio"
     portfolios.run(data, portfolio)
+    quality_map.run(data, portfolio)
     budget.build(portfolio, portfolio / "chooser.html", market=market)
 
 
