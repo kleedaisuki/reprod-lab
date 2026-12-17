@@ -1,0 +1,4 @@
+workload,plan,policy,currency,monthly_fee,admitted,accepted,week:gemini,window:gemini,meter_basis
+SWE-verified-core-6/2026-11-19,Google AI Pro,gemini-4-neon-medium,USD,19.99,6,5,5.585956573486328,19.55084800720215,5h_scaled_default
+SWE-verified-core-6/2026-11-19,Google AI Pro,gemini-4-neon-low,USD,19.99,6,5,3.2011262008122037,11.203941702842712,5h_scaled_default
+SWE-verified-core-6/2026-11-19,Google AI Pro,gemini-4-hydrogen-medium,USD,19.99,6,4,2.665741103036063,9.33009386062622,5h_scaled_default

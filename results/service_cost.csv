@@ -1,0 +1,2001 @@
+method,currency,target,required_probability,compared,eligible,lowest_monthly_fee,plans_at_lowest_fee
+feedback,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+feedback,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+feedback,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+feedback,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+feedback,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+feedback,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+feedback,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+feedback,CNY,2,0.95,5,1,699.0,Kimi Max CN
+feedback,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+feedback,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+feedback,CNY,3,0.9,5,1,699.0,Kimi Max CN
+feedback,CNY,3,0.95,5,1,699.0,Kimi Max CN
+feedback,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+feedback,CNY,4,0.8,5,1,699.0,Kimi Max CN
+feedback,CNY,4,0.9,5,1,699.0,Kimi Max CN
+feedback,CNY,4,0.95,5,1,699.0,Kimi Max CN
+feedback,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+feedback,CNY,5,0.8,5,1,699.0,Kimi Max CN
+feedback,CNY,5,0.9,5,1,699.0,Kimi Max CN
+feedback,CNY,5,0.95,5,1,699.0,Kimi Max CN
+feedback,CNY,6,0.5,5,1,699.0,Kimi Max CN
+feedback,CNY,6,0.8,5,1,699.0,Kimi Max CN
+feedback,CNY,6,0.9,5,1,699.0,Kimi Max CN
+feedback,CNY,6,0.95,5,0,,
+feedback,CNY,7,0.5,5,1,699.0,Kimi Max CN
+feedback,CNY,7,0.8,5,1,699.0,Kimi Max CN
+feedback,CNY,7,0.9,5,0,,
+feedback,CNY,7,0.95,5,0,,
+feedback,CNY,8,0.5,5,1,699.0,Kimi Max CN
+feedback,CNY,8,0.8,5,1,699.0,Kimi Max CN
+feedback,CNY,8,0.9,5,0,,
+feedback,CNY,8,0.95,5,0,,
+feedback,CNY,9,0.5,5,1,699.0,Kimi Max CN
+feedback,CNY,9,0.8,5,0,,
+feedback,CNY,9,0.9,5,0,,
+feedback,CNY,9,0.95,5,0,,
+feedback,CNY,10,0.5,5,1,699.0,Kimi Max CN
+feedback,CNY,10,0.8,5,0,,
+feedback,CNY,10,0.9,5,0,,
+feedback,CNY,10,0.95,5,0,,
+feedback,CNY,11,0.5,5,0,,
+feedback,CNY,11,0.8,5,0,,
+feedback,CNY,11,0.9,5,0,,
+feedback,CNY,11,0.95,5,0,,
+feedback,CNY,12,0.5,5,0,,
+feedback,CNY,12,0.8,5,0,,
+feedback,CNY,12,0.9,5,0,,
+feedback,CNY,12,0.95,5,0,,
+feedback,CNY,13,0.5,5,0,,
+feedback,CNY,13,0.8,5,0,,
+feedback,CNY,13,0.9,5,0,,
+feedback,CNY,13,0.95,5,0,,
+feedback,CNY,14,0.5,5,0,,
+feedback,CNY,14,0.8,5,0,,
+feedback,CNY,14,0.9,5,0,,
+feedback,CNY,14,0.95,5,0,,
+feedback,CNY,15,0.5,5,0,,
+feedback,CNY,15,0.8,5,0,,
+feedback,CNY,15,0.9,5,0,,
+feedback,CNY,15,0.95,5,0,,
+feedback,CNY,16,0.5,5,0,,
+feedback,CNY,16,0.8,5,0,,
+feedback,CNY,16,0.9,5,0,,
+feedback,CNY,16,0.95,5,0,,
+feedback,CNY,17,0.5,5,0,,
+feedback,CNY,17,0.8,5,0,,
+feedback,CNY,17,0.9,5,0,,
+feedback,CNY,17,0.95,5,0,,
+feedback,CNY,18,0.5,5,0,,
+feedback,CNY,18,0.8,5,0,,
+feedback,CNY,18,0.9,5,0,,
+feedback,CNY,18,0.95,5,0,,
+feedback,CNY,19,0.5,5,0,,
+feedback,CNY,19,0.8,5,0,,
+feedback,CNY,19,0.9,5,0,,
+feedback,CNY,19,0.95,5,0,,
+feedback,CNY,20,0.5,5,0,,
+feedback,CNY,20,0.8,5,0,,
+feedback,CNY,20,0.9,5,0,,
+feedback,CNY,20,0.95,5,0,,
+feedback,USD,1,0.5,24,24,1.0,Command Code Go
+feedback,USD,1,0.8,24,24,1.0,Command Code Go
+feedback,USD,1,0.9,24,24,1.0,Command Code Go
+feedback,USD,1,0.95,24,23,1.0,Command Code Go
+feedback,USD,2,0.5,24,24,1.0,Command Code Go
+feedback,USD,2,0.8,24,23,1.0,Command Code Go
+feedback,USD,2,0.9,24,23,1.0,Command Code Go
+feedback,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,3,0.5,24,23,1.0,Command Code Go
+feedback,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,4,0.5,24,22,1.0,Command Code Go
+feedback,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,4,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,5,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,5,0.95,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,6,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,6,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,6,0.95,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,7,0.8,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,7,0.9,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,7,0.95,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,8,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,8,0.8,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,8,0.9,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,8,0.95,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,9,0.5,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,9,0.8,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,9,0.9,24,13,19.99,Google AI Pro
+feedback,USD,9,0.95,24,8,20.0,ChatGPT Plus
+feedback,USD,10,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,10,0.8,24,11,20.0,ChatGPT Plus
+feedback,USD,10,0.9,24,6,20.0,ChatGPT Plus
+feedback,USD,10,0.95,24,4,20.0,ChatGPT Plus
+feedback,USD,11,0.5,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback,USD,11,0.8,24,6,20.0,ChatGPT Plus
+feedback,USD,11,0.9,24,3,100.0,ChatGPT Pro 100
+feedback,USD,11,0.95,24,3,100.0,ChatGPT Pro 100
+feedback,USD,12,0.5,24,10,20.0,ChatGPT Plus
+feedback,USD,12,0.8,24,3,100.0,ChatGPT Pro 100
+feedback,USD,12,0.9,24,0,,
+feedback,USD,12,0.95,24,0,,
+feedback,USD,13,0.5,24,4,20.0,ChatGPT Plus
+feedback,USD,13,0.8,24,0,,
+feedback,USD,13,0.9,24,0,,
+feedback,USD,13,0.95,24,0,,
+feedback,USD,14,0.5,24,3,100.0,ChatGPT Pro 100
+feedback,USD,14,0.8,24,0,,
+feedback,USD,14,0.9,24,0,,
+feedback,USD,14,0.95,24,0,,
+feedback,USD,15,0.5,24,0,,
+feedback,USD,15,0.8,24,0,,
+feedback,USD,15,0.9,24,0,,
+feedback,USD,15,0.95,24,0,,
+feedback,USD,16,0.5,24,0,,
+feedback,USD,16,0.8,24,0,,
+feedback,USD,16,0.9,24,0,,
+feedback,USD,16,0.95,24,0,,
+feedback,USD,17,0.5,24,0,,
+feedback,USD,17,0.8,24,0,,
+feedback,USD,17,0.9,24,0,,
+feedback,USD,17,0.95,24,0,,
+feedback,USD,18,0.5,24,0,,
+feedback,USD,18,0.8,24,0,,
+feedback,USD,18,0.9,24,0,,
+feedback,USD,18,0.95,24,0,,
+feedback,USD,19,0.5,24,0,,
+feedback,USD,19,0.8,24,0,,
+feedback,USD,19,0.9,24,0,,
+feedback,USD,19,0.95,24,0,,
+feedback,USD,20,0.5,24,0,,
+feedback,USD,20,0.8,24,0,,
+feedback,USD,20,0.9,24,0,,
+feedback,USD,20,0.95,24,0,,
+feedback_no_reserve,USD,1,0.5,4,4,10.0,OpenCode Go
+feedback_no_reserve,USD,1,0.8,4,4,10.0,OpenCode Go
+feedback_no_reserve,USD,1,0.9,4,4,10.0,OpenCode Go
+feedback_no_reserve,USD,1,0.95,4,4,10.0,OpenCode Go
+feedback_no_reserve,USD,2,0.5,4,4,10.0,OpenCode Go
+feedback_no_reserve,USD,2,0.8,4,4,10.0,OpenCode Go
+feedback_no_reserve,USD,2,0.9,4,4,10.0,OpenCode Go
+feedback_no_reserve,USD,2,0.95,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,3,0.5,4,4,10.0,OpenCode Go
+feedback_no_reserve,USD,3,0.8,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,3,0.9,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,3,0.95,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,4,0.5,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,4,0.8,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,4,0.9,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,4,0.95,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,5,0.5,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,5,0.8,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,5,0.9,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,5,0.95,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,6,0.5,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,6,0.8,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,6,0.9,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,6,0.95,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,7,0.5,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,7,0.8,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,7,0.9,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,7,0.95,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,8,0.5,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,8,0.8,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,8,0.9,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,8,0.95,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,9,0.5,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,9,0.8,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,9,0.9,4,1,20.0,ChatGPT Plus
+feedback_no_reserve,USD,9,0.95,4,1,20.0,ChatGPT Plus
+feedback_no_reserve,USD,10,0.5,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,10,0.8,4,1,20.0,ChatGPT Plus
+feedback_no_reserve,USD,10,0.9,4,1,20.0,ChatGPT Plus
+feedback_no_reserve,USD,10,0.95,4,1,20.0,ChatGPT Plus
+feedback_no_reserve,USD,11,0.5,4,3,10.0,OpenCode Go
+feedback_no_reserve,USD,11,0.8,4,1,20.0,ChatGPT Plus
+feedback_no_reserve,USD,11,0.9,4,0,,
+feedback_no_reserve,USD,11,0.95,4,0,,
+feedback_no_reserve,USD,12,0.5,4,1,20.0,ChatGPT Plus
+feedback_no_reserve,USD,12,0.8,4,0,,
+feedback_no_reserve,USD,12,0.9,4,0,,
+feedback_no_reserve,USD,12,0.95,4,0,,
+feedback_no_reserve,USD,13,0.5,4,1,20.0,ChatGPT Plus
+feedback_no_reserve,USD,13,0.8,4,0,,
+feedback_no_reserve,USD,13,0.9,4,0,,
+feedback_no_reserve,USD,13,0.95,4,0,,
+feedback_no_reserve,USD,14,0.5,4,0,,
+feedback_no_reserve,USD,14,0.8,4,0,,
+feedback_no_reserve,USD,14,0.9,4,0,,
+feedback_no_reserve,USD,14,0.95,4,0,,
+feedback_no_reserve,USD,15,0.5,4,0,,
+feedback_no_reserve,USD,15,0.8,4,0,,
+feedback_no_reserve,USD,15,0.9,4,0,,
+feedback_no_reserve,USD,15,0.95,4,0,,
+feedback_no_reserve,USD,16,0.5,4,0,,
+feedback_no_reserve,USD,16,0.8,4,0,,
+feedback_no_reserve,USD,16,0.9,4,0,,
+feedback_no_reserve,USD,16,0.95,4,0,,
+feedback_no_reserve,USD,17,0.5,4,0,,
+feedback_no_reserve,USD,17,0.8,4,0,,
+feedback_no_reserve,USD,17,0.9,4,0,,
+feedback_no_reserve,USD,17,0.95,4,0,,
+feedback_no_reserve,USD,18,0.5,4,0,,
+feedback_no_reserve,USD,18,0.8,4,0,,
+feedback_no_reserve,USD,18,0.9,4,0,,
+feedback_no_reserve,USD,18,0.95,4,0,,
+feedback_no_reserve,USD,19,0.5,4,0,,
+feedback_no_reserve,USD,19,0.8,4,0,,
+feedback_no_reserve,USD,19,0.9,4,0,,
+feedback_no_reserve,USD,19,0.95,4,0,,
+feedback_no_reserve,USD,20,0.5,4,0,,
+feedback_no_reserve,USD,20,0.8,4,0,,
+feedback_no_reserve,USD,20,0.9,4,0,,
+feedback_no_reserve,USD,20,0.95,4,0,,
+feedback_then_recover,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+feedback_then_recover,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+feedback_then_recover,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+feedback_then_recover,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+feedback_then_recover,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+feedback_then_recover,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+feedback_then_recover,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+feedback_then_recover,CNY,2,0.95,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+feedback_then_recover,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+feedback_then_recover,CNY,3,0.9,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,3,0.95,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+feedback_then_recover,CNY,4,0.8,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,4,0.9,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,4,0.95,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+feedback_then_recover,CNY,5,0.8,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,5,0.9,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,5,0.95,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,6,0.5,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,6,0.8,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,6,0.9,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,6,0.95,5,0,,
+feedback_then_recover,CNY,7,0.5,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,7,0.8,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,7,0.9,5,0,,
+feedback_then_recover,CNY,7,0.95,5,0,,
+feedback_then_recover,CNY,8,0.5,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,8,0.8,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,8,0.9,5,0,,
+feedback_then_recover,CNY,8,0.95,5,0,,
+feedback_then_recover,CNY,9,0.5,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,9,0.8,5,0,,
+feedback_then_recover,CNY,9,0.9,5,0,,
+feedback_then_recover,CNY,9,0.95,5,0,,
+feedback_then_recover,CNY,10,0.5,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,10,0.8,5,0,,
+feedback_then_recover,CNY,10,0.9,5,0,,
+feedback_then_recover,CNY,10,0.95,5,0,,
+feedback_then_recover,CNY,11,0.5,5,1,699.0,Kimi Max CN
+feedback_then_recover,CNY,11,0.8,5,0,,
+feedback_then_recover,CNY,11,0.9,5,0,,
+feedback_then_recover,CNY,11,0.95,5,0,,
+feedback_then_recover,CNY,12,0.5,5,0,,
+feedback_then_recover,CNY,12,0.8,5,0,,
+feedback_then_recover,CNY,12,0.9,5,0,,
+feedback_then_recover,CNY,12,0.95,5,0,,
+feedback_then_recover,CNY,13,0.5,5,0,,
+feedback_then_recover,CNY,13,0.8,5,0,,
+feedback_then_recover,CNY,13,0.9,5,0,,
+feedback_then_recover,CNY,13,0.95,5,0,,
+feedback_then_recover,CNY,14,0.5,5,0,,
+feedback_then_recover,CNY,14,0.8,5,0,,
+feedback_then_recover,CNY,14,0.9,5,0,,
+feedback_then_recover,CNY,14,0.95,5,0,,
+feedback_then_recover,CNY,15,0.5,5,0,,
+feedback_then_recover,CNY,15,0.8,5,0,,
+feedback_then_recover,CNY,15,0.9,5,0,,
+feedback_then_recover,CNY,15,0.95,5,0,,
+feedback_then_recover,CNY,16,0.5,5,0,,
+feedback_then_recover,CNY,16,0.8,5,0,,
+feedback_then_recover,CNY,16,0.9,5,0,,
+feedback_then_recover,CNY,16,0.95,5,0,,
+feedback_then_recover,CNY,17,0.5,5,0,,
+feedback_then_recover,CNY,17,0.8,5,0,,
+feedback_then_recover,CNY,17,0.9,5,0,,
+feedback_then_recover,CNY,17,0.95,5,0,,
+feedback_then_recover,CNY,18,0.5,5,0,,
+feedback_then_recover,CNY,18,0.8,5,0,,
+feedback_then_recover,CNY,18,0.9,5,0,,
+feedback_then_recover,CNY,18,0.95,5,0,,
+feedback_then_recover,CNY,19,0.5,5,0,,
+feedback_then_recover,CNY,19,0.8,5,0,,
+feedback_then_recover,CNY,19,0.9,5,0,,
+feedback_then_recover,CNY,19,0.95,5,0,,
+feedback_then_recover,CNY,20,0.5,5,0,,
+feedback_then_recover,CNY,20,0.8,5,0,,
+feedback_then_recover,CNY,20,0.9,5,0,,
+feedback_then_recover,CNY,20,0.95,5,0,,
+feedback_then_recover,USD,1,0.5,24,24,1.0,Command Code Go
+feedback_then_recover,USD,1,0.8,24,24,1.0,Command Code Go
+feedback_then_recover,USD,1,0.9,24,24,1.0,Command Code Go
+feedback_then_recover,USD,1,0.95,24,23,1.0,Command Code Go
+feedback_then_recover,USD,2,0.5,24,24,1.0,Command Code Go
+feedback_then_recover,USD,2,0.8,24,23,1.0,Command Code Go
+feedback_then_recover,USD,2,0.9,24,23,1.0,Command Code Go
+feedback_then_recover,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,3,0.5,24,23,1.0,Command Code Go
+feedback_then_recover,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,4,0.5,24,22,1.0,Command Code Go
+feedback_then_recover,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,4,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,5,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,5,0.95,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,6,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,6,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,6,0.95,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,7,0.8,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,7,0.9,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,7,0.95,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,8,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,8,0.8,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,8,0.9,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,8,0.95,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,9,0.5,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,9,0.8,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,9,0.9,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,9,0.95,24,8,20.0,ChatGPT Plus
+feedback_then_recover,USD,10,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,10,0.8,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,10,0.9,24,8,20.0,ChatGPT Plus
+feedback_then_recover,USD,10,0.95,24,5,20.0,ChatGPT Plus
+feedback_then_recover,USD,11,0.5,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,11,0.8,24,11,20.0,ChatGPT Plus
+feedback_then_recover,USD,11,0.9,24,5,20.0,ChatGPT Plus
+feedback_then_recover,USD,11,0.95,24,3,100.0,ChatGPT Pro 100
+feedback_then_recover,USD,12,0.5,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_recover,USD,12,0.8,24,5,20.0,ChatGPT Plus
+feedback_then_recover,USD,12,0.9,24,3,100.0,ChatGPT Pro 100
+feedback_then_recover,USD,12,0.95,24,0,,
+feedback_then_recover,USD,13,0.5,24,12,20.0,ChatGPT Plus
+feedback_then_recover,USD,13,0.8,24,3,100.0,ChatGPT Pro 100
+feedback_then_recover,USD,13,0.9,24,0,,
+feedback_then_recover,USD,13,0.95,24,0,,
+feedback_then_recover,USD,14,0.5,24,7,20.0,ChatGPT Plus
+feedback_then_recover,USD,14,0.8,24,0,,
+feedback_then_recover,USD,14,0.9,24,0,,
+feedback_then_recover,USD,14,0.95,24,0,,
+feedback_then_recover,USD,15,0.5,24,3,100.0,ChatGPT Pro 100
+feedback_then_recover,USD,15,0.8,24,0,,
+feedback_then_recover,USD,15,0.9,24,0,,
+feedback_then_recover,USD,15,0.95,24,0,,
+feedback_then_recover,USD,16,0.5,24,0,,
+feedback_then_recover,USD,16,0.8,24,0,,
+feedback_then_recover,USD,16,0.9,24,0,,
+feedback_then_recover,USD,16,0.95,24,0,,
+feedback_then_recover,USD,17,0.5,24,0,,
+feedback_then_recover,USD,17,0.8,24,0,,
+feedback_then_recover,USD,17,0.9,24,0,,
+feedback_then_recover,USD,17,0.95,24,0,,
+feedback_then_recover,USD,18,0.5,24,0,,
+feedback_then_recover,USD,18,0.8,24,0,,
+feedback_then_recover,USD,18,0.9,24,0,,
+feedback_then_recover,USD,18,0.95,24,0,,
+feedback_then_recover,USD,19,0.5,24,0,,
+feedback_then_recover,USD,19,0.8,24,0,,
+feedback_then_recover,USD,19,0.9,24,0,,
+feedback_then_recover,USD,19,0.95,24,0,,
+feedback_then_recover,USD,20,0.5,24,0,,
+feedback_then_recover,USD,20,0.8,24,0,,
+feedback_then_recover,USD,20,0.9,24,0,,
+feedback_then_recover,USD,20,0.95,24,0,,
+feedback_then_retry,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+feedback_then_retry,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+feedback_then_retry,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+feedback_then_retry,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+feedback_then_retry,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+feedback_then_retry,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+feedback_then_retry,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+feedback_then_retry,CNY,2,0.95,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+feedback_then_retry,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+feedback_then_retry,CNY,3,0.9,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,3,0.95,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+feedback_then_retry,CNY,4,0.8,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,4,0.9,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,4,0.95,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+feedback_then_retry,CNY,5,0.8,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,5,0.9,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,5,0.95,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,6,0.5,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,6,0.8,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,6,0.9,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,6,0.95,5,0,,
+feedback_then_retry,CNY,7,0.5,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,7,0.8,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,7,0.9,5,0,,
+feedback_then_retry,CNY,7,0.95,5,0,,
+feedback_then_retry,CNY,8,0.5,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,8,0.8,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,8,0.9,5,0,,
+feedback_then_retry,CNY,8,0.95,5,0,,
+feedback_then_retry,CNY,9,0.5,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,9,0.8,5,0,,
+feedback_then_retry,CNY,9,0.9,5,0,,
+feedback_then_retry,CNY,9,0.95,5,0,,
+feedback_then_retry,CNY,10,0.5,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,10,0.8,5,0,,
+feedback_then_retry,CNY,10,0.9,5,0,,
+feedback_then_retry,CNY,10,0.95,5,0,,
+feedback_then_retry,CNY,11,0.5,5,1,699.0,Kimi Max CN
+feedback_then_retry,CNY,11,0.8,5,0,,
+feedback_then_retry,CNY,11,0.9,5,0,,
+feedback_then_retry,CNY,11,0.95,5,0,,
+feedback_then_retry,CNY,12,0.5,5,0,,
+feedback_then_retry,CNY,12,0.8,5,0,,
+feedback_then_retry,CNY,12,0.9,5,0,,
+feedback_then_retry,CNY,12,0.95,5,0,,
+feedback_then_retry,CNY,13,0.5,5,0,,
+feedback_then_retry,CNY,13,0.8,5,0,,
+feedback_then_retry,CNY,13,0.9,5,0,,
+feedback_then_retry,CNY,13,0.95,5,0,,
+feedback_then_retry,CNY,14,0.5,5,0,,
+feedback_then_retry,CNY,14,0.8,5,0,,
+feedback_then_retry,CNY,14,0.9,5,0,,
+feedback_then_retry,CNY,14,0.95,5,0,,
+feedback_then_retry,CNY,15,0.5,5,0,,
+feedback_then_retry,CNY,15,0.8,5,0,,
+feedback_then_retry,CNY,15,0.9,5,0,,
+feedback_then_retry,CNY,15,0.95,5,0,,
+feedback_then_retry,CNY,16,0.5,5,0,,
+feedback_then_retry,CNY,16,0.8,5,0,,
+feedback_then_retry,CNY,16,0.9,5,0,,
+feedback_then_retry,CNY,16,0.95,5,0,,
+feedback_then_retry,CNY,17,0.5,5,0,,
+feedback_then_retry,CNY,17,0.8,5,0,,
+feedback_then_retry,CNY,17,0.9,5,0,,
+feedback_then_retry,CNY,17,0.95,5,0,,
+feedback_then_retry,CNY,18,0.5,5,0,,
+feedback_then_retry,CNY,18,0.8,5,0,,
+feedback_then_retry,CNY,18,0.9,5,0,,
+feedback_then_retry,CNY,18,0.95,5,0,,
+feedback_then_retry,CNY,19,0.5,5,0,,
+feedback_then_retry,CNY,19,0.8,5,0,,
+feedback_then_retry,CNY,19,0.9,5,0,,
+feedback_then_retry,CNY,19,0.95,5,0,,
+feedback_then_retry,CNY,20,0.5,5,0,,
+feedback_then_retry,CNY,20,0.8,5,0,,
+feedback_then_retry,CNY,20,0.9,5,0,,
+feedback_then_retry,CNY,20,0.95,5,0,,
+feedback_then_retry,USD,1,0.5,24,24,1.0,Command Code Go
+feedback_then_retry,USD,1,0.8,24,24,1.0,Command Code Go
+feedback_then_retry,USD,1,0.9,24,24,1.0,Command Code Go
+feedback_then_retry,USD,1,0.95,24,23,1.0,Command Code Go
+feedback_then_retry,USD,2,0.5,24,24,1.0,Command Code Go
+feedback_then_retry,USD,2,0.8,24,23,1.0,Command Code Go
+feedback_then_retry,USD,2,0.9,24,23,1.0,Command Code Go
+feedback_then_retry,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,3,0.5,24,23,1.0,Command Code Go
+feedback_then_retry,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,4,0.5,24,22,1.0,Command Code Go
+feedback_then_retry,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,4,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,5,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,5,0.95,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,6,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,6,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,6,0.95,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,7,0.8,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,7,0.9,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,7,0.95,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,8,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,8,0.8,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,8,0.9,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,8,0.95,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,9,0.5,24,20,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,9,0.8,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,9,0.9,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,9,0.95,24,8,20.0,ChatGPT Plus
+feedback_then_retry,USD,10,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,10,0.8,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,10,0.9,24,8,20.0,ChatGPT Plus
+feedback_then_retry,USD,10,0.95,24,5,20.0,ChatGPT Plus
+feedback_then_retry,USD,11,0.5,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,11,0.8,24,8,20.0,ChatGPT Plus
+feedback_then_retry,USD,11,0.9,24,4,20.0,ChatGPT Plus
+feedback_then_retry,USD,11,0.95,24,3,100.0,ChatGPT Pro 100
+feedback_then_retry,USD,12,0.5,24,17,10.0,Command Code GOAT | OpenCode Go
+feedback_then_retry,USD,12,0.8,24,4,20.0,ChatGPT Plus
+feedback_then_retry,USD,12,0.9,24,3,100.0,ChatGPT Pro 100
+feedback_then_retry,USD,12,0.95,24,0,,
+feedback_then_retry,USD,13,0.5,24,9,20.0,ChatGPT Plus
+feedback_then_retry,USD,13,0.8,24,3,100.0,ChatGPT Pro 100
+feedback_then_retry,USD,13,0.9,24,0,,
+feedback_then_retry,USD,13,0.95,24,0,,
+feedback_then_retry,USD,14,0.5,24,3,100.0,ChatGPT Pro 100
+feedback_then_retry,USD,14,0.8,24,0,,
+feedback_then_retry,USD,14,0.9,24,0,,
+feedback_then_retry,USD,14,0.95,24,0,,
+feedback_then_retry,USD,15,0.5,24,0,,
+feedback_then_retry,USD,15,0.8,24,0,,
+feedback_then_retry,USD,15,0.9,24,0,,
+feedback_then_retry,USD,15,0.95,24,0,,
+feedback_then_retry,USD,16,0.5,24,0,,
+feedback_then_retry,USD,16,0.8,24,0,,
+feedback_then_retry,USD,16,0.9,24,0,,
+feedback_then_retry,USD,16,0.95,24,0,,
+feedback_then_retry,USD,17,0.5,24,0,,
+feedback_then_retry,USD,17,0.8,24,0,,
+feedback_then_retry,USD,17,0.9,24,0,,
+feedback_then_retry,USD,17,0.95,24,0,,
+feedback_then_retry,USD,18,0.5,24,0,,
+feedback_then_retry,USD,18,0.8,24,0,,
+feedback_then_retry,USD,18,0.9,24,0,,
+feedback_then_retry,USD,18,0.95,24,0,,
+feedback_then_retry,USD,19,0.5,24,0,,
+feedback_then_retry,USD,19,0.8,24,0,,
+feedback_then_retry,USD,19,0.9,24,0,,
+feedback_then_retry,USD,19,0.95,24,0,,
+feedback_then_retry,USD,20,0.5,24,0,,
+feedback_then_retry,USD,20,0.8,24,0,,
+feedback_then_retry,USD,20,0.9,24,0,,
+feedback_then_retry,USD,20,0.95,24,0,,
+fresh_then_retry,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+fresh_then_retry,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+fresh_then_retry,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+fresh_then_retry,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+fresh_then_retry,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+fresh_then_retry,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+fresh_then_retry,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+fresh_then_retry,CNY,2,0.95,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+fresh_then_retry,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+fresh_then_retry,CNY,3,0.9,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,3,0.95,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+fresh_then_retry,CNY,4,0.8,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,4,0.9,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,4,0.95,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+fresh_then_retry,CNY,5,0.8,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,5,0.9,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,5,0.95,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,6,0.5,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,6,0.8,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,6,0.9,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,6,0.95,5,0,,
+fresh_then_retry,CNY,7,0.5,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,7,0.8,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,7,0.9,5,0,,
+fresh_then_retry,CNY,7,0.95,5,0,,
+fresh_then_retry,CNY,8,0.5,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,8,0.8,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,8,0.9,5,0,,
+fresh_then_retry,CNY,8,0.95,5,0,,
+fresh_then_retry,CNY,9,0.5,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,9,0.8,5,0,,
+fresh_then_retry,CNY,9,0.9,5,0,,
+fresh_then_retry,CNY,9,0.95,5,0,,
+fresh_then_retry,CNY,10,0.5,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,10,0.8,5,0,,
+fresh_then_retry,CNY,10,0.9,5,0,,
+fresh_then_retry,CNY,10,0.95,5,0,,
+fresh_then_retry,CNY,11,0.5,5,1,699.0,Kimi Max CN
+fresh_then_retry,CNY,11,0.8,5,0,,
+fresh_then_retry,CNY,11,0.9,5,0,,
+fresh_then_retry,CNY,11,0.95,5,0,,
+fresh_then_retry,CNY,12,0.5,5,0,,
+fresh_then_retry,CNY,12,0.8,5,0,,
+fresh_then_retry,CNY,12,0.9,5,0,,
+fresh_then_retry,CNY,12,0.95,5,0,,
+fresh_then_retry,CNY,13,0.5,5,0,,
+fresh_then_retry,CNY,13,0.8,5,0,,
+fresh_then_retry,CNY,13,0.9,5,0,,
+fresh_then_retry,CNY,13,0.95,5,0,,
+fresh_then_retry,CNY,14,0.5,5,0,,
+fresh_then_retry,CNY,14,0.8,5,0,,
+fresh_then_retry,CNY,14,0.9,5,0,,
+fresh_then_retry,CNY,14,0.95,5,0,,
+fresh_then_retry,CNY,15,0.5,5,0,,
+fresh_then_retry,CNY,15,0.8,5,0,,
+fresh_then_retry,CNY,15,0.9,5,0,,
+fresh_then_retry,CNY,15,0.95,5,0,,
+fresh_then_retry,CNY,16,0.5,5,0,,
+fresh_then_retry,CNY,16,0.8,5,0,,
+fresh_then_retry,CNY,16,0.9,5,0,,
+fresh_then_retry,CNY,16,0.95,5,0,,
+fresh_then_retry,CNY,17,0.5,5,0,,
+fresh_then_retry,CNY,17,0.8,5,0,,
+fresh_then_retry,CNY,17,0.9,5,0,,
+fresh_then_retry,CNY,17,0.95,5,0,,
+fresh_then_retry,CNY,18,0.5,5,0,,
+fresh_then_retry,CNY,18,0.8,5,0,,
+fresh_then_retry,CNY,18,0.9,5,0,,
+fresh_then_retry,CNY,18,0.95,5,0,,
+fresh_then_retry,CNY,19,0.5,5,0,,
+fresh_then_retry,CNY,19,0.8,5,0,,
+fresh_then_retry,CNY,19,0.9,5,0,,
+fresh_then_retry,CNY,19,0.95,5,0,,
+fresh_then_retry,CNY,20,0.5,5,0,,
+fresh_then_retry,CNY,20,0.8,5,0,,
+fresh_then_retry,CNY,20,0.9,5,0,,
+fresh_then_retry,CNY,20,0.95,5,0,,
+fresh_then_retry,USD,1,0.5,24,24,1.0,Command Code Go
+fresh_then_retry,USD,1,0.8,24,24,1.0,Command Code Go
+fresh_then_retry,USD,1,0.9,24,24,1.0,Command Code Go
+fresh_then_retry,USD,1,0.95,24,23,1.0,Command Code Go
+fresh_then_retry,USD,2,0.5,24,24,1.0,Command Code Go
+fresh_then_retry,USD,2,0.8,24,23,1.0,Command Code Go
+fresh_then_retry,USD,2,0.9,24,23,1.0,Command Code Go
+fresh_then_retry,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,3,0.5,24,23,1.0,Command Code Go
+fresh_then_retry,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,4,0.5,24,22,1.0,Command Code Go
+fresh_then_retry,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,4,0.95,24,15,19.0,Kilo Pass Starter
+fresh_then_retry,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,5,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,5,0.95,24,14,20.0,ChatGPT Plus
+fresh_then_retry,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,6,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,6,0.9,24,14,20.0,ChatGPT Plus
+fresh_then_retry,USD,6,0.95,24,11,20.0,ChatGPT Plus
+fresh_then_retry,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,7,0.8,24,20,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,7,0.9,24,12,20.0,ChatGPT Plus
+fresh_then_retry,USD,7,0.95,24,7,20.0,ChatGPT Plus
+fresh_then_retry,USD,8,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,8,0.8,24,15,10.0,OpenCode Go
+fresh_then_retry,USD,8,0.9,24,7,20.0,ChatGPT Plus
+fresh_then_retry,USD,8,0.95,24,4,20.0,ChatGPT Plus
+fresh_then_retry,USD,9,0.5,24,20,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,9,0.8,24,8,20.0,ChatGPT Plus
+fresh_then_retry,USD,9,0.9,24,4,20.0,ChatGPT Plus
+fresh_then_retry,USD,9,0.95,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,10,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,10,0.8,24,6,20.0,ChatGPT Plus
+fresh_then_retry,USD,10,0.9,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,10,0.95,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,11,0.5,24,17,10.0,Command Code GOAT | OpenCode Go
+fresh_then_retry,USD,11,0.8,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,11,0.9,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,11,0.95,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,12,0.5,24,8,20.0,ChatGPT Plus
+fresh_then_retry,USD,12,0.8,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,12,0.9,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,12,0.95,24,0,,
+fresh_then_retry,USD,13,0.5,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,13,0.8,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,13,0.9,24,0,,
+fresh_then_retry,USD,13,0.95,24,0,,
+fresh_then_retry,USD,14,0.5,24,3,100.0,ChatGPT Pro 100
+fresh_then_retry,USD,14,0.8,24,0,,
+fresh_then_retry,USD,14,0.9,24,0,,
+fresh_then_retry,USD,14,0.95,24,0,,
+fresh_then_retry,USD,15,0.5,24,0,,
+fresh_then_retry,USD,15,0.8,24,0,,
+fresh_then_retry,USD,15,0.9,24,0,,
+fresh_then_retry,USD,15,0.95,24,0,,
+fresh_then_retry,USD,16,0.5,24,0,,
+fresh_then_retry,USD,16,0.8,24,0,,
+fresh_then_retry,USD,16,0.9,24,0,,
+fresh_then_retry,USD,16,0.95,24,0,,
+fresh_then_retry,USD,17,0.5,24,0,,
+fresh_then_retry,USD,17,0.8,24,0,,
+fresh_then_retry,USD,17,0.9,24,0,,
+fresh_then_retry,USD,17,0.95,24,0,,
+fresh_then_retry,USD,18,0.5,24,0,,
+fresh_then_retry,USD,18,0.8,24,0,,
+fresh_then_retry,USD,18,0.9,24,0,,
+fresh_then_retry,USD,18,0.95,24,0,,
+fresh_then_retry,USD,19,0.5,24,0,,
+fresh_then_retry,USD,19,0.8,24,0,,
+fresh_then_retry,USD,19,0.9,24,0,,
+fresh_then_retry,USD,19,0.95,24,0,,
+fresh_then_retry,USD,20,0.5,24,0,,
+fresh_then_retry,USD,20,0.8,24,0,,
+fresh_then_retry,USD,20,0.9,24,0,,
+fresh_then_retry,USD,20,0.95,24,0,,
+maximum_pass_rate,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_pass_rate,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+maximum_pass_rate,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+maximum_pass_rate,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+maximum_pass_rate,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_pass_rate,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+maximum_pass_rate,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+maximum_pass_rate,CNY,2,0.95,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_pass_rate,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+maximum_pass_rate,CNY,3,0.9,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,3,0.95,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_pass_rate,CNY,4,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,4,0.9,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,4,0.95,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+maximum_pass_rate,CNY,5,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,5,0.9,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,5,0.95,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,6,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,6,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,6,0.9,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,6,0.95,5,0,,
+maximum_pass_rate,CNY,7,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,7,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,7,0.9,5,0,,
+maximum_pass_rate,CNY,7,0.95,5,0,,
+maximum_pass_rate,CNY,8,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,8,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,8,0.9,5,0,,
+maximum_pass_rate,CNY,8,0.95,5,0,,
+maximum_pass_rate,CNY,9,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,9,0.8,5,0,,
+maximum_pass_rate,CNY,9,0.9,5,0,,
+maximum_pass_rate,CNY,9,0.95,5,0,,
+maximum_pass_rate,CNY,10,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_rate,CNY,10,0.8,5,0,,
+maximum_pass_rate,CNY,10,0.9,5,0,,
+maximum_pass_rate,CNY,10,0.95,5,0,,
+maximum_pass_rate,CNY,11,0.5,5,0,,
+maximum_pass_rate,CNY,11,0.8,5,0,,
+maximum_pass_rate,CNY,11,0.9,5,0,,
+maximum_pass_rate,CNY,11,0.95,5,0,,
+maximum_pass_rate,CNY,12,0.5,5,0,,
+maximum_pass_rate,CNY,12,0.8,5,0,,
+maximum_pass_rate,CNY,12,0.9,5,0,,
+maximum_pass_rate,CNY,12,0.95,5,0,,
+maximum_pass_rate,CNY,13,0.5,5,0,,
+maximum_pass_rate,CNY,13,0.8,5,0,,
+maximum_pass_rate,CNY,13,0.9,5,0,,
+maximum_pass_rate,CNY,13,0.95,5,0,,
+maximum_pass_rate,CNY,14,0.5,5,0,,
+maximum_pass_rate,CNY,14,0.8,5,0,,
+maximum_pass_rate,CNY,14,0.9,5,0,,
+maximum_pass_rate,CNY,14,0.95,5,0,,
+maximum_pass_rate,CNY,15,0.5,5,0,,
+maximum_pass_rate,CNY,15,0.8,5,0,,
+maximum_pass_rate,CNY,15,0.9,5,0,,
+maximum_pass_rate,CNY,15,0.95,5,0,,
+maximum_pass_rate,CNY,16,0.5,5,0,,
+maximum_pass_rate,CNY,16,0.8,5,0,,
+maximum_pass_rate,CNY,16,0.9,5,0,,
+maximum_pass_rate,CNY,16,0.95,5,0,,
+maximum_pass_rate,CNY,17,0.5,5,0,,
+maximum_pass_rate,CNY,17,0.8,5,0,,
+maximum_pass_rate,CNY,17,0.9,5,0,,
+maximum_pass_rate,CNY,17,0.95,5,0,,
+maximum_pass_rate,CNY,18,0.5,5,0,,
+maximum_pass_rate,CNY,18,0.8,5,0,,
+maximum_pass_rate,CNY,18,0.9,5,0,,
+maximum_pass_rate,CNY,18,0.95,5,0,,
+maximum_pass_rate,CNY,19,0.5,5,0,,
+maximum_pass_rate,CNY,19,0.8,5,0,,
+maximum_pass_rate,CNY,19,0.9,5,0,,
+maximum_pass_rate,CNY,19,0.95,5,0,,
+maximum_pass_rate,CNY,20,0.5,5,0,,
+maximum_pass_rate,CNY,20,0.8,5,0,,
+maximum_pass_rate,CNY,20,0.9,5,0,,
+maximum_pass_rate,CNY,20,0.95,5,0,,
+maximum_pass_rate,USD,1,0.5,24,20,10.0,OpenCode Go
+maximum_pass_rate,USD,1,0.8,24,17,10.0,OpenCode Go
+maximum_pass_rate,USD,1,0.9,24,14,19.99,Google AI Pro
+maximum_pass_rate,USD,1,0.95,24,9,19.99,Google AI Pro
+maximum_pass_rate,USD,2,0.5,24,17,10.0,OpenCode Go
+maximum_pass_rate,USD,2,0.8,24,14,19.99,Google AI Pro
+maximum_pass_rate,USD,2,0.9,24,7,20.0,ChatGPT Plus
+maximum_pass_rate,USD,2,0.95,24,7,20.0,ChatGPT Plus
+maximum_pass_rate,USD,3,0.5,24,16,10.0,OpenCode Go
+maximum_pass_rate,USD,3,0.8,24,8,20.0,ChatGPT Plus
+maximum_pass_rate,USD,3,0.9,24,7,20.0,ChatGPT Plus
+maximum_pass_rate,USD,3,0.95,24,7,20.0,ChatGPT Plus
+maximum_pass_rate,USD,4,0.5,24,12,20.0,ChatGPT Plus
+maximum_pass_rate,USD,4,0.8,24,7,20.0,ChatGPT Plus
+maximum_pass_rate,USD,4,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,4,0.95,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,5,0.5,24,12,20.0,ChatGPT Plus
+maximum_pass_rate,USD,5,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,5,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,5,0.95,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,6,0.5,24,8,20.0,ChatGPT Plus
+maximum_pass_rate,USD,6,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,6,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,6,0.95,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,7,0.5,24,8,20.0,ChatGPT Plus
+maximum_pass_rate,USD,7,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,7,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,7,0.95,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,8,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,8,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,8,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,8,0.95,24,4,20.0,ChatGPT Plus
+maximum_pass_rate,USD,9,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,9,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,9,0.9,24,4,20.0,ChatGPT Plus
+maximum_pass_rate,USD,9,0.95,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,10,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,10,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,10,0.9,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,10,0.95,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,11,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,11,0.8,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,11,0.9,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,11,0.95,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,12,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_rate,USD,12,0.8,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,12,0.9,24,0,,
+maximum_pass_rate,USD,12,0.95,24,0,,
+maximum_pass_rate,USD,13,0.5,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,13,0.8,24,0,,
+maximum_pass_rate,USD,13,0.9,24,0,,
+maximum_pass_rate,USD,13,0.95,24,0,,
+maximum_pass_rate,USD,14,0.5,24,3,100.0,ChatGPT Pro 100
+maximum_pass_rate,USD,14,0.8,24,0,,
+maximum_pass_rate,USD,14,0.9,24,0,,
+maximum_pass_rate,USD,14,0.95,24,0,,
+maximum_pass_rate,USD,15,0.5,24,0,,
+maximum_pass_rate,USD,15,0.8,24,0,,
+maximum_pass_rate,USD,15,0.9,24,0,,
+maximum_pass_rate,USD,15,0.95,24,0,,
+maximum_pass_rate,USD,16,0.5,24,0,,
+maximum_pass_rate,USD,16,0.8,24,0,,
+maximum_pass_rate,USD,16,0.9,24,0,,
+maximum_pass_rate,USD,16,0.95,24,0,,
+maximum_pass_rate,USD,17,0.5,24,0,,
+maximum_pass_rate,USD,17,0.8,24,0,,
+maximum_pass_rate,USD,17,0.9,24,0,,
+maximum_pass_rate,USD,17,0.95,24,0,,
+maximum_pass_rate,USD,18,0.5,24,0,,
+maximum_pass_rate,USD,18,0.8,24,0,,
+maximum_pass_rate,USD,18,0.9,24,0,,
+maximum_pass_rate,USD,18,0.95,24,0,,
+maximum_pass_rate,USD,19,0.5,24,0,,
+maximum_pass_rate,USD,19,0.8,24,0,,
+maximum_pass_rate,USD,19,0.9,24,0,,
+maximum_pass_rate,USD,19,0.95,24,0,,
+maximum_pass_rate,USD,20,0.5,24,0,,
+maximum_pass_rate,USD,20,0.8,24,0,,
+maximum_pass_rate,USD,20,0.9,24,0,,
+maximum_pass_rate,USD,20,0.95,24,0,,
+maximum_pass_then_retry,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_pass_then_retry,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+maximum_pass_then_retry,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+maximum_pass_then_retry,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+maximum_pass_then_retry,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_pass_then_retry,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+maximum_pass_then_retry,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+maximum_pass_then_retry,CNY,2,0.95,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_pass_then_retry,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+maximum_pass_then_retry,CNY,3,0.9,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,3,0.95,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_pass_then_retry,CNY,4,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,4,0.9,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,4,0.95,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+maximum_pass_then_retry,CNY,5,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,5,0.9,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,5,0.95,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,6,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,6,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,6,0.9,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,6,0.95,5,0,,
+maximum_pass_then_retry,CNY,7,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,7,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,7,0.9,5,0,,
+maximum_pass_then_retry,CNY,7,0.95,5,0,,
+maximum_pass_then_retry,CNY,8,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,8,0.8,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,8,0.9,5,0,,
+maximum_pass_then_retry,CNY,8,0.95,5,0,,
+maximum_pass_then_retry,CNY,9,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,9,0.8,5,0,,
+maximum_pass_then_retry,CNY,9,0.9,5,0,,
+maximum_pass_then_retry,CNY,9,0.95,5,0,,
+maximum_pass_then_retry,CNY,10,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,10,0.8,5,0,,
+maximum_pass_then_retry,CNY,10,0.9,5,0,,
+maximum_pass_then_retry,CNY,10,0.95,5,0,,
+maximum_pass_then_retry,CNY,11,0.5,5,1,699.0,Kimi Max CN
+maximum_pass_then_retry,CNY,11,0.8,5,0,,
+maximum_pass_then_retry,CNY,11,0.9,5,0,,
+maximum_pass_then_retry,CNY,11,0.95,5,0,,
+maximum_pass_then_retry,CNY,12,0.5,5,0,,
+maximum_pass_then_retry,CNY,12,0.8,5,0,,
+maximum_pass_then_retry,CNY,12,0.9,5,0,,
+maximum_pass_then_retry,CNY,12,0.95,5,0,,
+maximum_pass_then_retry,CNY,13,0.5,5,0,,
+maximum_pass_then_retry,CNY,13,0.8,5,0,,
+maximum_pass_then_retry,CNY,13,0.9,5,0,,
+maximum_pass_then_retry,CNY,13,0.95,5,0,,
+maximum_pass_then_retry,CNY,14,0.5,5,0,,
+maximum_pass_then_retry,CNY,14,0.8,5,0,,
+maximum_pass_then_retry,CNY,14,0.9,5,0,,
+maximum_pass_then_retry,CNY,14,0.95,5,0,,
+maximum_pass_then_retry,CNY,15,0.5,5,0,,
+maximum_pass_then_retry,CNY,15,0.8,5,0,,
+maximum_pass_then_retry,CNY,15,0.9,5,0,,
+maximum_pass_then_retry,CNY,15,0.95,5,0,,
+maximum_pass_then_retry,CNY,16,0.5,5,0,,
+maximum_pass_then_retry,CNY,16,0.8,5,0,,
+maximum_pass_then_retry,CNY,16,0.9,5,0,,
+maximum_pass_then_retry,CNY,16,0.95,5,0,,
+maximum_pass_then_retry,CNY,17,0.5,5,0,,
+maximum_pass_then_retry,CNY,17,0.8,5,0,,
+maximum_pass_then_retry,CNY,17,0.9,5,0,,
+maximum_pass_then_retry,CNY,17,0.95,5,0,,
+maximum_pass_then_retry,CNY,18,0.5,5,0,,
+maximum_pass_then_retry,CNY,18,0.8,5,0,,
+maximum_pass_then_retry,CNY,18,0.9,5,0,,
+maximum_pass_then_retry,CNY,18,0.95,5,0,,
+maximum_pass_then_retry,CNY,19,0.5,5,0,,
+maximum_pass_then_retry,CNY,19,0.8,5,0,,
+maximum_pass_then_retry,CNY,19,0.9,5,0,,
+maximum_pass_then_retry,CNY,19,0.95,5,0,,
+maximum_pass_then_retry,CNY,20,0.5,5,0,,
+maximum_pass_then_retry,CNY,20,0.8,5,0,,
+maximum_pass_then_retry,CNY,20,0.9,5,0,,
+maximum_pass_then_retry,CNY,20,0.95,5,0,,
+maximum_pass_then_retry,USD,1,0.5,24,20,10.0,OpenCode Go
+maximum_pass_then_retry,USD,1,0.8,24,17,10.0,OpenCode Go
+maximum_pass_then_retry,USD,1,0.9,24,14,19.99,Google AI Pro
+maximum_pass_then_retry,USD,1,0.95,24,9,19.99,Google AI Pro
+maximum_pass_then_retry,USD,2,0.5,24,17,10.0,OpenCode Go
+maximum_pass_then_retry,USD,2,0.8,24,14,19.99,Google AI Pro
+maximum_pass_then_retry,USD,2,0.9,24,7,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,2,0.95,24,7,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,3,0.5,24,16,10.0,OpenCode Go
+maximum_pass_then_retry,USD,3,0.8,24,8,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,3,0.9,24,7,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,3,0.95,24,7,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,4,0.5,24,12,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,4,0.8,24,7,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,4,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,4,0.95,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,5,0.5,24,12,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,5,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,5,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,5,0.95,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,6,0.5,24,8,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,6,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,6,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,6,0.95,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,7,0.5,24,8,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,7,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,7,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,7,0.95,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,8,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,8,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,8,0.9,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,8,0.95,24,4,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,9,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,9,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,9,0.9,24,4,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,9,0.95,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,10,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,10,0.8,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,10,0.9,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,10,0.95,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,11,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,11,0.8,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,11,0.9,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,11,0.95,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,12,0.5,24,6,20.0,ChatGPT Plus
+maximum_pass_then_retry,USD,12,0.8,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,12,0.9,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,12,0.95,24,0,,
+maximum_pass_then_retry,USD,13,0.5,24,4,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,13,0.8,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,13,0.9,24,0,,
+maximum_pass_then_retry,USD,13,0.95,24,0,,
+maximum_pass_then_retry,USD,14,0.5,24,3,100.0,ChatGPT Pro 100
+maximum_pass_then_retry,USD,14,0.8,24,0,,
+maximum_pass_then_retry,USD,14,0.9,24,0,,
+maximum_pass_then_retry,USD,14,0.95,24,0,,
+maximum_pass_then_retry,USD,15,0.5,24,0,,
+maximum_pass_then_retry,USD,15,0.8,24,0,,
+maximum_pass_then_retry,USD,15,0.9,24,0,,
+maximum_pass_then_retry,USD,15,0.95,24,0,,
+maximum_pass_then_retry,USD,16,0.5,24,0,,
+maximum_pass_then_retry,USD,16,0.8,24,0,,
+maximum_pass_then_retry,USD,16,0.9,24,0,,
+maximum_pass_then_retry,USD,16,0.95,24,0,,
+maximum_pass_then_retry,USD,17,0.5,24,0,,
+maximum_pass_then_retry,USD,17,0.8,24,0,,
+maximum_pass_then_retry,USD,17,0.9,24,0,,
+maximum_pass_then_retry,USD,17,0.95,24,0,,
+maximum_pass_then_retry,USD,18,0.5,24,0,,
+maximum_pass_then_retry,USD,18,0.8,24,0,,
+maximum_pass_then_retry,USD,18,0.9,24,0,,
+maximum_pass_then_retry,USD,18,0.95,24,0,,
+maximum_pass_then_retry,USD,19,0.5,24,0,,
+maximum_pass_then_retry,USD,19,0.8,24,0,,
+maximum_pass_then_retry,USD,19,0.9,24,0,,
+maximum_pass_then_retry,USD,19,0.95,24,0,,
+maximum_pass_then_retry,USD,20,0.5,24,0,,
+maximum_pass_then_retry,USD,20,0.8,24,0,,
+maximum_pass_then_retry,USD,20,0.9,24,0,,
+maximum_pass_then_retry,USD,20,0.95,24,0,,
+maximum_starts,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_starts,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+maximum_starts,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+maximum_starts,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+maximum_starts,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_starts,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+maximum_starts,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+maximum_starts,CNY,2,0.95,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_starts,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+maximum_starts,CNY,3,0.9,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,3,0.95,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+maximum_starts,CNY,4,0.8,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,4,0.9,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,4,0.95,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+maximum_starts,CNY,5,0.8,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,5,0.9,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,5,0.95,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,6,0.5,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,6,0.8,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,6,0.9,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,6,0.95,5,0,,
+maximum_starts,CNY,7,0.5,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,7,0.8,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,7,0.9,5,0,,
+maximum_starts,CNY,7,0.95,5,0,,
+maximum_starts,CNY,8,0.5,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,8,0.8,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,8,0.9,5,0,,
+maximum_starts,CNY,8,0.95,5,0,,
+maximum_starts,CNY,9,0.5,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,9,0.8,5,0,,
+maximum_starts,CNY,9,0.9,5,0,,
+maximum_starts,CNY,9,0.95,5,0,,
+maximum_starts,CNY,10,0.5,5,1,699.0,Kimi Max CN
+maximum_starts,CNY,10,0.8,5,0,,
+maximum_starts,CNY,10,0.9,5,0,,
+maximum_starts,CNY,10,0.95,5,0,,
+maximum_starts,CNY,11,0.5,5,0,,
+maximum_starts,CNY,11,0.8,5,0,,
+maximum_starts,CNY,11,0.9,5,0,,
+maximum_starts,CNY,11,0.95,5,0,,
+maximum_starts,CNY,12,0.5,5,0,,
+maximum_starts,CNY,12,0.8,5,0,,
+maximum_starts,CNY,12,0.9,5,0,,
+maximum_starts,CNY,12,0.95,5,0,,
+maximum_starts,CNY,13,0.5,5,0,,
+maximum_starts,CNY,13,0.8,5,0,,
+maximum_starts,CNY,13,0.9,5,0,,
+maximum_starts,CNY,13,0.95,5,0,,
+maximum_starts,CNY,14,0.5,5,0,,
+maximum_starts,CNY,14,0.8,5,0,,
+maximum_starts,CNY,14,0.9,5,0,,
+maximum_starts,CNY,14,0.95,5,0,,
+maximum_starts,CNY,15,0.5,5,0,,
+maximum_starts,CNY,15,0.8,5,0,,
+maximum_starts,CNY,15,0.9,5,0,,
+maximum_starts,CNY,15,0.95,5,0,,
+maximum_starts,CNY,16,0.5,5,0,,
+maximum_starts,CNY,16,0.8,5,0,,
+maximum_starts,CNY,16,0.9,5,0,,
+maximum_starts,CNY,16,0.95,5,0,,
+maximum_starts,CNY,17,0.5,5,0,,
+maximum_starts,CNY,17,0.8,5,0,,
+maximum_starts,CNY,17,0.9,5,0,,
+maximum_starts,CNY,17,0.95,5,0,,
+maximum_starts,CNY,18,0.5,5,0,,
+maximum_starts,CNY,18,0.8,5,0,,
+maximum_starts,CNY,18,0.9,5,0,,
+maximum_starts,CNY,18,0.95,5,0,,
+maximum_starts,CNY,19,0.5,5,0,,
+maximum_starts,CNY,19,0.8,5,0,,
+maximum_starts,CNY,19,0.9,5,0,,
+maximum_starts,CNY,19,0.95,5,0,,
+maximum_starts,CNY,20,0.5,5,0,,
+maximum_starts,CNY,20,0.8,5,0,,
+maximum_starts,CNY,20,0.9,5,0,,
+maximum_starts,CNY,20,0.95,5,0,,
+maximum_starts,USD,1,0.5,24,24,1.0,Command Code Go
+maximum_starts,USD,1,0.8,24,24,1.0,Command Code Go
+maximum_starts,USD,1,0.9,24,24,1.0,Command Code Go
+maximum_starts,USD,1,0.95,24,23,1.0,Command Code Go
+maximum_starts,USD,2,0.5,24,24,1.0,Command Code Go
+maximum_starts,USD,2,0.8,24,23,1.0,Command Code Go
+maximum_starts,USD,2,0.9,24,23,1.0,Command Code Go
+maximum_starts,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,3,0.5,24,23,1.0,Command Code Go
+maximum_starts,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,4,0.5,24,22,1.0,Command Code Go
+maximum_starts,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,4,0.95,24,19,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,5,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,5,0.95,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,6,0.8,24,19,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,6,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,6,0.95,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,7,0.8,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,7,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,7,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,8,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,8,0.8,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,8,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,8,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,9,0.5,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,9,0.8,24,16,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,9,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,9,0.95,24,4,20.0,ChatGPT Plus
+maximum_starts,USD,10,0.5,24,18,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,10,0.8,24,13,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,10,0.9,24,4,20.0,ChatGPT Plus
+maximum_starts,USD,10,0.95,24,0,,
+maximum_starts,USD,11,0.5,24,16,10.0,Command Code GOAT | OpenCode Go
+maximum_starts,USD,11,0.8,24,4,20.0,ChatGPT Plus
+maximum_starts,USD,11,0.9,24,0,,
+maximum_starts,USD,11,0.95,24,0,,
+maximum_starts,USD,12,0.5,24,4,20.0,ChatGPT Plus
+maximum_starts,USD,12,0.8,24,0,,
+maximum_starts,USD,12,0.9,24,0,,
+maximum_starts,USD,12,0.95,24,0,,
+maximum_starts,USD,13,0.5,24,0,,
+maximum_starts,USD,13,0.8,24,0,,
+maximum_starts,USD,13,0.9,24,0,,
+maximum_starts,USD,13,0.95,24,0,,
+maximum_starts,USD,14,0.5,24,0,,
+maximum_starts,USD,14,0.8,24,0,,
+maximum_starts,USD,14,0.9,24,0,,
+maximum_starts,USD,14,0.95,24,0,,
+maximum_starts,USD,15,0.5,24,0,,
+maximum_starts,USD,15,0.8,24,0,,
+maximum_starts,USD,15,0.9,24,0,,
+maximum_starts,USD,15,0.95,24,0,,
+maximum_starts,USD,16,0.5,24,0,,
+maximum_starts,USD,16,0.8,24,0,,
+maximum_starts,USD,16,0.9,24,0,,
+maximum_starts,USD,16,0.95,24,0,,
+maximum_starts,USD,17,0.5,24,0,,
+maximum_starts,USD,17,0.8,24,0,,
+maximum_starts,USD,17,0.9,24,0,,
+maximum_starts,USD,17,0.95,24,0,,
+maximum_starts,USD,18,0.5,24,0,,
+maximum_starts,USD,18,0.8,24,0,,
+maximum_starts,USD,18,0.9,24,0,,
+maximum_starts,USD,18,0.95,24,0,,
+maximum_starts,USD,19,0.5,24,0,,
+maximum_starts,USD,19,0.8,24,0,,
+maximum_starts,USD,19,0.9,24,0,,
+maximum_starts,USD,19,0.95,24,0,,
+maximum_starts,USD,20,0.5,24,0,,
+maximum_starts,USD,20,0.8,24,0,,
+maximum_starts,USD,20,0.9,24,0,,
+maximum_starts,USD,20,0.95,24,0,,
+mixed_for_week,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+mixed_for_week,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+mixed_for_week,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+mixed_for_week,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+mixed_for_week,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+mixed_for_week,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+mixed_for_week,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+mixed_for_week,CNY,2,0.95,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+mixed_for_week,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+mixed_for_week,CNY,3,0.9,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,3,0.95,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+mixed_for_week,CNY,4,0.8,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,4,0.9,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,4,0.95,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+mixed_for_week,CNY,5,0.8,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,5,0.9,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,5,0.95,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,6,0.5,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,6,0.8,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,6,0.9,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,6,0.95,5,0,,
+mixed_for_week,CNY,7,0.5,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,7,0.8,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,7,0.9,5,0,,
+mixed_for_week,CNY,7,0.95,5,0,,
+mixed_for_week,CNY,8,0.5,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,8,0.8,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,8,0.9,5,0,,
+mixed_for_week,CNY,8,0.95,5,0,,
+mixed_for_week,CNY,9,0.5,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,9,0.8,5,0,,
+mixed_for_week,CNY,9,0.9,5,0,,
+mixed_for_week,CNY,9,0.95,5,0,,
+mixed_for_week,CNY,10,0.5,5,1,699.0,Kimi Max CN
+mixed_for_week,CNY,10,0.8,5,0,,
+mixed_for_week,CNY,10,0.9,5,0,,
+mixed_for_week,CNY,10,0.95,5,0,,
+mixed_for_week,CNY,11,0.5,5,0,,
+mixed_for_week,CNY,11,0.8,5,0,,
+mixed_for_week,CNY,11,0.9,5,0,,
+mixed_for_week,CNY,11,0.95,5,0,,
+mixed_for_week,CNY,12,0.5,5,0,,
+mixed_for_week,CNY,12,0.8,5,0,,
+mixed_for_week,CNY,12,0.9,5,0,,
+mixed_for_week,CNY,12,0.95,5,0,,
+mixed_for_week,CNY,13,0.5,5,0,,
+mixed_for_week,CNY,13,0.8,5,0,,
+mixed_for_week,CNY,13,0.9,5,0,,
+mixed_for_week,CNY,13,0.95,5,0,,
+mixed_for_week,CNY,14,0.5,5,0,,
+mixed_for_week,CNY,14,0.8,5,0,,
+mixed_for_week,CNY,14,0.9,5,0,,
+mixed_for_week,CNY,14,0.95,5,0,,
+mixed_for_week,CNY,15,0.5,5,0,,
+mixed_for_week,CNY,15,0.8,5,0,,
+mixed_for_week,CNY,15,0.9,5,0,,
+mixed_for_week,CNY,15,0.95,5,0,,
+mixed_for_week,CNY,16,0.5,5,0,,
+mixed_for_week,CNY,16,0.8,5,0,,
+mixed_for_week,CNY,16,0.9,5,0,,
+mixed_for_week,CNY,16,0.95,5,0,,
+mixed_for_week,CNY,17,0.5,5,0,,
+mixed_for_week,CNY,17,0.8,5,0,,
+mixed_for_week,CNY,17,0.9,5,0,,
+mixed_for_week,CNY,17,0.95,5,0,,
+mixed_for_week,CNY,18,0.5,5,0,,
+mixed_for_week,CNY,18,0.8,5,0,,
+mixed_for_week,CNY,18,0.9,5,0,,
+mixed_for_week,CNY,18,0.95,5,0,,
+mixed_for_week,CNY,19,0.5,5,0,,
+mixed_for_week,CNY,19,0.8,5,0,,
+mixed_for_week,CNY,19,0.9,5,0,,
+mixed_for_week,CNY,19,0.95,5,0,,
+mixed_for_week,CNY,20,0.5,5,0,,
+mixed_for_week,CNY,20,0.8,5,0,,
+mixed_for_week,CNY,20,0.9,5,0,,
+mixed_for_week,CNY,20,0.95,5,0,,
+mixed_for_week,USD,1,0.5,24,24,1.0,Command Code Go
+mixed_for_week,USD,1,0.8,24,24,1.0,Command Code Go
+mixed_for_week,USD,1,0.9,24,24,1.0,Command Code Go
+mixed_for_week,USD,1,0.95,24,23,1.0,Command Code Go
+mixed_for_week,USD,2,0.5,24,24,1.0,Command Code Go
+mixed_for_week,USD,2,0.8,24,23,1.0,Command Code Go
+mixed_for_week,USD,2,0.9,24,23,1.0,Command Code Go
+mixed_for_week,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,3,0.5,24,23,1.0,Command Code Go
+mixed_for_week,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,4,0.5,24,22,1.0,Command Code Go
+mixed_for_week,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,4,0.95,24,15,19.0,Kilo Pass Starter
+mixed_for_week,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,5,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,5,0.95,24,14,20.0,ChatGPT Plus
+mixed_for_week,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,6,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,6,0.9,24,14,20.0,ChatGPT Plus
+mixed_for_week,USD,6,0.95,24,11,20.0,ChatGPT Plus
+mixed_for_week,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,7,0.8,24,20,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,7,0.9,24,12,20.0,ChatGPT Plus
+mixed_for_week,USD,7,0.95,24,7,20.0,ChatGPT Plus
+mixed_for_week,USD,8,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,8,0.8,24,13,20.0,ChatGPT Plus
+mixed_for_week,USD,8,0.9,24,7,20.0,ChatGPT Plus
+mixed_for_week,USD,8,0.95,24,4,20.0,ChatGPT Plus
+mixed_for_week,USD,9,0.5,24,20,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,9,0.8,24,8,20.0,ChatGPT Plus
+mixed_for_week,USD,9,0.9,24,4,20.0,ChatGPT Plus
+mixed_for_week,USD,9,0.95,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,10,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+mixed_for_week,USD,10,0.8,24,6,20.0,ChatGPT Plus
+mixed_for_week,USD,10,0.9,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,10,0.95,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,11,0.5,24,11,20.0,ChatGPT Plus
+mixed_for_week,USD,11,0.8,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,11,0.9,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,11,0.95,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,12,0.5,24,7,20.0,ChatGPT Plus
+mixed_for_week,USD,12,0.8,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,12,0.9,24,0,,
+mixed_for_week,USD,12,0.95,24,0,,
+mixed_for_week,USD,13,0.5,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,13,0.8,24,0,,
+mixed_for_week,USD,13,0.9,24,0,,
+mixed_for_week,USD,13,0.95,24,0,,
+mixed_for_week,USD,14,0.5,24,3,100.0,ChatGPT Pro 100
+mixed_for_week,USD,14,0.8,24,0,,
+mixed_for_week,USD,14,0.9,24,0,,
+mixed_for_week,USD,14,0.95,24,0,,
+mixed_for_week,USD,15,0.5,24,0,,
+mixed_for_week,USD,15,0.8,24,0,,
+mixed_for_week,USD,15,0.9,24,0,,
+mixed_for_week,USD,15,0.95,24,0,,
+mixed_for_week,USD,16,0.5,24,0,,
+mixed_for_week,USD,16,0.8,24,0,,
+mixed_for_week,USD,16,0.9,24,0,,
+mixed_for_week,USD,16,0.95,24,0,,
+mixed_for_week,USD,17,0.5,24,0,,
+mixed_for_week,USD,17,0.8,24,0,,
+mixed_for_week,USD,17,0.9,24,0,,
+mixed_for_week,USD,17,0.95,24,0,,
+mixed_for_week,USD,18,0.5,24,0,,
+mixed_for_week,USD,18,0.8,24,0,,
+mixed_for_week,USD,18,0.9,24,0,,
+mixed_for_week,USD,18,0.95,24,0,,
+mixed_for_week,USD,19,0.5,24,0,,
+mixed_for_week,USD,19,0.8,24,0,,
+mixed_for_week,USD,19,0.9,24,0,,
+mixed_for_week,USD,19,0.95,24,0,,
+mixed_for_week,USD,20,0.5,24,0,,
+mixed_for_week,USD,20,0.8,24,0,,
+mixed_for_week,USD,20,0.9,24,0,,
+mixed_for_week,USD,20,0.95,24,0,,
+passes_per_quota,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+passes_per_quota,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+passes_per_quota,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+passes_per_quota,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+passes_per_quota,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+passes_per_quota,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+passes_per_quota,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+passes_per_quota,CNY,2,0.95,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+passes_per_quota,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+passes_per_quota,CNY,3,0.9,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,3,0.95,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+passes_per_quota,CNY,4,0.8,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,4,0.9,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,4,0.95,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+passes_per_quota,CNY,5,0.8,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,5,0.9,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,5,0.95,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,6,0.5,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,6,0.8,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,6,0.9,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,6,0.95,5,0,,
+passes_per_quota,CNY,7,0.5,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,7,0.8,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,7,0.9,5,0,,
+passes_per_quota,CNY,7,0.95,5,0,,
+passes_per_quota,CNY,8,0.5,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,8,0.8,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,8,0.9,5,0,,
+passes_per_quota,CNY,8,0.95,5,0,,
+passes_per_quota,CNY,9,0.5,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,9,0.8,5,0,,
+passes_per_quota,CNY,9,0.9,5,0,,
+passes_per_quota,CNY,9,0.95,5,0,,
+passes_per_quota,CNY,10,0.5,5,1,699.0,Kimi Max CN
+passes_per_quota,CNY,10,0.8,5,0,,
+passes_per_quota,CNY,10,0.9,5,0,,
+passes_per_quota,CNY,10,0.95,5,0,,
+passes_per_quota,CNY,11,0.5,5,0,,
+passes_per_quota,CNY,11,0.8,5,0,,
+passes_per_quota,CNY,11,0.9,5,0,,
+passes_per_quota,CNY,11,0.95,5,0,,
+passes_per_quota,CNY,12,0.5,5,0,,
+passes_per_quota,CNY,12,0.8,5,0,,
+passes_per_quota,CNY,12,0.9,5,0,,
+passes_per_quota,CNY,12,0.95,5,0,,
+passes_per_quota,CNY,13,0.5,5,0,,
+passes_per_quota,CNY,13,0.8,5,0,,
+passes_per_quota,CNY,13,0.9,5,0,,
+passes_per_quota,CNY,13,0.95,5,0,,
+passes_per_quota,CNY,14,0.5,5,0,,
+passes_per_quota,CNY,14,0.8,5,0,,
+passes_per_quota,CNY,14,0.9,5,0,,
+passes_per_quota,CNY,14,0.95,5,0,,
+passes_per_quota,CNY,15,0.5,5,0,,
+passes_per_quota,CNY,15,0.8,5,0,,
+passes_per_quota,CNY,15,0.9,5,0,,
+passes_per_quota,CNY,15,0.95,5,0,,
+passes_per_quota,CNY,16,0.5,5,0,,
+passes_per_quota,CNY,16,0.8,5,0,,
+passes_per_quota,CNY,16,0.9,5,0,,
+passes_per_quota,CNY,16,0.95,5,0,,
+passes_per_quota,CNY,17,0.5,5,0,,
+passes_per_quota,CNY,17,0.8,5,0,,
+passes_per_quota,CNY,17,0.9,5,0,,
+passes_per_quota,CNY,17,0.95,5,0,,
+passes_per_quota,CNY,18,0.5,5,0,,
+passes_per_quota,CNY,18,0.8,5,0,,
+passes_per_quota,CNY,18,0.9,5,0,,
+passes_per_quota,CNY,18,0.95,5,0,,
+passes_per_quota,CNY,19,0.5,5,0,,
+passes_per_quota,CNY,19,0.8,5,0,,
+passes_per_quota,CNY,19,0.9,5,0,,
+passes_per_quota,CNY,19,0.95,5,0,,
+passes_per_quota,CNY,20,0.5,5,0,,
+passes_per_quota,CNY,20,0.8,5,0,,
+passes_per_quota,CNY,20,0.9,5,0,,
+passes_per_quota,CNY,20,0.95,5,0,,
+passes_per_quota,USD,1,0.5,24,24,1.0,Command Code Go
+passes_per_quota,USD,1,0.8,24,24,1.0,Command Code Go
+passes_per_quota,USD,1,0.9,24,24,1.0,Command Code Go
+passes_per_quota,USD,1,0.95,24,23,1.0,Command Code Go
+passes_per_quota,USD,2,0.5,24,24,1.0,Command Code Go
+passes_per_quota,USD,2,0.8,24,23,1.0,Command Code Go
+passes_per_quota,USD,2,0.9,24,23,1.0,Command Code Go
+passes_per_quota,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,3,0.5,24,23,1.0,Command Code Go
+passes_per_quota,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,4,0.5,24,22,1.0,Command Code Go
+passes_per_quota,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,4,0.95,24,19,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,5,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,5,0.95,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,6,0.8,24,19,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,6,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,6,0.95,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,7,0.8,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,7,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,7,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,8,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,8,0.8,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,8,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,8,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,9,0.5,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,9,0.8,24,16,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,9,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,9,0.95,24,4,20.0,ChatGPT Plus
+passes_per_quota,USD,10,0.5,24,18,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,10,0.8,24,13,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,10,0.9,24,4,20.0,ChatGPT Plus
+passes_per_quota,USD,10,0.95,24,0,,
+passes_per_quota,USD,11,0.5,24,16,10.0,Command Code GOAT | OpenCode Go
+passes_per_quota,USD,11,0.8,24,4,20.0,ChatGPT Plus
+passes_per_quota,USD,11,0.9,24,0,,
+passes_per_quota,USD,11,0.95,24,0,,
+passes_per_quota,USD,12,0.5,24,4,20.0,ChatGPT Plus
+passes_per_quota,USD,12,0.8,24,0,,
+passes_per_quota,USD,12,0.9,24,0,,
+passes_per_quota,USD,12,0.95,24,0,,
+passes_per_quota,USD,13,0.5,24,0,,
+passes_per_quota,USD,13,0.8,24,0,,
+passes_per_quota,USD,13,0.9,24,0,,
+passes_per_quota,USD,13,0.95,24,0,,
+passes_per_quota,USD,14,0.5,24,0,,
+passes_per_quota,USD,14,0.8,24,0,,
+passes_per_quota,USD,14,0.9,24,0,,
+passes_per_quota,USD,14,0.95,24,0,,
+passes_per_quota,USD,15,0.5,24,0,,
+passes_per_quota,USD,15,0.8,24,0,,
+passes_per_quota,USD,15,0.9,24,0,,
+passes_per_quota,USD,15,0.95,24,0,,
+passes_per_quota,USD,16,0.5,24,0,,
+passes_per_quota,USD,16,0.8,24,0,,
+passes_per_quota,USD,16,0.9,24,0,,
+passes_per_quota,USD,16,0.95,24,0,,
+passes_per_quota,USD,17,0.5,24,0,,
+passes_per_quota,USD,17,0.8,24,0,,
+passes_per_quota,USD,17,0.9,24,0,,
+passes_per_quota,USD,17,0.95,24,0,,
+passes_per_quota,USD,18,0.5,24,0,,
+passes_per_quota,USD,18,0.8,24,0,,
+passes_per_quota,USD,18,0.9,24,0,,
+passes_per_quota,USD,18,0.95,24,0,,
+passes_per_quota,USD,19,0.5,24,0,,
+passes_per_quota,USD,19,0.8,24,0,,
+passes_per_quota,USD,19,0.9,24,0,,
+passes_per_quota,USD,19,0.95,24,0,,
+passes_per_quota,USD,20,0.5,24,0,,
+passes_per_quota,USD,20,0.8,24,0,,
+passes_per_quota,USD,20,0.9,24,0,,
+passes_per_quota,USD,20,0.95,24,0,,
+rate_then_recover,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+rate_then_recover,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+rate_then_recover,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+rate_then_recover,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+rate_then_recover,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+rate_then_recover,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+rate_then_recover,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+rate_then_recover,CNY,2,0.95,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+rate_then_recover,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+rate_then_recover,CNY,3,0.9,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,3,0.95,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+rate_then_recover,CNY,4,0.8,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,4,0.9,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,4,0.95,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+rate_then_recover,CNY,5,0.8,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,5,0.9,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,5,0.95,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,6,0.5,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,6,0.8,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,6,0.9,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,6,0.95,5,0,,
+rate_then_recover,CNY,7,0.5,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,7,0.8,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,7,0.9,5,0,,
+rate_then_recover,CNY,7,0.95,5,0,,
+rate_then_recover,CNY,8,0.5,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,8,0.8,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,8,0.9,5,0,,
+rate_then_recover,CNY,8,0.95,5,0,,
+rate_then_recover,CNY,9,0.5,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,9,0.8,5,0,,
+rate_then_recover,CNY,9,0.9,5,0,,
+rate_then_recover,CNY,9,0.95,5,0,,
+rate_then_recover,CNY,10,0.5,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,10,0.8,5,0,,
+rate_then_recover,CNY,10,0.9,5,0,,
+rate_then_recover,CNY,10,0.95,5,0,,
+rate_then_recover,CNY,11,0.5,5,1,699.0,Kimi Max CN
+rate_then_recover,CNY,11,0.8,5,0,,
+rate_then_recover,CNY,11,0.9,5,0,,
+rate_then_recover,CNY,11,0.95,5,0,,
+rate_then_recover,CNY,12,0.5,5,0,,
+rate_then_recover,CNY,12,0.8,5,0,,
+rate_then_recover,CNY,12,0.9,5,0,,
+rate_then_recover,CNY,12,0.95,5,0,,
+rate_then_recover,CNY,13,0.5,5,0,,
+rate_then_recover,CNY,13,0.8,5,0,,
+rate_then_recover,CNY,13,0.9,5,0,,
+rate_then_recover,CNY,13,0.95,5,0,,
+rate_then_recover,CNY,14,0.5,5,0,,
+rate_then_recover,CNY,14,0.8,5,0,,
+rate_then_recover,CNY,14,0.9,5,0,,
+rate_then_recover,CNY,14,0.95,5,0,,
+rate_then_recover,CNY,15,0.5,5,0,,
+rate_then_recover,CNY,15,0.8,5,0,,
+rate_then_recover,CNY,15,0.9,5,0,,
+rate_then_recover,CNY,15,0.95,5,0,,
+rate_then_recover,CNY,16,0.5,5,0,,
+rate_then_recover,CNY,16,0.8,5,0,,
+rate_then_recover,CNY,16,0.9,5,0,,
+rate_then_recover,CNY,16,0.95,5,0,,
+rate_then_recover,CNY,17,0.5,5,0,,
+rate_then_recover,CNY,17,0.8,5,0,,
+rate_then_recover,CNY,17,0.9,5,0,,
+rate_then_recover,CNY,17,0.95,5,0,,
+rate_then_recover,CNY,18,0.5,5,0,,
+rate_then_recover,CNY,18,0.8,5,0,,
+rate_then_recover,CNY,18,0.9,5,0,,
+rate_then_recover,CNY,18,0.95,5,0,,
+rate_then_recover,CNY,19,0.5,5,0,,
+rate_then_recover,CNY,19,0.8,5,0,,
+rate_then_recover,CNY,19,0.9,5,0,,
+rate_then_recover,CNY,19,0.95,5,0,,
+rate_then_recover,CNY,20,0.5,5,0,,
+rate_then_recover,CNY,20,0.8,5,0,,
+rate_then_recover,CNY,20,0.9,5,0,,
+rate_then_recover,CNY,20,0.95,5,0,,
+rate_then_recover,USD,1,0.5,24,24,1.0,Command Code Go
+rate_then_recover,USD,1,0.8,24,24,1.0,Command Code Go
+rate_then_recover,USD,1,0.9,24,24,1.0,Command Code Go
+rate_then_recover,USD,1,0.95,24,23,1.0,Command Code Go
+rate_then_recover,USD,2,0.5,24,24,1.0,Command Code Go
+rate_then_recover,USD,2,0.8,24,23,1.0,Command Code Go
+rate_then_recover,USD,2,0.9,24,23,1.0,Command Code Go
+rate_then_recover,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,3,0.5,24,23,1.0,Command Code Go
+rate_then_recover,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,4,0.5,24,22,1.0,Command Code Go
+rate_then_recover,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,4,0.95,24,19,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,5,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,5,0.95,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,6,0.8,24,19,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,6,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,6,0.95,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,7,0.8,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,7,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,7,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,8,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,8,0.8,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,8,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,8,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,9,0.5,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,9,0.8,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,9,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,9,0.95,24,4,20.0,ChatGPT Plus
+rate_then_recover,USD,10,0.5,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,10,0.8,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,10,0.9,24,4,20.0,ChatGPT Plus
+rate_then_recover,USD,10,0.95,24,4,20.0,ChatGPT Plus
+rate_then_recover,USD,11,0.5,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,11,0.8,24,9,20.0,ChatGPT Plus
+rate_then_recover,USD,11,0.9,24,4,20.0,ChatGPT Plus
+rate_then_recover,USD,11,0.95,24,0,,
+rate_then_recover,USD,12,0.5,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_recover,USD,12,0.8,24,4,20.0,ChatGPT Plus
+rate_then_recover,USD,12,0.9,24,0,,
+rate_then_recover,USD,12,0.95,24,0,,
+rate_then_recover,USD,13,0.5,24,14,10.0,OpenCode Go
+rate_then_recover,USD,13,0.8,24,0,,
+rate_then_recover,USD,13,0.9,24,0,,
+rate_then_recover,USD,13,0.95,24,0,,
+rate_then_recover,USD,14,0.5,24,4,20.0,ChatGPT Plus
+rate_then_recover,USD,14,0.8,24,0,,
+rate_then_recover,USD,14,0.9,24,0,,
+rate_then_recover,USD,14,0.95,24,0,,
+rate_then_recover,USD,15,0.5,24,3,100.0,ChatGPT Pro 100
+rate_then_recover,USD,15,0.8,24,0,,
+rate_then_recover,USD,15,0.9,24,0,,
+rate_then_recover,USD,15,0.95,24,0,,
+rate_then_recover,USD,16,0.5,24,0,,
+rate_then_recover,USD,16,0.8,24,0,,
+rate_then_recover,USD,16,0.9,24,0,,
+rate_then_recover,USD,16,0.95,24,0,,
+rate_then_recover,USD,17,0.5,24,0,,
+rate_then_recover,USD,17,0.8,24,0,,
+rate_then_recover,USD,17,0.9,24,0,,
+rate_then_recover,USD,17,0.95,24,0,,
+rate_then_recover,USD,18,0.5,24,0,,
+rate_then_recover,USD,18,0.8,24,0,,
+rate_then_recover,USD,18,0.9,24,0,,
+rate_then_recover,USD,18,0.95,24,0,,
+rate_then_recover,USD,19,0.5,24,0,,
+rate_then_recover,USD,19,0.8,24,0,,
+rate_then_recover,USD,19,0.9,24,0,,
+rate_then_recover,USD,19,0.95,24,0,,
+rate_then_recover,USD,20,0.5,24,0,,
+rate_then_recover,USD,20,0.8,24,0,,
+rate_then_recover,USD,20,0.9,24,0,,
+rate_then_recover,USD,20,0.95,24,0,,
+rate_then_retry,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+rate_then_retry,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+rate_then_retry,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+rate_then_retry,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+rate_then_retry,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+rate_then_retry,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+rate_then_retry,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+rate_then_retry,CNY,2,0.95,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+rate_then_retry,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+rate_then_retry,CNY,3,0.9,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,3,0.95,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+rate_then_retry,CNY,4,0.8,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,4,0.9,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,4,0.95,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+rate_then_retry,CNY,5,0.8,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,5,0.9,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,5,0.95,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,6,0.5,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,6,0.8,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,6,0.9,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,6,0.95,5,0,,
+rate_then_retry,CNY,7,0.5,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,7,0.8,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,7,0.9,5,0,,
+rate_then_retry,CNY,7,0.95,5,0,,
+rate_then_retry,CNY,8,0.5,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,8,0.8,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,8,0.9,5,0,,
+rate_then_retry,CNY,8,0.95,5,0,,
+rate_then_retry,CNY,9,0.5,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,9,0.8,5,0,,
+rate_then_retry,CNY,9,0.9,5,0,,
+rate_then_retry,CNY,9,0.95,5,0,,
+rate_then_retry,CNY,10,0.5,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,10,0.8,5,0,,
+rate_then_retry,CNY,10,0.9,5,0,,
+rate_then_retry,CNY,10,0.95,5,0,,
+rate_then_retry,CNY,11,0.5,5,1,699.0,Kimi Max CN
+rate_then_retry,CNY,11,0.8,5,0,,
+rate_then_retry,CNY,11,0.9,5,0,,
+rate_then_retry,CNY,11,0.95,5,0,,
+rate_then_retry,CNY,12,0.5,5,0,,
+rate_then_retry,CNY,12,0.8,5,0,,
+rate_then_retry,CNY,12,0.9,5,0,,
+rate_then_retry,CNY,12,0.95,5,0,,
+rate_then_retry,CNY,13,0.5,5,0,,
+rate_then_retry,CNY,13,0.8,5,0,,
+rate_then_retry,CNY,13,0.9,5,0,,
+rate_then_retry,CNY,13,0.95,5,0,,
+rate_then_retry,CNY,14,0.5,5,0,,
+rate_then_retry,CNY,14,0.8,5,0,,
+rate_then_retry,CNY,14,0.9,5,0,,
+rate_then_retry,CNY,14,0.95,5,0,,
+rate_then_retry,CNY,15,0.5,5,0,,
+rate_then_retry,CNY,15,0.8,5,0,,
+rate_then_retry,CNY,15,0.9,5,0,,
+rate_then_retry,CNY,15,0.95,5,0,,
+rate_then_retry,CNY,16,0.5,5,0,,
+rate_then_retry,CNY,16,0.8,5,0,,
+rate_then_retry,CNY,16,0.9,5,0,,
+rate_then_retry,CNY,16,0.95,5,0,,
+rate_then_retry,CNY,17,0.5,5,0,,
+rate_then_retry,CNY,17,0.8,5,0,,
+rate_then_retry,CNY,17,0.9,5,0,,
+rate_then_retry,CNY,17,0.95,5,0,,
+rate_then_retry,CNY,18,0.5,5,0,,
+rate_then_retry,CNY,18,0.8,5,0,,
+rate_then_retry,CNY,18,0.9,5,0,,
+rate_then_retry,CNY,18,0.95,5,0,,
+rate_then_retry,CNY,19,0.5,5,0,,
+rate_then_retry,CNY,19,0.8,5,0,,
+rate_then_retry,CNY,19,0.9,5,0,,
+rate_then_retry,CNY,19,0.95,5,0,,
+rate_then_retry,CNY,20,0.5,5,0,,
+rate_then_retry,CNY,20,0.8,5,0,,
+rate_then_retry,CNY,20,0.9,5,0,,
+rate_then_retry,CNY,20,0.95,5,0,,
+rate_then_retry,USD,1,0.5,24,24,1.0,Command Code Go
+rate_then_retry,USD,1,0.8,24,24,1.0,Command Code Go
+rate_then_retry,USD,1,0.9,24,24,1.0,Command Code Go
+rate_then_retry,USD,1,0.95,24,23,1.0,Command Code Go
+rate_then_retry,USD,2,0.5,24,24,1.0,Command Code Go
+rate_then_retry,USD,2,0.8,24,23,1.0,Command Code Go
+rate_then_retry,USD,2,0.9,24,23,1.0,Command Code Go
+rate_then_retry,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,3,0.5,24,23,1.0,Command Code Go
+rate_then_retry,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,4,0.5,24,22,1.0,Command Code Go
+rate_then_retry,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,4,0.95,24,19,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,5,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,5,0.95,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,6,0.8,24,19,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,6,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,6,0.95,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,7,0.8,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,7,0.9,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,7,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,8,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,8,0.8,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,8,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,8,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,9,0.5,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,9,0.8,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,9,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,9,0.95,24,4,20.0,ChatGPT Plus
+rate_then_retry,USD,10,0.5,24,18,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,10,0.8,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,10,0.9,24,4,20.0,ChatGPT Plus
+rate_then_retry,USD,10,0.95,24,4,20.0,ChatGPT Plus
+rate_then_retry,USD,11,0.5,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,11,0.8,24,4,20.0,ChatGPT Plus
+rate_then_retry,USD,11,0.9,24,0,,
+rate_then_retry,USD,11,0.95,24,0,,
+rate_then_retry,USD,12,0.5,24,16,10.0,Command Code GOAT | OpenCode Go
+rate_then_retry,USD,12,0.8,24,0,,
+rate_then_retry,USD,12,0.9,24,0,,
+rate_then_retry,USD,12,0.95,24,0,,
+rate_then_retry,USD,13,0.5,24,4,20.0,ChatGPT Plus
+rate_then_retry,USD,13,0.8,24,0,,
+rate_then_retry,USD,13,0.9,24,0,,
+rate_then_retry,USD,13,0.95,24,0,,
+rate_then_retry,USD,14,0.5,24,0,,
+rate_then_retry,USD,14,0.8,24,0,,
+rate_then_retry,USD,14,0.9,24,0,,
+rate_then_retry,USD,14,0.95,24,0,,
+rate_then_retry,USD,15,0.5,24,0,,
+rate_then_retry,USD,15,0.8,24,0,,
+rate_then_retry,USD,15,0.9,24,0,,
+rate_then_retry,USD,15,0.95,24,0,,
+rate_then_retry,USD,16,0.5,24,0,,
+rate_then_retry,USD,16,0.8,24,0,,
+rate_then_retry,USD,16,0.9,24,0,,
+rate_then_retry,USD,16,0.95,24,0,,
+rate_then_retry,USD,17,0.5,24,0,,
+rate_then_retry,USD,17,0.8,24,0,,
+rate_then_retry,USD,17,0.9,24,0,,
+rate_then_retry,USD,17,0.95,24,0,,
+rate_then_retry,USD,18,0.5,24,0,,
+rate_then_retry,USD,18,0.8,24,0,,
+rate_then_retry,USD,18,0.9,24,0,,
+rate_then_retry,USD,18,0.95,24,0,,
+rate_then_retry,USD,19,0.5,24,0,,
+rate_then_retry,USD,19,0.8,24,0,,
+rate_then_retry,USD,19,0.9,24,0,,
+rate_then_retry,USD,19,0.95,24,0,,
+rate_then_retry,USD,20,0.5,24,0,,
+rate_then_retry,USD,20,0.8,24,0,,
+rate_then_retry,USD,20,0.9,24,0,,
+rate_then_retry,USD,20,0.95,24,0,,
+single_for_week,CNY,1,0.5,5,5,118.0,GLM Coding Lite CN
+single_for_week,CNY,1,0.8,5,5,118.0,GLM Coding Lite CN
+single_for_week,CNY,1,0.9,5,5,118.0,GLM Coding Lite CN
+single_for_week,CNY,1,0.95,5,5,118.0,GLM Coding Lite CN
+single_for_week,CNY,2,0.5,5,5,118.0,GLM Coding Lite CN
+single_for_week,CNY,2,0.8,5,5,118.0,GLM Coding Lite CN
+single_for_week,CNY,2,0.9,5,4,199.0,Kimi Pro CN
+single_for_week,CNY,2,0.95,5,1,699.0,Kimi Max CN
+single_for_week,CNY,3,0.5,5,5,118.0,GLM Coding Lite CN
+single_for_week,CNY,3,0.8,5,2,199.0,Kimi Pro CN
+single_for_week,CNY,3,0.9,5,1,699.0,Kimi Max CN
+single_for_week,CNY,3,0.95,5,1,699.0,Kimi Max CN
+single_for_week,CNY,4,0.5,5,5,118.0,GLM Coding Lite CN
+single_for_week,CNY,4,0.8,5,1,699.0,Kimi Max CN
+single_for_week,CNY,4,0.9,5,1,699.0,Kimi Max CN
+single_for_week,CNY,4,0.95,5,1,699.0,Kimi Max CN
+single_for_week,CNY,5,0.5,5,2,199.0,Kimi Pro CN
+single_for_week,CNY,5,0.8,5,1,699.0,Kimi Max CN
+single_for_week,CNY,5,0.9,5,1,699.0,Kimi Max CN
+single_for_week,CNY,5,0.95,5,1,699.0,Kimi Max CN
+single_for_week,CNY,6,0.5,5,1,699.0,Kimi Max CN
+single_for_week,CNY,6,0.8,5,1,699.0,Kimi Max CN
+single_for_week,CNY,6,0.9,5,1,699.0,Kimi Max CN
+single_for_week,CNY,6,0.95,5,0,,
+single_for_week,CNY,7,0.5,5,1,699.0,Kimi Max CN
+single_for_week,CNY,7,0.8,5,1,699.0,Kimi Max CN
+single_for_week,CNY,7,0.9,5,0,,
+single_for_week,CNY,7,0.95,5,0,,
+single_for_week,CNY,8,0.5,5,1,699.0,Kimi Max CN
+single_for_week,CNY,8,0.8,5,1,699.0,Kimi Max CN
+single_for_week,CNY,8,0.9,5,0,,
+single_for_week,CNY,8,0.95,5,0,,
+single_for_week,CNY,9,0.5,5,1,699.0,Kimi Max CN
+single_for_week,CNY,9,0.8,5,0,,
+single_for_week,CNY,9,0.9,5,0,,
+single_for_week,CNY,9,0.95,5,0,,
+single_for_week,CNY,10,0.5,5,1,699.0,Kimi Max CN
+single_for_week,CNY,10,0.8,5,0,,
+single_for_week,CNY,10,0.9,5,0,,
+single_for_week,CNY,10,0.95,5,0,,
+single_for_week,CNY,11,0.5,5,0,,
+single_for_week,CNY,11,0.8,5,0,,
+single_for_week,CNY,11,0.9,5,0,,
+single_for_week,CNY,11,0.95,5,0,,
+single_for_week,CNY,12,0.5,5,0,,
+single_for_week,CNY,12,0.8,5,0,,
+single_for_week,CNY,12,0.9,5,0,,
+single_for_week,CNY,12,0.95,5,0,,
+single_for_week,CNY,13,0.5,5,0,,
+single_for_week,CNY,13,0.8,5,0,,
+single_for_week,CNY,13,0.9,5,0,,
+single_for_week,CNY,13,0.95,5,0,,
+single_for_week,CNY,14,0.5,5,0,,
+single_for_week,CNY,14,0.8,5,0,,
+single_for_week,CNY,14,0.9,5,0,,
+single_for_week,CNY,14,0.95,5,0,,
+single_for_week,CNY,15,0.5,5,0,,
+single_for_week,CNY,15,0.8,5,0,,
+single_for_week,CNY,15,0.9,5,0,,
+single_for_week,CNY,15,0.95,5,0,,
+single_for_week,CNY,16,0.5,5,0,,
+single_for_week,CNY,16,0.8,5,0,,
+single_for_week,CNY,16,0.9,5,0,,
+single_for_week,CNY,16,0.95,5,0,,
+single_for_week,CNY,17,0.5,5,0,,
+single_for_week,CNY,17,0.8,5,0,,
+single_for_week,CNY,17,0.9,5,0,,
+single_for_week,CNY,17,0.95,5,0,,
+single_for_week,CNY,18,0.5,5,0,,
+single_for_week,CNY,18,0.8,5,0,,
+single_for_week,CNY,18,0.9,5,0,,
+single_for_week,CNY,18,0.95,5,0,,
+single_for_week,CNY,19,0.5,5,0,,
+single_for_week,CNY,19,0.8,5,0,,
+single_for_week,CNY,19,0.9,5,0,,
+single_for_week,CNY,19,0.95,5,0,,
+single_for_week,CNY,20,0.5,5,0,,
+single_for_week,CNY,20,0.8,5,0,,
+single_for_week,CNY,20,0.9,5,0,,
+single_for_week,CNY,20,0.95,5,0,,
+single_for_week,USD,1,0.5,24,24,1.0,Command Code Go
+single_for_week,USD,1,0.8,24,24,1.0,Command Code Go
+single_for_week,USD,1,0.9,24,24,1.0,Command Code Go
+single_for_week,USD,1,0.95,24,23,1.0,Command Code Go
+single_for_week,USD,2,0.5,24,24,1.0,Command Code Go
+single_for_week,USD,2,0.8,24,23,1.0,Command Code Go
+single_for_week,USD,2,0.9,24,23,1.0,Command Code Go
+single_for_week,USD,2,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,3,0.5,24,23,1.0,Command Code Go
+single_for_week,USD,3,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,3,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,3,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,4,0.5,24,22,1.0,Command Code Go
+single_for_week,USD,4,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,4,0.9,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,4,0.95,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,5,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,5,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,5,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,5,0.95,24,20,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,6,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,6,0.8,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,6,0.9,24,20,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,6,0.95,24,19,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,7,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,7,0.8,24,20,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,7,0.9,24,19,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,7,0.95,24,16,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,8,0.5,24,21,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,8,0.8,24,19,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,8,0.9,24,16,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,8,0.95,24,14,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,9,0.5,24,20,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,9,0.8,24,17,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,9,0.9,24,13,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,9,0.95,24,4,100.0,ChatGPT Pro 100 | GitHub Copilot Max
+single_for_week,USD,10,0.5,24,19,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,10,0.8,24,12,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,10,0.9,24,4,100.0,ChatGPT Pro 100 | GitHub Copilot Max
+single_for_week,USD,10,0.95,24,3,100.0,ChatGPT Pro 100
+single_for_week,USD,11,0.5,24,17,10.0,Command Code GOAT | OpenCode Go
+single_for_week,USD,11,0.8,24,4,100.0,ChatGPT Pro 100 | GitHub Copilot Max
+single_for_week,USD,11,0.9,24,3,100.0,ChatGPT Pro 100
+single_for_week,USD,11,0.95,24,3,100.0,ChatGPT Pro 100
+single_for_week,USD,12,0.5,24,10,20.0,ChatGPT Plus
+single_for_week,USD,12,0.8,24,3,100.0,ChatGPT Pro 100
+single_for_week,USD,12,0.9,24,0,,
+single_for_week,USD,12,0.95,24,0,,
+single_for_week,USD,13,0.5,24,3,100.0,ChatGPT Pro 100
+single_for_week,USD,13,0.8,24,0,,
+single_for_week,USD,13,0.9,24,0,,
+single_for_week,USD,13,0.95,24,0,,
+single_for_week,USD,14,0.5,24,3,100.0,ChatGPT Pro 100
+single_for_week,USD,14,0.8,24,0,,
+single_for_week,USD,14,0.9,24,0,,
+single_for_week,USD,14,0.95,24,0,,
+single_for_week,USD,15,0.5,24,0,,
+single_for_week,USD,15,0.8,24,0,,
+single_for_week,USD,15,0.9,24,0,,
+single_for_week,USD,15,0.95,24,0,,
+single_for_week,USD,16,0.5,24,0,,
+single_for_week,USD,16,0.8,24,0,,
+single_for_week,USD,16,0.9,24,0,,
+single_for_week,USD,16,0.95,24,0,,
+single_for_week,USD,17,0.5,24,0,,
+single_for_week,USD,17,0.8,24,0,,
+single_for_week,USD,17,0.9,24,0,,
+single_for_week,USD,17,0.95,24,0,,
+single_for_week,USD,18,0.5,24,0,,
+single_for_week,USD,18,0.8,24,0,,
+single_for_week,USD,18,0.9,24,0,,
+single_for_week,USD,18,0.95,24,0,,
+single_for_week,USD,19,0.5,24,0,,
+single_for_week,USD,19,0.8,24,0,,
+single_for_week,USD,19,0.9,24,0,,
+single_for_week,USD,19,0.95,24,0,,
+single_for_week,USD,20,0.5,24,0,,
+single_for_week,USD,20,0.8,24,0,,
+single_for_week,USD,20,0.9,24,0,,
+single_for_week,USD,20,0.95,24,0,,

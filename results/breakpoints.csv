@@ -1,0 +1,123 @@
+panel,left,right,demand_switch,before,after
+terminal,ChatGPT Plus,OpenCode Go,2.925818015233565,OpenCode Go,ChatGPT Plus
+terminal,ChatGPT Plus,OpenCode Go Plus,5.860899489046569,OpenCode Go Plus,ChatGPT Plus
+terminal,ChatGPT Plus,OpenCode Go Plus,118.66313725638105,ChatGPT Plus,OpenCode Go Plus
+terminal,ChatGPT Plus,Command Code Pro,3.368661006067871,Command Code Pro,ChatGPT Plus
+terminal,Claude Pro,Google AI Pro,45.30537462559723,Google AI Pro,Claude Pro
+terminal,Claude Pro,OpenCode Go,3.3114704111826123,OpenCode Go,Claude Pro
+terminal,Claude Pro,OpenCode Go,41.99781729123186,Claude Pro,OpenCode Go
+terminal,Claude Pro,OpenCode Go Plus,6.646721264335688,OpenCode Go Plus,Claude Pro
+terminal,Claude Pro,OpenCode Go Plus,38.29406118563563,Claude Pro,OpenCode Go Plus
+terminal,Claude Pro,GitHub Copilot Pro+,6.2266470696319285,GitHub Copilot Pro+,Claude Pro
+terminal,Claude Pro,Kilo Pass Starter,2.366125886460132,Kilo Pass Starter,Claude Pro
+terminal,Claude Pro,Command Code Pro,3.750494029273825,Command Code Pro,Claude Pro
+terminal,Google AI Pro,OpenCode Go,3.04398507200776,OpenCode Go,Google AI Pro
+terminal,Google AI Pro,OpenCode Go,44.526373107191404,Google AI Pro,OpenCode Go
+terminal,Google AI Pro,OpenCode Go Plus,6.350936130316234,OpenCode Go Plus,Google AI Pro
+terminal,Google AI Pro,OpenCode Go Plus,43.63369764287672,Google AI Pro,OpenCode Go Plus
+terminal,Google AI Pro,GitHub Copilot Pro+,5.831953115907538,GitHub Copilot Pro+,Google AI Pro
+terminal,Google AI Pro,Command Code Pro,3.4869965667153675,Command Code Pro,Google AI Pro
+terminal,OpenCode Go,GitHub Copilot Pro+,22.754638553630823,GitHub Copilot Pro+,OpenCode Go
+terminal,OpenCode Go,Command Code Pro,6.445979088525881,Command Code Pro,OpenCode Go
+terminal,OpenCode Go Plus,GitHub Copilot Pro+,8.158857691194308,OpenCode Go Plus,GitHub Copilot Pro+
+terminal,OpenCode Go Plus,GitHub Copilot Pro+,21.343418670887697,GitHub Copilot Pro+,OpenCode Go Plus
+terminal,GitHub Copilot Pro+,Command Code Pro,23.872253833460565,GitHub Copilot Pro+,Command Code Pro
+terminal,GitHub Copilot Pro+,Command Code Pro,117.7531403359683,Command Code Pro,GitHub Copilot Pro+
+native,ChatGPT Plus,Google AI Pro,50.6015217904355,ChatGPT Plus,Google AI Pro
+native,ChatGPT Plus,OpenCode Go,50.01209539850147,ChatGPT Plus,OpenCode Go
+native,ChatGPT Plus,OpenCode Go Plus,49.79888521363942,ChatGPT Plus,OpenCode Go Plus
+native,ChatGPT Plus,GitHub Copilot Pro+,3.5999371384236003,GitHub Copilot Pro+,ChatGPT Plus
+native,ChatGPT Plus,Command Code Pro,49.93957409457416,ChatGPT Plus,Command Code Pro
+native,Claude Pro,Google AI Pro,14.671833858395377,Claude Pro,Google AI Pro
+native,Claude Pro,OpenCode Go,15.705748052439702,Claude Pro,OpenCode Go
+native,Claude Pro,OpenCode Go Plus,15.49253786757766,Claude Pro,OpenCode Go Plus
+native,Claude Pro,GitHub Copilot Pro+,4.9813745334308095,GitHub Copilot Pro+,Claude Pro
+native,Claude Pro,GitHub Copilot Pro+,14.684251765237617,Claude Pro,GitHub Copilot Pro+
+native,Claude Pro,Kilo Pass Starter,1.7218824117633909,Kilo Pass Starter,Claude Pro
+native,Claude Pro,Command Code Pro,15.577907041066126,Claude Pro,Command Code Pro
+native,Google AI Pro,OpenCode Go,41.75368858563833,Google AI Pro,OpenCode Go
+native,Google AI Pro,OpenCode Go Plus,38.55320727187569,Google AI Pro,OpenCode Go Plus
+native,Google AI Pro,GitHub Copilot Pro+,13.6930582438881,GitHub Copilot Pro+,Google AI Pro
+native,Google AI Pro,Kilo Pass Starter,2.1532930090249147,Kilo Pass Starter,Google AI Pro
+native,Google AI Pro,Command Code Pro,40.43539464529623,Google AI Pro,Command Code Pro
+native,OpenCode Go,GitHub Copilot Pro+,16.388073690174696,GitHub Copilot Pro+,OpenCode Go
+native,OpenCode Go,Kilo Pass Starter,11.07147434976486,Kilo Pass Starter,OpenCode Go
+native,OpenCode Go,Command Code Pro,86.22398959325008,Command Code Pro,OpenCode Go
+native,OpenCode Go Plus,GitHub Copilot Pro+,16.13846073256831,GitHub Copilot Pro+,OpenCode Go Plus
+native,OpenCode Go Plus,Kilo Pass Starter,7.594843829600229,Kilo Pass Starter,OpenCode Go Plus
+native,OpenCode Go Plus,Command Code Pro,6.97540615622579,Command Code Pro,OpenCode Go Plus
+native,GitHub Copilot Pro+,Command Code Pro,16.239652801891342,GitHub Copilot Pro+,Command Code Pro
+native,Kilo Pass Starter,Command Code Pro,8.269253447581345,Kilo Pass Starter,Command Code Pro
+vals,ChatGPT Plus,OpenCode Go,56.76882193634815,ChatGPT Plus,OpenCode Go
+vals,ChatGPT Plus,OpenCode Go Plus,55.1521190019602,ChatGPT Plus,OpenCode Go Plus
+vals,ChatGPT Plus,Command Code Pro,57.09506399405914,ChatGPT Plus,Command Code Pro
+vals,Claude Pro,OpenCode Go,3.0996925861385023,OpenCode Go,Claude Pro
+vals,Claude Pro,OpenCode Go,20.774181144678476,Claude Pro,OpenCode Go
+vals,Claude Pro,OpenCode Go Plus,6.201505001738027,OpenCode Go Plus,Claude Pro
+vals,Claude Pro,OpenCode Go Plus,19.36070621360976,Claude Pro,OpenCode Go Plus
+vals,Claude Pro,GitHub Copilot Pro+,5.769876992003809,GitHub Copilot Pro+,Claude Pro
+vals,Claude Pro,Kilo Pass Starter,2.192553256961448,Kilo Pass Starter,Claude Pro
+vals,Claude Pro,Command Code Pro,3.614155854319295,Command Code Pro,Claude Pro
+vals,Claude Pro,Command Code Pro,20.72758357956686,Claude Pro,Command Code Pro
+vals,Google AI Pro,OpenCode Go,25.63837904762264,Google AI Pro,OpenCode Go
+vals,Google AI Pro,OpenCode Go Plus,6.065736157014889,OpenCode Go Plus,Google AI Pro
+vals,Google AI Pro,OpenCode Go Plus,24.19744054959443,Google AI Pro,OpenCode Go Plus
+vals,Google AI Pro,GitHub Copilot Pro+,5.47792310577785,GitHub Copilot Pro+,Google AI Pro
+vals,Google AI Pro,Kilo Pass Starter,2.0785643232550832,Kilo Pass Starter,Google AI Pro
+vals,Google AI Pro,Command Code Pro,25.64216580838789,Google AI Pro,Command Code Pro
+vals,OpenCode Go,GitHub Copilot Pro+,17.826093222749478,GitHub Copilot Pro+,OpenCode Go
+vals,OpenCode Go,Kilo Pass Starter,2.0785643232550837,Kilo Pass Starter,OpenCode Go
+vals,OpenCode Go,Kilo Pass Starter,3.9371493819517864,OpenCode Go,Kilo Pass Starter
+vals,OpenCode Go,Kilo Pass Starter,6.871281173295022,Kilo Pass Starter,OpenCode Go
+vals,OpenCode Go,Command Code Pro,25.27279801715886,Command Code Pro,OpenCode Go
+vals,OpenCode Go Plus,GitHub Copilot Pro+,5.4699061138291665,GitHub Copilot Pro+,OpenCode Go Plus
+vals,OpenCode Go Plus,GitHub Copilot Pro+,6.610320707407255,OpenCode Go Plus,GitHub Copilot Pro+
+vals,OpenCode Go Plus,GitHub Copilot Pro+,16.357075359218626,GitHub Copilot Pro+,OpenCode Go Plus
+vals,OpenCode Go Plus,Kilo Pass Starter,2.078564323255085,Kilo Pass Starter,OpenCode Go Plus
+vals,GitHub Copilot Pro+,Command Code Pro,17.744904946576604,GitHub Copilot Pro+,Command Code Pro
+vals,Kilo Pass Starter,Command Code Pro,2.078564323255085,Kilo Pass Starter,Command Code Pro
+vals,Kilo Pass Starter,Command Code Pro,4.8692232194966145,Command Code Pro,Kilo Pass Starter
+vals,Kilo Pass Starter,Command Code Pro,6.131082990739428,Kilo Pass Starter,Command Code Pro
+automation,ChatGPT Plus,Google AI Pro,1015.7858079900219,Google AI Pro,ChatGPT Plus
+automation,ChatGPT Plus,Kilo Pass Starter,7.586626108293837,Kilo Pass Starter,ChatGPT Plus
+automation,ChatGPT Plus,Command Code Pro,7.9047050420067695,Command Code Pro,ChatGPT Plus
+automation,Claude Pro,OpenCode Go,21.730789472790672,OpenCode Go,Claude Pro
+automation,Claude Pro,OpenCode Go Plus,43.461578945581344,OpenCode Go Plus,Claude Pro
+automation,Claude Pro,OpenCode Go Plus,419.2200498953206,Claude Pro,OpenCode Go Plus
+automation,Claude Pro,GitHub Copilot Pro+,31.159148131146626,GitHub Copilot Pro+,Claude Pro
+automation,Claude Pro,GitHub Copilot Pro+,394.1108546390504,Claude Pro,GitHub Copilot Pro+
+automation,Claude Pro,Kilo Pass Starter,16.200399463394398,Kilo Pass Starter,Claude Pro
+automation,Claude Pro,Command Code Pro,25.352587718255783,Command Code Pro,Claude Pro
+automation,OpenCode Go,Kilo Pass Starter,10.461658611133343,Kilo Pass Starter,OpenCode Go
+automation,OpenCode Go,Kilo Pass Starter,44.114490738415455,OpenCode Go,Kilo Pass Starter
+automation,OpenCode Go Plus,GitHub Copilot Pro+,22.463571908501052,GitHub Copilot Pro+,OpenCode Go Plus
+automation,OpenCode Go Plus,GitHub Copilot Pro+,58.45013002517646,OpenCode Go Plus,GitHub Copilot Pro+
+automation,OpenCode Go Plus,Kilo Pass Starter,10.461658611133343,Kilo Pass Starter,OpenCode Go Plus
+automation,GitHub Copilot Pro+,Kilo Pass Starter,7.336200916442234,Kilo Pass Starter,GitHub Copilot Pro+
+automation,GitHub Copilot Pro+,Command Code Pro,7.38442888278338,Command Code Pro,GitHub Copilot Pro+
+automation,Kilo Pass Starter,Command Code Pro,7.293986804606833,Kilo Pass Starter,Command Code Pro
+science,Claude Pro,Google AI Pro,53.61472428803067,Google AI Pro,Claude Pro
+science,Claude Pro,OpenCode Go,56.43372727255591,Claude Pro,OpenCode Go
+science,Claude Pro,OpenCode Go,59.271464060366974,OpenCode Go,Claude Pro
+science,Claude Pro,OpenCode Go Plus,51.00553278404574,Claude Pro,OpenCode Go Plus
+science,Claude Pro,GitHub Copilot Pro+,27.046868982802728,GitHub Copilot Pro+,Claude Pro
+science,Claude Pro,GitHub Copilot Pro+,28.845033862116257,Claude Pro,GitHub Copilot Pro+
+science,Claude Pro,GitHub Copilot Pro+,50.37007022766268,GitHub Copilot Pro+,Claude Pro
+science,Claude Pro,GitHub Copilot Pro+,838.8296625408724,Claude Pro,GitHub Copilot Pro+
+science,Claude Pro,Kilo Pass Starter,5.4638098679963525,Kilo Pass Starter,Claude Pro
+science,Claude Pro,Command Code Pro,4.108127720298009,Command Code Pro,Claude Pro
+science,Google AI Pro,OpenCode Go,55.68735983207474,Google AI Pro,OpenCode Go
+science,Google AI Pro,OpenCode Go Plus,51.67431459427668,Google AI Pro,OpenCode Go Plus
+science,Google AI Pro,GitHub Copilot Pro+,11.82488384259062,GitHub Copilot Pro+,Google AI Pro
+science,Google AI Pro,GitHub Copilot Pro+,37.06063263868917,Google AI Pro,GitHub Copilot Pro+
+science,Google AI Pro,GitHub Copilot Pro+,46.95466013298504,GitHub Copilot Pro+,Google AI Pro
+science,Google AI Pro,GitHub Copilot Pro+,238.25135884860583,Google AI Pro,GitHub Copilot Pro+
+science,Google AI Pro,Kilo Pass Starter,3.2862075815669978,Kilo Pass Starter,Google AI Pro
+science,OpenCode Go,GitHub Copilot Pro+,53.932302208616456,GitHub Copilot Pro+,OpenCode Go
+science,OpenCode Go,GitHub Copilot Pro+,436.5017440968049,OpenCode Go,GitHub Copilot Pro+
+science,OpenCode Go,Kilo Pass Starter,18.858731358199687,Kilo Pass Starter,OpenCode Go
+science,OpenCode Go,Command Code Pro,16.80835928809931,Command Code Pro,OpenCode Go
+science,OpenCode Go Plus,GitHub Copilot Pro+,50.75011141156172,GitHub Copilot Pro+,OpenCode Go Plus
+science,OpenCode Go Plus,Kilo Pass Starter,17.627958608605322,Kilo Pass Starter,OpenCode Go Plus
+science,OpenCode Go Plus,Command Code Pro,14.82376379589449,Command Code Pro,OpenCode Go Plus
+science,Kilo Pass Starter,Command Code Pro,389.10931778709204,Kilo Pass Starter,Command Code Pro

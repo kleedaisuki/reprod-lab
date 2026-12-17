@@ -1,0 +1,36 @@
+{
+  "snapshot": "2026-12-17",
+  "seed": 117,
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "saturation": {
+    "demand": "unlimited",
+    "production": "sustainable weekly average with continuation",
+    "index": "sum(width * marginal_yield**2)",
+    "assumed_loss_for_operating_point": 1,
+    "task_market_holdouts": 48,
+    "monthly_smoothing_weeks": 4.3481250000000005
+  },
+  "data_sha256": {
+    "benchmarks/automation.csv": "24cd0dcbf4f4c2acf12b69670424fbcf0203079e29da5fc50a3499014f1e07ca",
+    "benchmarks/trials.csv": "33a0499de59aab24175434f2e1423c5789788fe44890f985200346d96f2c5906",
+    "field/cycles.csv": "145d7e86d71d84ad415bc194a93bc840e7073276b19a7cf1008a11570e52fc54",
+    "field/js.csv": "563de6a55f151edb627c5799efd760438ecb21f017a3723ebfaa167afd42aa7c",
+    "field/overlapping_meters.csv": "57ac321eb943366279bf7cbacfe65274bea78f5c88aa559c82e07ed8ef52b6fe",
+    "observations/expert_hours.csv": "e0fbfc0b7e7f0ceb456c52d256d86f9127d0237280ab55a40aea3a1f9e4a6a1b",
+    "observations/leaderboards.csv": "eddf3e77c79c5d01254d5b4439a7b31d665a401abf8f78844d196458cbcb6273",
+    "observations/native_audit.csv": "27c8002c27c70dbcc2155c179243a5f02adab77b147989e8cc53919db71a1f07",
+    "observations/native_trials.csv": "1c67b9ba425e10789f880859cd87d0a6363ea31ba7fe24df74e49e6bb4837cc1",
+    "observations/sources.csv": "64cf97723e6de1550fab7c282cf054af2b680ced4603cc0eaebc4ebe46959319",
+    "observations/vals_categories.csv": "7a263d0386c27c0b7bef3d9255f69469a2fd0c53fb87d7717928ae8f9caa299b",
+    "quotas/bundle_bounds.csv": "db6d4e0f130bc2bdb4f99e8d6001170f10ae97b614de62866488a46481230239",
+    "quotas/claude.csv": "63e7ee82171b178254f8c79c470cd4599a6132b253287945c8de27e0191dd629",
+    "quotas/claude_rates.csv": "3cc7b359d117bcf33cd3514ab54e66baa3ea9f347401fb2bad051f63b2d6ac5e",
+    "quotas/effort_probes.csv": "25b26dbae17a0290f5e7e661c1b3caf74b2deaf0d559e75b4ee940523724deb0",
+    "quotas/google.csv": "06a1d33c9d1e69e4cf0d7268a2f0f024060cbd6898da1430a574b59dc10f2e29",
+    "quotas/others.csv": "58bac5ec1b33e4cafcbece404ee1afeab5a18d061242c006dc531bb1f866a375",
+    "quotas/probe_calibrations.csv": "0f9adfdb699f4b3ffa1cc1085571589ca19a965ba34374c9f1b951ea97d075f2",
+    "quotas/weekly.csv": "07edd1a95208e4dbd5dafc42fbb6a2c038a85fc8d019e28ba0acab73cdac497f"
+  }
+}
