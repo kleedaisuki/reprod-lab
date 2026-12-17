@@ -25,6 +25,7 @@ expansion are joined by release, not fuzzy matches.
 | [major.csv](../data/api/major.csv) | OpenAI, Anthropic, Google, Mistral and Copilot route identities; primary model and pricing pages, retirement records |
 | [challengers.csv](../data/api/challengers.csv) | DeepSeek, MiniMax, Moonshot, Z.ai, Meta, Xiaomi, Alibaba and other model suppliers; [rate decisions and caveats](api-challengers.md) |
 | [hosted.csv](../data/api/hosted.csv) | Paid OpenRouter public route snapshot matched to individual released names, distinct from direct tariffs |
+| [serverless.csv](../data/api/serverless.csv) | Additional first-hand hosted PAYG offers with exact checkpoint, context, modality and independent payment evidence |
 | [supplement.csv](../data/api/supplement.csv) | Amazon Bedrock SKUs, additional published endpoints and archived route estimates; preserves legacy and workflow labels |
 | [historical.csv](../data/api/historical.csv) | Former list prices and pinned third-party price records to value token-only historical traces. An explicit effort overrides a release-wide tariff. |
 | [AA release metadata](../data/market/aa_models.csv) | Creator, release, weight availability, model page, variant and original billing information, including entries without confirmed service |
@@ -163,6 +164,73 @@ and rate-limit bottlenecks.
   provide enough information to replay both five-effort menus. All ten
   costs recover the published values to USD 0.00005. AutomationBench
   1.0.6 and 1.5.3 remain separate tasks and grading contracts.
+
+## Recovering paid routes for previously unpriced checkpoints
+
+The second hosted pass (same December 17 snapshot) checks only model
+keys without a confirmed applicable tariff. For each of 37 checkpoints
+the publisher's Hugging Face model API returned a weight file. The
+identification keys come from the release link on each AA page, checked
+against the serving ID; the dated DeepSeek Vision release uses the
+August 21 announcement and matching standard price. Reasoning and
+instruction-tuned checkpoints remain separate where they differ.
+
+* **Featherless, 30 cards.** Its [billing terms](https://featherless.ai/docs/billing)
+  provide a zero-monthly-fee account with a prepaid balance. Charges apply
+  to successful API responses, not successful benchmark outcomes. Use the
+  [models endpoint](https://featherless.ai/docs/api-reference-models)
+  with [all=true](https://api.featherless.ai/v1/models?all=true) rather than
+  its default 50 trending entries. The 22,945-entry response SHA-256 was
+  `4548f50d22b83a34d231ea1146061e74db8803c26f640aeb8fec70801a8c5c4b`.
+  The model detail page and API agree on prompt and completion tariffs
+  for all 30 cards; the detail page adds a distinct cache-read tariff
+  where listed. For example, [Qwen3.5 2B](https://featherless.ai/models/Qwen/Qwen3.5-2B)
+  is 0.08 / 0.016 / 0.40 and [4B](https://featherless.ai/models/Qwen/Qwen3.5-4B)
+  is 0.10 / 0.020 / 0.20 for input / cache read / output per million.
+  [Gemma 4 E4B](https://featherless.ai/models/google/gemma-4-E4B-it) has
+  the latter prices on its text route. No unit charge for VRAM, GPU
+  hours or subscription concurrency enters these rows.
+* **Kilo Gateway, five cards.** The [pricing page](https://kilo.ai/pricing)
+  distinguishes pay-as-you-go from Kilo Pass. The more specific current
+  [gateway billing terms](https://kilo.ai/docs/gateway/usage-and-billing)
+  say a dollar of purchased credits buys one dollar of usage, overriding
+  the generic processing-fee table for this scenario. For Hy3, Hermes 4
+  405B and the three Ling variants, use the public [gateway catalog](https://ai-gateway.kilo.ai/api/v1/models)
+  (SHA-256 `4ae12394c16f1611658f8cfa46669682e1b5b656d7293c31969c1048750b30ae`).
+  Check `isFree=false`, a nonempty provider list and positive input and
+  output prices. Convert prompt, cache read and completion USD per token
+  to per-million units. No monthly streak, bonus or membership discount.
+* **DeepInfra, one card.** DeepSeek's [August release](https://api-docs.deepseek.com/news/news260821/)
+  is [now redirected](https://api-docs.deepseek.com/guides/vision/) on its
+  original endpoint. [DeepInfra](https://deepinfra.com/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp)
+  lists the exact Vision Exp model. Use its standard 0.44 / 0.014 / 1.32
+  tariff rather than the temporary 51% discount. The [live catalog](https://api.deepinfra.com/v1/openai/models)
+  response SHA-256 was `ff60d891f803038bdf80713cae410ff6bcb802f181539ea14a643c2676249b40`.
+  This is a hosted rate, distinct from both DeepSeek direct and a pass.
+* **RouterPlus, one card.** [The Gemma 4 12B listing](https://routerplus.com/models/google/gemma-4-12b-it/)
+  identifies Sail Research and rates of 0.30 / 0.15 / 2.00. The hosted
+  context is 16K. An open checkpoint's architectural maximum is not
+  necessarily offered by each serving endpoint.
+
+On the new cards, exclude unchanged single-prompt transfers when the mean
+observed tokens exceed an explicit context or output cap; also exclude
+image-required HLE-Diamond and MMMU transfers to text-only routes. A
+mean below the cap cannot prove that every request fits. The maximum
+test never uses cumulative agent tokens as one prompt. This leaves 167
+additional hosted observations across 36 model names, 118 of which had
+token counts but no original dollar charge. Fifty transfers are infeasible
+or lack the necessary input support under these conditions; both published
+K2 Horizon 32B observations exceed the hosted context. The combined hosted
+sample now has 930 rows and 118 model names (115 with open weights).
+The price replay holds the workload constant, rather than promising a
+specific grade after switching serving engines.
+
+**Qwen3.5 0.8B remains unpriced.** The same release was absent from the
+active Featherless, DeepInfra and [Prime Intellect](https://api.pinference.ai/api/v1/models)
+catalogs. [LLM.Buzz](https://llm.buzz/models/qwen/qwen3.5-0.8b) shows its
+only provider as paused; [AA](https://artificialanalysis.ai/models/qwen3-5-0-8b/providers)
+shows no active API provider. A stale numeric listing would change the
+ranking without identifying spendable capacity.
 
 ## The long-context identification problem
 

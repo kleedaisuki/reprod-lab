@@ -34,6 +34,28 @@ class Rate:
     source: str
     weights_source: str
     comment: str
+    context: int | None = None
+    max_output: int | None = None
+    vision: bool | None = None
+
+    def transfer_gap(self, obs: Observation) -> str | None:
+        """Known incompatibilities between a hosted route and an observed run."""
+        if self.vision is False and obs.panel in {"mmmu", "hle"}:
+            return "The evaluated panel includes images; this route only establishes text access."
+        # A mean above a hard cap rules out an unchanged single-call replay.
+        # This test is deliberately inapplicable to multi-call agent totals.
+        if (
+            obs.tokens
+            and self.context
+            and obs.panel
+            in {"gpqa", "ifbench", "hle", "hle_text", "mmmu", "documents", "lcr"}
+        ):
+            t: Tokens = obs.tokens
+            if (t.fresh + t.read + t.write + t.out) * 1e6 > self.context:
+                return f"Mean single-prompt volume exceeds this route's {self.context}-token context."
+            if self.max_output and t.out * 1e6 > self.max_output:
+                return f"Mean single-prompt output exceeds this route's {self.max_output}-token limit."
+        return None
 
     @classmethod
     def parse(cls, row: Row) -> Self:
@@ -63,6 +85,9 @@ class Rate:
             row["source"],
             row["weights_source"],
             row["comment"],
+            int(row["context"]) if row.get("context") else None,
+            int(row["max_output"]) if row.get("max_output") else None,
+            {"0": False, "1": True}.get(row.get("vision", "")),
         )
 
 
@@ -105,7 +130,7 @@ class RateBook:
         policies: dict[str, str] = {}
         historical_effort: dict[tuple[str, str], Rate] = {}
         board_rates: dict[str, Tokens] = {}
-        for file in ("major", "challengers", "hosted", "supplement"):
+        for file in ("major", "challengers", "hosted", "supplement", "serverless"):
             path: Path = data / "api" / f"{file}.csv"
             for row in rows(path):
                 model: str = canonical(row["model"])
@@ -291,6 +316,9 @@ class RateBook:
         if missing_split and prices.fresh != prices.write:
             writes = obs.tokens.as_writes.dot(prices) * factor
         if status == "third_party":
+            gap: str | None = rate.transfer_gap(obs)
+            if gap:
+                return result(None, "unavailable", gap)
             return result(
                 short,
                 "third_party_proxy",
