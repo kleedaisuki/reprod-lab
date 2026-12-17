@@ -1,0 +1,5 @@
+# The study records hashes of the observation files. Keep them byte-stable.
+*.csv text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.png binary

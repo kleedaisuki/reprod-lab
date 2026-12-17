@@ -1,0 +1,162 @@
+model,effort,category,tasks,trials,successes
+GPT-6.3 Astra,max,hardware,5,15,12
+GPT-6.3 Astra,max,media,4,12,12
+GPT-6.3 Astra,max,ml,11,33,24
+GPT-6.3 Astra,max,operations,9,27,17
+GPT-6.3 Astra,max,science,14,42,26
+GPT-6.3 Astra,max,security,5,15,10
+GPT-6.3 Astra,max,software,18,54,41
+GPT-6.2 Astra,max,hardware,5,15,12
+GPT-6.2 Astra,max,media,4,12,11
+GPT-6.2 Astra,max,ml,11,33,19
+GPT-6.2 Astra,max,operations,9,27,14
+GPT-6.2 Astra,max,science,14,42,24
+GPT-6.2 Astra,max,security,5,15,13
+GPT-6.2 Astra,max,software,18,54,37
+GPT-6.2 Sol,max,hardware,5,15,8
+GPT-6.2 Sol,max,media,4,12,9
+GPT-6.2 Sol,max,ml,11,33,20
+GPT-6.2 Sol,max,operations,9,27,11
+GPT-6.2 Sol,max,science,14,42,24
+GPT-6.2 Sol,max,security,5,15,14
+GPT-6.2 Sol,max,software,18,54,29
+GPT-6.1 Sol,max,hardware,5,15,5
+GPT-6.1 Sol,max,media,4,12,7
+GPT-6.1 Sol,max,ml,11,33,18
+GPT-6.1 Sol,max,operations,9,27,11
+GPT-6.1 Sol,max,science,14,42,23
+GPT-6.1 Sol,max,security,5,15,14
+GPT-6.1 Sol,max,software,18,54,32
+GPT-6.1 Terra,max,hardware,5,15,4
+GPT-6.1 Terra,max,media,4,12,8
+GPT-6.1 Terra,max,ml,11,33,14
+GPT-6.1 Terra,max,operations,9,27,11
+GPT-6.1 Terra,max,science,14,42,23
+GPT-6.1 Terra,max,security,5,15,12
+GPT-6.1 Terra,max,software,18,54,29
+Claude Fable 5.2,high,hardware,5,15,11
+Claude Fable 5.2,high,media,4,12,9
+Claude Fable 5.2,high,ml,11,33,27
+Claude Fable 5.2,high,operations,9,27,13
+Claude Fable 5.2,high,science,14,42,25
+Claude Fable 5.2,high,security,5,15,14
+Claude Fable 5.2,high,software,18,54,32
+Claude Opus 5.5,max,hardware,5,15,10
+Claude Opus 5.5,max,media,4,12,9
+Claude Opus 5.5,max,ml,11,33,26
+Claude Opus 5.5,max,operations,9,27,13
+Claude Opus 5.5,max,science,14,42,24
+Claude Opus 5.5,max,security,5,15,10
+Claude Opus 5.5,max,software,18,54,31
+Claude Sonnet 5.5,max,hardware,5,15,8
+Claude Sonnet 5.5,max,media,4,12,10
+Claude Sonnet 5.5,max,ml,11,33,27
+Claude Sonnet 5.5,max,operations,9,27,14
+Claude Sonnet 5.5,max,science,14,42,23
+Claude Sonnet 5.5,max,security,5,15,14
+Claude Sonnet 5.5,max,software,18,54,30
+Claude Haiku 5.5,max,hardware,5,15,3
+Claude Haiku 5.5,max,media,4,12,3
+Claude Haiku 5.5,max,ml,11,33,21
+Claude Haiku 5.5,max,operations,9,27,5
+Claude Haiku 5.5,max,science,14,42,9
+Claude Haiku 5.5,max,security,5,15,8
+Claude Haiku 5.5,max,software,18,54,22
+Gemini 4 Neon,high,hardware,5,15,11
+Gemini 4 Neon,high,media,4,12,11
+Gemini 4 Neon,high,ml,11,33,28
+Gemini 4 Neon,high,operations,9,27,12
+Gemini 4 Neon,high,science,14,42,22
+Gemini 4 Neon,high,security,5,15,10
+Gemini 4 Neon,high,software,18,54,32
+Gemini 4 Carbon,high,hardware,5,15,9
+Gemini 4 Carbon,high,media,4,12,10
+Gemini 4 Carbon,high,ml,11,33,26
+Gemini 4 Carbon,high,operations,9,27,12
+Gemini 4 Carbon,high,science,14,42,25
+Gemini 4 Carbon,high,security,5,15,13
+Gemini 4 Carbon,high,software,18,54,32
+Gemini 4 Hydrogen,xhigh,hardware,5,15,9
+Gemini 4 Hydrogen,xhigh,media,4,12,5
+Gemini 4 Hydrogen,xhigh,ml,11,33,21
+Gemini 4 Hydrogen,xhigh,operations,9,27,10
+Gemini 4 Hydrogen,xhigh,science,14,42,24
+Gemini 4 Hydrogen,xhigh,security,5,15,9
+Gemini 4 Hydrogen,xhigh,software,18,54,28
+GLM-5.4,max,hardware,5,15,0
+GLM-5.4,max,media,4,12,6
+GLM-5.4,max,ml,11,33,18
+GLM-5.4,max,operations,9,27,10
+GLM-5.4,max,science,14,42,17
+GLM-5.4,max,security,5,15,9
+GLM-5.4,max,software,18,54,19
+GLM-5.3-Flash,max,hardware,5,15,3
+GLM-5.3-Flash,max,media,4,12,3
+GLM-5.3-Flash,max,ml,11,33,17
+GLM-5.3-Flash,max,operations,9,27,4
+GLM-5.3-Flash,max,science,14,42,14
+GLM-5.3-Flash,max,security,5,15,14
+GLM-5.3-Flash,max,software,18,54,19
+Kimi K3.1 Pro,max,hardware,5,15,6
+Kimi K3.1 Pro,max,media,4,12,8
+Kimi K3.1 Pro,max,ml,11,33,27
+Kimi K3.1 Pro,max,operations,9,27,14
+Kimi K3.1 Pro,max,science,14,42,31
+Kimi K3.1 Pro,max,security,5,15,12
+Kimi K3.1 Pro,max,software,18,54,29
+Kimi K3,max,hardware,5,15,2
+Kimi K3,max,media,4,12,2
+Kimi K3,max,ml,11,33,7
+Kimi K3,max,operations,9,27,3
+Kimi K3,max,science,14,42,4
+Kimi K3,max,security,5,15,4
+Kimi K3,max,software,18,54,11
+Hy4,unspecified,hardware,5,15,0
+Hy4,unspecified,media,4,12,6
+Hy4,unspecified,ml,11,33,12
+Hy4,unspecified,operations,9,27,9
+Hy4,unspecified,science,14,42,15
+Hy4,unspecified,security,5,15,6
+Hy4,unspecified,software,18,54,28
+Hy4 Flash,unspecified,hardware,5,15,0
+Hy4 Flash,unspecified,media,4,12,1
+Hy4 Flash,unspecified,ml,11,33,5
+Hy4 Flash,unspecified,operations,9,27,0
+Hy4 Flash,unspecified,science,14,42,9
+Hy4 Flash,unspecified,security,5,15,2
+Hy4 Flash,unspecified,software,18,54,11
+MiniMax M4,max,hardware,5,15,3
+MiniMax M4,max,media,4,12,4
+MiniMax M4,max,ml,11,33,21
+MiniMax M4,max,operations,9,27,10
+MiniMax M4,max,science,14,42,22
+MiniMax M4,max,security,5,15,10
+MiniMax M4,max,software,18,54,19
+MiniMax M3.1 Flash,max,hardware,5,15,1
+MiniMax M3.1 Flash,max,media,4,12,5
+MiniMax M3.1 Flash,max,ml,11,33,12
+MiniMax M3.1 Flash,max,operations,9,27,4
+MiniMax M3.1 Flash,max,science,14,42,11
+MiniMax M3.1 Flash,max,security,5,15,5
+MiniMax M3.1 Flash,max,software,18,54,13
+Muse Ember 1.1,max,hardware,5,15,2
+Muse Ember 1.1,max,media,4,12,8
+Muse Ember 1.1,max,ml,11,33,18
+Muse Ember 1.1,max,operations,9,27,11
+Muse Ember 1.1,max,science,14,42,14
+Muse Ember 1.1,max,security,5,15,11
+Muse Ember 1.1,max,software,18,54,25
+Qwen4 Max,xhigh,hardware,5,15,2
+Qwen4 Max,xhigh,media,4,12,9
+Qwen4 Max,xhigh,ml,11,33,24
+Qwen4 Max,xhigh,operations,9,27,14
+Qwen4 Max,xhigh,science,14,42,20
+Qwen4 Max,xhigh,security,5,15,6
+Qwen4 Max,xhigh,software,18,54,23
+DeepSeek V4.1 Flash 1214,max,hardware,5,15,6
+DeepSeek V4.1 Flash 1214,max,media,4,12,6
+DeepSeek V4.1 Flash 1214,max,ml,11,33,16
+DeepSeek V4.1 Flash 1214,max,operations,9,27,10
+DeepSeek V4.1 Flash 1214,max,science,14,42,17
+DeepSeek V4.1 Flash 1214,max,security,5,15,8
+DeepSeek V4.1 Flash 1214,max,software,18,54,26
