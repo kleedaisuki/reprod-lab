@@ -1,4 +1,4 @@
-"""Reprice single-call September Plus experiments. See docs/weekly-quota-evidence.md."""
+"""Reprice September Plus calls. See docs/pricing/weekly-quota-evidence.md."""
 
 import csv
 import hashlib

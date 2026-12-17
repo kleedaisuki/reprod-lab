@@ -4,7 +4,7 @@
 # ///
 """Rebuild historical work/cost pairs; save only aggregate measurements.
 
-Run with uv run scripts/fetch_market_legacy.py. See docs/sources/market-legacy.md
+Run with uv run scripts/sources/fetch_market_legacy.py. See docs/sources/market-legacy.md
 for task units, historical vs reconstructed prices and CC BY attribution.
 """
 

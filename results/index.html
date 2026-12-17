@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型与套餐生产力研究 · 离线导航</title>
+<style>
+:root{color-scheme:light;--ink:#163333;--muted:#476461;--line:#cfded7;--green:#00695a;--paper:#f5f7f3;--surface:white;--hover:#faffe9;--focus:#bc5100}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#e7f2eb;--muted:#b1c5c0;--line:#354944;--green:#8adbc9;--paper:#14201f;--surface:#1c2a29;--hover:#213e37;--focus:#ffc080}
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1080px,91%);margin:0 auto;padding:32px 0}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:17px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em}
+.brand svg{fill:var(--green)}
+.stamp,.label,footer{font-size:14px;color:var(--muted)}
+.stamp{font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,.intro,.card p{text-wrap:balance}
+h1{font-size:clamp(28px,3.8vw,42px);line-height:1.28;letter-spacing:-.03em;margin:28px 0 10px}
+.intro{color:var(--muted);margin-bottom:22px}
+.hero,.card{text-decoration:none;border-radius:17px}
+.hero{background:#074b44;color:white;display:flex;align-items:center;justify-content:space-between;padding:27px 36px;gap:28px}
+.hero h2{font-size:clamp(23px,3vw,30px);margin:4px 0}
+.hero .label{color:#a1e6cd}
+.hero p{color:#e0f3eb}
+.go{display:inline-flex;align-items:center;gap:22px;padding:8px 17px;border-radius:9px;background:#d3f8bb;color:#103b33;font-weight:700;margin-top:20px}
+.hero:hover .go{background:white}
+.hero svg{flex:0 0 29%;width:29%;max-width:292px}
+.examples{display:flex;align-items:baseline;gap:6px 26px;flex-wrap:wrap;font-size:15px;margin-top:12px}
+.examples a{padding:4px 0}
+.examples b{color:var(--muted)}
+.grid,.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px}
+.card{padding:21px 23px;background:var(--surface);border:1px solid var(--line)}
+.card:hover{border-color:var(--green);background:var(--hover)}
+.card .label{font-weight:600;color:var(--green)}
+.card .row span:last-child{font-size:21px;line-height:1}
+.card h2{font-size:20px;margin:9px 0 5px;color:var(--ink)}
+.card p,.guide{font-size:15px;color:var(--muted)}
+.guide{margin:21px 0;display:flex;align-items:center;gap:18px;justify-content:space-between}
+.guide nav{display:flex;flex-direction:column;gap:5px}
+.guide a{white-space:nowrap;font-weight:600;display:inline-block}
+.guide b{color:var(--ink)}
+.guide span,h1 span{display:inline-block}
+details{border-block:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;padding:16px 3px;color:var(--green)}
+summary span{font-size:14px;color:var(--muted);margin-left:10px;font-weight:400}
+.files{grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 18px}
+h3{font-size:15px;margin-bottom:5px}
+.files a{font-size:14px;display:block;padding:6px 0;width:fit-content}
+footer{padding:18px 0 0}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){
+ .grid{grid-template-columns:1fr}
+ .hero{padding:24px}
+ .hero svg{flex-basis:24%;width:24%}
+ .files{grid-template-columns:1fr 1fr}
+ .guide{align-items:flex-start;flex-direction:column;gap:10px}
+ .guide nav{flex-direction:row;gap:9px 22px;flex-wrap:wrap}
+ .card h2{margin:3px 0}
+}
+@media(max-width:580px){
+ main{padding-top:18px}
+ header,footer{gap:7px}
+ h1{margin-top:22px}
+ .hero svg{display:none}
+ .hero,.card{padding:20px}
+ .hero p,.intro{font-size:15px}
+ .examples{display:grid;gap:2px;padding:2px 6px}
+ .examples a{padding:7px 0}
+ .files{grid-template-columns:1fr}
+ .files a{padding:9px 0}
+ .grid{gap:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" fill="#087568"><rect y="16" width="8" height="12" rx="2"/><rect x="11" y="9" width="8" height="19" rx="2"/><rect x="22" width="8" height="28" rx="2"/></svg>模型与套餐生产力研究</div>
+ <div class="stamp">离线快照　2026.12.17</div>
+</header>
+<h1>同样的预算，<span>每周能做成多少事？</span></h1>
+<p class="intro">假设总有下一件任务。选一个接近你工作的题集，用各档通过率、单次消耗和可持续周额度估算长期产能。</p>
+<a class="hero" href="tiers/index.html">
+ <div>
+  <div class="label">套餐档位与补贴</div>
+  <h2>升级套餐，还是把差价用在 API 上？</h2>
+  <p>固定模型和推理档，查看订阅相对直连 API 的成本优势，再比较两种花法新增的产能。</p>
+  <span class="go">比较套餐档位 <span aria-hidden="true">→</span></span>
+ </div>
+ <svg aria-hidden="true" viewBox="0 0 300 185" fill="none">
+  <g stroke="#86c8ac" stroke-opacity=".35" stroke-dasharray="3 6"><path d="M5 41H292M5 84H292M5 127H292"/></g>
+  <path d="M5 170H292" stroke="#90cdbc"/>
+  <g fill="#218171"><rect x="20" y="125" width="52" height="45" rx="5"/><rect x="86" y="91" width="52" height="79" rx="5"/><rect x="152" y="65" width="52" height="105" rx="5"/><rect x="218" y="45" width="52" height="125" rx="5"/></g>
+  <path d="M6 144L46 110L112 76L178 50L244 30L292 22" stroke="#d3f8bb" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#d3f8bb" stroke="#074b44" stroke-width="3"><circle cx="46" cy="110" r="6"/><circle cx="112" cy="76" r="6"/><circle cx="178" cy="50" r="6"/><circle cx="244" cy="30" r="6"/></g>
+ </svg>
+</a>
+<nav class="examples" aria-label="终端任务示例">
+ <b>终端任务示例</b>
+ <a href="tiers/index.html#panel=terminal&amp;family=OpenCode+Go&amp;plan=OpenCode+Go+Plus&amp;mode=upgrades&amp;q=60">OpenCode Go · 通过率门槛 60% ↗</a>
+ <a href="tiers/index.html#panel=terminal&amp;family=ChatGPT&amp;model=GPT-6.3+Astra">GPT-6.3 Astra · 各档补贴对照 ↗</a>
+ <a href="properties/index.html#mode=billing&amp;billPanel=terminal&amp;billPlan=ChatGPT+Plus">API 换 Plus · 冠军易位 ↗</a>
+</nav>
+<nav class="grid" aria-label="按问题选择工具">
+ <a class="card" href="market/atlas.html">
+  <div class="row"><span class="label">模型与报价图谱</span><span aria-hidden="true">→</span></div>
+  <h2>哪些模型值得用？</h2>
+  <p>筛选模型、推理档和报价渠道。按相同预算比较订阅与 API，或回查历史价格。</p>
+ </a>
+ <a class="card" href="portfolio/chooser.html">
+  <div class="row"><span class="label">预算选购台</span><span aria-hidden="true">→</span></div>
+  <h2>每月预算怎么分？</h2>
+  <p>输入美元月预算，查看订阅组合、API 余额和各档任务份额，找到下一次换档的价格。</p>
+ </a>
+ <a class="card" href="portfolio/chooser.html#quality?panel=terminal&amp;budget=20&amp;floor=60">
+  <div class="row"><span class="label">质量门槛与采购</span><span aria-hidden="true">→</span></div>
+  <h2>每周能交付多少件？</h2>
+  <p>从每月 20 美元、最低平均通过率 60% 开始，看看提高门槛会让你改买什么。</p>
+ </a>
+ <a class="card" href="properties/index.html">
+  <div class="row"><span class="label">跨榜生产力</span><span aria-hidden="true">→</span></div>
+  <h2>换一张榜，冠军还值得选吗？</h2>
+  <p>跟踪同一批模型从科研到长文档的名次，比较坚持用原冠军和复核前三名的差别。</p>
+ </a>
+ <a class="card" href="robust/chooser.html">
+  <div class="row"><span class="label">稳健选型</span><span aria-hidden="true">→</span></div>
+  <h2>工作常变，保留哪几款？</h2>
+  <p>在同一份套餐里选出一组模型，看它们在各类工作中至少能保留多少生产力。</p>
+ </a>
+ <a class="card" href="calculator.html">
+  <div class="row"><span class="label">生产力计算器</span><span aria-hidden="true">→</span></div>
+  <h2>换成我的数据呢？</h2>
+  <p>粘贴榜单与实测额度，或从 GPT-6.2 Sol 和 Astra 开始，两两对比模型。</p>
+ </a>
+</nav>
+<div class="guide">
+ <p><b>读数提示</b>　看预计做成多少件，选<span>「周通过量」；</span>看兼顾可靠性的综合表现，选<span>「生产力指数 SPI」。</span><br>SPI 的单位是质量折算后的完美任务当量。不同题集的任务难度各异，适合同榜比较。</p>
+ <nav aria-label="PDF 速查卡">
+  <a href="saturation-card.pdf">一页速算卡 · PDF ↗</a>
+  <a href="portfolio/decision-card.pdf">选购速查卡 · PDF ↗</a>
+ </nav>
+</div>
+<details>
+ <summary>查看研究数据<span>CSV 表格</span></summary>
+ <div class="files">
+  <section><h3>套餐计量</h3>
+   <a href="tiers/levels.csv">各档补贴与计量</a>
+   <a href="tiers/upgrades.csv">升档前后差异</a>
+   <a href="tiers/topups.csv">升档与 API 补充对照</a>
+   <a href="tiers/evidence.csv">计量依据与来源</a>
+  </section>
+  <section><h3>报价与产能</h3>
+   <a href="market/rows.csv">逐推理档报价</a>
+   <a href="market/models.csv">按模型汇总</a>
+   <a href="market/plans.csv">按套餐汇总</a>
+   <a href="market/coverage.csv">榜单与定价覆盖范围</a>
+  </section>
+  <section><h3>组合选择</h3>
+   <a href="portfolio/summary.csv">约束场景采购结果</a>
+   <a href="market/sparse.csv">精简档位后的产能</a>
+   <a href="robust/menus.csv">稳健模型组合</a>
+   <a href="tiers/purchases_switches.csv">套餐换购临界点</a>
+  </section>
+  <section><h3>预算与门槛</h3>
+   <a href="portfolio/budgets.csv">按预算选择套餐</a>
+   <a href="portfolio/quality_summary.csv">质量门槛下的产能</a>
+   <a href="portfolio/quality.csv">按门槛重新选购</a>
+   <a href="portfolio/quality_spi.csv">固定 SPI 最优采购</a>
+  </section>
+  <section><h3>跨题集比较</h3>
+   <a href="properties/across.csv">排名相关与反转</a>
+   <a href="properties/balanced.csv">平衡样本对照</a>
+   <a href="properties/within.csv">同榜模型对比</a>
+   <a href="properties/profiles.csv">同模型的跨榜表现</a>
+  </section>
+ </div>
+</details>
+<footer><span>REPROD LAB　/　离线研究工具</span><nav aria-label="研究说明"><a href="../README.md">项目说明</a><a href="../docs/README.md">研究文档索引</a></nav></footer>
+</main>
+</body>
+</html>

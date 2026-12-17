@@ -248,7 +248,7 @@ unspecified historical setting does not establish an ordinal mapping.
 
 To reproduce the numbers from the checkout, call
 `market(Path("data"), panels=["terminal"])` from
-[market_data.py](../../src/reprod_lab/market/sources.py). Filter to
+[market/sources.py](../../src/reprod_lab/market/sources.py). Filter to
 `channel == "subscription"` and use [spectrum](../../src/reprod_lab/market/ledger.py)
 for each plan's listings, then `.index` and `.curve.choose(.6).solved`.
 For the restricted sensitivity omit all items whose `model` equals

@@ -41,7 +41,7 @@ def two_trial_bounds(
     if not (0 <= all_count <= any_count <= TASKS and 0 <= excess <= 3 * mixed):
         raise ValueError(f"Incompatible five-trial counts: {counts}")
     # Of the mixed tasks, those passing 2 or 3 times (rather than 1 or 4)
-    # add two more fail-then-pass ordered pairs. See docs/benchmark-evidence.md.
+    # add two more fail-then-pass ordered pairs. See docs/sources/benchmark-evidence.md.
     least: int = int(excess % 3 != 0)
     most: int = min(mixed, excess, 3 * mixed - excess)
     return (
