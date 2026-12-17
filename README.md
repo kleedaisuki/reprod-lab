@@ -2,6 +2,11 @@
 
 **Start with the [offline readers](results/index.html)** · [Research map](docs/README.md) · [Data and provenance](data/README.md) · [Snapshot inventory](results/market/manifest.json)
 
+**Paper** · [What Does an AI Subscription Buy? Mathematical Principles of Model Selection](results/paper/principles.pdf)
+· [Editable ACM source](results/paper/acmart-source.zip)
+· [Evidence Companion](results/paper/evidence.zip)
+· [Reproduction Kit](results/paper/replication.zip)
+
 **2026-12-17.** Compare a continuously busy subscription with direct API
 spend, hosted endpoints and earlier offers. Measure attempts, passes and
 reliability-adjusted capacity separately. The frozen market has **45 panels,
@@ -47,7 +52,9 @@ at USD 40/month, the highest SPI among personal USD purchases belongs to
 OpenCode Go Plus. If the admitted tasks must average at least 60% success,
 that purchase delivers an estimated 7.33 passes/week. Optimizing the purchase
 for this target gives **71.83** with ChatGPT Plus, Google AI Pro and one cent
-of API cash. Both use the same available routes and both optimize dispatch
+of API cash. A third purchase, ChatGPT Plus, Command Code GOAT and
+OpenCode Go, guarantees 64.40% of the best output at every attainable
+quality floor. All three choose from the same market and optimize dispatch
 after purchase. [Compare the 42 budget and workload cases](results/portfolio/quality_summary.csv).
 
 ## Run locally
@@ -79,7 +86,28 @@ With `quality`, omit `--floor` for the whole purchase frontier. Use
 `--usd-per-cny 0.15` adds yuan-denominated seats at an illustrative
 exchange rate. Supply your own eligible plans via repeated `--plan` flags.
 
-## Reproduce the publication
+## Read or reproduce the paper
+
+The [paper](results/paper/principles.pdf) presents the production model,
+proofs, empirical study and record of discovery in one document. Start with
+Figure 1 for the purchase, Figures 3–5 for the mathematics, and the linked
+appendix guide for the proofs and numerical atlas.
+
+* To follow a price back to its source, extract the
+  [Evidence Companion](results/paper/evidence.zip) and open `index.html`.
+  Its browser calculator rederives each menu from the raw debits.
+* To rebuild the table fragments, figures and numerical results from the
+  observations, extract the [Reproduction Kit](results/paper/replication.zip).
+  Run `uv run --locked python run.py` there. The optional `--lean` checks
+  the [formal certificate](paper/checks/README.md).
+* To typeset the paper independently, extract the
+  [source archive](results/paper/acmart-source.zip) and run
+  `latexmk -pdf main.tex`. The [manuscript guide](paper/README.md) includes
+  a manual recipe. In this repository, `uv run python scripts/publication/paper.py`
+  builds the PDF and source archive. The sibling `evidence.py` and
+  `replication.py` assemble the two numerical supplements.
+
+## Reproduce the market and readers
 
 ```powershell
 uv run reprod-lab market --studies

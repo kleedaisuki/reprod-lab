@@ -11,6 +11,11 @@ model. Every command in these notes runs from the repository root.
 
 ## Read the results
 
+[Research manuscript](../results/paper/principles.pdf) ·
+[Typesetting guide](../paper/README.md) ·
+[Interactive evidence](../results/paper/evidence.zip) ·
+[Reproducible experiments and formal proof](../results/paper/replication.zip)
+
 | Question | Worked results | Numerical evidence |
 |---|---|---|
 | Can changing the bill reverse the model ranking? | [Direct, hosted, subscription and legacy](experiments/market-results.md) | [Models](../results/market/models.csv) · [paired prices](../results/market/api_pairs.csv) · [break-even points](../results/market/break_even.csv) |
@@ -42,7 +47,7 @@ model. Every command in these notes runs from the repository root.
 ## Mathematical model
 
 - [Saturated production](theory/saturation.md): desk calculation, integral,
-  centroid, price interpretation and useful error bounds.
+  centroid, price interpretation, pooling premium and attainable bounds.
 - [Operating decisions](theory/saturated-choice.md): mixtures and the cost of failure.
 - [Task difficulty and expert work](theory/saturated-work.md): what a unit of work means.
 - [Clocks and interruptions](theory/saturated-clocks.md): renewal and lost quota.
