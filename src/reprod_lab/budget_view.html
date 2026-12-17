@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预算选购台 · 模型与套餐生产力</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f3;--ink:#172e31;--green:#00675e;--accent:#008473;--soft:#e6f4ee;--line:#dbe4df;--lite:#51676a;--gold:#95571d;--sand:#fbf0df}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:var(--bg)}
+main{max-width:1260px;margin:auto;padding:24px 3% 55px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.35;letter-spacing:-.03em}
+h2{font-size:18px}h3{font-size:15px}
+small,.small{font-size:12px;color:var(--lite);font-weight:400}
+.note{font-size:13px;color:var(--lite);margin-top:7px}
+a{color:var(--green);text-underline-offset:2px}
+.bar,.inline,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{justify-content:space-between}
+.heading{margin-bottom:20px;gap:16px}
+.eyebrow{letter-spacing:.14em;color:var(--green);font-size:12px;font-weight:700}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}
+button,input,select{font:inherit;color:inherit;accent-color:var(--accent);min-width:0}
+button,input[type=range],select,summary{cursor:pointer}
+button{border:none;background:none;padding:0}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{background:var(--soft);color:var(--green)}
+:focus-visible{outline:3px solid #bc781f;outline-offset:3px}
+.tabs{background:#e2ebe6;padding:4px;border-radius:11px;width:max-content;max-width:100%;gap:3px}
+.tabs button{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:650}
+.tabs button[aria-pressed=true]{color:white;background:var(--ink)}
+.button{display:inline-block;padding:6px 12px;border-radius:8px;border:1px solid #a9c5bb;background:white;color:var(--green);font-size:13px;font-weight:650}
+.button.primary{background:var(--green);color:white;border-color:var(--green)}
+input:not([type=range]),select{background:white;border:1px solid #aebfbb;border-radius:8px;padding:8px;min-height:37px;width:100%;color:var(--ink);font-size:14px}
+label{color:var(--lite);font-size:13px;min-width:0;display:block}
+label select{margin-top:5px}
+.scopes{display:grid;grid-template-columns:1.15fr 1fr 1.2fr;gap:18px;align-items:end}
+#amount{width:102px;font-size:18px;font-weight:700;text-align:right;padding:4px 8px}
+#slider{width:100%;margin:7px 0 0}
+#fixed{grid-template-columns:1.75fr 1fr}
+#shortcuts button{padding:3px 8px;border-radius:5px;color:var(--green);font-size:13px;background:var(--soft)}
+#shortcuts button[aria-pressed=true]{background:var(--ink);color:white}
+.section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#ribbon{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0}
+#ribbon article{padding:13px 18px}
+#ribbon strong{display:block;font-size:clamp(22px,3vw,31px);line-height:1.4;overflow-wrap:anywhere}
+#ribbon article:first-child{background:var(--ink);border-color:var(--ink);color:white}
+#ribbon article:first-child small{color:#daf2ea}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:14px;align-items:start}
+.tag{display:inline-block;background:var(--soft);padding:3px 8px;border-radius:6px;color:var(--green);font-size:12px}
+.paid{font-size:15px;font-weight:700;white-space:nowrap}
+.subrow{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.subrow div{overflow-wrap:anywhere}
+#graph{width:100%;height:207px;display:block;margin:10px 0}
+.key{display:inline-flex;font-size:12px;color:var(--lite);align-items:center;gap:5px}
+.key:before{content:"";width:20px;height:2px;background:var(--accent)}
+.key.api:before{background:none;border-top:2px dashed var(--gold)}
+.next{padding:12px;background:var(--soft);border-radius:10px;margin-top:12px}
+.next p{font-size:13px;margin-top:5px}
+.next button{border-color:var(--green)}
+#operations{margin:14px 0}
+#controls{flex:1 1 270px;justify-content:flex-end}
+#controls [type=number]{width:75px}
+#controls select{width:auto;max-width:100%}
+#dispatch{display:grid;margin-top:12px}
+.route,.panelRow{display:grid;grid-template-columns:minmax(130px,1.8fr) minmax(100px,1.3fr) repeat(4,minmax(62px,.83fr));text-align:right;padding:9px 5px;border-top:1px solid var(--line);align-items:center;gap:10px}
+.route span:nth-child(-n+2),.panelRow span:first-child{text-align:left}
+.route small{display:block}.route .a{font-weight:650;color:var(--green)}
+.route>span,.panelRow>span{min-width:0;overflow-wrap:anywhere}
+.panelRow{grid-template-columns:minmax(90px,1.6fr) repeat(3,minmax(50px,1fr));font-size:13px}
+.head{font-size:12px;color:var(--lite)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.chips span{background:var(--soft);padding:4px 8px;border-radius:6px;font-size:12px}
+details{margin-top:12px}
+summary{font-weight:600}
+details p{font-size:13px;margin-top:8px;color:var(--lite)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:12px;background:var(--bg);border-radius:8px}
+[hidden]{display:none!important}
+@media(max-width:900px){main{padding:14px 2%}.card{padding:14px}.grid{grid-template-columns:1fr}.scopes{grid-template-columns:1fr 1fr;gap:10px}.scopes>div{grid-column:span 2}#controls{justify-content:flex-start}.heading{margin-bottom:12px}}
+@media(max-width:650px){#fixed{grid-template-columns:1fr}#ribbon{grid-template-columns:1fr 1fr;gap:8px}#ribbon article{padding:11px}#ribbon article:first-child{grid-column:1/-1}#ribbon article:first-child strong{display:inline;margin-right:10px;font-size:26px}
+#ribbon article:first-child small:first-child{display:block}.route{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:13px}.route span:nth-child(-n+2){grid-column:span 2}.route span:nth-child(2){text-align:right}.route.head span:nth-child(-n+2){display:none}.route span:nth-child(n+3):before{content:attr(data-caption);display:block;color:var(--lite);font-size:11px}.route.head{display:none}.tabs button{padding-inline:10px}.scopes label select{font-size:13px}
+#controls [type=number]{width:65px}#graph{height:170px}.grid{gap:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="bar heading"><div><div class="eyebrow">REPROD LAB 　/　 BUDGET</div>
+<h1>给定月预算，怎么买最划算？</h1>
+<p class="note">持续满载 · 以美元计月支出，以周为单位看产出。</p></div>
+<nav class="tabs" aria-label="分析方式"><button id="sweepTab" aria-pressed="true" aria-controls="sweep">预算选购</button><button id="casesTab" aria-pressed="false" aria-controls="cases">约束方案</button></nav>
+</header>
+<section class="card" id="sweep">
+<div class="scopes">
+<label>任务集<select id="suite"></select></label>
+<label>选购目标<select id="objective"></select></label>
+<div>
+<div class="bar"><label for="amount">月预算 · USD</label><input id="amount" type="number" step="any" min="0" value="20"></div>
+<input type="range" min="0" max="200" value="20" id="slider" aria-label="调整月预算（美元）">
+</div>
+</div>
+<div class="bar section"><p class="small" id="context"></p><div id="shortcuts" class="inline"></div></div>
+</section>
+<section class="card" id="cases" hidden>
+<div class="scopes" id="fixed"><label>预设情景 · 含固定月预算<select id="case"></select></label><label>优化目标<select id="goal"></select></label></div>
+<div id="conditions"></div>
+<div class="bar section"><small>此处展示按指定约束独立求解的结果，与预算选购页分开。</small><button class="button" id="save">导出方案 JSON</button></div>
+</section>
+<section id="ribbon" aria-label="方案摘要" aria-live="polite"></section>
+<div class="grid">
+<section class="card" id="analysis"></section>
+<section class="card" id="purchase"></section>
+</div>
+<section class="card" id="operations">
+<div class="bar"><h2>如何分配新任务</h2><div class="inline" id="controls">
+<select id="pressure" aria-label="SPI 调度方式"><option value="center">均匀价格质心</option><option value="given">指定失败代价</option></select>
+<label for="lambda" id="lossLabel">λ</label><input type="number" min="0" step="any" id="lambda" value="1" aria-label="失败一次损失的成功任务价值">
+</div></div>
+<p class="note" id="interpretation"></p>
+<div id="dispatch"></div>
+<p class="small section" id="evidence"></p>
+</section>
+<details class="card">
+<summary>如何理解这些结果？　计费、验收和边界条件</summary>
+<p>预算选购在同一个题集和目标下，允许不同品牌各买一份，同品牌各档互斥。允许购买当期美元计价的订阅与直连 API，余款按量分配。独立额度并行使用，假设可充分利用短窗且始终有新任务。每项任务仅首试一次。月额度按 365.2425 / 84 周摊分。原始基准和套餐实际客户端、缓存与地区限制可能不同。</p>
+<p>SPI 是质量折算的生产力指数，单位为每周完美任务当量。单档且每周可尝试 N 次，单次通过率为 p，则 SPI = Np²。组合以同一批购买项目，在不同损失下求最优调度，沿效率边界将新增通过数乘以边际通过率再求和。预计通过数请看调度表。最大通过量只计通过数；净值按通过 +1、失败 −1 计。</p>
+<p>预算图按每月实际支出计算。固定一组订阅时，目标值随余款按直连 API 的单位价值线性增加。枚举每个品牌可行购买并保留性价比边界后，选择各段最优组合。图中跳跃表示新组合刚好可支付，区间包括左端点、排除右端点。「纯 API」采用同目标下可计量的直连报价，部分价格基于公开榜单近似。</p>
+<p>SPI 调度默认按活跃价格区间上的均匀分布混合。价格 t = λ / (1 + λ)，λ 是失败一次相对成功一次的损失。切换为指定 λ 可以查看固定采购下的工作点，值归零时允许暂停。套餐间相同任务数的价值假定相同。活跃压力、质量底线、地区报价与月费均为本研究的输入假设。</p>
+<p>约束方案可导出完整参数，用 <code>uv run reprod-lab plan 方案文件.json</code> 复算。各情景的月费、档位上限、汇率与任务构成独立，参照对应参数解读。</p>
+</details>
+<div class="bar section small"><span>2026.12.17 · 本地离线研究快照</span><a href="../market/atlas.html" target="_blank" rel="noopener">配套文件：模型与套餐生产力图谱 ↗</a></div>
+</main>
+<script type="application/json" id="payload">{{SNAPSHOT}}</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("payload").textContent);
+const $=key=>document.getElementById(key);
+const esc=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const fmt=(n,d=2)=>n==null||!isFinite(n)?"—":Math.abs(n)>0&&Math.abs(n)<10**-d?n.toPrecision(3):n.toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=n=>n==null?"—":"$"+fmt(Math.abs(n)<1e-8?0:n,Math.abs(n-Math.round(n))<1e-8?0:2);
+const pct=x=>x==null?"—":fmt(100*x,1)+"%";
+const panel=id=>D.labels[id]?.[0]||id;
+const objectiveLabels={spi:"SPI · 质量折算产能",passes:"最多通过 · 只计完成量",net:"净值 · 失败一次扣一件"};
+const values={spi:"周生产力指数",passes:"预计周通过数",net:"每周净值"};
+const names={
+ "gpt62-seat":"GPT-6.2 · Plus 双模型","gpt62-seat-single":"GPT-6.2 · Plus 仅一档","gpt62-seat-one-model":"GPT-6.2 · Plus 限一款模型",
+ "gpt62-seat-q625":"GPT-6.2 · Plus 要求 62.5%","gpt62-api":"GPT-6.2 · 直连 API","gpt62-api-q625":"GPT-6.2 · 直连要求 62.5%",
+ "gpt62-63-seat":"GPT-6.2 与 6.3 · Plus","gpt62-63-api":"GPT-6.2 与 6.3 · 直连 API",
+ "api-all":"全部直连模型","api-one-model":"直连 · 限一款模型","api-two-modes":"直连 · 最多两档",
+ "open-api":"开放权重 · 直连","open-all":"开放权重 · 可用套餐","legacy-api":"在售旧款 · 直连","legacy-all":"在售旧款 · 可用套餐",
+ "all":"各档可独立购买","all-exclusive":"每品牌最多一档","single-seat":"最多一份订阅",
+ "all-q60":"要求平均通过率 60%","all-q65":"要求平均通过率 65%",
+ "all-120":"各档可独立购买","all-120-exclusive":"每品牌最多一档",
+ "mixed-api":"终端与科研 · 仅 API","mixed-seat":"终端与科研 · 仅订阅","mixed":"终端与科研 · 联合调度",
+ "mixed-compact":"终端与科研 · 限两款四档","three-panels":"终端、科研与文档 · 限两款四档",
+ "owned-time":"已有 Plus · 受工时限制","agent-time":"执行与验收工时受限",
+ "setup-fee":"按模型收取固定启用费","cap-api":"API 限额与指定档位",
+ "xcurrency":"跨币种 · 含人民币套餐","xcurrency-open":"跨币种 · 开放权重"
+};
+let view="sweep", moneyInput=20;
+const goals=Object.entries(objectiveLabels);
+for(const id of ["objective","goal"])$(id).replaceChildren(...goals.map(([k,v])=>new Option(v,k)));
+$("suite").replaceChildren(...Object.keys(D.schedules).map(k=>new Option(panel(k),k)));
+if(D.schedules.terminal)$("suite").value="terminal";
+$("case").replaceChildren(...Object.entries(D.specs).map(([k,v])=>new Option(money(v.budget)+" · "+(names[k]||k),k)));
+if(D.specs["mixed-compact"])$("case").value="mixed-compact";
+const chip=(label,value,info)=>`<article class="card"><small>${esc(label)}</small><strong>${esc(value)}</strong><small>${esc(info)}</small></article>`;
+const itemRow=(name,price,sub="")=>`<div class="subrow"><div><b>${esc(name)}</b>${sub?"<br><small>"+esc(sub)+"</small>":""}</div><span class="paid">${esc(price)}</span></div>`;
+const badges=items=>`<div class="chips">${items.map(text=>`<span>${esc(text)}</span>`).join("")}</div>`;
+const distinct=values=>[...new Set(values)];
+// The active segment is closed at its left end. Preserve exact switches
+// even when a threshold differs from its neighbour by just one cent.
+function evaluate(curve,amount){
+ const bands=curve.bands;
+ let lo=0,hi=bands.length;
+ while(lo+1<hi){
+   const mid=(lo+hi)>>1;
+   if(bands[mid][0]<=amount)lo=mid;
+   else hi=mid;
+ }
+ const [fee,stop,gain,plans]=bands[lo];
+ const base=amount*curve.slope;
+ const remainder=Math.max(0,amount-fee);
+ return {pos:lo,fee,stop,gain,plans,base,remainder,api:curve.slope>0?remainder:0,value:gain+base};
+}
+// Merge independent seats using the SAME price axis. Dividing by each
+// seat's own peak first would overstate usage of the lower-quality seats.
+function combine(sources,t){
+ const counts=new Map();
+ const peak=Math.max(0,...sources.flatMap(([band])=>band.map(x=>x[1])));
+ if(peak===0)return [];
+ for(const [band,factor] of sources){
+   for(const [low,high,mix] of band){
+     const weight=t==null?(high-low)/peak:Number(t>=low&&t<high);
+     if(weight<=0)continue;
+     for(const [index,n] of mix)counts.set(index,(counts.get(index)||0)+factor*weight*n);
+   }
+ }
+ return [...counts].filter(([,n])=>n>1e-10);
+}
+function getPolicy(objective){
+ $("controls").hidden=objective!=="spi";
+ const manual=$("pressure").value==="given";
+ $("lossLabel").hidden=$("lambda").hidden=!manual;
+ if(objective==="passes")return 0;
+ if(objective==="net")return .5;
+ const lambda=Math.max(0,$("lambda").valueAsNumber||0);
+ return manual?lambda/(1+lambda):null;
+}
+function dispatch(items,objective,t,fx=null){
+ const rowData=items.map(([i,n])=>{
+   const [suite,plan,model,effort,p,cost,direct,lane]=D.items[i];
+   const rate=D.fees[plan]?.[0]==="CNY"?fx:1;
+   const ratio=direct&&cost&&rate?direct/(cost*rate):null;
+   return {suite,plan:lane==="main"?plan:plan+" · "+lane,model,effort,p,n,s:n*p,ratio};
+ }).sort((a,b)=>b.n-a.n);
+ const n=rowData.reduce((x,r)=>x+r.n,0),s=rowData.reduce((x,r)=>x+r.s,0);
+ const legend=objective==="spi"?(t==null?"固定采购，在有效价格范围内均匀混合。":"按指定 λ 选择当前采购下的最优执行档位。"):
+   objective==="net"?"按成功一件、失败扣一件调度。":"以每周通过数最大为目标。";
+ $("interpretation").textContent=legend+(n?`本周尝试 ${fmt(n)} 次，预计通过 ${fmt(s)} 件，平均通过率 ${pct(s/n)}。`:"在当前预算与目标下暂停执行。");
+ $("dispatch").innerHTML=`<div class="route head"><span>模型 · 档位</span><span>来源</span><span>任务份额</span><span>单次通过</span><span>周通过</span><span>同档倍率</span></div>`+rowData.map(a=>
+   `<div class="route"><span><b>${esc(a.model)}</b><small>${esc(a.effort)}</small></span><span>${esc(a.plan)}<small>${esc(panel(a.suite))}</small></span>
+   <span data-caption="任务份额">${pct(a.n/n)}</span><span data-caption="单次通过">${pct(a.p)}</span><span class="a" data-caption="周通过">${fmt(a.s)}</span><span data-caption="同档倍率">${a.ratio==null?"—":fmt(a.ratio)+"×"}</span></div>`
+ ).join("");
+ $("evidence").textContent="份额按所有尝试数计算。同档倍率 = 同题集、模型、推理档的 API 单次成本 ÷ 独占套餐时的单次分摊成本。直连自身为 1×，缺少同档价时标记为 —。";
+}
+function graph(curve,amount){
+ const node=$("graph");
+ const width=Math.max(node.clientWidth,225),height=node.clientHeight;
+ const L=53,R=19,T=18,B=28;
+ const demand=Math.max(40,amount*1.35);
+ const scale=10**Math.floor(Math.log10(demand));
+ const maximum=Math.ceil(demand/scale*2)*scale/2;
+ const peak=evaluate(curve,maximum).value||1;
+ const x=a=>L+a/maximum*(width-L-R),y=v=>height-B-v/peak*(height-B-T);
+ const text=(x,y,n,align="middle")=>`<text x="${x}" y="${y}" fill="#51676a" text-anchor="${align}" font-size="11">${esc(n)}</text>`;
+ const compact=n=>n>=1e6?fmt(n/1e6,1)+"M":n>=1000?fmt(n/1000,1)+"k":fmt(n,n>20?0:1);
+ let axis="",path="";
+ for(let i=0;i<=4;i++){
+    const ordinate=i*peak/4,px=x(i*maximum/4),py=y(ordinate);
+    axis+=`<path d="M${L},${py} H${width-R}" stroke="#dbe4df"/>`+text(L-7,py+4,compact(ordinate),"end");
+    if(width>440||i%2===0)axis+=text(px,height-7,money(i*maximum/4),i===4?"end":"middle");
+ }
+ for(const [a,b,g] of curve.bands){
+    if(a>maximum)break;
+    const end=Math.min(b??maximum,maximum);
+    path+=(path?"L":"M")+x(a)+","+y(g+a*curve.slope)+"L"+x(end)+","+y(g+end*curve.slope);
+ }
+ const px=x(amount),py=y(evaluate(curve,amount).value);
+ node.innerHTML=axis+`<path d="${path} L${x(maximum)},${height-B} H${L} Z" fill="#e6f4ee" opacity=".8"/>
+ <path d="M${L},${y(0)} L${x(maximum)},${y(maximum*curve.slope)}" fill="none" stroke="#95571d" stroke-width="2" stroke-dasharray="6 4"/>
+ <path d="${path}" fill="none" stroke="#008473" stroke-width="2.3" stroke-linejoin="round"/>
+ <path d="M${px},${py} V${height-B}" stroke="#00675e" stroke-dasharray="3 3"/>
+ <circle cx="${px}" cy="${py}" r="5" fill="#00675e" stroke="#fff" stroke-width="2"/>`+text(px,py-10,money(amount),px<L+28?"start":"middle");
+ node.style.cursor="crosshair";
+ node.onclick=e=>setAmount(Math.min(maximum,Math.max(0,Math.round((e.clientX-node.getBoundingClientRect().left-L)/(width-L-R)*maximum*100)/100)));
+}
+function showBudget(){
+ const suite=$("suite").value,objective=$("objective").value,amount=moneyInput;
+ const curve=D.schedules[suite][objective],lanes=D.lanes[suite],point=evaluate(curve,amount);
+ const {value,base,gain,fee,api,remainder,plans,pos,stop}=point;
+ const t=getPolicy(objective);
+ const title=values[objective];
+ const active=objective==="spi"?"质量折算当量，非实际件数":objective==="net"?"每失败 1 件扣 1 件":"只计验收通过的任务";
+ $("context").textContent=`${D.labels[suite]?.[1]||suite} · 同一品牌最多买一档，余额可投直连 API。`;
+ for(const button of $("shortcuts").children)button.setAttribute("aria-pressed",String(+button.dataset.n===amount));
+ $("ribbon").innerHTML=chip(title,fmt(value),active)+chip("纯 API · 同一预算",curve.slope?fmt(base):"—",curve.slope?"只使用当前直连报价":"此目标缺少正收益直连选项")+chip("组合相对纯 API",curve.slope?"+"+fmt(gain):"—",base>0?"目标值为纯 API 的 "+fmt(value/base)+" 倍":"同一题集与优化目标");
+ const interval=`[${money(fee)}, ${stop==null?"∞":money(stop)})`;
+ const next=stop==null?null:evaluate(curve,stop);
+ const change=next?[...plans.filter(s=>!next.plans.includes(s)).map(s=>"移除 "+s),...next.plans.filter(s=>!plans.includes(s)).map(s=>"新增 "+s)]:[];
+ $("analysis").innerHTML=`<div class="bar"><h2>预算切换曲线</h2><div class="inline"><span class="key">最优组合</span><span class="key api">纯 API</span></div></div>
+ <svg id="graph" role="img" aria-label="月预算与${title}；当前 ${money(amount)} 对应 ${fmt(value)}"></svg>
+ <div class="bar"><b>当前最优区间　${interval}</b><small>含左端点 · 共 ${curve.bands.length} 段</small></div>
+ <p class="note">区间内每月多投入 $1，${title}增加 ${fmt(curve.slope,3)}。点图可调整预算。</p>
+ <div class="next">
+ <div class="bar"><b>${next?"再加 "+money(stop-amount)+" 可换组合":"已到最后一个采购区间"}</b><div class="inline"><button class="button" id="prev" ${pos?"":"disabled"}>上一档</button><button class="button" id="next" ${next?"":"disabled"}>下一档</button></div></div>
+ <p>${next?`预算 ${money(stop)} 时，${title}为 ${fmt(next.value)}，比当前多 ${fmt(next.value-value)}。<br>${change.map(esc).join("，")}。`:"继续提高预算时，订阅组合保持不变。"}</p></div>`;
+ $("prev").onclick=()=>setAmount(curve.bands[pos-1][0]);
+ $("next").onclick=()=>setAmount(stop);
+ graph(curve,amount);
+ const sorted=[...plans].sort((a,b)=>lanes[b].fee-lanes[a].fee);
+ $("purchase").innerHTML=`<div class="bar"><h2>本月买什么</h2><span class="tag">${plans.length} 份订阅</span></div>`+
+ sorted.map(plan=>itemRow(plan,money(lanes[plan].fee))).join("")+
+ itemRow("订阅合计",money(fee))+itemRow("直连 API",money(api),api?"按当前口径分配余额":!curve.slope?"缺少正收益直连选项":"本段起点已用足预算")+
+ (remainder>api+1e-8?itemRow("未分配",money(remainder-api)):"")+
+ `<div class="bar section"><b>月度预算分配</b><h2>${money(fee+api)}</h2></div>
+ <p class="note">API 按可用金额列示，部分调度会留下余额。仅使用有匹配任务数据的渠道。套餐额度会随用法、地区、费率及时段变化，可用个人账单校准。</p>
+ <details><summary>看完整分段</summary><div style="max-height:280px;overflow:auto">${curve.bands.map(([a,b,g,seats],i)=>`<div class="subrow"><button class="button" data-amount="${a}" ${i===pos?"disabled":""}>${money(a)}</button><div style="flex:1">${seats.length?seats.map(esc).join(" + "):"零订阅"}<br><small>起点值 ${fmt(g+a*curve.slope)}</small></div></div>`).join("")}</div></details>`;
+ for(const btn of $("purchase").querySelectorAll("[data-amount]"))btn.onclick=()=>setAmount(+btn.dataset.amount);
+ const sources=plans.map(plan=>[lanes[plan].policy,1]);
+ if(api>0)sources.push([lanes.API.policy,api]);
+ dispatch(combine(sources,t),objective,t);
+}
+function constraints(spec){
+ const text=Object.entries(spec.workload).map(([k,v])=>panel(k)+" "+pct(v));
+ if(spec.floor)text.push("平均通过率 ≥ "+pct(spec.floor));
+ for(const [p,f] of Object.entries(spec.floors||{}))text.push(panel(p)+" ≥ "+pct(f));
+ if(spec.plans)text.push("仅 "+spec.plans.join("、"));
+ if(spec.exclude_plans)text.push("排除 "+spec.exclude_plans.join("、"));
+ if(spec.owned)text.push("已有 "+spec.owned.join("、")+" · 不重复计费");
+ if(spec.models)text.push(spec.models.length<5?spec.models.join("、"):"限指定的 "+spec.models.length+" 款模型");
+ if(spec.modes)text.push("仅 "+spec.modes.map(t=>t.join(" ")).join("、"));
+ for(const [name,title] of Object.entries({max_plans:"订阅",max_models:"模型数",max_modes:"档位数",agent_hours:"智能体小时 / 周",review_hours:"验收小时 / 周"})){
+   if(spec[name]!=null)text.push(title+" ≤ "+spec[name]);
+ }
+ if(spec.api_cap!=null)text.push("API ≤ "+money(spec.api_cap));
+ if(spec.model_fees)text.push("模型固定费 "+Object.entries(spec.model_fees).map(([k,v])=>k+" "+money(v)).join("、"));
+ if(spec.usd_per_cny)text.push("¥1 = $"+fmt(spec.usd_per_cny,5));
+ if(spec.exclusive?.length)text.push("同品牌最多一档");
+ else if(!spec.plans&&!spec.max_plans)text.push("各档独立可购");
+ return badges(text);
+}
+function formatBinding(entries){
+ const keys={monthly_budget:"月预算",plans:"订阅数量",models:"模型数量",modes:"档位数量",review_hours:"验收工时",agent_hours:"执行工时",api_cap:"API 限额"};
+ return badges(entries.map(([plan,key])=>[plan,keys[key]||key].filter(Boolean).join(" · ")));
+}
+function preset(){
+ const key=$("case").value,objective=$("goal").value;
+ const goals=D.cases[key],spec=D.specs[key],caseData=goals[objective],t=getPolicy(objective);
+ const c=caseData;
+ const cert={optimal:"已求得最优解",bounded:"可行解 · 有界差距",infeasible:"约束不可满足",idle:"暂停执行"};
+ $("conditions").innerHTML=constraints(spec);
+ $("ribbon").innerHTML=chip(values[objective],fmt(c.value),cert[c.status]||c.status)+chip("每月实际支出",money(c.monthly_spend),"预算 "+money(spec.budget))+chip("可用配置",distinct(c.dispatch.map(([i])=>D.items[i][2])).length+" 款模型",distinct(c.dispatch.map(([i])=>JSON.stringify(D.items[i].slice(2,4)))).length+" 个档位");
+ const plans=distinct(c.dispatch.map(([i])=>D.items[i][1])).filter(p=>p!=="API");
+ const seats=plans.map(k=>{
+   const known=D.fees[k],owned=spec.owned?.includes(k);
+   const price=known?known[1]*(known[0]==="CNY"?spec.usd_per_cny:1):Object.keys(spec.workload).map(p=>D.lanes[p]?.[k]?.fee).find(x=>x!=null);
+   return itemRow(k,owned?"已有":money(price),known?.[0]==="CNY"?"原价 ¥"+fmt(known[1],0)+"，按情景汇率折算":"");
+ }).join("");
+ $("purchase").innerHTML=`<div class="bar"><h2>采购分配</h2><span class="tag">${plans.length} 份订阅</span></div>`+seats+
+ itemRow("计费订阅",money(c.subscriptions))+itemRow("直连 API",money(c.api))+(c.model_fees?itemRow("模型启用费",money(c.model_fees)):"")+
+ itemRow("剩余预算",money(Math.max(0,spec.budget-c.monthly_spend)))+
+ `<div class="section"><b>已用足的资源</b>${c.binding.length?formatBinding(c.binding):"<p class='small'>尚有余量。</p>"}</div>`;
+ const explain=objective==="spi"?"以下通过量为活跃价格区间均匀混合所得，区别于 SPI 指数。":"通过量来自本方案的实际选档。";
+ const effective=t==null||objective!=="spi"?c.dispatch:combine([[c.intervals,1]],t);
+ const table=Object.entries(spec.workload).map(([p,w])=>{
+   const rows=c.dispatch.filter(([i])=>D.items[i][0]===p);
+   const n=rows.reduce((s,[,v])=>s+v,0),passed=rows.reduce((s,[i,v])=>s+v*D.items[i][4],0);
+   return `<div class="panelRow"><span>${esc(panel(p))}</span><span>${pct(w)}</span><span>${fmt(passed)}</span><span>${pct(n?passed/n:null)}</span></div>`;
+ }).join("");
+ const specFile={...spec,objective};
+ $("analysis").innerHTML=`<div class="bar"><h2>固定约束下的表现</h2><span class="tag">${esc(c.method)}</span></div>
+ <p class="note">${explain}</p>
+ <div class="panelRow head section"><span>任务集</span><span>来单占比</span><span>周通过</span><span>通过率</span></div>${table}
+ <p class="note">目标值 ${fmt(c.value,4)}，求解上界 ${fmt(c.upper_bound,4)}，相对差距 ${pct(c.relative_gap<1e-10?0:c.relative_gap)}。</p>
+ ${c.intervals.length?`<details><summary>不同失败代价下的 ${c.intervals.length} 个工作点</summary>
+ <p>点击区间按该区间起点查看执行分配。区间包含左端，右端切换至下一档或暂停。</p>
+ ${c.intervals.map(([a,b,d],i)=>`<div class="subrow"><button class="button" data-pressure="${i}">λ ∈ [${fmt(a/(1-a),3)}, ${b===1?"∞":fmt(b/(1-b),3)})</button><span>通过 ${fmt(d.reduce((s,[index,n])=>s+n*D.items[index][4],0))} 件</span></div>`).join("")}</details>`:""}
+ <details><summary>原始方案参数与诊断</summary><pre>${esc(JSON.stringify(specFile,null,2))}</pre><p>${c.diagnostics.map(esc).join("<br>")}</p></details>`;
+ for(const btn of $("analysis").querySelectorAll("[data-pressure]"))btn.onclick=()=>{
+    const [a,,d]=c.intervals[+btn.dataset.pressure];
+    $("pressure").value="given";$("lambda").value=a/(1-a);
+    getPolicy(objective);dispatch(d,objective,a,spec.usd_per_cny);
+    $("operations").scrollIntoView({block:"nearest"});
+ };
+ $("save").onclick=()=>{
+   const blob=URL.createObjectURL(new Blob([JSON.stringify(specFile,null,2)],{type:"application/json"}));
+   const a=document.createElement("a");a.href=blob;a.download=key+"-"+objective+".json";a.click();
+   setTimeout(()=>URL.revokeObjectURL(blob),2000);
+ };
+ dispatch(effective,objective,t,spec.usd_per_cny);
+}
+function redraw(){if(view==="sweep")showBudget();else preset()}
+function setAmount(amount,edit=false){
+ if(!isFinite(amount)||amount<0)return;
+ moneyInput=amount;
+ if(!edit)$("amount").value=amount;
+ if(amount>+$("slider").max||amount<=200&&+$("slider").max>200)$("slider").max=Math.max(200,Math.ceil(amount/100)*100);
+ $("slider").value=amount;
+ showBudget();
+}
+function tab(key){
+ view=key;
+ for(const id of ["sweep","cases"]){
+   $(id).hidden=key!==id;$(id+"Tab").setAttribute("aria-pressed",String(key===id));
+ }
+ $("pressure").value="center";redraw();
+}
+$("sweepTab").onclick=()=>tab("sweep");
+$("casesTab").onclick=()=>tab("cases");
+$("slider").oninput=()=>setAmount(+$("slider").value);
+$("amount").oninput=()=>setAmount($("amount").valueAsNumber,true);
+$("amount").onchange=()=>{$("amount").value=moneyInput};
+$("lambda").oninput=()=>{if($("lambda").valueAsNumber>=0)redraw()};
+$("lambda").onchange=()=>{if(!($("lambda").valueAsNumber>=0)){$("lambda").value=1;redraw()}};
+for(const id of ["case","suite","goal","objective","pressure"])$(id).onchange=redraw;
+for(const value of [10,20,50,100,200,500]){
+ const button=document.createElement("button");button.dataset.n=value;button.textContent=money(value);button.onclick=()=>setAmount(value);
+ $("shortcuts").append(button);
+}
+window.addEventListener("resize",()=>{if(view==="sweep")graph(D.schedules[$("suite").value][$("objective").value],moneyInput)});
+redraw();
+</script>
+</body>
+</html>

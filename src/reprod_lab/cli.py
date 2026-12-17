@@ -10,7 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from . import calculator, observed, service, study
+from . import calculator, market_cli, observed, service, study
 from .capacity import Action
 from .catalog import PANELS, PARTIAL_CREDIT, Catalog
 from .metering import Scenario
@@ -188,7 +188,7 @@ def _saturated_flags(sat: argparse.ArgumentParser) -> None:
 def _parser() -> argparse.ArgumentParser:
     p: argparse.ArgumentParser = argparse.ArgumentParser(
         prog="reprod-lab",
-        description="Estimate verified deliveries from a subscription, not API spend.",
+        description="Compare saturated subscription and API productivity, then plan dispatch.",
     )
     p.add_argument(
         "--data", type=Path, help="Study data directory (default: checkout's data/)"
@@ -269,6 +269,7 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         help="CSV of finite weekly replays, defaults to sibling replay.csv when available",
     )
+    market_cli.register(steps, _rate)
     return p
 
 
@@ -430,6 +431,9 @@ def main() -> None:
         snapshot if snapshot.is_dir() else module.parents[1] / "data"
     )
     try:
+        if args.command in market_cli.COMMANDS:
+            market_cli.dispatch(args, data)
+            return
         if args.command == "read":
             menu: Spectrum = Spectrum.of(
                 _read_row(row, per_pass=args.cost_per_pass) for row in args.row

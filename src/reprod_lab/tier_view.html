@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>套餐档位与 API 价格 · 生产力研究</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f3;--paper:#fff;--line:#d7e3dd;--ink:#172e31;--lite:#4c6469;--green:#00675e;--accent:#008473;--soft:#e6f4ee;--warm:#915120;--pale:#fbf0df;--quiet:#eff4f1}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14201f;--paper:#1c2a29;--line:#354944;--ink:#e7f2eb;--lite:#b1c5c0;--green:#8adbc9;--accent:#6cc0ac;--soft:#213e37;--warm:#e8bc8c;--pale:#3e3022;--quiet:#273a36}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1360px,95%);margin:26px auto 55px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.35;letter-spacing:-.03em}
+h2{font-size:18px}h3{font-size:15px}
+h1,h2,h3,p,th,td,button,summary,dd,dt{overflow-wrap:anywhere}
+a{color:var(--green);text-underline-offset:3px}
+small,.tiny{font-weight:400;font-size:12px;color:var(--lite)}
+.sub{font-size:13px;color:var(--lite);margin-top:5px}
+.bar,.switch,.shortcuts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{justify-content:space-between}
+.head{margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--green);font-weight:700}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0;margin-top:14px}
+.filters{display:grid;grid-template-columns:1.35fr 1fr 1.1fr .75fr;gap:14px;align-items:end}
+button,select{cursor:pointer;font:inherit;color:inherit;min-width:0;max-width:100%}
+button{border:none;background:none;padding:0}
+button:hover,a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cb8528;outline-offset:3px}
+label{color:var(--lite);font-size:13px;min-width:0}
+select{font-size:14px;width:100%;margin-top:5px;padding:8px;border:1px solid var(--line);color:var(--ink);border-radius:8px;background:var(--paper);min-height:40px}
+select:disabled{background:var(--quiet);color:var(--lite);opacity:1;cursor:default}
+.shortcuts{margin-top:14px;gap:6px}
+.shortcuts button,.pill{font-size:12px;padding:4px 9px;border-radius:6px;color:var(--green);background:var(--quiet);font-weight:600}
+.shortcuts button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.switch{background:var(--quiet);padding:4px;border-radius:10px;width:max-content;max-width:100%;gap:3px}
+.switch button{padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600}
+.switch button[aria-pressed=true]{color:var(--paper);background:var(--ink);text-decoration:none}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;font-size:14px;text-align:right}
+th,td{padding:12px 9px;vertical-align:middle;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;line-height:1.4;font-size:12px;color:var(--lite);padding:9px}
+tbody th,thead th:first-child{text-align:left}
+tbody tr:last-child>*{border-bottom:0}
+tbody th{max-width:230px;font-weight:600}
+tbody th small,td small{display:block;margin-top:2px}
+tbody th button{text-align:left;font-weight:650}
+tbody tr[data-index]{cursor:pointer}
+tbody tr[data-index]:hover>*{background:var(--quiet)}
+tbody tr[data-index].active>*{background:var(--soft)}
+tbody tr.active th{border-radius:8px 0 0 8px;box-shadow:inset 3px 0 0 var(--accent)}
+tbody tr.active td:last-child{border-radius:0 8px 8px 0}
+td.strong{font-weight:700;color:var(--green)}
+td em{font-style:normal;font-weight:600}
+.good{color:var(--green)}
+.warm{color:var(--warm)}
+.muted{color:var(--lite)}
+.tag{display:inline-block;background:var(--quiet);border-radius:5px;padding:2px 6px;font-size:12px;color:var(--lite);font-weight:500}
+.tag.caution{background:var(--pale);color:var(--warm)}
+.track{display:block;margin-top:5px;background:var(--line);border-radius:3px;height:5px;min-width:64px;overflow:hidden}
+.track i{display:block;background:var(--accent);height:100%;border-radius:3px}
+#caption{border-top:1px solid var(--line);padding:12px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
+.metrics div{min-width:0}
+.metrics b{display:block;font-weight:650;font-size:22px;line-height:1.35;overflow-wrap:anywhere}
+.explain{padding:11px 13px;background:var(--quiet);font-size:13px;border-radius:10px;margin-top:12px}
+.line{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+#scenarios table th:first-child{width:28%}
+#scenarios table td:last-child{width:39%;text-align:left;font-size:13px;color:var(--lite)}
+#scenarios thead th:last-child{text-align:left}
+#ledger table td:last-child,#ledger thead th:last-child{text-align:left;max-width:330px}
+#ledger table details,#scenarios table details{margin:4px 0;font-size:12px}
+#ledger summary,#scenarios summary{color:var(--green)}
+#ledgerFilters{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:12px;margin:12px 0}
+.toEvidence{color:var(--green);font-weight:600;margin-top:8px}
+.textButton{color:var(--green);font-weight:600;font-size:13px;text-align:left}
+#floorControl{width:88px;padding:4px 6px;color:var(--ink);border:1px solid var(--line);border-radius:7px;background:var(--paper);font:inherit;text-align:right;font-size:16px}
+#floorSlider{width:100%;margin:12px 0 0;accent-color:var(--accent);cursor:pointer}
+#floorStudy input:focus-visible{outline:2px solid #cb8528}
+#floorStudy .metrics{margin-bottom:6px}
+#floorStudy .metrics b{font-size:19px}
+#floorRanges{display:flex;flex-wrap:wrap;gap:6px}
+#floorRanges button{font-size:12px;padding:5px 8px;background:var(--quiet);border-radius:6px}
+#floorRanges button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 0 0 1px var(--accent)}
+#effortGrid table button{color:var(--green);padding:4px 8px;border-radius:6px;min-width:52px;font-weight:600}
+#effortGrid table button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+#effortGrid .bar label{width:205px}
+#effortGrid table th{min-width:130px}
+#effortGrid table th:not(:first-child){min-width:68px}
+.scrollTable{max-width:100%;overflow-x:auto}
+#crossHeader{margin-top:8px}
+#crossHeader p{margin:0}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+details p{font-size:13px;margin:8px 0;color:var(--lite)}
+.foot{margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:1050px){
+.filters{grid-template-columns:1fr 1fr}
+th,td{padding:10px 6px}
+tbody th{max-width:164px}
+table{font-size:13px}
+}
+@media(max-width:880px){
+main{margin-top:16px;max-width:750px}
+.grid{grid-template-columns:1fr;gap:0}
+.card{padding:15px}
+table,tbody{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 12px;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;text-align:left}
+tbody tr[data-index].active{background:var(--soft);border-color:var(--accent)}
+tbody tr[data-index]:hover{background:var(--quiet)}
+tbody tr[data-index]:hover>*,tbody tr[data-index].active>*{background:none}
+tbody tr.active th{box-shadow:none}
+tbody th{grid-column:1/-1;max-width:none;display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+tbody th small{margin:0}
+th,td{padding:0;border-bottom:0}
+td[data-col]:before{content:attr(data-col);display:block;font-size:12px;font-weight:400;color:var(--lite);margin-bottom:2px}
+td[data-col]{font-size:14px}
+#scenarios table th:first-child,#scenarios table td:last-child{width:auto}
+#scenarios tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+#scenarios table td:last-child,.gap{grid-column:1/-1}
+#ledger table td:last-child{grid-column:1/-1;max-width:none}
+}
+@media(max-width:540px){
+main{width:94%}
+.card{padding:12px}
+.filters{grid-template-columns:1fr 1fr;gap:11px}
+.filters label:first-child,.filters label:nth-child(2){grid-column:1/-1}
+#ledgerFilters{grid-template-columns:1fr 1fr}
+#ledgerFilters label:first-child{grid-column:1/-1}
+.switch{width:100%;justify-content:stretch}
+.switch button{flex:1;padding:8px 4px}
+tbody tr{grid-template-columns:1fr 1fr}
+.metrics b{font-size:19px}
+.head small{font-size:11px}
+}
+@media print{body{background:white;color:black}.switch,.shortcuts{display:none}.card{break-inside:avoid}select{border:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="bar head">
+<div><div class="eyebrow">REPROD LAB　/　订阅研究</div>
+<h1>套餐档位与 API 价格</h1>
+<p class="sub">给定一类任务，比较月费能买到的持续产量，再看升档与增购 API 的差别。</p></div>
+<small id="dataNote"></small>
+</header>
+<section class="card" aria-label="比较条件">
+<div class="filters">
+<label>任务集<select id="panel"></select></label>
+<label>套餐系列<select id="family"></select></label>
+<label>指定模型<select id="model"></select></label>
+<label>推理档位<select id="effort"></select></label>
+</div>
+<div class="shortcuts" id="shortcuts"></div>
+<div class="bar" id="crossHeader"><p class="sub" id="panelNote"></p><button id="cross" type="button" class="textButton"></button></div>
+</section>
+<section class="card" id="effortGrid" hidden>
+<div class="bar"><div><h2 id="gridTitle"></h2><p class="sub">每个格子固定一个推理档。点数值查看该配置的计量和升档明细。</p></div>
+<label>交叉表读数<select id="field">
+<option value="api_same_gain">同档 API 倍率</option>
+<option value="api_all_gain">全 API 倍率</option>
+<option value="effort_cost">每次分摊费 · 原币</option>
+<option value="raw_passes">通过量 / 周</option>
+<option value="spi">SPI / 周</option>
+<option value="peak_p">单次通过率</option>
+</select></label></div>
+<div class="scrollTable"><table id="pivot" aria-labelledby="gridTitle"></table></div>
+<p id="pivotNote" class="sub"></p>
+</section>
+<section class="card">
+<div class="bar">
+<div><h2 id="heading"></h2><p class="sub" id="scope"></p><label id="includeMissing" hidden><input type="checkbox" id="gaps"> 同时列出缺少当前配置的套餐</label></div>
+<div class="switch" id="mode" aria-label="比较维度">
+<button type="button" id="levels" aria-pressed="true">产量与补贴</button>
+<button type="button" id="upgrades" aria-pressed="false">升档收益</button>
+</div>
+</div>
+<table id="matrix" aria-labelledby="heading"></table>
+<p id="caption" class="sub"></p>
+</section>
+<div class="grid" id="details" aria-live="polite">
+<section class="card" id="offer"></section>
+<section class="card" id="step"></section>
+</div>
+<section class="card" id="scenarios" hidden>
+<h2>更换额度口径后</h2>
+<p id="scenarioNote" class="sub"></p>
+<table id="sensitivity" aria-label="套餐情景比较"></table>
+</section>
+<details class="card" id="ledger" hidden>
+<summary>实测与计量依据 · 独立查阅</summary>
+<p>每行对应一个观测、费率或推算。额度等值取决于模型与调用结构；各行独立阅读。同一账户、同一时段的数据可能重叠。此表另列部分免费、历史及试用方案。</p>
+<div id="ledgerFilters">
+<label>查阅套餐<select id="evidencePlan"></select></label>
+<label>证据类型<select id="evidenceKind"></select></label>
+<label>计量项目<select id="evidenceMetric"></select></label>
+</div>
+<p class="sub" id="proofNote"></p>
+<table id="proof" aria-label="具体额度记录"></table>
+</details>
+<details class="card" id="method">
+<summary>计算口径与证据类型</summary>
+<p><b>工作负载：</b>假设持续有新任务到达，长期用满一份套餐可重复获得的额度。通过量指每周预期通过验收的最大任务数，失败也计入消耗。部分得分榜按评分当量单列。跨任务集时每件任务的定义随榜单改变。</p>
+<p><b>饱和生产力指数（SPI）：</b>单档为可尝试次数乘以通过率的平方。多档按失败代价选择最优配置，再对各段净收益积分。它是可靠性调整后的当量；按周通过量和 SPI 分别优化，可能使用不同策略。</p>
+<p><b>两条 API 基准：</b>同选项倍率比较套餐与直连 API 都有报价的相同模型、推理档位和评测配置。全 API 倍率比较当前选择的套餐能力与等额预算能购买的全部直连 API 最优组合。倍率超过 1 表示满载时订阅在这项比较中占优。套餐包含其他可用模型时，两个指标使用的套餐范围也可能不同。这里的「补贴」衡量买方相对 API 标价的购买力，供应商的成本与利润另计。</p>
+<p><b>升档：</b>总量倍数是两档 SPI 之比；每元倍数再除以月费倍数。共同配置上的每元倍数反映计量强弱，乘以选项因子得到全选项的每元倍数。增量比用升档新增的 SPI 除以将月费差额投入全 API 的 SPI，比较的是可分开运行的两条供给。</p>
+<p><b>通过率门槛：</b>固定同样的月费，比较升档和保留原档再购买直连 API。两边都可按任务混用推理档；保留原档的一边可把任务分给两个独立额度池，整体平均通过率达到指定门槛即可。此处比较每周预计通过量，SPI 则汇总多个失败代价下的净产出。阈值区间按内部点标示，端点单独求值。</p>
+<p><b>证据：</b>官方规则、社区实测、计量拟合、比例外推与附带条件的报价分别标记。上述产量均为将评测工作量按对应规则计量的估算。可用模型、客户端、缓存与地区会影响实际结果。独立赠金在有可核对数据时单列。</p>
+<p id="fx"></p>
+</details>
+</main>
+<script type="application/json" id="snapshot">{{SNAPSHOT}}</script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+const has=value=>value!==null&&value!==undefined&&Number.isFinite(value);
+const fmt=(x,places=2)=>has(x)?x.toLocaleString("zh-CN",{maximumFractionDigits:Math.abs(x)>0&&Math.abs(x)<.01?6:places}):"—";
+const pct=x=>has(x)?fmt(x*100,2)+"%":"—";
+const money=(x,unit="USD",digits=2)=>has(x)?(unit==="CNY"?"¥":unit==="USD"?"$":esc(unit)+" ")+fmt(x,digits):"—";
+const ratio=x=>has(x)?fmt(x,Math.abs(x-1)<.01?5:2)+"×":"—";
+const scale=x=>has(x)?'<em class="'+(x>1+1e-10?"good":x<1-1e-10?"warm":"")+'">'+ratio(x)+'</em>':"—";
+const change=x=>has(x)?(x>0?"+":"")+fmt(x):"—";
+const link=(url,caption)=>/^https?:\/\//i.test(url||"")?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(caption)+' ↗</a>':"";
+const ALL="*";
+const key=r=>JSON.stringify([r.panel,r.family,r.plan,r.scope,r.model,r.effort]);
+const panelsKey=r=>JSON.stringify([r.panel,r.family,r.plan]);
+const group=(items,by)=>{
+ const out=new Map();
+ for(const r of items){const k=by(r);if(!out.has(k))out.set(k,[]);out.get(k).push(r);}
+ return out;
+};
+const unique=items=>Array.from(new Set(items));
+const basis={official:"官方规则",observed:"实测记录",fitted:"数据拟合",projected:"比例外推",conditional:"条件估算",mixed:"多种依据",unknown:"待核实",derived:"由记录推算"};
+const billing={personal:"个人",team:"团队",seat:"每席",workspace:"工作区"};
+const calibration={official:"官方价格表","official-conditional":"附带条件的官方费率","credit-transfer":"点数折算",
+ "measured-projection":"实测额度外推","coding-sleeve-only":"仅计编程资源池",derived_ratio:"按套餐比例推算",
+ token_model:"按各类 token 拟合",window_ratio:"由短窗读数估算","conditional-legacy-derived-ratio":"旧款模型条件外推",
+ "official-credits":"官方点数规则","weekly-steps":"账户周用量变化","catalog-transfer":"按目录价折算","meter-fit":"额度表拟合",
+ "meter-extrapolation":"用量表外推","projected-token-fit":"计量模型外推","community-token-fit":"社区计量拟合",
+ "conditional-legacy-window_ratio":"旧款模型短窗推算","invoice-fit":"账单拟合","router-cost-projection":"路由成本外推"};
+function evidence(r){
+ const note=r.basis==="mixed"&&r.calibrations.includes("derived_ratio")?"档位比例外推":r.basis==="mixed"&&r.calibrations.includes("window_ratio")?"短窗读数外推":basis[r.basis]||r.basis||"计量估算";
+ return '<span class="tag '+(["projected","conditional","mixed"].includes(r.basis)?"caution":"")+'">'+esc(note)+'</span>';
+}
+const order=["none","minimal","low","medium","high","xhigh","max","persistent"];
+const effortName=e=>e===""?"未标档":e==="none"?"none · 无推理":e;
+const scenarios={
+ "agg-peak":"全部按高峰计量","command-m3-list":"MiniMax M3 常规费率","github-base":"只计基础额度","github-fusion":"Fusion 限时优惠",
+ "glm-flash-list":"Flash 常规扣量","kilo-annual":"年付方案","kilo-first-year":"首年逐月续费","kilo-month-one":"新订阅首月","kilo-welcome":"第二个月迎新赠金","kilo-live-v4":"DeepSeek V4 近期网关费率",
+ "kimi-october":"Kimi 十月历史扣量","kimi-member":"会员档位比例",
+ openai_staff_ratio:"OpenAI 员工披露的档位倍率",openai_cache:"缓存型负载",openai_low_probe:"低推理档实测",openai_probe_transfer:"低档外推到全部推理档",
+ claude_wokey_1123:"Wokey · 11 月 23 日",claude_wokey_1130:"Wokey · 11 月 30 日",claude_wokey_1207:"Wokey · 12 月 7 日",
+ claude_max_fable:"Max · Fable 共享点数",claude_pro_aba:"Pro · 交互式交替对照",
+ google_modeldial:"ModelDial 月额折周",google_nominal:"按档位标称倍率",google_p25:"Wokey · 第 25 百分位",google_p75:"Wokey · 第 75 百分位",google_hydrogen:"Hydrogen 单独拟合",
+ interactive:"交互式客户端",headless:"后台执行",peak:"高峰计量",off_peak:"低峰计量",offpeak:"低峰计量",
+ modeldial:"ModelDial 额度推算",starter:"首月额度",week:"周额度",month:"月额度",annual:"年付折算",
+ full:"完整额度",base:"基准情景",base_only:"基础额度",observed:"社区实测",with_grant:"计入独立赠金",
+ without_global:"区域受限时",half:"可用额度减半",five_windows:"五个活跃窗口",
+};
+function scenarioDetail(x){
+ if(x.scenario.startsWith("claude_wokey_"))return "同一 UTC 时段的多账户读数；固定 Ultra 计量，仅变动档位比例。";
+ if(["google_p25","google_p75"].includes(x.scenario))return "同时采用有实测档位的对应分位数。Ultra 5× 缺变更后的拟合。";
+ return ({"agg-peak":"以工作日 UTC 01–04 时、06–10 时的高峰费率对照低峰费率。",
+ "command-m3-list":"将 M3 计价恢复至划线原价，对照当前优惠价格。",
+ "github-base":"仅保留基础点数，衡量可变弹性额度的影响。",
+ "github-fusion":"截至 2026 年 12 月 31 日的 Fusion 折扣，假设原榜记录按原价计。",
+ "glm-flash-list":"假设 12 月 24 日后恢复正常扣率，固定时段下三类消耗均翻倍。",
+ "kilo-annual":"按年预付，满载时每月计入 50% 赠额。","kilo-first-year":"首年连续月付并用满；按 Pro 的连续订阅规则推算其他档。",
+ "kilo-month-one":"按新开月付的首月 10% 赠额计算。","kilo-welcome":"符合迎新资格时，单独计算第二个月的赠额。",
+ "kilo-live-v4":"以当次网关报价重算，其他时段可能变动。",
+ "kimi-october":"历史新账户的 K3.1 Pro 扣量压力情景，已于 11 月 6 日调整。",
+ "kimi-member":"试算月额按会员倍数而非五小时窗口倍数变化的结果。",
+ openai_staff_ratio:"把 11 月 8 日的档位比例套用到 12 月 12 日 Plus 的 Standard 读数，假设扣量结构一致。",
+ openai_cache:"以特定账户的缓存与会话读数重估；推理档位和调用结构会影响外推。",
+ openai_low_probe:"Standard 速度，缓存输入约 35%，输出极少；Pro 500 含少量并行使用。",
+ openai_probe_transfer:"将输入占主导的低档读数套用于全部档位，检验跨档计量的敏感度。",
+ claude_max_fable:"保持 Opus 基准，用共享点数假设估算 Fable 专用额度。",
+ claude_pro_aba:"用实测与交互模式预测间的差值修正共同系数，再应用客户端计量。",
+ google_modeldial:"月额乘 12 再除以 52，与其他测量可能共享数据来源。",
+ google_nominal:"按 Pro 的 120 美元周基准及 Carbon 3 倍扣量外推。",
+ google_hydrogen:"单独拟合 Hydrogen，替代与 Neon 的共同尺度。"})[x.scenario]||"";
+}
+const metrics={weekly_equivalent:"每周等值",five_hour_equivalent:"五小时等值",relative_capacity:"相对配额",monthly_fee:"月费",local_messages:"本地消息条数",access:"使用资格",credit:"点数或赠金",short_window:"短窗",optional_grant:"可另领赠金",ultrafast_debit:"极速扣量",reserve:"额外资源池",trial_debit:"试用消耗",cap_share:"子额度占比",relative_burn:"相对消耗",relative_debit:"相对扣量",daily_equivalent:"每日等值",pilot_allowance:"试点额度",annualized_fee:"年付折月",fast_debit:"快速扣量",weekly_tokens:"每周 token",equivalent_per_point:"每点等值",expired_bonus:"历史赠金",pilot_duration:"试点时长",grant_cap:"赠金上限",included_usage:"套餐内用量",annual_fee:"年费",verified_window_limit:"已验证账户短窗",headless_window_per_week_point:"后台短窗与周额比例",reported_exhaustion:"报告耗尽时间",quota_class:"配额类别",offer_months:"活动月数",weighted_spend:"加权消耗"};
+Object.assign(metrics,{effort_available:"可用推理档",monthly_allowance:"月度额度",configurable:"推理档可调",listed_expiry:"列示到期日",five_hour_share:"五小时额度占比",weekly_share:"周额度占比",input_tariff:"输入费率",output_tariff:"输出费率",fee_12m:"十二个月费用",mcp_fee:"MCP 调用费用",weekly_credit:"每周点数",window_credit:"窗口点数",api_access:"API 权限",ember_access:"Ember 权限",tariff:"计量费率",window:"窗口额度",code_access:"代码工具权限",highspeed_access:"高速模式权限",month:"月额",auto_discount:"自动选择折扣",base_credit:"基础点数",flex_credit:"弹性点数",total_credit:"总点数",legacy_fee:"历史月费",intro_fee:"首期优惠价",limit_window:"限制窗口",mature_credit:"长期订阅点数",regional_gate:"地区条件",privacy_gate:"隐私条件",time_limited:"限时规则",fee_3m:"三个月费用",fee_6m:"六个月费用",reported_credit:"记录点数",cache_hit_share:"缓存命中占比",window_to_week:"窗口与周额比例"});
+function decode(raw){
+ const out={usdPerCny:raw.usd_per_cny};
+ for(const [name,t] of Object.entries(raw.tables)){
+  out[name]=t.body.map(values=>{
+   const row={};
+   for(let j=0;j<t.fields.length;j++) row[t.fields[j]]=t.text[j]?raw.symbols[values[j]]:values[j];
+   return row;
+  });
+ }
+ return out;
+}
+function index(db){
+ const byPanel=group(db.levels,r=>r.panel),prices=new Map(db.levels.map(r=>[key(r),r]));
+ const steps=new Map(db.upgrades.map(r=>[key(r),r])),probes=group(db.scenarios,panelsKey);
+ const panels=db.panels.filter(r=>byPanel.has(r.panel));
+ for(const name of byPanel.keys())if(!panels.some(r=>r.panel===name))panels.push({panel:name,label:name,unit:name,metric:"binary"});
+ const topups=new Map((db.topups||[]).map(x=>[JSON.stringify([x.panel,x.low,x.high]),x]));
+ return {byPanel,prices,steps,probes,panels,topups};
+}
+function options(data,state){
+ const panel=data.panels.find(t=>t.panel===state.panel)||data.panels.find(t=>t.panel==="terminal")||data.panels[0];
+ const population=data.byPanel.get(panel.panel);
+ const plans=population.filter(r=>r.scope==="plan");
+ const families=unique(plans.map(r=>r.family)).sort((a,b)=>a.localeCompare(b,"zh-CN"));
+ const preferred=plans.find(r=>r.plan==="ChatGPT Plus")?.family||families[0];
+ const family=state.family===ALL||families.includes(state.family)?state.family:preferred;
+ const choices=population.filter(r=>r.family===family||family===ALL);
+ const models=unique(choices.filter(r=>r.scope==="model").map(r=>r.model)).sort((a,b)=>a.localeCompare(b,"en"));
+ const model=models.includes(state.model)?state.model:ALL;
+ const efforts=unique(choices.filter(r=>r.scope==="effort"&&r.model===model).map(r=>r.effort))
+   .sort((a,b)=>(order.indexOf(a)<0?99:order.indexOf(a))-(order.indexOf(b)<0?99:order.indexOf(b))||a.localeCompare(b));
+ const effort=efforts.includes(state.effort)?state.effort:ALL;
+ const scope=model===ALL?"plan":effort===ALL?"model":"effort";
+ const matches=choices.filter(r=>r.scope===scope&&(scope==="plan"||r.model===model)&&(scope!=="effort"||r.effort===effort));
+ const matching=new Map(matches.map(r=>[r.plan,r]));
+ const lineup=plans.filter(r=>family===ALL||r.family===family)
+    .sort((a,b)=>(family===ALL?a.family.localeCompare(b.family,"zh-CN"):0)||a.fee_usd-b.fee_usd||a.plan.localeCompare(b.plan,"zh-CN"));
+ const list=lineup.map(base=>({base,r:matching.get(base.plan)??null}));
+ const focus=matches.some(r=>r.plan===state.plan)?state.plan:
+   list.find(o=>o.r&&data.steps.get(key(o.r))?.same_billing_unit===1)?.r.plan||
+   list.find(o=>o.r&&data.steps.has(key(o.r)))?.r.plan||list.find(o=>o.r)?.r.plan;
+ const chosen=matching.get(focus);
+ return {panel,families,family,models,model,efforts,effort,scope,list,matches,chosen};
+}
+function compareStep(data,r){
+ const step=data.steps.get(key(r));
+ if(!step)return null;
+ const prev=data.prices.get(key({...r,plan:step.prev_plan}));
+ const delta=prev?r.fee_usd-prev.fee_usd:null;
+ const alternative=has(step.topup_spi)&&prev?step.topup_spi-prev.spi:null;
+ return {step,prev,delta,alternative};
+}
+function deliveredAtFloor(points,q){
+ // The feasible interpolation is in (pass probability, debit per start).
+ // Connecting quantities of weekly passes instead gives a biased chord.
+ let lo=null;
+ for(const hi of points){
+   if(hi[1]<=0)continue;
+   if(q<=hi[0]+1e-12){
+     if(!lo||q>=hi[0])return hi[0]/hi[1];
+     const w=(q-lo[0])/(hi[0]-lo[0]);
+     return q/(lo[1]*(1-w)+hi[1]*w);
+   }
+   lo=hi;
+ }
+ return !lo&&q===0?0:null;
+}
+function compareFloor(offers,q){
+ const upper=deliveredAtFloor(offers.upper,q),cash=deliveredAtFloor(offers.cash,q);
+ const gap=has(upper)&&has(cash)?upper-cash:null;
+ const tie=has(gap)&&Math.abs(gap)<=1e-10*Math.max(1,upper,cash);
+ const winner=tie?"tie":!has(upper)?has(cash)?"cash":"neither":!has(cash)||gap>0?"upgrade":"cash";
+ return {upper,cash,gap,winner};
+}
+// End of offline decision model.
+const packet=$("snapshot"),db=decode(JSON.parse(packet.textContent)),data=index(db);
+packet.remove();
+const state=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+state.mode=state.mode==="upgrades"?"upgrades":"levels";
+if([...$("field").options].some(opt=>opt.value===state.field))$("field").value=state.field;
+let view;
+const current=r=>r.scope==="plan"?"全套餐可用配置":r.model+(r.scope==="effort"?" · "+effortName(r.effort):" · 全部可用档");
+function setSelect(id,pairs,value){
+ const box=$(id);box.replaceChildren(...pairs.map(([v,label])=>new Option(label,v)));box.value=value;
+}
+function setSource(family){
+ state.family=family;state.model=ALL;state.effort=ALL;state.plan=null;
+ render();
+}
+function render(){
+ view=options(data,state);
+ const {panel,families,family,models,model,efforts,effort,scope,list,matches,chosen}=view;
+ Object.assign(state,{panel:panel.panel,family,model,effort,plan:chosen?.plan??""});
+ setSelect("panel",data.panels.map(r=>[r.panel,r.label]),panel.panel);
+ setSelect("family",[[ALL,"全部系列"],...families.map(f=>[f,f])],family);
+ setSelect("model",[[ALL,"套餐全部模型"],...models.map(m=>[m,m])],model);
+ setSelect("effort",[[ALL,model===ALL?"随模型选档":"全部推理档"],...efforts.map(e=>[e,effortName(e)])],effort);
+ $("effort").disabled=model===ALL||efforts.length===0;
+ $("model").disabled=models.length===0;
+ const shortcuts=$("shortcuts");
+ const presets=unique(["ChatGPT","Claude","Google AI","OpenCode","GitHub Copilot","Kilo","Kimi","GLM"].map(title=>families.find(f=>f.startsWith(title))).filter(Boolean));
+ shortcuts.replaceChildren();
+ if(presets.length){
+  const label=document.createElement("small");label.textContent="常用系列";shortcuts.append(label);
+  for(const name of presets){
+   const b=document.createElement("button");b.type="button";b.textContent=name;
+   b.setAttribute("aria-pressed",String(name===family));b.onclick=()=>setSource(name);shortcuts.append(b);
+  }
+ }
+ shortcuts.hidden=!presets.length;
+ $("panelNote").textContent=panel.unit+(panel.metric==="partial"?"　·　按评分当量衡量，整项验收率另计。":"");
+ const best=models.find(name=>chosen?.best_single?.startsWith(name+" / "));
+ $("cross").hidden=model===ALL?!best:false;
+ $("cross").textContent=model===ALL?"展开 "+best+" 的全部推理档 →":
+    family===ALL?"回到套餐系列总览":"在全部系列比较 "+model+" →";
+ $("cross").onclick=()=>{
+   if(model===ALL)state.model=best;
+   else if(family===ALL){state.family=chosen.family;state.model=ALL;state.effort=ALL;}
+   else state.family=ALL;
+   render();
+ };
+ $("heading").textContent=(family===ALL?"全部套餐":family)+" · "+(state.mode==="levels"?"产量与补贴":"升档收益");
+ $("scope").textContent=(chosen?current(chosen):"当前范围")+"　·　"+matches.length+" / "+list.length+" 个套餐有可用记录";
+ $("includeMissing").hidden=family!==ALL||matches.length===list.length;
+ for(const tab of ["levels","upgrades"])$(tab).setAttribute("aria-pressed",String(tab===state.mode));
+ renderPivot();
+ renderTable();
+ updateDetails();
+}
+function tableHead(labels){
+ return "<thead><tr>"+labels.map(text=>'<th scope="col">'+esc(text)+'</th>').join("")+"</tr></thead>";
+}
+function cells(labels,values){
+ return values.map((value,i)=>'<td data-col="'+esc(labels[i+1])+'">'+value+'</td>').join("");
+}
+function progress(value,ceiling){
+ return '<strong class="good">'+fmt(value)+'</strong><span class="track" aria-hidden="true"><i style="width:'+(ceiling>0?value*100/ceiling:0)+'%"></i></span>';
+}
+function renderPivot(){
+ const {model,panel,list,efforts}=view;
+ const grid=$("effortGrid");
+ grid.hidden=model===ALL||!efforts.length;
+ if(grid.hidden)return;
+ $("gridTitle").textContent=model+" · 各档位对照";
+ const partial=panel.metric==="partial";
+ const select=$("field");
+ select.querySelector('[value="raw_passes"]').textContent=partial?"评分当量 / 周":"通过量 / 周";
+ select.querySelector('[value="peak_p"]').textContent=partial?"单次得分":"单次通过率";
+ const field=select.value;
+ const title=["套餐 / 月费",...efforts.map(effortName)];
+ const rows=[];
+ for(const {base} of list){
+   const modes=efforts.map(effort=>data.prices.get(key({...base,scope:"effort",model,effort})));
+   if(!modes.some(Boolean))continue;
+   const readings=modes.map((r,j)=>{
+     if(!r)return '<small>无记录</small>';
+     if(!has(r[field]))return '<small>缺报价</small>';
+     const value=field==="peak_p"?pct(r[field]):field==="effort_cost"?money(r[field],r.currency,5):
+        field.startsWith("api_")?ratio(r[field]):fmt(r[field]);
+     const description=esc([r.plan,effortName(r.effort),select.selectedOptions[0].textContent,value].join(" · "));
+     return '<button type="button" data-plan="'+esc(r.plan)+'" data-effort="'+j+'" aria-label="'+description+
+         '" aria-pressed="'+(r.plan===state.plan&&r.effort===state.effort)+'">'+value+'</button>';
+   });
+   rows.push('<tr><th scope="row">'+esc(base.plan)+'<small>'+money(base.fee,base.currency)+'</small></th>'+cells(title,readings)+'</tr>');
+ }
+ $("pivot").innerHTML=tableHead(title)+"<tbody>"+rows.join("")+"</tbody>";
+ const levels=efforts.map(effort=>data.prices.get(key({...view.chosen,scope:"effort",model,effort}))).filter(Boolean);
+ const direct=levels.filter(r=>has(r.api_same_gain)),open=levels.filter(r=>has(r.api_all_gain));
+ const same=direct.length>1&&direct.every(r=>Math.abs(r.api_same_gain-direct[0].api_same_gain)<1e-8);
+ const note=[];
+ if(same)note.push(view.chosen.plan+" 的 "+direct.length+" 档采用相同的订阅与 API 单价比例，同档购买力均为 "+ratio(direct[0].api_same_gain)+"。");
+ if(open.length>1){
+   open.sort((a,b)=>a.api_all_gain-b.api_all_gain);
+   const first=open[0],last=open.at(-1);
+   if(Math.abs(last.api_all_gain-first.api_all_gain)>1e-8)note.push(
+     (same?"换成全 API 对照":view.chosen.plan+" 对全 API")+"，"+effortName(first.effort)+" 为 "+ratio(first.api_all_gain)+"，"+effortName(last.effort)+" 为 "+ratio(last.api_all_gain)+"。");
+ }
+ $("pivotNote").textContent=note.join("");
+ $("pivotNote").hidden=!note.length;
+}
+function renderTable(){
+ const upgrading=state.mode==="upgrades";
+ const isPartial=view.panel.metric==="partial";
+ const coverage=view.scope==="effort"?"通过率":"可选配置";
+ const head=upgrading?["套餐 / 上一档","月费","月费倍数","SPI 倍数","每元倍数","同选项每元","选项因子","新增量 / API"]:
+   ["套餐 / 计量依据","月费",isPartial&&view.scope==="effort"?"单次得分":coverage,isPartial?"评分当量 / 周":"通过量 / 周","SPI / 周","每 $20 SPI","同选项 API","全 API"];
+ const max=Math.max(0,...view.matches.map(r=>r.spi));
+ const body=view.list.map(({base,r},i)=>{
+   if(!r&&view.family===ALL&&!$("gaps").checked)return "";
+   if(!r)return '<tr><th scope="row">'+esc(base.plan)+'<small>'+money(base.fee,base.currency)+' / 月</small></th><td class="gap muted" colspan="7">本套餐缺少当前模型或档位的可比记录。</td></tr>';
+   const x=compareStep(data,r);
+   const attrs=' data-index="'+i+'"'+(r.plan===state.plan?' class="active"':"");
+   const title='<th scope="row"><button type="button" aria-pressed="'+(r.plan===state.plan)+'">'+esc(r.plan)+'</button><small>'+
+     (upgrading?(x?"从 "+esc(x.step.prev_plan)+" 升级":"比较起点"):evidence(r))+'</small></th>';
+   let values=[];
+   const fee=money(r.fee,r.currency)+(r.fee_basis&&r.fee_basis!=="personal"?"<small>"+esc(billing[r.fee_basis]||r.fee_basis)+"</small>":"");
+   if(upgrading){
+      const step=x?.step;
+      values=[fee,ratio(step?.fee_ratio),ratio(step?.capacity_ratio),scale(step?.unit_ratio),
+          scale(step?.common_unit_ratio),scale(step?.access_factor),scale(step?.incremental_vs_api)];
+   }else{
+      values=[fee,view.scope==="effort"?pct(r.peak_p):fmt(r.choices,0),fmt(r.raw_passes),
+          progress(r.spi,max),fmt(r.spi20),scale(r.api_same_gain),scale(r.api_all_gain)];
+   }
+   return '<tr'+attrs+'>'+title+cells(head,values)+'</tr>';
+ }).join("");
+ $("matrix").innerHTML=tableHead(head)+"<tbody>"+body+"</tbody>";
+ $("caption").textContent=upgrading?
+   "同选项每元 × 选项因子 = 每元倍数。新增量 / API 比较升档和保留上一档再买等额 API，超过 1 表示升档多买到的 SPI 更高。点套餐查看差额。":
+   "同选项 API：固定双方都有的配置。全 API：允许直连 API 自由选模型。倍率以等额预算为准，超过 1 表示订阅占优。点套餐查看计量与升档。";
+}
+
+function metric(label,value,highlight=false){
+ return "<div><small>"+esc(label)+'</small><b class="'+(highlight?"good":"")+'">'+value+"</b></div>";
+}
+function offerDetail(r){
+ const monthly=money(r.fee,r.currency)+' / 月 · '+esc(billing[r.fee_basis]||r.fee_basis)+(r.currency==="CNY"?"　≈ "+money(r.fee_usd):"");
+ const same=has(r.api_same_gain),all=has(r.api_all_gain);
+ const fixed=has(r.effort_cost)?'<p class="sub">一次尝试分摊订阅费 '+money(r.effort_cost,r.currency,5)+
+   '，同档直连 API '+money(r.direct_cost,"USD",5)+(r.api_method==="benchmark_proxy"?"（榜单价格代理）":r.api_method==="list_price"?"（目录价格）":"")+'。</p>':"";
+ const total=has(r.api_market_equivalent_monthly)?money(r.api_market_equivalent_monthly):"—";
+ let threshold="";
+ if(all&&r.api_all_gain>1)threshold="按供给等比例缩放，使用 "+pct(1/r.api_all_gain)+" 的套餐能力就能追平全 API。";
+ else if(all&&r.api_all_gain>0&&r.api_all_gain<1)threshold="按满载估计，全 API 的同额产能是当前选择的 "+ratio(1/r.api_all_gain)+"。";
+ else if(all&&r.api_all_gain===1)threshold="满载时两者相当。";
+ let offer='<div class="bar"><h2>'+esc(r.plan)+'</h2>'+evidence(r)+'</div><p class="sub">'+monthly+'　·　'+esc(current(r))+'</p>'+
+   '<div class="metrics">'+metric("同选项的 API 等值月费",money(r.api_equivalent_monthly),true)+
+    metric("全 API 的等值月费",total,true)+'</div>'+
+   '<p class="sub">在 '+fmt(r.choices,0)+' 个配置中，'+fmt(r.compared_choices,0)+' 个有相同配置的直连报价。'+
+   (same?(r.scope==="effort"?"同档倍率直接比较两边的单次费用。":"同选项倍率以这部分的 SPI 计算。"):"同选项等值需要共同报价和正的参考 SPI。")+ '</p>'+fixed;
+ if(r.scope!=="effort"&&r.best_single)offer+='<p class="sub">若固定一个配置，最高 SPI 来自 '+esc(r.best_single)+'。</p>';
+ if(has(r.price_if_annual)||has(r.price_if_intro))offer+='<p class="sub">其他报价：'+[has(r.price_if_intro)?"首期 "+money(r.price_if_intro,r.currency):"",has(r.price_if_annual)?"年付折月 "+money(r.price_if_annual,r.currency):""].filter(Boolean).join("，")+'。主表按常规月费计算。</p>';
+ if(same&&has(r.api_equivalent_monthly)){
+   const gap=r.api_equivalent_monthly-r.fee_usd;
+   const discount=r.api_same_gain>0?1-1/r.api_same_gain:0;
+   const delta=Math.abs(gap)<1e-8?"与套餐月费相同":gap>0?
+     "比套餐月费高 "+money(gap)+"，相当于订阅少付 "+pct(discount):
+     "比套餐月费低 "+money(-gap);
+   offer+='<div class="explain">同选项的 API 等值月费'+delta+'。'+threshold+'</div>';
+ }else if(threshold)offer+='<div class="explain">'+threshold+'</div>';
+ if(r.grant_usd>0&&has(r.spi_with_grant)){
+   offer+='<p class="sub">若符合条件并另领每月 '+money(r.grant_usd)+' 的 API 赠金，按当前可匹配模型合计 '+fmt(r.spi_with_grant)+' SPI / 周。主表按基础订阅计。 '+link(r.grant_url,"赠金条件")+'</p>';
+ }
+ const provenance=link(r.meter_url,r.scope==="effort"?"计量来源":"代表配置的计量来源");
+ const labels=(r.calibrations||"").split("|").filter(Boolean).map(x=>esc(calibration[x]||x)).join(" · ");
+ if(labels||provenance)offer+='<p class="sub line">'+[provenance,labels].filter(Boolean).join("　")+'</p>';
+ const count=(db.evidence||[]).filter(row=>row.plan===r.plan).length;
+ if(count)offer+='<button type="button" class="toEvidence" id="seeEvidence">查看这档的 '+count+' 条计量依据 ↓</button>';
+ return offer;
+}
+function upgradeDetail(r){
+ const result=compareStep(data,r);
+ if(!result){
+   const next=view.matches.find(y=>data.steps.get(key(y))?.prev_plan===r.plan&&y.family===r.family);
+   return '<h2>升档比较起点</h2><p class="sub">'+esc(r.plan)+' 是当前口径下的比较起点。</p>'+
+     (next?'<div class="explain"><button type="button" class="good" id="showNext">查看升至 '+esc(next.plan)+' 的增量 →</button></div>':
+        '<p class="explain">这行只提供独立计量结果。可选套餐全部模型，或更换任务集，查看其他升档路径。</p>');
+ }
+ const {step:s,prev,delta,alternative}=result;
+ const extra=prev&&prev.currency===r.currency?money(r.fee-prev.fee,r.currency):money(delta);
+ const direction=has(s.incremental_vs_api)?
+   (Math.abs(s.incremental_vs_api-1)<1e-10?"升档与增购相当":s.incremental_vs_api>1?"升档增量更高":"同额增购 API 更高"):"升档对照";
+ const title='<div class="bar"><h2>'+esc(s.prev_plan)+' → '+esc(r.plan)+'</h2><span class="pill">按 SPI · '+direction+'</span></div>';
+ let html=title+'<p class="sub">每月差额 '+extra+'　·　月费 '+ratio(s.fee_ratio)+'　·　SPI '+ratio(s.capacity_ratio)+'</p>';
+ if(s.same_billing_unit===0)html+='<p class="sub warm">计费单位变化：'+esc(billing[prev?.fee_basis]||prev?.fee_basis)+' → '+esc(billing[r.fee_basis]||r.fee_basis)+'。按报价单位对照，实际购买还取决于席位要求。</p>';
+ html+='<div class="metrics">'+metric("升档新增 SPI / 周",change(s.delta_spi),true)+metric("等额全 API 新增 SPI / 周",change(alternative))+'</div>';
+ if(has(s.incremental_vs_api)){
+   html+='<div class="explain">升档新增量为等额增购全 API 的 <b>'+ratio(s.incremental_vs_api)+'</b>。'+
+        (has(alternative)&&prev?'保留上一档再增购的合计供给为 '+fmt(s.topup_spi)+'，直接升档为 '+fmt(r.spi)+' SPI / 周。':'')+
+        (s.incremental_vs_api>1?'若上一档已用满，只需消化新增产能的 '+pct(1/s.incremental_vs_api)+' 即可追平等额 API 增购量。':'')+'</div>';
+ }else{
+   html+='<p class="explain">增量比较需要正的月费差额和可用的直连 API 报价。</p>';
+ }
+ if(has(s.common_unit_ratio)&&has(s.access_factor)){
+   html+='<p class="sub line">共同配置的每元 SPI 为原档的 '+scale(s.common_unit_ratio)+'，乘上选项因子 '+scale(s.access_factor)+'，实际为 '+scale(s.unit_ratio)+'。'+
+     (Math.abs(s.access_factor-1)<1e-9?"两档选项差异对本次每元产量影响为零。":"选项因子反映两档可用配置范围对结果的影响。")+'</p>';
+ }
+ if(has(s.same_meter_delta_spi)&&has(s.extra_access_spi)&&has(s.lost_access_spi)){
+   html+='<p class="sub">增量拆解：'+fmt(s.matched,0)+' 个共同配置的计量变化 '+change(s.same_meter_delta_spi)+'，新增选项贡献 '+change(s.extra_access_spi)+'，原档独有选项贡献扣除 '+fmt(s.lost_access_spi)+' SPI / 周。</p>';
+ }
+ return html;
+}
+function storeChoice(){
+ const hash=new URLSearchParams({...state,field:$("field").value}).toString();
+ try{history.replaceState(null,"","#"+hash);}catch{}
+}
+function renderFloor(r){
+ if(r.scope!=="plan")return;
+ const step=data.steps.get(key(r));
+ if(!step)return;
+ const info=data.topups.get(JSON.stringify([r.panel,step.prev_plan,r.plan]));
+ if(!info)return;
+ const offers={upper:JSON.parse(info.inverse_upper),cash:JSON.parse(info.inverse_cash)};
+ const regions=JSON.parse(info.threshold_regions_q);
+ const lowName=info.low+" + "+money(info.price_delta_usd)+" API";
+ const target=Number(state.q);
+ const initial=Number.isFinite(target)&&target>=0&&target<=100?target:60;
+ $("step").insertAdjacentHTML("beforeend",
+   '<section id="floorStudy" class="line"><div class="bar"><h3>按通过率门槛比较周交付</h3>'+
+   '<label>最低通过率 <input id="floorControl" type="number" step="any" min="0" max="100"> %</label></div>'+
+   '<input id="floorSlider" type="range" min="0" max="100" step="0.01" aria-label="最低平均通过率（百分比）">'+
+   '<div id="floorOutputs" aria-live="polite"></div><div class="shortcuts" id="floorRanges"></div>'+
+   '<p class="tiny">点选区间试算其中点。门槛按全部接手任务合计，允许在套餐和 API 间分配；超出可达上限时单列提示。</p></section>');
+ const box=$("floorControl"),slider=$("floorSlider"),ranges=$("floorRanges");
+ const labels={upgrade:"升档",cash:"增购 API",tie:"相当",neither:"均超限"};
+ const peak=points=>points.at(-1)?.[0]??0;
+ const read=(x,points)=>has(x)?fmt(x,3)+" 件":"上限 "+fmt(100*peak(points),3)+"%";
+ const buttons=regions.map(([left,right,choice])=>{
+    const b=document.createElement("button"),mid=(left+right)*50;
+    const actual=compareFloor(offers,mid/100).winner;
+    const text=actual==="neither"?"均超限":labels[choice]||labels[actual];
+    b.type="button";b.textContent=fmt(left*100,3)+"–"+fmt(right*100,3)+"% · "+text;
+    b.onclick=()=>{update(mid);storeChoice()};
+    ranges.append(b);return b;
+ });
+ function update(amount,editing=false){
+    state.q=String(amount);
+    if(!editing)box.value=String(Number(amount.toFixed(8)));
+    slider.value=String(amount);
+    const q=amount/100,{upper,cash,gap,winner}=compareFloor(offers,q);
+    let verdict=winner==="neither"?"两种购买方式的最高通过率都低于当前门槛。":
+        winner==="tie"?"两种购买方式在此门槛下的通过量相同。":
+        !has(gap)?"只有"+(winner==="upgrade"?"升档":"保留原档并增购 API")+"能达到当前门槛。":
+        (winner==="upgrade"?"升档":"保留原档并增购 API")+"预计每周多通过 "+fmt(Math.abs(gap),4)+" 件。";
+    $("floorOutputs").innerHTML='<div class="metrics">'+metric(info.high,read(upper,offers.upper),winner==="upgrade")+
+       metric(lowName,read(cash,offers.cash),winner==="cash")+'</div><p class="sub">'+verdict+'</p>';
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(q>regions[i][0]&&q<regions[i][1])));
+ }
+ box.oninput=()=>{if(box.value!==""&&box.validity.valid)update(box.valueAsNumber,true)};
+ box.onchange=()=>{update(Number(state.q));storeChoice()};
+ slider.oninput=()=>update(slider.valueAsNumber);
+ slider.onchange=storeChoice;
+ update(initial);
+}
+function renderScenarios(r){
+ const cases=data.probes.get(panelsKey(r))||[];
+ $("scenarios").hidden=cases.length===0;
+ if(!cases.length)return;
+ $("scenarioNote").textContent=r.plan+" · 整份套餐的全部选项；情景按各自的测量、计量假设或可用范围重算。"+(r.scope!=="plan"?"本表展示套餐层面的敏感性，独立于上方指定的模型和推理档。":"");
+ const labels=["计量情景","SPI / 周","每 $20 SPI","相对基准","依据与来源"];
+ const body=cases.map(x=>{
+    const alias=scenarios[x.scenario]||x.scenario.replaceAll("_"," ");
+    const zh=scenarioDetail(x);
+    const description=[esc(zh||x.notes),link(x.source_url,"来源"),zh&&x.notes?'<details><summary>原始口径</summary>'+esc(x.notes)+'</details>':""].filter(Boolean).join("　");
+    return '<tr><th scope="row">'+esc(alias)+'<small>基准 '+fmt(x.base_spi)+' SPI / 周</small></th>'+
+          cells(labels,[fmt(x.spi),fmt(x.spi20),scale(x.ratio),description])+'</tr>';
+ }).join("");
+ $("sensitivity").innerHTML=tableHead(labels)+"<tbody>"+body+"</tbody>";
+}
+function readLedger(reset=false){
+ const pool=(db.evidence||[]).filter(r=>r.plan===$("evidencePlan").value);
+ const kind=reset?ALL:$("evidenceKind").value;
+ const kinds=unique(pool.map(r=>r.evidence));
+ setSelect("evidenceKind",[[ALL,"所有类型"],...kinds.map(k=>[k,basis[k]||k])],kinds.includes(kind)?kind:ALL);
+ const eligible=pool.filter(x=>$("evidenceKind").value===ALL||x.evidence===$("evidenceKind").value);
+ const metric=reset?ALL:$("evidenceMetric").value;
+ const names=unique(eligible.map(r=>r.metric));
+ setSelect("evidenceMetric",[[ALL,"所有项目"],...names.map(k=>[k,metrics[k]||k])],names.includes(metric)?metric:ALL);
+ const subjects=eligible.filter(x=>$("evidenceMetric").value===ALL||x.metric===$("evidenceMetric").value)
+   .sort((a,b)=>Number(a.metric==="effort_available")-Number(b.metric==="effort_available"));
+ $("proofNote").textContent=subjects.length+" / "+pool.length+" 条记录 · 空值以「—」表示。";
+ const labels=["计量项目 / 类型","模型或适用范围","日期 / 时期","值或区间","来源与说明"];
+ const body=subjects.map(x=>{
+  const range=has(x.low)||has(x.high)?fmt(x.low,4)+" 至 "+fmt(x.high,4):"";
+  const measured=has(x.value)?fmt(x.value,5)+(range?"（"+range+"）":""):range||"—";
+  const desc=[link(x.source_url,"来源"),x.reference?"参考："+esc(x.reference):"",x.notes?'<details><summary>口径说明</summary>'+esc(x.notes)+'</details>':""].filter(Boolean).join(" ");
+  const amount=x.unit==="eligible"&&has(x.value)?(x.value===1?"可用":x.value===0?"未列为可用":measured):
+      x.unit==="date"&&x.notes?esc(x.notes.match(/\d{4}-\d{2}-\d{2}/)?.[0]||measured):measured;
+  const scope=esc([x.model,x.effort].filter(Boolean).join(" · ")||x.plan)+'<small>'+esc(x.client)+'</small>';
+  return '<tr><th scope="row">'+esc(metrics[x.metric]||x.metric)+'<small>'+esc(basis[x.evidence]||x.evidence)+'</small></th>'+
+    cells(labels,[scope,esc(x.period)||"—",amount+"<small>"+esc(x.unit)+"</small>",desc])+'</tr>';
+ }).join("");
+ $("proof").innerHTML=tableHead(labels)+"<tbody>"+body+"</tbody>";
+}
+function updateDetails(){
+ const r=view.chosen;
+ $("details").hidden=!r;
+ $("scenarios").hidden=true;
+ if(!r)return;
+ $("offer").innerHTML=offerDetail(r);
+ $("step").innerHTML=upgradeDetail(r);
+ renderFloor(r);
+ if($("showNext"))$("showNext").onclick=()=>{
+    const i=view.list.findIndex(x=>x.r&&x.r.family===r.family&&data.steps.get(key(x.r))?.prev_plan===r.plan);
+    if(i>=0)activate(i);
+ };
+ renderScenarios(r);
+ if($("seeEvidence"))$("seeEvidence").onclick=()=>{
+   $("evidencePlan").value=r.plan;readLedger(true);
+   $("ledger").open=true;$("ledger").scrollIntoView({block:"start"});
+ };
+ storeChoice();
+}
+function activate(i){
+ const chosen=view.list[i]?.r;
+ if(!chosen)return;
+ view.chosen=chosen;state.plan=chosen.plan;
+ for(const row of $("matrix").querySelectorAll("tr[data-index]")){
+   const active=Number(row.dataset.index)===i;
+   row.classList.toggle("active",active);row.querySelector("button").setAttribute("aria-pressed",String(active));
+ }
+ renderPivot();updateDetails();
+ if($("details").getBoundingClientRect().top>window.innerHeight-180)$("details").scrollIntoView({block:"start"});
+}
+$("field").onchange=()=>{renderPivot();updateDetails()};
+$("gaps").onchange=renderTable;
+$("pivot").onclick=e=>{
+ const b=e.target.closest("button[data-plan]");
+ if(!b)return;
+ state.plan=b.dataset.plan;
+ state.effort=view.efforts[Number(b.dataset.effort)];
+ render();
+ const cell=[...$("pivot").querySelectorAll('button')].find(x=>x.getAttribute("aria-pressed")==="true");
+ cell?.focus({preventScroll:true});
+ if($("matrix").getBoundingClientRect().top>window.innerHeight-180)$("matrix").scrollIntoView({block:"start"});
+};
+$("matrix").onclick=e=>{
+ const row=e.target.closest("tr[data-index]");
+ if(row)activate(Number(row.dataset.index));
+};
+$("panel").onchange=e=>{state.panel=e.target.value;render()};
+$("family").onchange=e=>setSource(e.target.value);
+$("model").onchange=e=>{state.model=e.target.value;state.effort=ALL;render()};
+$("effort").onchange=e=>{state.effort=e.target.value;render()};
+for(const choice of ["levels","upgrades"])$(choice).onclick=()=>{state.mode=choice;render()};
+$("dataNote").textContent="离线快照 · "+data.panels.length+" 个任务集 · "+unique(db.levels.map(r=>r.plan)).length+" 个套餐";
+$("fx").textContent="价格：原币列示月费。每 $20 SPI 是按每月 20 美元归一化的周指数，人民币折算使用欧洲央行 2026 年 12 月 16 日交叉汇率，1 元 = "+fmt(db.usdPerCny,8)+" 美元。API 等值月费以美元表示。「—」表示该项缺少可比较的数据或分母。";
+render();
+if(db.evidence?.length){
+ const plans=unique(db.evidence.map(r=>r.plan)).sort((a,b)=>a.localeCompare(b,"en"));
+ setSelect("evidencePlan",plans.map(p=>[p,p]),plans.includes(state.plan)?state.plan:plans[0]);
+ $("ledger").hidden=false;
+ $("ledger").ontoggle=()=>{if($("ledger").open)readLedger()};
+ $("evidencePlan").onchange=()=>readLedger(true);
+ $("evidenceKind").onchange=$("evidenceMetric").onchange=()=>readLedger();
+}
+</script>
+</body>
+</html>
