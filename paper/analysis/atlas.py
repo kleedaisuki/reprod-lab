@@ -130,7 +130,9 @@ def end_table(key: str, content: list[str], note: str) -> None:
             r"\end{table*}",
         ]
     )
-    (OUT / f"atlas-{key}.tex").write_text("\n".join(content) + "\n", encoding="ascii")
+    (OUT / f"atlas-{key}.tex").write_text(
+        "\n".join(content) + "\n", encoding="ascii", newline="\n"
+    )
 
 
 PANEL_SECTIONS: dict[str, dict[str, str]] = {
@@ -390,7 +392,9 @@ def quality_summary(
             r"\end{table}",
         ]
     )
-    (OUT / "atlas-quality.tex").write_text("\n".join(lines) + "\n", encoding="ascii")
+    (OUT / "atlas-quality.tex").write_text(
+        "\n".join(lines) + "\n", encoding="ascii", newline="\n"
+    )
     return values
 
 
