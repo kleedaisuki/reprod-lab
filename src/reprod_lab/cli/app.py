@@ -7,6 +7,7 @@ import csv
 import json
 import sys
 from dataclasses import replace
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
@@ -193,8 +194,13 @@ def _parser() -> argparse.ArgumentParser:
         prog="reprod-lab",
         description="Compare saturated subscription and API productivity, then plan dispatch.",
     )
+    try:
+        release: str = version("reprod-lab")
+    except PackageNotFoundError:
+        release = "source checkout"
+    p.add_argument("--version", action="version", version=f"%(prog)s {release}")
     p.add_argument(
-        "--data", type=Path, help="Study data directory (default: checkout's data/)"
+        "--data", type=Path, help="Override the bundled or checkout data snapshot"
     )
     steps: Any = p.add_subparsers(dest="command", required=True)
     compare: argparse.ArgumentParser = steps.add_parser(

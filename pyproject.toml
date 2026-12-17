@@ -1,7 +1,7 @@
 [project]
 name = "reprod-lab"
-version = "0.1.0"
-description = "Reproducible, workload-aware measurements of coding subscriptions"
+version = "0.2.0"
+description = "Measure saturated model productivity and plan subscription and API purchases"
 readme = "README.md"
 authors = [
     { name = "moeSegFault", email = "guojiarui@mail.nankai.edu.cn" }
@@ -19,8 +19,8 @@ reprod-lab = "reprod_lab:main"
 requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
-# Install the observation snapshot alongside the Python code without
-# duplicating 7 MB of versioned inputs in the checkout.
+# Install the observation snapshot alongside the Python code from the
+# same versioned inputs used to publish the research.
 [tool.hatch.build.targets.wheel]
 only-include = ["src/reprod_lab", "data", "docs"]
 exclude = ["data/**/*.py"]

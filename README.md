@@ -57,6 +57,7 @@ snapshots. Calculations run offline.
 
 ```powershell
 uv sync --locked
+uv run reprod-lab --version
 uv run reprod-lab read --row Low 50% 1 100 --row High 90% 3 100 --bands
 uv run reprod-lab prices --panel terminal --channel api --weights open --by effort --limit 8
 uv run reprod-lab price-gap "GPT-6.3 Astra" "GPT-6.2 Sol" --plan "ChatGPT Plus"
@@ -95,5 +96,10 @@ in a separate folder; `--jobs 1` runs the [parallel pipeline](docs/experiments/p
 serially. `study` rebuilds the [baseline](results/baseline/)
 and calculator. The [research map](docs/README.md) links each method to its
 source package and output. The [input map](data/README.md) identifies source
-extractors, permissions and pricing dates. Rebuilding figures and the PDF
-uses the separate [publication tools](scripts/publication/).
+extractors, permissions and pricing dates. Rebuild the figures and the two
+desk cards with the [publication tools](scripts/publication/) on Windows.
+
+The 0.2.0 wheel contains the source snapshots and templates. Install with
+`uv tool install dist/reprod_lab-0.2.0-py3-none-any.whl` after building.
+The source archive ships the inputs and regenerates the market study on
+demand during the reader and purchase checks.
