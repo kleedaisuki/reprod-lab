@@ -1,0 +1,105 @@
+{
+  "workload": {
+    "native": 1
+  },
+  "budget": 30,
+  "owned": [
+    "ChatGPT Plus"
+  ],
+  "max_models": 3,
+  "max_modes": 4,
+  "max_plans": 2,
+  "exclusive": [
+    [
+      "ChatGPT Plus",
+      "ChatGPT Pro 100",
+      "ChatGPT Pro 200",
+      "ChatGPT Pro 500"
+    ],
+    [
+      "Claude Max",
+      "Claude Pro",
+      "Claude Ultra"
+    ],
+    [
+      "Command Code GOAT",
+      "Command Code Go",
+      "Command Code Max 10x",
+      "Command Code Max 20x",
+      "Command Code Pro"
+    ],
+    [
+      "Devin Max",
+      "Devin Pro"
+    ],
+    [
+      "GLM Coding Lite",
+      "GLM Coding Max",
+      "GLM Coding Pro"
+    ],
+    [
+      "GitHub Copilot Max",
+      "GitHub Copilot Pro",
+      "GitHub Copilot Pro+"
+    ],
+    [
+      "Google AI Pro",
+      "Google AI Ultra 20x",
+      "Google AI Ultra 5x"
+    ],
+    [
+      "JetBrains AI Pro",
+      "JetBrains AI Pro Business",
+      "JetBrains AI Ultimate",
+      "JetBrains AI Ultimate Business"
+    ],
+    [
+      "Kilo Pass Expert",
+      "Kilo Pass Pro",
+      "Kilo Pass Starter"
+    ],
+    [
+      "MiMo Token Lite",
+      "MiMo Token Max",
+      "MiMo Token Pro",
+      "MiMo Token Standard"
+    ],
+    [
+      "MiniMax M Plan Build",
+      "MiniMax M Plan Explore",
+      "MiniMax M Plan Go",
+      "MiniMax M Plan Scale"
+    ],
+    [
+      "Muse Code Everyday",
+      "Muse Code High",
+      "Muse Code Maximum",
+      "Muse Code Power"
+    ],
+    [
+      "Ollama Max",
+      "Ollama Pro",
+      "Ollama Team"
+    ],
+    [
+      "OpenCode Go",
+      "OpenCode Go Plus",
+      "OpenCode Go Teams"
+    ],
+    [
+      "OpenDesign Go",
+      "OpenDesign Go Max",
+      "OpenDesign Go Plus",
+      "OpenDesign Go Pro"
+    ],
+    [
+      "Warp Build",
+      "Warp Business",
+      "Warp Max"
+    ]
+  ],
+  "agent_hours": 25,
+  "review_hours": 5,
+  "floor": 0.6,
+  "objective": "passes"
+}

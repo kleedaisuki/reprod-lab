@@ -1,0 +1,419 @@
+suite,panels,channel,plan,group_by,baseline,chance,status,reason
+aa3,"[""terminal"",""science"",""documents""]",api,API,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",api,API,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",api,API,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",api,API,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",api,API,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",api,API,family,0.2,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",api,API,model,0.0,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",api,API,family,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",api,API,model,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",api,API,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",api,API,model,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",api,API,model,0.0,1,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",api,API,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",api,API,family,0.0,1,ok,
+aa3,"[""terminal"",""science"",""documents""]",archive,Archive,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",archive,Archive,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",archive,Archive,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",archive,Archive,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",archive,Archive,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",archive,Archive,family,0.2,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",archive,Archive,model,0.0,0,unsupported,archive/Archive: missing binary reference panel(s): vals
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",archive,Archive,family,0.0,0,unsupported,archive/Archive: missing binary reference panel(s): vals
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",archive,Archive,model,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",archive,Archive,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",archive,Archive,model,0.0,0,available_only,No group observed on every panel
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",archive,Archive,model,0.0,1,available_only,No group observed on every panel
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",archive,Archive,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",archive,Archive,family,0.0,1,ok,
+aa3,"[""terminal"",""science"",""documents""]",board,Board,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",board,Board,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",board,Board,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",board,Board,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",board,Board,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",board,Board,family,0.2,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",board,Board,model,0.0,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",board,Board,family,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",board,Board,model,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",board,Board,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",board,Board,model,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",board,Board,model,0.0,1,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",board,Board,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",board,Board,family,0.0,1,ok,
+aa3,"[""terminal"",""science"",""documents""]",hosted,Hosted,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",hosted,Hosted,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",hosted,Hosted,model,0.0,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",hosted,Hosted,model,0.2,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",hosted,Hosted,family,0.0,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",hosted,Hosted,family,0.2,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",hosted,Hosted,model,0.0,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",hosted,Hosted,family,0.0,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",hosted,Hosted,model,0.0,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",hosted,Hosted,family,0.0,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",hosted,Hosted,model,0.0,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",hosted,Hosted,model,0.0,1,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",hosted,Hosted,family,0.0,0,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",hosted,Hosted,family,0.0,1,unsupported,hosted/Hosted: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Essential CN,model,0.0,0,unsupported,subscription/Alibaba Token Essential CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Essential CN,model,0.2,0,unsupported,subscription/Alibaba Token Essential CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Essential CN,family,0.0,0,unsupported,subscription/Alibaba Token Essential CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Essential CN,family,0.2,0,unsupported,subscription/Alibaba Token Essential CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Lite CN,model,0.0,0,unsupported,subscription/Alibaba Token Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Lite CN,model,0.2,0,unsupported,subscription/Alibaba Token Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Lite CN,family,0.0,0,unsupported,subscription/Alibaba Token Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Lite CN,family,0.2,0,unsupported,subscription/Alibaba Token Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Pro CN,model,0.0,0,unsupported,subscription/Alibaba Token Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Pro CN,model,0.2,0,unsupported,subscription/Alibaba Token Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Pro CN,family,0.0,0,unsupported,subscription/Alibaba Token Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Pro CN,family,0.2,0,unsupported,subscription/Alibaba Token Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Standard CN,model,0.0,0,unsupported,subscription/Alibaba Token Standard CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Standard CN,model,0.2,0,unsupported,subscription/Alibaba Token Standard CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Standard CN,family,0.0,0,unsupported,subscription/Alibaba Token Standard CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Alibaba Token Standard CN,family,0.2,0,unsupported,subscription/Alibaba Token Standard CN: missing binary reference panel(s): automation
+aa3,"[""terminal"",""science"",""documents""]",subscription,ChatGPT Plus,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",subscription,ChatGPT Plus,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Plus,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Plus,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Plus,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Plus,family,0.2,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,ChatGPT Plus,model,0.0,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,ChatGPT Plus,family,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,ChatGPT Plus,model,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,ChatGPT Plus,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,ChatGPT Plus,model,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,ChatGPT Plus,model,0.0,1,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,ChatGPT Plus,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,ChatGPT Plus,family,0.0,1,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 100,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 100,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 100,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 100,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 200,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 200,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 200,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 200,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 500,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 500,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 500,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,ChatGPT Pro 500,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Max,model,0.0,0,unsupported,terminal: this menu uses multiple binding pools; use the joint-resource optimizer
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Max,model,0.2,0,unsupported,terminal: this menu uses multiple binding pools; use the joint-resource optimizer
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Max,family,0.0,0,unsupported,terminal: this menu uses multiple binding pools; use the joint-resource optimizer
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Max,family,0.2,0,unsupported,terminal: this menu uses multiple binding pools; use the joint-resource optimizer
+aa3,"[""terminal"",""science"",""documents""]",subscription,Claude Pro,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",subscription,Claude Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Pro,family,0.2,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,Claude Pro,model,0.0,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,Claude Pro,family,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,Claude Pro,model,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,Claude Pro,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,Claude Pro,model,0.0,0,unsupported,subscription/Claude Pro: missing binary reference panel(s): gpqa
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,Claude Pro,model,0.0,1,unsupported,subscription/Claude Pro: missing binary reference panel(s): gpqa
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,Claude Pro,family,0.0,0,unsupported,subscription/Claude Pro: missing binary reference panel(s): gpqa
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,Claude Pro,family,0.0,1,unsupported,subscription/Claude Pro: missing binary reference panel(s): gpqa
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Ultra,model,0.0,0,unsupported,terminal: this menu uses multiple binding pools; use the joint-resource optimizer
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Ultra,model,0.2,0,unsupported,terminal: this menu uses multiple binding pools; use the joint-resource optimizer
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Ultra,family,0.0,0,unsupported,terminal: this menu uses multiple binding pools; use the joint-resource optimizer
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Claude Ultra,family,0.2,0,unsupported,terminal: this menu uses multiple binding pools; use the joint-resource optimizer
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code GOAT,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code GOAT,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code GOAT,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code GOAT,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Go,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Go,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Go,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Go,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Max 10x,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Max 10x,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Max 10x,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Max 10x,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Max 20x,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Max 20x,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Max 20x,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Max 20x,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Command Code Pro,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Devin Max,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Devin Max,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Devin Max,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Devin Max,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Devin Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Devin Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Devin Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Devin Pro,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Lite,model,0.0,0,unsupported,subscription/GLM Coding Lite: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Lite,model,0.2,0,unsupported,subscription/GLM Coding Lite: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Lite,family,0.0,0,unsupported,subscription/GLM Coding Lite: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Lite,family,0.2,0,unsupported,subscription/GLM Coding Lite: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Lite CN,model,0.0,0,unsupported,subscription/GLM Coding Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Lite CN,model,0.2,0,unsupported,subscription/GLM Coding Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Lite CN,family,0.0,0,unsupported,subscription/GLM Coding Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Lite CN,family,0.2,0,unsupported,subscription/GLM Coding Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Max,model,0.0,0,unsupported,subscription/GLM Coding Max: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Max,model,0.2,0,unsupported,subscription/GLM Coding Max: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Max,family,0.0,0,unsupported,subscription/GLM Coding Max: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Max,family,0.2,0,unsupported,subscription/GLM Coding Max: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Max CN,model,0.0,0,unsupported,subscription/GLM Coding Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Max CN,model,0.2,0,unsupported,subscription/GLM Coding Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Max CN,family,0.0,0,unsupported,subscription/GLM Coding Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Max CN,family,0.2,0,unsupported,subscription/GLM Coding Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Pro,model,0.0,0,unsupported,subscription/GLM Coding Pro: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Pro,model,0.2,0,unsupported,subscription/GLM Coding Pro: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Pro,family,0.0,0,unsupported,subscription/GLM Coding Pro: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Pro,family,0.2,0,unsupported,subscription/GLM Coding Pro: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Pro CN,model,0.0,0,unsupported,subscription/GLM Coding Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Pro CN,model,0.2,0,unsupported,subscription/GLM Coding Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Pro CN,family,0.0,0,unsupported,subscription/GLM Coding Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GLM Coding Pro CN,family,0.2,0,unsupported,subscription/GLM Coding Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Max,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Max,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Max,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Max,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Pro,family,0.2,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",subscription,GitHub Copilot Pro+,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",subscription,GitHub Copilot Pro+,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Pro+,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Pro+,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Pro+,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,GitHub Copilot Pro+,family,0.2,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,GitHub Copilot Pro+,model,0.0,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,GitHub Copilot Pro+,family,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,GitHub Copilot Pro+,model,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,GitHub Copilot Pro+,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,GitHub Copilot Pro+,model,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,GitHub Copilot Pro+,model,0.0,1,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,GitHub Copilot Pro+,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,GitHub Copilot Pro+,family,0.0,1,ok,
+aa3,"[""terminal"",""science"",""documents""]",subscription,Google AI Pro,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",subscription,Google AI Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Pro,family,0.2,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,Google AI Pro,model,0.0,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,Google AI Pro,family,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,Google AI Pro,model,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,Google AI Pro,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,Google AI Pro,model,0.0,0,unsupported,subscription/Google AI Pro: missing binary reference panel(s): gpqa
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,Google AI Pro,model,0.0,1,unsupported,subscription/Google AI Pro: missing binary reference panel(s): gpqa
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,Google AI Pro,family,0.0,0,unsupported,subscription/Google AI Pro: missing binary reference panel(s): gpqa
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,Google AI Pro,family,0.0,1,unsupported,subscription/Google AI Pro: missing binary reference panel(s): gpqa
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Ultra 20x,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Ultra 20x,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Ultra 20x,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Ultra 20x,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Ultra 5x,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Ultra 5x,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Ultra 5x,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Google AI Ultra 5x,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Pro,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Pro Business,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Pro Business,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Pro Business,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Pro Business,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Ultimate,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Ultimate,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Ultimate,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Ultimate,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Ultimate Business,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Ultimate Business,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Ultimate Business,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,JetBrains AI Ultimate Business,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Expert,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Expert,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Expert,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Expert,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Pro,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Starter,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Starter,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Starter,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kilo Pass Starter,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Max CN,model,0.0,0,unsupported,subscription/Kimi Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Max CN,model,0.2,0,unsupported,subscription/Kimi Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Max CN,family,0.0,0,unsupported,subscription/Kimi Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Max CN,family,0.2,0,unsupported,subscription/Kimi Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Plus CN,model,0.0,0,unsupported,subscription/Kimi Plus CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Plus CN,model,0.2,0,unsupported,subscription/Kimi Plus CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Plus CN,family,0.0,0,unsupported,subscription/Kimi Plus CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Plus CN,family,0.2,0,unsupported,subscription/Kimi Plus CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Pro CN,model,0.0,0,unsupported,subscription/Kimi Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Pro CN,model,0.2,0,unsupported,subscription/Kimi Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Pro CN,family,0.0,0,unsupported,subscription/Kimi Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Pro CN,family,0.2,0,unsupported,subscription/Kimi Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Ultra CN,model,0.0,0,unsupported,subscription/Kimi Ultra CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Ultra CN,model,0.2,0,unsupported,subscription/Kimi Ultra CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Ultra CN,family,0.0,0,unsupported,subscription/Kimi Ultra CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Kimi Ultra CN,family,0.2,0,unsupported,subscription/Kimi Ultra CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Lite,model,0.0,0,unsupported,subscription/MiMo Token Lite: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Lite,model,0.2,0,unsupported,subscription/MiMo Token Lite: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Lite,family,0.0,0,unsupported,subscription/MiMo Token Lite: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Lite,family,0.2,0,unsupported,subscription/MiMo Token Lite: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Lite CN,model,0.0,0,unsupported,subscription/MiMo Token Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Lite CN,model,0.2,0,unsupported,subscription/MiMo Token Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Lite CN,family,0.0,0,unsupported,subscription/MiMo Token Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Lite CN,family,0.2,0,unsupported,subscription/MiMo Token Lite CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Max,model,0.0,0,unsupported,subscription/MiMo Token Max: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Max,model,0.2,0,unsupported,subscription/MiMo Token Max: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Max,family,0.0,0,unsupported,subscription/MiMo Token Max: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Max,family,0.2,0,unsupported,subscription/MiMo Token Max: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Max CN,model,0.0,0,unsupported,subscription/MiMo Token Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Max CN,model,0.2,0,unsupported,subscription/MiMo Token Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Max CN,family,0.0,0,unsupported,subscription/MiMo Token Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Max CN,family,0.2,0,unsupported,subscription/MiMo Token Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Pro,model,0.0,0,unsupported,subscription/MiMo Token Pro: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Pro,model,0.2,0,unsupported,subscription/MiMo Token Pro: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Pro,family,0.0,0,unsupported,subscription/MiMo Token Pro: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Pro,family,0.2,0,unsupported,subscription/MiMo Token Pro: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Pro CN,model,0.0,0,unsupported,subscription/MiMo Token Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Pro CN,model,0.2,0,unsupported,subscription/MiMo Token Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Pro CN,family,0.0,0,unsupported,subscription/MiMo Token Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Pro CN,family,0.2,0,unsupported,subscription/MiMo Token Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Standard,model,0.0,0,unsupported,subscription/MiMo Token Standard: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Standard,model,0.2,0,unsupported,subscription/MiMo Token Standard: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Standard,family,0.0,0,unsupported,subscription/MiMo Token Standard: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Standard,family,0.2,0,unsupported,subscription/MiMo Token Standard: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Standard CN,model,0.0,0,unsupported,subscription/MiMo Token Standard CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Standard CN,model,0.2,0,unsupported,subscription/MiMo Token Standard CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Standard CN,family,0.0,0,unsupported,subscription/MiMo Token Standard CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiMo Token Standard CN,family,0.2,0,unsupported,subscription/MiMo Token Standard CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Build,model,0.0,0,unsupported,subscription/MiniMax M Plan Build: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Build,model,0.2,0,unsupported,subscription/MiniMax M Plan Build: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Build,family,0.0,0,unsupported,subscription/MiniMax M Plan Build: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Build,family,0.2,0,unsupported,subscription/MiniMax M Plan Build: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Build CN,model,0.0,0,unsupported,subscription/MiniMax M Plan Build CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Build CN,model,0.2,0,unsupported,subscription/MiniMax M Plan Build CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Build CN,family,0.0,0,unsupported,subscription/MiniMax M Plan Build CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Build CN,family,0.2,0,unsupported,subscription/MiniMax M Plan Build CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Explore,model,0.0,0,unsupported,subscription/MiniMax M Plan Explore: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Explore,model,0.2,0,unsupported,subscription/MiniMax M Plan Explore: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Explore,family,0.0,0,unsupported,subscription/MiniMax M Plan Explore: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Explore,family,0.2,0,unsupported,subscription/MiniMax M Plan Explore: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Explore CN,model,0.0,0,unsupported,subscription/MiniMax M Plan Explore CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Explore CN,model,0.2,0,unsupported,subscription/MiniMax M Plan Explore CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Explore CN,family,0.0,0,unsupported,subscription/MiniMax M Plan Explore CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Explore CN,family,0.2,0,unsupported,subscription/MiniMax M Plan Explore CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Go,model,0.0,0,unsupported,subscription/MiniMax M Plan Go: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Go,model,0.2,0,unsupported,subscription/MiniMax M Plan Go: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Go,family,0.0,0,unsupported,subscription/MiniMax M Plan Go: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Go,family,0.2,0,unsupported,subscription/MiniMax M Plan Go: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Go CN,model,0.0,0,unsupported,subscription/MiniMax M Plan Go CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Go CN,model,0.2,0,unsupported,subscription/MiniMax M Plan Go CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Go CN,family,0.0,0,unsupported,subscription/MiniMax M Plan Go CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Go CN,family,0.2,0,unsupported,subscription/MiniMax M Plan Go CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Scale,model,0.0,0,unsupported,subscription/MiniMax M Plan Scale: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Scale,model,0.2,0,unsupported,subscription/MiniMax M Plan Scale: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Scale,family,0.0,0,unsupported,subscription/MiniMax M Plan Scale: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Scale,family,0.2,0,unsupported,subscription/MiniMax M Plan Scale: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Scale CN,model,0.0,0,unsupported,subscription/MiniMax M Plan Scale CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Scale CN,model,0.2,0,unsupported,subscription/MiniMax M Plan Scale CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Scale CN,family,0.0,0,unsupported,subscription/MiniMax M Plan Scale CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,MiniMax M Plan Scale CN,family,0.2,0,unsupported,subscription/MiniMax M Plan Scale CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Everyday,model,0.0,0,unsupported,subscription/Muse Code Everyday: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Everyday,model,0.2,0,unsupported,subscription/Muse Code Everyday: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Everyday,family,0.0,0,unsupported,subscription/Muse Code Everyday: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Everyday,family,0.2,0,unsupported,subscription/Muse Code Everyday: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code High,model,0.0,0,unsupported,subscription/Muse Code High: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code High,model,0.2,0,unsupported,subscription/Muse Code High: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code High,family,0.0,0,unsupported,subscription/Muse Code High: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code High,family,0.2,0,unsupported,subscription/Muse Code High: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Maximum,model,0.0,0,unsupported,subscription/Muse Code Maximum: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Maximum,model,0.2,0,unsupported,subscription/Muse Code Maximum: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Maximum,family,0.0,0,unsupported,subscription/Muse Code Maximum: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Maximum,family,0.2,0,unsupported,subscription/Muse Code Maximum: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Power,model,0.0,0,unsupported,subscription/Muse Code Power: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Power,model,0.2,0,unsupported,subscription/Muse Code Power: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Power,family,0.0,0,unsupported,subscription/Muse Code Power: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Muse Code Power,family,0.2,0,unsupported,subscription/Muse Code Power: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Max,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Max,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Max,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Max,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Pro,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Team,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Team,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Team,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Ollama Team,family,0.2,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",subscription,OpenCode Go,model,0.0,0,ok,
+aa3,"[""terminal"",""science"",""documents""]",subscription,OpenCode Go,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go,family,0.2,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,OpenCode Go,model,0.0,0,ok,
+harness6,"[""terminal"",""science"",""documents"",""automation"",""native"",""vals""]",subscription,OpenCode Go,family,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,OpenCode Go,model,0.0,0,ok,
+domain6,"[""terminal"",""science"",""documents"",""automation"",""hle"",""critpt""]",subscription,OpenCode Go,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,OpenCode Go,model,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,OpenCode Go,model,0.0,1,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,OpenCode Go,family,0.0,0,ok,
+choice6,"[""terminal"",""science"",""documents"",""automation"",""gpqa"",""mmmu""]",subscription,OpenCode Go,family,0.0,1,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go Plus,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go Plus,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go Plus,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go Plus,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go Teams,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go Teams,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go Teams,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenCode Go Teams,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go,model,0.2,0,unsupported,automation: full menu SPI is zero at baseline 0.2; retention is undefined
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go,family,0.2,0,unsupported,automation: full menu SPI is zero at baseline 0.2; retention is undefined
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Max,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Max,model,0.2,0,unsupported,automation: full menu SPI is zero at baseline 0.2; retention is undefined
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Max,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Max,family,0.2,0,unsupported,automation: full menu SPI is zero at baseline 0.2; retention is undefined
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Plus,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Plus,model,0.2,0,unsupported,automation: full menu SPI is zero at baseline 0.2; retention is undefined
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Plus,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Plus,family,0.2,0,unsupported,automation: full menu SPI is zero at baseline 0.2; retention is undefined
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Pro,model,0.2,0,unsupported,automation: full menu SPI is zero at baseline 0.2; retention is undefined
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,OpenDesign Go Pro,family,0.2,0,unsupported,automation: full menu SPI is zero at baseline 0.2; retention is undefined
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Max CN,model,0.0,0,unsupported,subscription/Step Plan Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Max CN,model,0.2,0,unsupported,subscription/Step Plan Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Max CN,family,0.0,0,unsupported,subscription/Step Plan Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Max CN,family,0.2,0,unsupported,subscription/Step Plan Max CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Plus CN,model,0.0,0,unsupported,subscription/Step Plan Plus CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Plus CN,model,0.2,0,unsupported,subscription/Step Plan Plus CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Plus CN,family,0.0,0,unsupported,subscription/Step Plan Plus CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Plus CN,family,0.2,0,unsupported,subscription/Step Plan Plus CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Pro CN,model,0.0,0,unsupported,subscription/Step Plan Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Pro CN,model,0.2,0,unsupported,subscription/Step Plan Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Pro CN,family,0.0,0,unsupported,subscription/Step Plan Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Step Plan Pro CN,family,0.2,0,unsupported,subscription/Step Plan Pro CN: missing binary reference panel(s): automation
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Build,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Build,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Build,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Build,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Business,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Business,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Business,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Business,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Max,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Max,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Max,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Warp Max,family,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Zed Pro,model,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Zed Pro,model,0.2,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Zed Pro,family,0.0,0,ok,
+work4,"[""terminal"",""science"",""documents"",""automation""]",subscription,Zed Pro,family,0.2,0,ok,

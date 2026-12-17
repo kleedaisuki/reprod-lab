@@ -1,0 +1,2063 @@
+{
+  "gpt62-seat": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "ChatGPT Plus"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ]
+  },
+  "gpt62-seat-single": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "ChatGPT Plus"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ],
+    "max_modes": 1
+  },
+  "gpt62-seat-one-model": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "ChatGPT Plus"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ],
+    "max_models": 1
+  },
+  "gpt62-seat-q625": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "ChatGPT Plus"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ],
+    "floor": 0.625
+  },
+  "gpt62-api": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "API"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ]
+  },
+  "gpt62-api-q625": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "API"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ],
+    "floor": 0.625
+  },
+  "gpt62-63-seat": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "ChatGPT Plus"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra",
+      "GPT-6.3 Astra"
+    ]
+  },
+  "gpt62-63-api": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "API"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra",
+      "GPT-6.3 Astra"
+    ]
+  },
+  "api-all": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "API"
+    ]
+  },
+  "api-one-model": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "API"
+    ],
+    "max_models": 1
+  },
+  "api-two-modes": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "API"
+    ],
+    "max_modes": 2
+  },
+  "open-api": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "API"
+    ],
+    "models": [
+      "Amazon Ergo 1.0",
+      "Beam 1.0",
+      "Command A+",
+      "DeepSeek V3.1 Terminus",
+      "DeepSeek V4 Flash 0731",
+      "DeepSeek V4 Flash Vision",
+      "DeepSeek V4 Pro 0813",
+      "DeepSeek V4.1 Flash 1017",
+      "DeepSeek V4.1 Flash 1214",
+      "ERNIE 5.5 Flash Preview",
+      "GLM-5.1",
+      "GLM-5.2",
+      "GLM-5.3",
+      "GLM-5.3-Flash",
+      "Gemma 3 12B Instruct",
+      "Gemma 3 27B Instruct",
+      "Gemma 4 26B A4B",
+      "Gemma 4 31B",
+      "Granite 4.2 8B",
+      "Hy3",
+      "Hy4",
+      "Hy4 Flash",
+      "Inkling",
+      "Inkling 2 Mini",
+      "Inkling Small",
+      "Inkling Small 2",
+      "Kimi K2.6",
+      "Kimi K2.7 Code",
+      "Kimi K3",
+      "Kimi K3.1 Pro",
+      "LFM3-1.7B",
+      "Ling 3.0 Flash",
+      "Ling 3.1 Flash",
+      "Ling 3.1 Flash 1019",
+      "Ling 3.2 Flash",
+      "Llama 4 Maverick",
+      "Llama 4 Scout",
+      "LongCat 2.0",
+      "MiMo V2.6 Flash",
+      "MiMo V2.6 Pro",
+      "MiniMax M3",
+      "MiniMax M3.1 Flash",
+      "Ministral 3 14B",
+      "Ministral 3 3B",
+      "Ministral 3 8B",
+      "Mistral Large 3",
+      "Mistral Large 4",
+      "Mistral Medium 3.5",
+      "Mistral Small 3.1",
+      "Mistral Small 3.2",
+      "Mistral Small 4",
+      "Muse Glimmer",
+      "Muse Spark Open",
+      "NVIDIA Nemotron 3 Nano 30B A3B",
+      "Nemotron 3 Super 120B A12B",
+      "Nemotron 3 Ultra 550B A55B",
+      "Nemotron 3.5 Lightning",
+      "Nemotron 3.5 Super VL",
+      "Qwen3 14B",
+      "Qwen3 32B",
+      "Qwen3 Coder Next",
+      "Qwen3.5 122B A10B",
+      "Qwen3.5 397B-A17B",
+      "Qwen3.5 9B",
+      "Qwen3.6 27B",
+      "Qwen3.6 35B-A3B",
+      "Qwen3.8 2.4T A95B",
+      "Qwen3.8 27B",
+      "Qwen4 35B A3B",
+      "Step 5 Preview",
+      "gpt-oss-120b",
+      "gpt-oss-20b"
+    ]
+  },
+  "open-all": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "models": [
+      "Amazon Ergo 1.0",
+      "Beam 1.0",
+      "Command A+",
+      "DeepSeek V3.1 Terminus",
+      "DeepSeek V4 Flash 0731",
+      "DeepSeek V4 Flash Vision",
+      "DeepSeek V4 Pro 0813",
+      "DeepSeek V4.1 Flash 1017",
+      "DeepSeek V4.1 Flash 1214",
+      "ERNIE 5.5 Flash Preview",
+      "GLM-5.1",
+      "GLM-5.2",
+      "GLM-5.3",
+      "GLM-5.3-Flash",
+      "Gemma 3 12B Instruct",
+      "Gemma 3 27B Instruct",
+      "Gemma 4 26B A4B",
+      "Gemma 4 31B",
+      "Granite 4.2 8B",
+      "Hy3",
+      "Hy4",
+      "Hy4 Flash",
+      "Inkling",
+      "Inkling 2 Mini",
+      "Inkling Small",
+      "Inkling Small 2",
+      "Kimi K2.6",
+      "Kimi K2.7 Code",
+      "Kimi K3",
+      "Kimi K3.1 Pro",
+      "LFM3-1.7B",
+      "Ling 3.0 Flash",
+      "Ling 3.1 Flash",
+      "Ling 3.1 Flash 1019",
+      "Ling 3.2 Flash",
+      "Llama 4 Maverick",
+      "Llama 4 Scout",
+      "LongCat 2.0",
+      "MiMo V2.6 Flash",
+      "MiMo V2.6 Pro",
+      "MiniMax M3",
+      "MiniMax M3.1 Flash",
+      "Ministral 3 14B",
+      "Ministral 3 3B",
+      "Ministral 3 8B",
+      "Mistral Large 3",
+      "Mistral Large 4",
+      "Mistral Medium 3.5",
+      "Mistral Small 3.1",
+      "Mistral Small 3.2",
+      "Mistral Small 4",
+      "Muse Glimmer",
+      "Muse Spark Open",
+      "NVIDIA Nemotron 3 Nano 30B A3B",
+      "Nemotron 3 Super 120B A12B",
+      "Nemotron 3 Ultra 550B A55B",
+      "Nemotron 3.5 Lightning",
+      "Nemotron 3.5 Super VL",
+      "Qwen3 14B",
+      "Qwen3 32B",
+      "Qwen3 Coder Next",
+      "Qwen3.5 122B A10B",
+      "Qwen3.5 397B-A17B",
+      "Qwen3.5 9B",
+      "Qwen3.6 27B",
+      "Qwen3.6 35B-A3B",
+      "Qwen3.8 2.4T A95B",
+      "Qwen3.8 27B",
+      "Qwen4 35B A3B",
+      "Step 5 Preview",
+      "gpt-oss-120b",
+      "gpt-oss-20b"
+    ],
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ]
+  },
+  "legacy-api": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "plans": [
+      "API"
+    ],
+    "models": [
+      "Claude Fable 5",
+      "Claude Fable 5.1",
+      "Claude Haiku 4.5",
+      "Claude Opus 4.8",
+      "Claude Opus 5",
+      "Claude Sonnet 4.6",
+      "Claude Sonnet 5",
+      "GLM-5.1",
+      "GLM-5.2",
+      "GPT-5.4 Mini",
+      "GPT-5.4 Nano",
+      "GPT-5.5",
+      "GPT-5.6 Luna",
+      "GPT-5.6 Sol",
+      "GPT-5.6 Terra",
+      "GPT-6 Astra",
+      "GPT-6 Sol",
+      "GPT-6.1 Sol",
+      "GPT-6.2 Astra",
+      "Gemini 3.1 Flash-Lite",
+      "Gemini 3.1 Pro Preview",
+      "Gemini 3.5 Flash-Lite",
+      "Gemini 3.6 Flash",
+      "Gemini 3.8 Flash",
+      "Grok 4.3",
+      "Grok 4.5",
+      "Grok 4.6",
+      "Kimi K2.6",
+      "Kimi K2.7 Code",
+      "Muse Ember",
+      "Muse Spark 1.1",
+      "Muse Spark 1.2",
+      "Qwen3.5 122B A10B",
+      "Qwen3.5 397B-A17B",
+      "Qwen3.6 27B",
+      "Qwen3.6 35B-A3B",
+      "Qwen3.7 Max",
+      "Qwen3.7 Plus",
+      "Qwen3.8-Max-0902"
+    ]
+  },
+  "legacy-all": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "models": [
+      "Claude Fable 5",
+      "Claude Fable 5.1",
+      "Claude Haiku 4.5",
+      "Claude Opus 4.8",
+      "Claude Opus 5",
+      "Claude Sonnet 4.6",
+      "Claude Sonnet 5",
+      "GLM-5.1",
+      "GLM-5.2",
+      "GPT-5.4 Mini",
+      "GPT-5.4 Nano",
+      "GPT-5.5",
+      "GPT-5.6 Luna",
+      "GPT-5.6 Sol",
+      "GPT-5.6 Terra",
+      "GPT-6 Astra",
+      "GPT-6 Sol",
+      "GPT-6.1 Sol",
+      "GPT-6.2 Astra",
+      "Gemini 3.1 Flash-Lite",
+      "Gemini 3.1 Pro Preview",
+      "Gemini 3.5 Flash-Lite",
+      "Gemini 3.6 Flash",
+      "Gemini 3.8 Flash",
+      "Grok 4.3",
+      "Grok 4.5",
+      "Grok 4.6",
+      "Kimi K2.6",
+      "Kimi K2.7 Code",
+      "Muse Ember",
+      "Muse Spark 1.1",
+      "Muse Spark 1.2",
+      "Qwen3.5 122B A10B",
+      "Qwen3.5 397B-A17B",
+      "Qwen3.6 27B",
+      "Qwen3.6 35B-A3B",
+      "Qwen3.7 Max",
+      "Qwen3.7 Plus",
+      "Qwen3.8-Max-0902"
+    ],
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ]
+  },
+  "all": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20
+  },
+  "all-exclusive": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ]
+  },
+  "single-seat": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "max_plans": 1
+  },
+  "all-q60": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "floor": 0.6,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ]
+  },
+  "all-q65": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "floor": 0.65,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ]
+  },
+  "all-120": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 120
+  },
+  "all-120-exclusive": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 120,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ]
+  },
+  "mixed-api": {
+    "workload": {
+      "terminal": 0.6,
+      "science": 0.4
+    },
+    "budget": 50,
+    "max_plans": 2,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "floors": {
+      "terminal": 0.6,
+      "science": 0.6
+    },
+    "plans": [
+      "API"
+    ]
+  },
+  "mixed-seat": {
+    "workload": {
+      "terminal": 0.6,
+      "science": 0.4
+    },
+    "budget": 50,
+    "max_plans": 2,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "floors": {
+      "terminal": 0.6,
+      "science": 0.6
+    },
+    "exclude_plans": [
+      "API"
+    ]
+  },
+  "mixed": {
+    "workload": {
+      "terminal": 0.6,
+      "science": 0.4
+    },
+    "budget": 50,
+    "max_plans": 2,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "floors": {
+      "terminal": 0.6,
+      "science": 0.6
+    }
+  },
+  "mixed-compact": {
+    "workload": {
+      "terminal": 0.6,
+      "science": 0.4
+    },
+    "budget": 50,
+    "max_plans": 2,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "floors": {
+      "terminal": 0.6,
+      "science": 0.6
+    },
+    "max_models": 2,
+    "max_modes": 4
+  },
+  "three-panels": {
+    "workload": {
+      "terminal": 0.6,
+      "science": 0.2,
+      "documents": 0.2
+    },
+    "floors": {
+      "terminal": 0.5,
+      "science": 0.6,
+      "documents": 0.2
+    },
+    "budget": 100,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "max_models": 2,
+    "max_modes": 4
+  },
+  "owned-time": {
+    "workload": {
+      "native": 1
+    },
+    "budget": 30,
+    "owned": [
+      "ChatGPT Plus"
+    ],
+    "max_models": 3,
+    "max_modes": 4,
+    "max_plans": 2,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "agent_hours": 25,
+    "review_hours": 5,
+    "floor": 0.6
+  },
+  "agent-time": {
+    "workload": {
+      "native": 1
+    },
+    "budget": 100,
+    "exclusive": [
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Max",
+        "GLM Coding Pro"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Max",
+        "MiMo Token Pro",
+        "MiMo Token Standard"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Scale"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "agent_hours": 25,
+    "review_hours": 5,
+    "floor": 0.6
+  },
+  "setup-fee": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 25,
+    "plans": [
+      "API",
+      "ChatGPT Plus"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ],
+    "model_fees": {
+      "GPT-6.2 Sol": 3,
+      "GPT-6.2 Astra": 3
+    }
+  },
+  "cap-api": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 25,
+    "plans": [
+      "API",
+      "ChatGPT Plus"
+    ],
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ],
+    "api_cap": 3,
+    "modes": [
+      [
+        "GPT-6.2 Sol",
+        "high"
+      ],
+      [
+        "GPT-6.2 Astra",
+        "low"
+      ]
+    ]
+  },
+  "xcurrency": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "exclusive": [
+      [
+        "Alibaba Token Essential CN",
+        "Alibaba Token Lite CN",
+        "Alibaba Token Pro CN",
+        "Alibaba Token Standard CN"
+      ],
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Lite CN",
+        "GLM Coding Max",
+        "GLM Coding Max CN",
+        "GLM Coding Pro",
+        "GLM Coding Pro CN"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "Kimi Max CN",
+        "Kimi Plus CN",
+        "Kimi Pro CN",
+        "Kimi Ultra CN"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Lite CN",
+        "MiMo Token Max",
+        "MiMo Token Max CN",
+        "MiMo Token Pro",
+        "MiMo Token Pro CN",
+        "MiMo Token Standard",
+        "MiMo Token Standard CN"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Build CN",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Explore CN",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Go CN",
+        "MiniMax M Plan Scale",
+        "MiniMax M Plan Scale CN"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Step Plan Max CN",
+        "Step Plan Plus CN",
+        "Step Plan Pro CN"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "usd_per_cny": 0.1489915510209763
+  },
+  "xcurrency-open": {
+    "workload": {
+      "terminal": 1
+    },
+    "budget": 20,
+    "exclusive": [
+      [
+        "Alibaba Token Essential CN",
+        "Alibaba Token Lite CN",
+        "Alibaba Token Pro CN",
+        "Alibaba Token Standard CN"
+      ],
+      [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      [
+        "Claude Max",
+        "Claude Pro",
+        "Claude Ultra"
+      ],
+      [
+        "Command Code GOAT",
+        "Command Code Go",
+        "Command Code Max 10x",
+        "Command Code Max 20x",
+        "Command Code Pro"
+      ],
+      [
+        "Devin Max",
+        "Devin Pro"
+      ],
+      [
+        "GLM Coding Lite",
+        "GLM Coding Lite CN",
+        "GLM Coding Max",
+        "GLM Coding Max CN",
+        "GLM Coding Pro",
+        "GLM Coding Pro CN"
+      ],
+      [
+        "GitHub Copilot Max",
+        "GitHub Copilot Pro",
+        "GitHub Copilot Pro+"
+      ],
+      [
+        "Google AI Pro",
+        "Google AI Ultra 20x",
+        "Google AI Ultra 5x"
+      ],
+      [
+        "JetBrains AI Pro",
+        "JetBrains AI Pro Business",
+        "JetBrains AI Ultimate",
+        "JetBrains AI Ultimate Business"
+      ],
+      [
+        "Kilo Pass Expert",
+        "Kilo Pass Pro",
+        "Kilo Pass Starter"
+      ],
+      [
+        "Kimi Max CN",
+        "Kimi Plus CN",
+        "Kimi Pro CN",
+        "Kimi Ultra CN"
+      ],
+      [
+        "MiMo Token Lite",
+        "MiMo Token Lite CN",
+        "MiMo Token Max",
+        "MiMo Token Max CN",
+        "MiMo Token Pro",
+        "MiMo Token Pro CN",
+        "MiMo Token Standard",
+        "MiMo Token Standard CN"
+      ],
+      [
+        "MiniMax M Plan Build",
+        "MiniMax M Plan Build CN",
+        "MiniMax M Plan Explore",
+        "MiniMax M Plan Explore CN",
+        "MiniMax M Plan Go",
+        "MiniMax M Plan Go CN",
+        "MiniMax M Plan Scale",
+        "MiniMax M Plan Scale CN"
+      ],
+      [
+        "Muse Code Everyday",
+        "Muse Code High",
+        "Muse Code Maximum",
+        "Muse Code Power"
+      ],
+      [
+        "Ollama Max",
+        "Ollama Pro",
+        "Ollama Team"
+      ],
+      [
+        "OpenCode Go",
+        "OpenCode Go Plus",
+        "OpenCode Go Teams"
+      ],
+      [
+        "OpenDesign Go",
+        "OpenDesign Go Max",
+        "OpenDesign Go Plus",
+        "OpenDesign Go Pro"
+      ],
+      [
+        "Step Plan Max CN",
+        "Step Plan Plus CN",
+        "Step Plan Pro CN"
+      ],
+      [
+        "Warp Build",
+        "Warp Business",
+        "Warp Max"
+      ]
+    ],
+    "usd_per_cny": 0.1489915510209763,
+    "models": [
+      "Amazon Ergo 1.0",
+      "Beam 1.0",
+      "Command A+",
+      "DeepSeek V3.1 Terminus",
+      "DeepSeek V4 Flash 0731",
+      "DeepSeek V4 Flash Vision",
+      "DeepSeek V4 Pro 0813",
+      "DeepSeek V4.1 Flash 1017",
+      "DeepSeek V4.1 Flash 1214",
+      "ERNIE 5.5 Flash Preview",
+      "GLM-5.1",
+      "GLM-5.2",
+      "GLM-5.3",
+      "GLM-5.3-Flash",
+      "Gemma 3 12B Instruct",
+      "Gemma 3 27B Instruct",
+      "Gemma 4 26B A4B",
+      "Gemma 4 31B",
+      "Granite 4.2 8B",
+      "Hy3",
+      "Hy4",
+      "Hy4 Flash",
+      "Inkling",
+      "Inkling 2 Mini",
+      "Inkling Small",
+      "Inkling Small 2",
+      "Kimi K2.6",
+      "Kimi K2.7 Code",
+      "Kimi K3",
+      "Kimi K3.1 Pro",
+      "LFM3-1.7B",
+      "Ling 3.0 Flash",
+      "Ling 3.1 Flash",
+      "Ling 3.1 Flash 1019",
+      "Ling 3.2 Flash",
+      "Llama 4 Maverick",
+      "Llama 4 Scout",
+      "LongCat 2.0",
+      "MiMo V2.6 Flash",
+      "MiMo V2.6 Pro",
+      "MiniMax M3",
+      "MiniMax M3.1 Flash",
+      "Ministral 3 14B",
+      "Ministral 3 3B",
+      "Ministral 3 8B",
+      "Mistral Large 3",
+      "Mistral Large 4",
+      "Mistral Medium 3.5",
+      "Mistral Small 3.1",
+      "Mistral Small 3.2",
+      "Mistral Small 4",
+      "Muse Glimmer",
+      "Muse Spark Open",
+      "NVIDIA Nemotron 3 Nano 30B A3B",
+      "Nemotron 3 Super 120B A12B",
+      "Nemotron 3 Ultra 550B A55B",
+      "Nemotron 3.5 Lightning",
+      "Nemotron 3.5 Super VL",
+      "Qwen3 14B",
+      "Qwen3 32B",
+      "Qwen3 Coder Next",
+      "Qwen3.5 122B A10B",
+      "Qwen3.5 397B-A17B",
+      "Qwen3.5 9B",
+      "Qwen3.6 27B",
+      "Qwen3.6 35B-A3B",
+      "Qwen3.8 2.4T A95B",
+      "Qwen3.8 27B",
+      "Qwen4 35B A3B",
+      "Step 5 Preview",
+      "gpt-oss-120b",
+      "gpt-oss-20b"
+    ]
+  }
+}

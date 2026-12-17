@@ -1,0 +1,125 @@
+{
+  "workload": {
+    "terminal": 1
+  },
+  "budget": 20,
+  "exclusive": [
+    [
+      "Alibaba Token Essential CN",
+      "Alibaba Token Lite CN",
+      "Alibaba Token Pro CN",
+      "Alibaba Token Standard CN"
+    ],
+    [
+      "ChatGPT Plus",
+      "ChatGPT Pro 100",
+      "ChatGPT Pro 200",
+      "ChatGPT Pro 500"
+    ],
+    [
+      "Claude Max",
+      "Claude Pro",
+      "Claude Ultra"
+    ],
+    [
+      "Command Code GOAT",
+      "Command Code Go",
+      "Command Code Max 10x",
+      "Command Code Max 20x",
+      "Command Code Pro"
+    ],
+    [
+      "Devin Max",
+      "Devin Pro"
+    ],
+    [
+      "GLM Coding Lite",
+      "GLM Coding Lite CN",
+      "GLM Coding Max",
+      "GLM Coding Max CN",
+      "GLM Coding Pro",
+      "GLM Coding Pro CN"
+    ],
+    [
+      "GitHub Copilot Max",
+      "GitHub Copilot Pro",
+      "GitHub Copilot Pro+"
+    ],
+    [
+      "Google AI Pro",
+      "Google AI Ultra 20x",
+      "Google AI Ultra 5x"
+    ],
+    [
+      "JetBrains AI Pro",
+      "JetBrains AI Pro Business",
+      "JetBrains AI Ultimate",
+      "JetBrains AI Ultimate Business"
+    ],
+    [
+      "Kilo Pass Expert",
+      "Kilo Pass Pro",
+      "Kilo Pass Starter"
+    ],
+    [
+      "Kimi Max CN",
+      "Kimi Plus CN",
+      "Kimi Pro CN",
+      "Kimi Ultra CN"
+    ],
+    [
+      "MiMo Token Lite",
+      "MiMo Token Lite CN",
+      "MiMo Token Max",
+      "MiMo Token Max CN",
+      "MiMo Token Pro",
+      "MiMo Token Pro CN",
+      "MiMo Token Standard",
+      "MiMo Token Standard CN"
+    ],
+    [
+      "MiniMax M Plan Build",
+      "MiniMax M Plan Build CN",
+      "MiniMax M Plan Explore",
+      "MiniMax M Plan Explore CN",
+      "MiniMax M Plan Go",
+      "MiniMax M Plan Go CN",
+      "MiniMax M Plan Scale",
+      "MiniMax M Plan Scale CN"
+    ],
+    [
+      "Muse Code Everyday",
+      "Muse Code High",
+      "Muse Code Maximum",
+      "Muse Code Power"
+    ],
+    [
+      "Ollama Max",
+      "Ollama Pro",
+      "Ollama Team"
+    ],
+    [
+      "OpenCode Go",
+      "OpenCode Go Plus",
+      "OpenCode Go Teams"
+    ],
+    [
+      "OpenDesign Go",
+      "OpenDesign Go Max",
+      "OpenDesign Go Plus",
+      "OpenDesign Go Pro"
+    ],
+    [
+      "Step Plan Max CN",
+      "Step Plan Plus CN",
+      "Step Plan Pro CN"
+    ],
+    [
+      "Warp Build",
+      "Warp Business",
+      "Warp Max"
+    ]
+  ],
+  "usd_per_cny": 0.1489915510209763,
+  "objective": "spi"
+}
