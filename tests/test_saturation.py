@@ -78,7 +78,8 @@ def test_extreme_quality_and_zero_value_have_explicit_contracts() -> None:
     assert null.fixed(1) is None and null.center() is None
     perfect: Spectrum = Spectrum.of([board_row("all", 1, 1, 100)])
     assert perfect.at(1e9).net == perfect.index == 100
-    assert perfect.fixed(10).preserved == pytest.approx(1)
+    locked: FixedMix | None = perfect.fixed(10)
+    assert locked is not None and locked.preserved == pytest.approx(1)
     assert perfect.ratio_floor(null, 1) is None
     assert Spectrum.of([board_row("a", 0.8, 1, 1)]).at(4).net == 0
     a: Spectrum = Spectrum.of([board_row("a", 0.7, 1, 10)])

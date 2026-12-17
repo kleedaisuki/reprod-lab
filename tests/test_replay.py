@@ -133,7 +133,9 @@ def test_heldout_overlap_and_raw_plus_ledger() -> None:
     second = (run + schedule.offsets[schedule.index[key]]) % 5
     assert np.all(run != second)
     oracle: list[tuple[int, float, int, float]] = []
-    for issues, first, again in zip(schedule.order, run, second, strict=True):
+    for issues, first, again in zip(
+        schedule.order.tolist(), run.tolist(), second.tolist(), strict=True
+    ):
         primary: list[Trial] = [
             trials[5 * i + j] for i, j in zip(issues, first, strict=True)
         ]
