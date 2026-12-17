@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稳健选型 · 跨任务模型组合</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f3;--ink:#172e31;--lite:#4c6469;--line:#d7e3dd;--green:#00675e;--soft:#e6f4ee;--warm:#8c491d;--pale:#fbf0df}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,93%);margin:24px auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3vw,34px);line-height:1.35;letter-spacing:-.03em}
+h2{font-size:18px}
+a,summary,.accent{color:var(--green)}
+a{text-underline-offset:4px}
+summary,button,select{cursor:pointer}
+summary{font-weight:650}
+small,.note,label,footer{font-size:13px;color:var(--lite)}
+small{display:block}
+.note{margin-top:7px}
+a:focus-visible,summary:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #af5a1a;outline-offset:3px}
+input,select,button,textarea{font:inherit;color:var(--ink);min-width:0;background:white;border:1px solid #b7ceca;border-radius:8px;padding:8px 10px}
+button{color:var(--green);font-weight:650}
+button:hover{border-color:var(--green);background:var(--soft)}
+input,select,textarea{display:block;width:100%;margin-top:4px;font-size:15px}
+select{height:42px}
+header,.line,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{justify-content:flex-start;gap:15px}
+header{margin-bottom:19px}
+.box{padding:18px 22px;background:white;border-radius:16px;border:1px solid var(--line);margin:14px 0}
+.filters{display:grid;grid-template-columns:1.16fr 1.1fr 1.25fr;gap:12px}
+
+label{min-width:0}
+#criteria{margin-top:12px}
+.krow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.krow button{padding:9px 5px}
+.krow button span{font-size:13px;font-weight:450;margin-right:10px}
+.krow button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.verdict{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.lead,.compare{border-radius:16px;padding:21px 24px;min-width:0}
+.lead{background:#064d46;color:white;display:flex;flex-direction:column;justify-content:center}
+.lead small,.lead .note{color:#d2ede6}
+.lead b{font-size:clamp(32px,3.8vw,48px);color:#ccf6bc;line-height:1.15}
+#names{font-weight:650;font-size:clamp(19px,2.1vw,24px);margin-top:13px;line-height:1.45;overflow-wrap:anywhere}
+.compare{background:white;border:1px solid var(--line)}
+.compare b{font-size:17px}
+.compare hr{height:1px;background:var(--line);border:0;margin:10px 0}
+#gain{margin-top:10px;font-size:14px}
+#results[hidden],#unsupported[hidden]{display:none}
+.tr{display:grid;grid-template-columns:1.22fr 1.56fr 1fr .66fr;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.tr:last-child{border:0}
+.th{color:var(--lite);font-size:13px;padding:12px 0 7px}
+.tr>div:nth-child(n+3):not(.detail){text-align:right}
+.track{height:9px;background:#e8efeb;border-radius:8px;overflow:hidden;flex:1}
+.track div{height:100%;background:#138b77}
+.track.low div{background:#c7783b}
+.badge{color:var(--warm);background:var(--pale);font-size:12px;border-radius:6px;padding:2px 6px;display:inline-block;margin-left:5px}
+.ratio{display:flex;align-items:center;gap:11px}
+.ratio b{min-width:74px;text-align:right}
+.detail{grid-column:1/-1;color:var(--lite);font-size:13px}
+.detail summary{font-weight:500;overflow-wrap:anywhere}
+.detail p{padding:3px 0;overflow-wrap:anywhere}
+#routes .tr{row-gap:5px}
+.warn{color:var(--warm)}
+#unsupported{border-left:4px solid #c7783b}
+#command{font:14px/1.6 ui-monospace,Consolas,monospace;padding:13px;background:#f4f8f6;resize:vertical;min-height:110px;margin:12px 0}
+#edit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}
+#bounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px}
+#bounds>div{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start}
+#bounds b{grid-column:span 2;font-size:14px}
+#bounds input{padding:7px 4px;font-size:14px}
+footer{padding:8px 0 20px}
+@media(max-width:870px){
+ .filters{grid-template-columns:1fr 1fr}
+ #riskLabel{grid-column:span 1}
+ .tr{grid-template-columns:1fr 1fr 1fr .66fr;gap:10px}
+ .krow button span{display:block;margin:0}
+ .lead,.compare{padding:16px}
+}
+@media(max-width:680px){
+ main{margin-top:16px}
+ .verdict{grid-template-columns:1fr;gap:10px}
+ .box{padding:15px;margin:11px 0}
+ .krow{gap:4px}
+ .krow button{font-size:13px;padding:7px 2px}
+ .tr{grid-template-columns:1fr 1fr;gap:6px 12px}
+ .th{display:none}
+ .tr>div:nth-child(2){grid-column:1/-1;grid-row:2}
+ .tr>div:nth-child(3){text-align:left}
+ .tr>div[data-caption]::before{content:attr(data-caption);display:block;font-size:12px;color:var(--lite)}
+ .tr>div:first-child{grid-column:1/-1;font-weight:650}
+ #edit{grid-template-columns:1fr}
+ .detail summary{padding:5px 0}
+}
+@media(max-width:510px){
+ .filters{grid-template-columns:1fr 1fr;gap:9px}
+ .filters label:nth-child(-n+2),#riskLabel,.filters label:last-child{grid-column:span 2}
+ .krow button{font-size:11.5px}
+ select,input{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>稳健选型</h1><p class="note">先选一套模型，再根据任务和失败代价切换推理档。精简后还能保留多少生产力？</p></div>
+ <nav><a href="../index.html">研究主页</a><a href="../market/atlas.html">模型图谱</a><button type="button" id="reset">恢复示例</button></nav>
+</header>
+<section class="box" aria-label="选型条件">
+ <div class="filters">
+  <label>渠道与套餐<select id="plan"></select></label>
+  <label>任务集合<select id="suite"></select></label>
+  <label id="riskLabel">任务占比与风险偏好<select id="risk"></select></label>
+  <label>名额按什么计<select id="group"></select></label>
+  <label>评分基线<select id="anchor"></select></label>
+  <label>缺失处理<select id="missing"></select></label>
+ </div>
+ <p class="note" id="criteria"></p>
+ <div id="capacity">
+  <div class="line" style="margin-top:15px"><h2 id="slotTitle">模型数上限 K</h2><small>各档分别求最优组合，点击换档</small></div>
+  <div id="slots" class="krow" role="group" aria-label="名额上限与最优得分"></div>
+ </div>
+</section>
+<section class="box" id="unsupported" hidden><h2>这组条件缺少可比较的基准</h2><p id="reason"></p><p class="note">切换任务集合、评分基线或套餐，查看可计算的组合。缺失的参考值与实测零分分开记录。</p></section>
+<div id="results">
+ <section class="verdict" aria-live="polite">
+  <div class="lead">
+   <div class="line"><b id="score"></b><span id="objective"></span></div>
+   <div id="names"></div><small id="use"></small><p class="note" id="bottleneck"></p>
+  </div>
+  <div class="compare">
+   <div class="line"><span>贪心逐个添加</span><b id="greedy"></b></div><small id="greedyNames"></small>
+   <hr>
+   <div class="line"><span id="oneTitle"></span><b id="one"></b></div><small id="oneNames"></small>
+   <p class="accent" id="gain"></p>
+  </div>
+ </section>
+ <section class="box">
+  <div class="line"><h2>同一套组合，逐榜看保留率</h2><small id="weightNote"></small></div>
+  <p class="note">保留率 = 所选组合 SPI ÷ 本套餐在同一榜的完整菜单 SPI。分母包含筛选前的全部已测选项。高保留率表示精简损失小，比较套餐绝对产能请看同榜 SPI。</p>
+  <div id="routes"></div>
+  <p class="note" id="missingNote"></p>
+ </section>
+</div>
+<details class="box" id="custom">
+ <summary>复现或自定义：调整名额、指定模型和任务权重</summary>
+ <p class="note">从所选条件生成 PowerShell 命令。下方编辑只影响命令，复制到项目根目录执行即可重新求解。上方展示离线快照中的已求解结果。</p>
+ <div id="edit">
+  <label>名额上限 K<input type="number" id="customK" min="1" step="1"></label>
+  <label>权重解释<select id="customAgg"><option value="mean">时间占比 · 算术平均</option><option value="balanced">标准工作包 · 调和平均</option></select></label>
+  <label>必须保留 · 每行一个名称<textarea id="required" rows="2"></textarea></label>
+  <label>排除 · 每行一个名称<textarea id="excluded" rows="2"></textarea></label>
+ </div>
+ <p class="note">任务权重范围为 0 至 1。下限与上限设成相同值即固定占比。名称按当前计数单位填写，必选项占用名额。完整菜单分母保持原样。</p>
+ <div id="bounds"></div>
+ <textarea readonly id="command" rows="4" aria-label="PowerShell 命令"></textarea>
+ <div class="line"><button id="copy" type="button">复制命令</button><small id="copyStatus" role="status"></small></div>
+</details>
+<details class="box">
+ <summary>读数与证据</summary>
+ <p class="note">SPI 是持续满载时兼顾通过率与消耗的周生产力指数，按完美任务当量计。这里先在各榜独立求值再取比值，避免把不同任务的件数相加。榜单内可根据失败代价切换所选模型的已测推理档，跨榜使用同一份名单。</p>
+ <p class="note">任务占比完全未知时，最坏情形把全部权重放在保留率最低的榜。设定范围时，先满足下限，再优先给较弱的榜分配权重。等权与区间均为假设；时间占比按算术平均，工作包按调和平均，后者将按完整菜单产能计的标准工作量分别除以保留率来估算用时。</p>
+ <p class="note">贪心每次加入当前得分提升最大的选项，联合优化允许替换此前的选择。同分时优先比较各榜保留率的算术平均。数据来自已测报价与额度换算；API 直连含价格近似。风险设置只覆盖任务占比，单次测量误差和个人使用波动需另行评估。</p>
+ <p class="note">基线为零时采用原始 SPI。统一 20% 或按猜测率校正时，只计算基线以上的价值，并对入选与完整菜单使用同一基线。模型家族名额可涵盖该家族的多个版本。</p>
+</details>
+<footer><span>2026.12.17 · 离线研究快照</span><nav><a href="menus.csv">组合 CSV</a><a href="panels.csv">逐榜 CSV</a><a href="coverage.csv">覆盖 CSV</a><a href="../../docs/planning/robust-menu.md">方法与推导</a></nav></footer>
+</main>
+<script type="application/json" id="payload">{{SNAPSHOT}}</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("payload").textContent);
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const pct=x=>x>0&&x<.00005?"<0.01%":x<1-1e-10&&x>.99995?">99.99%":(100*x).toFixed(2)+"%";
+const fmt=x=>x?Number(x.toPrecision(5)).toLocaleString("zh-CN",{maximumSignificantDigits:5}):"0";
+const list=a=>a.length?a.join(" ＋ "):"空组合";
+const channels={subscription:"订阅",api:"直连 API",archive:"历史 API",board:"榜单原价",hosted:"第三方托管",retired:"历史订阅"};
+const suites={work4:"Work4 · 日常工作",aa3:"AA3 · 终端、科研与文档",domain6:"Domain6 · 加综合难题、物理",choice6:"Choice6 · 加两项选择题",harness6:"Harness6 · 加两种终端实测"};
+const groups={model:"模型",family:"模型家族",provider:"供应商"};
+const riskLabels={
+ unknown_mean:"占比未知 · 保住最弱榜",
+ bounded_mean:"各占 10%–50% · 时间占比",
+ bounded_balanced:"各占 10%–50% · 标准工作包",
+ equal_mean:"各占相同时间",
+ equal_balanced:"等份标准工作包"
+};
+const misses={available:"使用各榜已测项",complete:"仅选各榜都有记录的项"};
+const uniq=xs=>[...new Set(xs)];
+const account=c=>c.channel+"|"+c.plan;
+const anchor=c=>+c.chance?"chance":String(+c.baseline);
+const anchorLabel=a=>a==="chance"?"分榜猜测率校正":+a?"统一 "+(+a*100)+"%":"原始 SPI";
+const riskName=r=>r.slice(0,r.lastIndexOf("_"));
+let current,choice,rule,K=2;
+function options(id,values,label,preferred=$(id).value){
+ const node=$(id);
+ node.replaceChildren(...values.map(k=>new Option(label(k),k)));
+ node.disabled=!values.length;
+ if(values.includes(preferred))node.value=preferred;
+ return node.value;
+}
+function reset(){
+ K=2;
+ const order=["api","subscription","board","archive","hosted","retired"];
+ const accounts=uniq(D.cases.map(account)).sort((a,b)=>order.indexOf(a.split("|")[0])-order.indexOf(b.split("|")[0])||a.localeCompare(b));
+ options("plan",accounts,a=>{
+  const c=D.cases.find(x=>account(x)===a);
+  return (c.channel==="subscription"?c.plan:channels[c.channel]||c.plan)+(D.cases.some(x=>account(x)===a&&x.status!=="unsupported")?"":" · 查看缺口");
+ },"subscription|ChatGPT Plus");
+ update(true);
+}
+function update(initial=false){
+ let choices=D.cases.filter(c=>account(c)===$("plan").value);
+ function narrow(id,fn,values,label,first){
+  const key=options(id,values.filter(k=>choices.some(c=>fn(c)===k)),label,initial?first:$(id).value);
+  choices=choices.filter(c=>fn(c)===key);
+ }
+ narrow("suite",c=>c.suite,Object.keys(suites),k=>suites[k],"work4");
+ narrow("group",c=>c.group_by,Object.keys(groups),k=>groups[k],"model");
+ narrow("anchor",anchor,uniq(choices.map(anchor)),anchorLabel,"0");
+ current=choices[0];
+ const all=Object.keys(current.rules);
+ const risk=options("risk",Object.keys(riskLabels).filter(r=>all.some(k=>riskName(k)===r)),k=>riskLabels[k],initial?"unknown_mean":$("risk").value);
+ const missing=options("missing",Object.keys(misses).filter(m=>all.includes(risk+"_"+m)),k=>misses[k],initial?"available":$("missing").value);
+ rule=risk+"_"+missing;
+ const ok=all.length>0;
+ $("capacity").hidden=$("results").hidden=!ok;
+ $("unsupported").hidden=ok;
+ const panels=current.panels.map(p=>D.labels[p]).join("、");
+ const note=current.suite==="harness6"?"终端任务在此重复测量，等权会加重其影响。":"";
+ const variants=ok&&all.length===1?"此设置仅收录占比未知、使用各榜已测项的一种情形。":"";
+ $("criteria").textContent="涵盖："+panels+"。"+note+variants+(current.status==="available_only"?"各榜共同覆盖的候选集合为空。":"");
+ if(!ok){
+  const reason=current.reason;
+  $("reason").textContent=reason.includes("missing binary")?"缺少这些榜的二元任务记录："+reason.split(": ").at(-1).split(", ").map(p=>D.labels[p]||p).join("、")+"。":reason.includes("multiple binding")?"该菜单有多个同时生效的额度池，需要按联合资源求解。":reason.includes("SPI is zero")?"完整菜单在当前基线下的 SPI 为零，保留率分母为零。":reason;
+  choice=null;
+  prepare();
+  return;
+ }
+ const ks=Object.keys(current.rules[rule]).map(Number);
+ if(!ks.includes(K))K=ks[0];
+ $("slotTitle").textContent=groups[current.group_by]+"数上限 K";
+ $("slots").replaceChildren(...ks.map(k=>{
+  const btn=document.createElement("button");
+  btn.type="button";btn.dataset.k=k;
+  btn.innerHTML="<span>K = "+k+"</span>"+esc(pct(current.rules[rule][k].score));
+  btn.onclick=()=>{K=k;display()};
+  return btn;
+ }));
+ display();
+}
+function display(){
+ const records=current.rules[rule];
+ choice=records[K];
+ const one=records[1],unit=groups[current.group_by];
+ const [weights,agg,missing]=rule.split("_");
+ const obs=current.panels.map(p=>{
+  const [i,weight]=choice.panels[p];
+  const [full,selected,ratio,baseline,gaps,modes]=D.data[i];
+  return {p,weight,full,selected,ratio,baseline,gaps,modes};
+ });
+ const floor=Math.min(...obs.map(x=>x.ratio));
+ const weakest=obs.filter(x=>x.ratio<=floor+1e-10);
+ for(const btn of $("slots").children)btn.setAttribute("aria-pressed",String(+btn.dataset.k===K));
+ $("score").textContent=pct(choice.score);
+ $("objective").textContent=weights==="unknown"?"最低保留率":(weights==="equal"?"等权":"最坏占比下的")+(agg==="mean"?"时间平均":"工作包保留率");
+ $("names").textContent=list(choice.selected);
+ $("use").textContent="联合最优 · "+choice.eligible+" 个候选"+unit+"，使用 "+choice.selected.length+" / "+K+" 个名额";
+ $("bottleneck").textContent=weakest.length===obs.length?"各榜保留率相同，均为 "+pct(floor)+"。":"最低 "+pct(floor)+" · "+weakest.map(x=>D.labels[x.p]).join("、");
+ $("greedy").textContent=pct(choice.greedyScore);
+ $("greedyNames").textContent=list(choice.greedy);
+ $("oneTitle").textContent="最佳单"+unit+" · K = 1";
+ $("one").textContent=pct(one.score);
+ $("oneNames").textContent=list(one.selected);
+ const gain=100*(choice.score-choice.greedyScore);
+ $("gain").textContent=gain<1e-9?"当前条件下，贪心与联合最优同分。":"联合选型比贪心多保留 "+(gain<.01?"不足 0.01":gain.toFixed(2))+" 个百分点。";
+ const heading=weights==="equal"?"固定权重":"最坏权重";
+ $("weightNote").textContent=weights==="equal"?"按各榜等权计算":"权重展示一种使组合得分最低的占比";
+ $("routes").innerHTML='<div class="tr th"><div>题集</div><div>SPI 保留率</div><div>入选 / 完整 SPI</div><div>'+heading+'</div></div>'+obs.map(x=>{
+  const low=weakest.includes(x)&&weakest.length<obs.length;
+  const modes=x.modes.map(v=>"<p>"+esc(v)+"</p>").join("");
+  const active=x.modes.length?"查看前沿推理档 · "+x.modes.length:x.gaps.length===choice.selected.length&&x.gaps.length?"本榜入选项全部缺测":"本榜无正贡献档位";
+  return `<div class="tr">
+   <div>${esc(D.labels[x.p])}${low?'<span class="badge">最低</span>':""}</div>
+   <div class="ratio"><div class="track ${low?"low":""}"><div style="width:${Math.min(100,x.ratio*100)}%"></div></div><b>${esc(pct(x.ratio))}</b></div>
+   <div data-caption="入选 / 完整 SPI">${fmt(x.selected)} / ${fmt(x.full)}</div>
+   <div data-caption="${heading}">${fmt(100*x.weight)}%</div>
+   <div class="detail">${x.gaps.length?'<div class="warn">缺测：'+esc(x.gaps.join("、"))+'</div>':""}
+    <details><summary>${active}</summary><p>评分基线 ${pct(x.baseline)} · 各档在不同失败代价下起作用。</p>${modes}</details>
+   </div>
+  </div>`;
+ }).join("");
+ $("missingNote").textContent=(missing==="complete"?"入选项均在每个榜有记录。":"各榜仅调度已测项，某榜全部缺测时，该榜按可用产能为零计；缺测与实测失败含义不同。")+(current.group_by==="family"?"家族有记录表示至少一个版本有测量，各榜所用版本可以不同。":"")+" 完整覆盖筛选仅在部分占比未知的情形提供。";
+ prepare();
+}
+function prepare(){
+ $("custom").hidden=!choice;
+ if(!choice)return;
+ const [weights,agg]=rule.split("_");
+ $("customK").value=K;
+ $("customAgg").value=agg;
+ $("required").value=$("excluded").value="";
+ $("required").placeholder=choice.selected[0]||"";
+ const equal=1/current.panels.length;
+ const lo=weights==="equal"?equal:weights==="bounded" ? .1:0;
+ const hi=weights==="equal"?equal:weights==="bounded" ? .5:1;
+ $("bounds").innerHTML=current.panels.map(p=>`<div><b>${esc(D.labels[p])}</b>
+  <label>下限<input id="lo-${p}" type="number" step="any" min="0" max="1" value="${lo}"></label>
+  <label>上限<input id="hi-${p}" type="number" step="any" min="0" max="1" value="${hi}"></label></div>`).join("");
+ command();
+}
+function command(){
+ const quote=s=>"'"+s.replaceAll("'","''")+"'";
+ const args=["uv run reprod-lab robust --rows results/market/rows.csv","--channel",current.channel,"--plan",quote(current.plan),"--k",$("customK").value,"--group-by",current.group_by,"--aggregation",$("customAgg").value,"--missing",$("missing").value];
+ if(+current.chance)args.push("--chance");
+ if(+current.baseline)args.push("--baseline",current.baseline);
+ let lower=0,upper=0,valid=true;
+ for(const p of current.panels){
+  args.push("--panel",p);
+  const a=$("lo-"+p).valueAsNumber,b=$("hi-"+p).valueAsNumber;
+  valid=valid&&a>=0&&a<=b&&b<=1;
+  lower+=a;upper+=b;
+  if(a!==0)args.push("--lower",p+"="+a);
+  if(b!==1)args.push("--upper",p+"="+b);
+ }
+ const names=id=>uniq($(id).value.split("\n").map(v=>v.trim()).filter(Boolean));
+ const required=names("required"),excluded=names("excluded");
+ for(const v of required)args.push("--required",quote(v));
+ for(const v of excluded)args.push("--excluded",quote(v));
+ const k=$("customK").valueAsNumber;
+ const error=!valid||lower>1+1e-12||upper<1-1e-12?"请让各榜权重在上下限内可合计为 1。":!Number.isInteger(k)||k<Math.max(1,required.length)?"名额上限应为正整数，并覆盖全部必选项。":required.some(v=>excluded.includes(v))?"请检查同时必选和排除的名称。":"";
+ $("copy").disabled=!!error;
+ $("copyStatus").textContent=error;
+ $("command").value=error?"":args.join(" ");
+}
+$("copy").onclick=async()=>{
+ const node=$("command");
+ const text=node.value;
+ try{
+  await navigator.clipboard.writeText(text);
+  $("copyStatus").textContent="命令已复制";
+ }catch{
+  node.focus();node.select();
+  $("copyStatus").textContent="命令已选中，请按 Ctrl+C 或使用系统复制。";
+ }
+};
+$("reset").onclick=reset;
+$("custom").addEventListener("input",command);
+for(const node of document.querySelectorAll(".filters select"))node.onchange=()=>update();
+reset();
+</script>
+</body>
+</html>

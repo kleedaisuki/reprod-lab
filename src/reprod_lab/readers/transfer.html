@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨榜生产力 · 同一批模型，换一张考卷</title>
+<style>
+:root{
+ color-scheme:light;--bg:#f4f6f3;--paper:#fff;--ink:#172e31;--muted:#496361;--line:#d5e0dc;
+ --accent:#006457;--wash:#e6f4ee;--ink2:#8d430e;--wash2:#fff0df;--thread:#aebebc;--focus:#bc5100;
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  color-scheme:dark;--bg:#14201f;--paper:#1c2a29;--ink:#e7f2eb;--muted:#b1c5c0;--line:#3a514c;
+  --accent:#90dfcb;--wash:#213e37;--ink2:#ffbb83;--wash2:#4c3021;--thread:#506561;--focus:#ffc080;
+ }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;
+}
+main{width:min(1190px,93%);margin:0 auto;padding:24px 0 42px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.2vw,40px);line-height:1.26;letter-spacing:-.03em;margin:12px 0 7px;text-wrap:balance}
+h2{font-size:20px;letter-spacing:-.02em;line-height:1.42;text-wrap:balance}
+h1 span{display:inline-block}
+h3{font-size:16px}
+a,button,summary{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button,input,select{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+button,select{cursor:pointer;min-height:39px}
+button{padding:5px 12px;font-weight:600;line-height:1.35}
+button:hover{background:var(--wash);border-color:var(--accent)}
+button:disabled,select:disabled{cursor:default;color:var(--muted)}
+select,input{font-size:15px;padding:7px 10px;color:var(--ink);width:100%;min-width:0}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
+label{display:block;min-width:0;color:var(--muted);font-size:14px}
+label select{display:block;margin-top:3px}
+small,.small,.muted{color:var(--muted)}
+small,.small{font-size:14px}
+.overline{display:flex;gap:6px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.gap{margin-top:16px}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.choices{display:grid;grid-template-columns:1fr 1.65fr 1.26fr 1.1fr;gap:12px}
+#views{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+#views button{border:0;min-height:34px}
+#views button[aria-pressed=true]{color:white;background:#096656}
+#billingSelector{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:12px}
+#flow{color:var(--accent);font-weight:600;line-height:1.55}
+#billingReverse{min-height:40px}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;margin:12px 0}
+#reverse{color:var(--accent);background:var(--wash);border:1px solid transparent;font-size:19px;min-width:60px;min-height:40px}
+#reverse:hover{border-color:var(--accent)}
+.examples{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}
+.examples button,.chip{font-size:14px;background:var(--paper);border-radius:20px;font-weight:500;min-height:32px}
+.examples button[aria-pressed=true],.chip[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--wash)}
+#sample{color:var(--accent);font-weight:600;margin-bottom:3px}
+#terms{margin-top:5px}
+#terms p{margin:2px 0}
+#summary{background:#104840;color:#edfff8;border:0}
+#summary h2{color:#fff;font-size:clamp(21px,2.1vw,27px);text-wrap:balance}
+#summary h2 b{color:#caffad}
+#headlineNote{margin-top:5px;color:#d6eae4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 24px;margin-top:14px;border-top:1px solid #47736e;padding-top:12px}
+.stats h3,.stats small{color:#cbe4de;font-weight:400;font-size:14px}
+.stats strong{display:block;font-size:clamp(23px,2.5vw,29px);line-height:1.3;margin:3px 0}
+#rankBoard{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:15px;align-items:start}
+#rankBoard>div{min-width:0}
+#chartNote{margin:6px 0 10px}
+.chartColumns{display:grid;grid-template-columns:minmax(0,39%) minmax(0,22%) minmax(0,39%);align-items:stretch}
+.chartHeader{border-block:1px solid var(--line);padding:8px 0;font-size:14px;font-weight:650}
+.chartHeader span:nth-child(2){color:var(--muted);text-align:center}
+.chartHeader span:last-child{text-align:right}
+#chart{--step:30px;max-height:740px;overflow-y:auto;scrollbar-width:thin;padding-block:4px}
+#chart svg{width:100%;height:100%;overflow:visible}
+#chart path{fill:none;stroke:var(--thread);stroke-width:1.25;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
+#chart path.second{stroke:var(--ink2);stroke-width:2.5}
+#chart path.active{stroke:var(--accent);stroke-width:3}
+#chart path:hover{stroke:var(--focus);stroke-width:4}
+#chart button{
+ height:var(--step);min-height:0;display:flex;align-items:center;justify-content:space-between;gap:5px;
+ padding:0 6px;width:100%;font-size:14px;font-weight:450;border:0;border-radius:4px;color:var(--ink);
+}
+#chart button:focus-visible{outline-offset:-3px}
+#chart button:nth-child(2n):not(:hover){background:var(--bg)}
+#chart button.second{background:var(--wash2)!important;color:var(--ink2);font-weight:700}
+#chart button.active{background:var(--wash)!important;color:var(--accent);font-weight:700}
+#chart button b{font-size:13px;font-weight:650;flex:0 0 auto;color:inherit}
+#chart button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.right button{flex-direction:row-reverse}
+#detail{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}
+#detail .profile{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;flex-wrap:wrap}
+#detail .movement{font-size:27px;color:var(--accent);font-weight:700;line-height:1.3}
+#detail p{margin:10px 0}
+#detail details{margin-bottom:10px}
+#detail summary{font-size:14px}
+#detail .frozen{font-size:14px;padding-left:12px;border-left:3px solid var(--ink2)}
+.hint{border-radius:10px;padding:12px 14px;background:var(--wash);font-size:14px;color:var(--accent)}
+#detail button{min-height:34px}
+.subtle{color:var(--muted);font-size:14px;margin:6px 0 9px}
+th,td{text-align:right;vertical-align:middle;border-bottom:1px solid var(--line);padding:8px 7px;line-height:1.55}
+th{font-size:14px;font-weight:550;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;padding-left:1px}
+th:last-child,td:last-child{padding-right:1px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:14px}
+tbody tr:last-child>*{border-bottom:0}
+table .chosen{background:var(--wash)}
+.scroll{max-width:100%;overflow:auto;scrollbar-width:thin}
+.link{display:inline;padding:0;min-height:0;background:transparent;font-size:inherit;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.link:hover{text-decoration-thickness:2px}
+#controls td,#controls th{white-space:nowrap}
+#controls td:first-child{text-align:left;padding-right:14px}
+.check{display:flex;gap:7px;align-items:center}
+#flips{table-layout:fixed}
+#flips th:first-child,#flips th:nth-child(2),#flips td:nth-child(2){text-align:left}
+#flips th:nth-child(n+3){width:14%}
+#flips td{overflow-wrap:anywhere}
+#flips tr[data-match=true] td:first-child{box-shadow:inset 3px 0 var(--accent);padding-left:9px}
+#flips small{display:none}
+#flipActions{display:flex;gap:12px;flex-wrap:wrap}
+#flipNote{font-size:14px;color:var(--muted);margin:9px 0}
+#paging{padding-top:10px;border-top:1px solid var(--line)}
+#paging button{min-height:34px}
+.within{padding:16px;background:var(--bg);border-radius:12px;min-width:0}
+.within p{margin:6px 0 2px}
+.within .pair{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;justify-content:space-between;margin:8px 0}
+.within .pair strong{font-size:19px;color:var(--accent)}
+.within .pair span{font-size:14px;color:var(--muted)}
+.within .units{font-weight:400;font-size:14px;color:var(--muted)}
+summary{cursor:pointer;font-weight:650}
+details p{margin-top:10px}
+footer{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:17px 0 0}
+@media(max-width:980px){
+ .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rankBoard{grid-template-columns:1fr}
+ #chart{--step:32px}
+ #modelBox{display:grid;grid-template-columns:minmax(190px,1fr) 1.6fr;gap:20px}
+ #detail{margin-top:0;padding:0;padding-left:20px;border-top:0;border-left:1px solid var(--line)}
+ .layout{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats strong{font-size:25px}
+}
+@media(max-width:620px){
+ main{width:94%;padding:16px 0 26px}
+ .box{padding:14px;border-radius:13px}
+ .choices{grid-template-columns:1fr 1fr;gap:8px}
+ #views button{font-size:14px;padding-inline:9px}
+ #billingSelector{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ #billingSelector label:first-child{grid-column:span 2}
+ .examples{overflow:auto;flex-wrap:nowrap;scrollbar-width:thin;padding:4px 2px;margin:6px 0}
+ .examples button{font-size:13px;white-space:nowrap;flex-shrink:0}
+ .route{gap:6px}
+ #reverse{min-width:34px;padding:4px 8px}
+ #modelBox{display:block}
+ #detail{margin-top:11px;padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}
+ .stats{gap:10px}
+ .stats h3,.stats small{font-size:13px}
+ #chart{--step:34px}
+ #chart button{font-size:12px;gap:3px;padding-inline:3px}
+ #chart button b{font-size:12px}
+ .chartColumns{grid-template-columns:minmax(0,42%) minmax(0,16%) minmax(0,42%)}
+ .chartHeader{font-size:13px}
+ .chartHeader span:nth-child(2){font-size:0}
+ .chartHeader span:nth-child(2)::after{content:"→";font-size:14px}
+ select{font-size:14px;padding-inline:5px}
+ #flips th:nth-child(3),#flips th:nth-child(4),#flips td:nth-child(3),#flips td:nth-child(4){display:none}
+ #flips th:last-child{width:17%}
+ #flips small{display:block;font-size:13px;margin-top:4px}
+ #controls thead{display:none}
+ #controls,#controls tbody{display:block}
+ #controls tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:8px;padding:8px 0}
+ #controls td{padding:3px 4px;white-space:normal;text-align:center;border:0}
+ #controls tr td:first-child{grid-column:1/-1;text-align:left;padding-left:9px}
+ #controls td[data-caption]::before{content:attr(data-caption);display:block;color:var(--muted);font-size:12px}
+ .within{padding:12px}
+ .within .pair strong{font-size:18px}
+ th,td{font-size:13px;padding:7px 4px}
+ .gap{margin-top:12px}
+}
+@media(max-width:390px){.route{grid-template-columns:1fr auto}.route label:last-child{grid-row:2}.route button{grid-row:1/3;grid-column:2;align-self:center}}
+@media(max-width:350px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="overline"><div class="brand"><svg aria-hidden="true" width="32" height="23" viewBox="0 0 32 23" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 3H7L25 20H30M2 20H7L25 3H30M2 11.5H7M25 11.5H30"/></svg>模型与套餐生产力研究　/　跨榜</div><span id="stamp">离线研究工具</span></div>
+ <h1 id="pageTitle">换一张榜，<span>第一名还值得选吗？</span></h1>
+ <p class="muted" id="intro">同一套价格，换一类工作。看模型名次怎样变，也看带着原来的选择过去，每周能保留多少生产力。</p>
+</header>
+<nav id="views" aria-label="选择比较方式">
+ <button type="button" id="crossTab" aria-pressed="true">同一计价 · 换榜</button>
+ <button type="button" id="billingTab" aria-pressed="false">同一榜 · 换计价</button>
+</nav>
+<nav class="examples" id="examples" aria-label="典型跨榜对照"></nav>
+<nav class="examples" id="priceExamples" aria-label="典型计价对照" hidden></nav>
+<section id="picker" class="box" aria-label="选择计价和比较样本">
+ <div id="crossSelector">
+ <div class="choices">
+  <label>计价渠道<select id="channel"></select></label>
+  <label>套餐或报价<select id="plan"></select></label>
+  <label>样本口径<select id="block"></select></label>
+  <label>推理档口径<select id="scope"></select></label>
+ </div>
+ <div class="route">
+  <label>A · 原任务<select id="source"></select></label>
+  <button type="button" id="reverse" aria-label="交换原任务和目标任务" title="交换原任务和目标任务">⇄</button>
+  <label>B · 目标任务<select id="target"></select></label>
+ </div>
+ </div>
+ <div id="billingSelector" hidden>
+  <label>同一张榜<select id="billPanel"></select></label>
+  <label>对照订阅<select id="billPlan"></select></label>
+  <button type="button" id="billingReverse">交换 A / B ⇄</button>
+  <p id="flow" style="grid-column:1/-1"></p>
+ </div>
+ <p id="sample"></p>
+ <details id="terms" class="small">
+  <summary>档位、价格与评测说明</summary>
+  <p id="method"></p>
+  <p id="panelNote"></p>
+ </details>
+</section>
+<div id="workspace">
+<section class="box gap" id="summary" aria-live="polite">
+ <h2 id="headline"></h2><p id="headlineNote"></p>
+ <div class="stats" id="stats"></div>
+</section>
+<section class="gap" id="rankBoard">
+ <div class="box">
+  <div class="row"><h2>同一批模型的 SPI 名次</h2><button class="chip" type="button" id="showAll"></button></div>
+  <p class="small" id="chartNote"></p>
+  <div class="chartColumns chartHeader"><span id="fromName"></span><span>名次变化</span><span id="toName"></span></div>
+  <div class="chartColumns" id="chart"></div>
+ </div>
+ <div class="box" id="modelBox">
+  <div><h2>追踪一个模型</h2><p class="subtle">在图中点模型名，或从完整样本中选择。</p><label>模型<select id="model"></select></label></div>
+  <div id="detail" aria-live="polite"></div>
+ </div>
+</section>
+<section class="box gap">
+ <div class="row"><h2>哪些模型互换了先后？</h2>
+  <div id="flipActions">
+   <label class="check"><input type="checkbox" id="mine">只看所选模型</label>
+   <label class="check"><input type="checkbox" id="strong">只看 ±10% 后仍反转</label>
+  </div>
+ </div>
+ <p id="flipNote"></p>
+ <table id="flips">
+  <thead><tr><th>A 领先者</th><th>B 领先者</th><th>A 领先倍数</th><th>B 领先倍数</th><th>±10% 后</th></tr></thead>
+  <tbody id="flipBody"></tbody>
+ </table>
+ <div class="row" id="paging"><span id="pageInfo" class="small"></span><div><button id="prev" type="button">上一页</button> <button id="next" type="button">下一页</button></div></div>
+</section>
+<section class="box gap" id="comparison">
+ <h2 id="comparisonTitle">改用另一种样本或档位口径</h2>
+ <p class="subtle" id="comparisonNote">点行首切换，A 与 B 的方向保持原样。比较档位规则时，先核对参与比较的模型数量。</p>
+ <div class="scroll"><table id="controls">
+  <thead id="controlHead"></thead>
+  <tbody id="controlBody"></tbody>
+ </table></div>
+</section>
+<section class="box gap" id="same">
+ <h2>只看一张榜，选通过率最高的模型呢？</h2>
+ <p class="subtle">以下各用对应渠道在本榜定过价的全部模型与全部可用档位。样本量随榜单和计价方式变化，和上面的交集分开计算。</p>
+ <div class="layout" id="within"></div>
+</section>
+<details class="box gap" id="definitions">
+ <summary>读数方法与假设</summary>
+ <p><b>SPI（Saturated Productivity Index）</b> 衡量总有下一件任务时，按可靠性折算的每周完美任务当量。单档按每周可启动数 × 通过率²；多档按可行的任务分配前沿积分。这里按每月 20 单位原币归一化，比较同价生产力。订阅实际按整档付费。</p>
+ <p><b>跨榜保留率：</b>用 A 榜选中的模型，在 B 榜可用档位内重新分配任务，所得 SPI 除以 B 榜样本中最高 SPI。选择前三名时，假定能够再用 B 榜复核，取三者中表现最好的一个。入围边界并列时平均所有等可能选择；分母为零时显示“—”。</p>
+ <p><b>同榜换计价：</b>在直连 API 和美元订阅中逐模型取共同推理档，沿用同一组实测通过率，分别按两种扣量规则计算。套餐与 API 都按每月 20 美元折算；保留率在共同样本内计算，倍率始终用订阅 SPI 除以 API SPI。不同套餐支持的模型、档位和计量依据各异。</p>
+ <p><b>秩相关（Spearman’s ρ）：</b>两列名次的相关系数，取值从 −1 到 1，并列者取平均名次。跨榜的峰值 ρ 比较各模型在两榜上的最高通过率排名；榜内 ρ 则比较同一榜的峰值与 SPI 排名。名次全部相同时显示“—”。</p>
+ <p><b>反转：</b>一对模型在两榜上的 SPI 严格次序相反。分母列出全部模型对，任一榜上的并列均计入分母、跳过反转计数。稳健反转要求每个模型每张榜的总扣量各自上下浮动 10% 后，两个次序仍成立，即两边的领先倍数都严格大于 11/9。它是压力情景，模型对之间还会共享观测。</p>
+ <p><b>可比范围：</b>跨榜只计有通过 / 失败判定、渠道价格和至少两款可比模型的榜单对。同榜换计价允许单个模型比较购买力。推理档按发布标签对齐；测试框架、打分规则、题型和样本量仍会变化。SPI 对不同工作量纲分别成立，跨榜看名次和各自榜内的相对表现。</p>
+</details>
+<footer><span>对应数据</span><a href="balanced.csv">固定样本</a><a href="across.csv">两榜交集</a><a href="within.csv">同榜对照</a><a href="bridges.csv">共同档位分解</a><a href="billing.csv">计价反转</a><a href="exchange.csv">模型交换倍率</a></footer>
+</div>
+</main>
+<script type="application/json" id="snapshot">{{SNAPSHOT}}</script>
+<script>
+"use strict";
+const channels={api:"直连 API",subscription:"订阅套餐",hosted:"第三方托管",board:"榜单原价",archive:"历史 API",retired:"历史订阅"};
+const blocks={"":"两榜交集",domains:"四榜同样本",aa:"AA 三榜同样本",six:"六榜同样本",exams:"含考试的五榜",implementations:"终端 · 三套评测",versions:"终端 · AA 三版本",native_versions:"终端 · 原生三版本",workflows:"六类工作流",swe:"SWE 三榜",aider:"Aider 三榜"};
+const scopes={menu:"各榜全部可用档",shared:"仅共同档 · 多档",fixed:"最高共同档 · 单档"};
+const unique=values=>[...new Set(values)];
+const has=x=>Number.isFinite(x);
+const esc=value=>String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+const fmt=(x,digits=3)=>has(x)?(x!==0&&Math.abs(x)<10**-digits?x.toPrecision(3):x.toLocaleString("zh-CN",{maximumFractionDigits:digits})):"—";
+const pct=x=>has(x)?fmt(x*100,2)+"%":"—";
+const fallback=(choices,preferred)=>choices.includes(preferred)?preferred:choices[0];
+function decodeLane(db,lane){
+ return lane.pairs.map(row=>Object.fromEntries(db.pairKeys.map((key,i)=>[key,row[i]])));
+}
+function pairOptions(db,pairs,state){
+ // A block fixes both membership and the set of available boards.
+ const choices=keys=>keys.sort((a,b)=>Object.keys(db.panels).indexOf(a)-Object.keys(db.panels).indexOf(b));
+ const availableBlocks=unique(pairs.map(r=>r.block));
+ const block=fallback(availableBlocks,state.block);
+ const cohort=pairs.filter(r=>r.block===block);
+ const availableScopes=unique(cohort.map(r=>r.scope));
+ const scope=fallback(availableScopes,state.scope);
+ const trials=cohort.filter(r=>r.scope===scope);
+ const sources=choices(unique(trials.flatMap(r=>[r.panel_a,r.panel_b])));
+ const source=fallback(sources,state.source);
+ const targets=choices(trials.filter(r=>r.panel_a===source||r.panel_b===source).map(r=>r.panel_a===source?r.panel_b:r.panel_a));
+ const target=fallback(targets,state.target);
+ const matching=pairs.filter(r=>(r.panel_a===source&&r.panel_b===target)||(r.panel_b===source&&r.panel_a===target));
+ const pair=matching.find(r=>r.block===block&&r.scope===scope);
+ return {scope,block,source,target,matching,pair,availableBlocks,availableScopes,sources,targets};
+}
+function billingOptions(db,state){
+ // The matched set can be smaller than either full catalogue. A plan with
+ // just one common model still identifies the exchange rate for that model.
+ const panels=Object.keys(db.panels).filter(p=>db.billing.some(r=>r.panel===p));
+ const panel=fallback(panels,state.billPanel);
+ const plans=db.billing.filter(r=>r.panel===panel);
+ const row=plans.find(r=>r.plan===state.billPlan)||plans.find(r=>r.plan==="ChatGPT Plus")||plans[0];
+ const pair={...row,panel_a:"api",panel_b:"subscription",
+  leader_a:row.api_leader,leader_b:row.sub_leader,a_on_b:row.api_pick_on_sub,b_on_a:row.sub_pick_on_api};
+ const reverse=state.origin==="subscription";
+ return {source:reverse?"subscription":"api",target:reverse?"api":"subscription",scope:"shared",pair,plans,panels};
+}
+function direction(pair,source){
+ const reversed=pair.panel_b===source;
+ return {
+  reversed,
+  leader:reversed?pair.leader_b:pair.leader_a,
+  targetLeader:reversed?pair.leader_a:pair.leader_b,
+  keep:reversed?pair.b_on_a:pair.a_on_b,
+  back:reversed?pair.a_on_b:pair.b_on_a,
+  shortlist:reversed?pair.b3_on_a:pair.a3_on_b
+ };
+}
+function rank(rows,side){
+ // Equal scores have one midrank even when the labels occupy separate lines.
+ const sorted=[...rows].sort((a,b)=>b[side].spi-a[side].spi);
+ for(let start=0;start<sorted.length;){
+  let end=start+1;
+  while(end<sorted.length&&sorted[end][side].spi===sorted[start][side].spi)end++;
+  for(let k=start;k<end;k++)sorted[k][side].rank=(start+end+1)/2;
+  start=end;
+ }
+ return sorted;
+}
+function frozenEffort(a,b){
+ // Unlike transfer of model identities, this compares only single-effort H.
+ if(!Object.hasOwn(b.scores,a.effort))return {matched:false,retained:null};
+ const best=b.scores[b.effort];
+ return {matched:true,retained:best>0?b.scores[a.effort]/best:null};
+}
+function analysis(db,pair,source){
+ const d=direction(pair,source),rows=[];
+ function score(id){
+  const [spi,peak,effort,values]=db.cells[id];
+  return {spi,peak,effort,scores:values||{[effort]:spi}};
+ }
+ const data=pair.items;
+ for(let i=0;i<data.length;i+=3){
+  rows.push({id:data[i],name:db.models[data[i]],a:score(data[i+(d.reversed?2:1)]),b:score(data[i+(d.reversed?1:2)])});
+ }
+ const a=rank(rows,"a"),b=rank(rows,"b"),flips=[];
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+  const m=rows[i],n=rows[j];
+  const x=m.a.spi-n.a.spi,y=m.b.spi-n.b.spi;
+  if(x*y>=0||Math.abs(x)<=1e-10*Math.abs(n.a.spi)||Math.abs(y)<=1e-10*Math.abs(n.b.spi))continue;
+  const left=x>0?m:n,right=x>0?n:m;
+  const gainA=left.a.spi/right.a.spi,gainB=right.b.spi/left.b.spi;
+  const robust=9*left.a.spi>11*right.a.spi&&9*right.b.spi>11*left.b.spi;
+  flips.push({left,right,gainA,gainB,robust,margin:Math.min(gainA,gainB)});
+ }
+ flips.sort((x,y)=>y.margin-x.margin);
+ return {...d,rows,a,b,flips};
+}
+// End of transfer model.
+const $=id=>document.getElementById(id);
+const packet=$("snapshot"),db=JSON.parse(packet.textContent);
+packet.remove();
+const state={mode:"cross",channel:"api",plan:"API",source:"science",target:"documents",block:"domains",scope:"menu",
+ billPanel:"terminal",billPlan:"ChatGPT Plus",origin:"api",model:"",...Object.fromEntries(new URLSearchParams(location.hash.slice(1)))};
+const pageSize=8;
+let lane=null,pairs=[],view,compare,current,expanded=false,flipPage=0;
+const panel=k=>db.panels[k]?.label||k;
+const billing=()=>state.mode==="billing";
+const sideName=key=>billing()?(key==="api"?"直连 API":state.billPlan):panel(key);
+const label=(dict,k)=>Object.hasOwn(dict,k)?dict[k]:k;
+const planName=lane=>lane.channel==="subscription"||lane.channel==="retired"?lane.plan+" · "+lane.currency:label(channels,lane.channel)+" · "+lane.currency;
+const options=(id,keys,name,selected)=>{
+ const el=$(id);
+ el.replaceChildren(...keys.map(k=>new Option(name(k),k)));
+ el.value=selected;
+ el.disabled=keys.length<=1;
+};
+const orderBy=(available,labels)=>Object.keys(labels).filter(k=>available.includes(k)).concat(available.filter(k=>!Object.hasOwn(labels,k)));
+const currency=unit=>unit==="USD"?"20 美元":unit==="CNY"?"20 元":"20 "+unit;
+const visibleRank=v=>"#"+fmt(v,1);
+const tier=x=>x===""||x==="unspecified"?"未标档":x==="none"?"none":x==="xhigh"?"XHigh":x.slice(0,1).toUpperCase()+x.slice(1);
+const ratio=x=>x===Infinity?"对手为 0":x>1&&x<1.001?"≈ 1×":fmt(x,3)+"×";
+const card=(label,value,note)=>'<div><h3>'+esc(label)+'</h3><strong>'+esc(value)+'</strong><small>'+esc(note)+'</small></div>';
+function persist(){
+ const hash=new URLSearchParams();
+ const keys=billing()?["mode","billPanel","billPlan","origin","model"]:["channel","plan","source","target","block","scope","model"];
+ for(const key of keys)hash.set(key,state[key]);
+ try{history.replaceState(null,"","#"+hash.toString())}catch{}
+}
+function presets(){
+ const examples=[
+  ["直连 API · 科研 → 文档","api","API","domains","menu","science","documents"],
+  ["直连 API · 终端 → 科研","api","API","","shared","terminal","science"],
+  ["Plus · 终端 → 文档","subscription","ChatGPT Plus","domains","menu","terminal","documents"],
+  ["OpenCode Go · 终端 → 自动化","subscription","OpenCode Go","","menu","terminal","automation"],
+  ["6.2 选档 · 终端 → 旧自动化","api","API","","shared","terminal","automation_legacy","GPT-6.2 Sol"]
+ ];
+ const index=key=>db.pairKeys.indexOf(key);
+ for(const [text,channel,plan,block,scope,source,target,model] of examples){
+  const l=db.lanes.find(x=>x.channel===channel&&x.plan===plan);
+  if(!l?.pairs.some(r=>r[index("block")]===block&&r[index("scope")]===scope&&[r[index("panel_a")],r[index("panel_b")]].includes(source)&&[r[index("panel_a")],r[index("panel_b")]].includes(target)))continue;
+  const choice={channel,plan,block,scope,source,target};
+  const button=document.createElement("button");
+  button.type="button";button.textContent=text;button.choice=choice;
+  button.onclick=()=>{Object.assign(state,choice,{model:model||""});render()};
+  $("examples").append(button);
+ }
+ for(const [text,billPanel,billPlan] of [
+  ["Plus · 终端","terminal","ChatGPT Plus"],["Claude Max · 科研","science","Claude Max"],
+  ["OpenCode Go · 文档","documents","OpenCode Go"],["OpenCode Go Plus · 文档","documents","OpenCode Go Plus"]
+ ]){
+  if(!db.billing.some(r=>r.panel===billPanel&&r.plan===billPlan))continue;
+  const button=document.createElement("button");
+  button.type="button";button.textContent=text;button.choice={billPanel,billPlan};
+  button.onclick=()=>{Object.assign(state,button.choice,{origin:"api",model:""});render()};
+  $("priceExamples").append(button);
+ }
+}
+function controls(){
+ const priced=billing();
+ $("crossTab").setAttribute("aria-pressed",String(!priced));
+ $("billingTab").setAttribute("aria-pressed",String(priced));
+ $("examples").hidden=$("crossSelector").hidden=priced;
+ $("priceExamples").hidden=$("billingSelector").hidden=!priced;
+ $("pageTitle").innerHTML=priced?"换成订阅，<span>还选同一款模型吗？</span>":"换一张榜，<span>第一名还值得选吗？</span>";
+ $("intro").textContent=priced?"固定榜单、模型、推理档和通过率，只改变扣量方式。看哪款模型受益最多，也看沿用原冠军的代价。":"同一套价格，换一类工作。看模型名次怎样变，也看带着原来的选择过去，每周能保留多少生产力。";
+ if(priced){
+  view=billingOptions(db,state);
+  const r=view.pair;
+  state.billPanel=r.panel;state.billPlan=r.plan;state.origin=view.source;
+  options("billPanel",view.panels,panel,r.panel);
+  options("billPlan",view.plans.map(row=>row.plan),k=>k,r.plan);
+  for(const b of $("priceExamples").children)b.setAttribute("aria-pressed",String(Object.entries(b.choice).every(([k,v])=>v===state[k])));
+  $("flow").textContent="A　"+sideName(view.source)+"　→　B　"+sideName(view.target);
+  let efforts=0;
+  for(let i=1;i<r.items.length;i+=3)efforts+=Object.keys(db.cells[r.items[i]][3]||{single:1}).length;
+  $("sample").textContent=r.n+" 款共同模型 · "+efforts+" 个匹配配置 · 两边均按每月 20 美元折算。";
+  $("method").textContent="每款模型只使用直连 API 与该订阅共同提供的推理档。订阅按整档付费；同价折算只比较购买力。每个套餐的可比样本单独确定，直连 API 含榜单成本估计。";
+  $("panelNote").textContent=db.panels[r.panel].unit;
+  return;
+ }
+ const available=orderBy(unique(db.lanes.map(l=>l.channel)),channels);
+ state.channel=fallback(available,state.channel);
+ const lanes=db.lanes.filter(l=>l.channel===state.channel);
+ const preferred=state.channel==="subscription"?lanes.find(l=>l.plan==="ChatGPT Plus"):null;
+ const next=lanes.find(l=>l.plan===state.plan)||preferred||lanes[0];
+ state.plan=next.plan;
+ if(lane!==next){lane=next;pairs=decodeLane(db,lane)}
+ view=pairOptions(db,pairs,state);
+ const {source,target,scope,block}=view;
+ Object.assign(state,{source,target,scope,block});
+ options("channel",available,k=>label(channels,k),state.channel);
+ options("plan",lanes.map(l=>l.plan),k=>planName(lanes.find(l=>l.plan===k)),state.plan);
+ options("block",orderBy(view.availableBlocks,blocks),k=>label(blocks,k),block);
+ options("scope",orderBy(view.availableScopes,scopes),k=>label(scopes,k),scope);
+ options("source",view.sources,panel,source);
+ options("target",view.targets,panel,target);
+ for(const b of $("examples").children)b.setAttribute("aria-pressed",String(Object.entries(b.choice).every(([k,v])=>v===state[k])));
+ const membership=block?(db.blockPanels?.[block]||[]).map(panel).join("、"):"";
+ const sample=block?label(blocks,block)+"，只取每张榜都有的模型"+(membership?"（"+membership+"）":""):"仅取 A、B 两榜的共同模型";
+ const note=scope==="menu"?"在每张榜分别使用该模型的全部可选档位。":scope==="shared"?"逐模型对齐两榜都提供的档位，在这些档位间分配任务。":"每个模型固定为两榜都提供的最高推理档，按档名确定。";
+ const meter={api:"直连 API 含按公开任务成本估计的记录。",board:"采用榜单发布当时的计价。",archive:"使用历史 API 记录。",retired:"使用历史套餐记录。",hosted:"使用第三方托管费率。",subscription:"将整档限额同比例折算，用于比较单位月费产能。"};
+ $("sample").textContent=fmt(view.pair.n)+" 款模型 · "+sample+"。";
+ $("method").textContent=note+" 每月按 "+currency(lane.currency)+" 归一化。"+(meter[lane.channel]||"");
+ $("panelNote").textContent="A　"+(db.panels[source]?.unit||panel(source))+"　→　B　"+(db.panels[target]?.unit||panel(target));
+}
+function summary(){
+ const r=view.pair,v=compare;
+ const a=billing()?"A 侧":"A 榜",b=billing()?"B 侧":"B 榜";
+ const tie=v.a.filter(x=>x.a.spi===v.a[0].a.spi).length;
+ const picked=a+"并列首位的 "+tie+" 款模型中等概率选一款";
+ $("headline").innerHTML=has(v.keep)?"沿用 "+(tie>1?a+"并列冠军之一":esc(v.leader))+"，在 "+b+"可保留 <b>"+pct(v.keep)+"</b> 的 SPI":b+"样本中最高 SPI 为 0，保留率记作 —";
+ $("headlineNote").textContent=has(v.keep)?
+  b+"最高 SPI 来自 "+v.targetLeader+"。"+(tie>1?"从"+picked+"。":"")+"相对目标最优，损失 "+pct(1-v.keep)+"；反向迁移的保留率为 "+pct(v.back)+"。":
+  "A、B 各用本组最高值作为比较基准。";
+ $("stats").innerHTML=[
+  card("SPI 秩相关 ρ",fmt(r.rho),billing()?"通过率及匹配档位保持一致":"峰值通过率 ρ "+fmt(r.rho_peak)),
+  card("名次反转 / 全部模型对",fmt(r.flips)+" / "+fmt(r.pairs),fmt(r.strict)+" 对在两侧均有严格次序"),
+  card("扣量浮动 ±10% 后仍反转",fmt(r.robust_flips)+" 对","两侧各自的领先倍数都超过 11/9"),
+  billing()?card("订阅 / API 倍率中位数",has(r.median_ratio)?ratio(r.median_ratio):"—",r.changed_mode+" 款模型的最优单档改变"):
+   card("复核 A 榜前三名后保留",pct(v.shortlist),r.n<3?"本次纳入全部 "+r.n+" 款模型":"到 B 榜后从这三款中重新选优")
+ ].join("");
+ if(r.n===1)$("headlineNote").textContent="两边仅 1 款模型可对齐，可比较同一模型的购买力倍率。";
+ else if(r.n<4)$("headlineNote").textContent+=" 当前样本仅有 "+r.n+" 款模型，单个名次就会显著影响相关系数。";
+}
+function ranking(){
+ const v=compare;
+ const focus=current.id,other=(current.name===v.targetLeader?v.a[0]:v.b[0]).id;
+ const style=id=>id===focus?"active":id===other?"second":"";
+ const chosen=new Set([focus,...v.a.slice(0,8).map(x=>x.id),...v.b.slice(0,8).map(x=>x.id)]);
+ const compact=!expanded&&v.rows.length>24;
+ const visible=x=>!compact||chosen.has(x.id);
+ const left=v.a.filter(visible),right=v.b.filter(visible),n=left.length;
+ $("showAll").hidden=v.rows.length<=24;
+ $("showAll").textContent=expanded?"只看前列":"展开 "+v.rows.length+" 款";
+ $("chartNote").textContent=(compact?"展示两侧各前 8 名及所选模型，名次按完整样本计算。":"每条线连接同一个模型，并列给平均名次。")+"绿色标出所选模型"+(focus===other?"。":"，橙色标出"+(other===v.b[0].id?" B ":" A ")+"侧的冠军。");
+ $("fromName").textContent="A · "+sideName(view.source);
+ $("toName").textContent="B · "+sideName(view.target);
+ function column(items,side){
+  return '<div class="'+(side==="a"?"left":"right")+'">'+items.map(x=>{
+   const full=esc(x.name)+" · "+visibleRank(x[side].rank);
+   return '<button type="button" class="'+style(x.id)+'" data-model="'+x.id+'" aria-pressed="'+(x.id===focus)+'" title="'+full+'" aria-label="'+side.toUpperCase()+" · "+full+'"><span>'+esc(x.name)+'</span><b>'+visibleRank(x[side].rank)+'</b></button>';
+  }).join("")+'</div>';
+ }
+ const order=new Map(right.map((x,j)=>[x.id,j]));
+ const paths=left.map((x,i)=>{
+  const y=order.get(x.id)+.5;
+  return {z:x.id===focus?2:x.id===other?1:0,tag:'<path class="'+style(x.id)+'" data-model="'+x.id+'" d="M0 '+(i+.5)+' C26 '+(i+.5)+' 74 '+y+' 100 '+y+'"><title>'+esc(x.name)+" · "+visibleRank(x.a.rank)+" → "+visibleRank(x.b.rank)+'</title></path>'};
+ }).sort((a,b)=>a.z-b.z);
+ $("chart").innerHTML=column(left,"a")+'<svg viewBox="0 0 100 '+n+'" preserveAspectRatio="none" aria-hidden="true">'+paths.map(x=>x.tag).join("")+'</svg>'+column(right,"b");
+}
+function prices(x){
+ const api=compare.reversed?x.b:x.a,sub=compare.reversed?x.a:x.b;
+ return {api,sub,gain:api.spi>0?ratio(sub.spi/api.spi):"—"};
+}
+function profile(){
+ const x=current,v=compare,a=x.a,b=x.b;
+ const row=(key,first,second)=>'<tr><th>'+key+'</th><td>'+esc(first)+'</td><td>'+esc(second)+'</td></tr>';
+ const touched=v.flips.filter(f=>f.left===x||f.right===x);
+ const back=touched.filter(f=>f.left===x).length;
+ const keep=(spi,best)=>best>0?pct(spi/best):"—";
+ const ordering=["none","minimal","low","medium","high","xhigh","max","persistent"];
+ const efforts=unique([...Object.keys(a.scores),...Object.keys(b.scores)]).sort((u,v)=>ordering.indexOf(u)-ordering.indexOf(v));
+ const frozen=frozenEffort(a,b);
+ const replay=frozen.matched?
+  "把 A 侧选中的 "+tier(a.effort)+" 固定到 B 侧，"+(has(frozen.retained)?"可保留该模型在 B 侧最优单档的 "+pct(frozen.retained)+"。":"B 侧最优单档分为 0。"):
+  "A 榜选中的 "+tier(a.effort)+" 在 B 榜缺少对应观测，换到共同档口径可比较两榜同时提供的档位。";
+ const byEffort=efforts.length>1?'<p class="frozen">'+esc(replay)+'</p><details><summary>逐档比较单档分 H</summary>'+
+  '<table><thead><tr><th>档位</th><th>A · 原选择</th><th>B · 目标</th></tr></thead><tbody>'+
+  efforts.map(e=>row(esc(tier(e)),fmt(a.scores[e],4),fmt(b.scores[e],4))).join("")+
+  '</tbody></table></details>':"";
+ $("detail").innerHTML=
+  '<div class="profile"><h3>'+esc(x.name)+'</h3><span class="movement">'+visibleRank(a.rank)+' → '+visibleRank(b.rank)+'</span></div>'+
+  (billing()?'<p class="hint">相同月费，订阅 / API 的 SPI 倍率为 <b>'+prices(x).gain+'</b>。</p>':'')+
+  '<table><thead><tr><th>本组读数</th><th>A · 原选择</th><th>B · 目标</th></tr></thead><tbody>'+
+  row("每周 SPI",fmt(a.spi,4),fmt(b.spi,4))+
+  row("相对所在组最优",keep(a.spi,v.a[0].a.spi),keep(b.spi,v.b[0].b.spi))+
+  row("峰值通过率",pct(a.peak),pct(b.peak))+
+  row(view.scope==="fixed"?"固定推理档":"单档最优",tier(a.effort),tier(b.effort))+
+  '</tbody></table><p class="small">'+(view.scope==="fixed"?"两榜都按同一档计算。":"单档最优指单独使用时 SPI 最高的档位；综合 SPI 还计入多档分配的收益。")+'</p>'+byEffort+
+  '<p class="hint">转到 B 侧，反超 '+(touched.length-back)+' 款，被 '+back+' 款反超。其中 '+touched.filter(f=>f.robust).length+' 对经扣量浮动 ±10% 仍然反转。</p>'+
+  (touched.length?'<button type="button" id="seeFlips">查看这 '+touched.length+' 对反转 ↓</button>':'');
+ if($("seeFlips"))$("seeFlips").onclick=()=>{
+  $("mine").checked=true;$("strong").checked=false;flipPage=0;reversals();
+  $("flipActions").scrollIntoView({block:"start"});$("mine").focus({preventScroll:true});
+ };
+}
+function reversals(){
+ const list=compare.flips.filter(f=>(!$("strong").checked||f.robust)&&(!$("mine").checked||f.left===current||f.right===current));
+ const count=list.length,lo=flipPage*pageSize,hi=Math.min(count,lo+pageSize);
+ $("flipNote").textContent=($("mine").checked?current.name+" · ":"")+"匹配 "+count+" 对。每对两边的领先倍数各按本组 SPI 相除，以较小的倍数从高到低排列。";
+ const button=x=>'<button type="button" class="link" data-model="'+x.id+'">'+esc(x.name)+'</button>';
+ $("flipBody").innerHTML=list.slice(lo,hi).map(f=>
+  '<tr data-match="'+(f.left===current||f.right===current)+'"><td>'+button(f.left)+'<small>'+ratio(f.gainA)+'</small></td>'+
+  '<td>'+button(f.right)+'<small>'+ratio(f.gainB)+'</small></td>'+
+  '<td>'+ratio(f.gainA)+'</td><td>'+ratio(f.gainB)+'</td><td>'+(f.robust?"仍反转":"可变")+'</td></tr>'
+ ).join("");
+ $("flips").hidden=!count;
+ $("paging").hidden=count<=pageSize;
+ $("pageInfo").textContent="第 "+(lo+1)+"–"+hi+" 对 / 共 "+count+" 对";
+ $("prev").disabled=lo===0;
+ $("next").disabled=hi===count;
+}
+function alternatives(){
+ const heading=keys=>'<tr>'+keys.map(k=>'<th>'+k+'</th>').join("")+'</tr>';
+ if(billing()){
+  $("comparison").hidden=false;
+  $("comparisonTitle").textContent="同一月费，每款模型的购买力相差多少？";
+  $("comparisonNote").textContent="每款模型逐档对齐。SPI 按每月 20 美元归一化，倍率固定按订阅 ÷ API 计算。点模型名查看逐档分数。";
+  $("controlHead").innerHTML=heading(["同档模型","档位数","API SPI","订阅 SPI","订阅 / API","API 最优档","订阅最优档"]);
+  $("controlBody").innerHTML=compare.a.map(x=>{
+   const {api,sub,gain}=prices(x);
+   return '<tr class="'+(x===current?"chosen":"")+'"><td><button class="link" type="button" data-model="'+x.id+'">'+esc(x.name)+'</button></td>'+
+    '<td data-caption="档位数">'+Object.keys(api.scores).length+'</td><td data-caption="API SPI">'+fmt(api.spi,4)+'</td><td data-caption="订阅 SPI">'+fmt(sub.spi,4)+'</td>'+
+    '<td data-caption="订阅 / API"><b>'+gain+'</b></td><td data-caption="API 最优档">'+esc(tier(api.effort))+'</td><td data-caption="订阅最优档">'+esc(tier(sub.effort))+'</td></tr>';
+  }).join("");
+  return;
+ }
+ $("comparisonTitle").textContent="改用另一种样本或档位口径";
+ $("comparisonNote").textContent="点行首切换，A 与 B 的方向保持原样。比较档位规则时，先核对参与比较的模型数量。";
+ $("controlHead").innerHTML=heading(["样本 · 推理档","模型数","峰值 ρ","SPI ρ","反转 / 全部","冠军保留","前三复核"]);
+ $("comparison").hidden=view.matching.length<=1;
+ $("controlBody").innerHTML=view.matching.map((r,j)=>{
+  const d=direction(r,state.source);
+  return '<tr class="'+(r===view.pair?"chosen":"")+'"><td><button class="link" type="button" data-choice="'+j+'" aria-pressed="'+(view.pair===r)+'">'+esc(label(blocks,r.block)+" · "+label(scopes,r.scope))+'</button></td>'+
+   '<td data-caption="模型数">'+r.n+'</td><td data-caption="峰值 ρ">'+fmt(r.rho_peak)+'</td><td data-caption="SPI ρ">'+fmt(r.rho)+'</td><td data-caption="反转 / 全部">'+r.flips+' / '+r.pairs+'</td><td data-caption="冠军保留">'+pct(d.keep)+'</td><td data-caption="前三复核">'+pct(d.shortlist)+'</td></tr>';
+ }).join("");
+}
+function within(){
+ const keys=[view.source,view.target];
+ const full=keys.map(k=>billing()?db.lanes.find(l=>l.channel===k&&(k==="api"||l.plan===state.billPlan))?.within[state.billPanel]:lane.within[k]);
+ $("same").hidden=full.some(v=>!v);
+ if($("same").hidden)return;
+ $("within").innerHTML=keys.map((key,j)=>{
+  const r=full[j];
+  const line=(key,value)=>'<div class="pair"><span>'+key+'</span><strong>'+esc(value)+'</strong></div>';
+  const sensitivity=r.chance>0?'<p class="small">若只计高于随机猜测 '+pct(r.chance)+' 的部分，校正后的冠军为 '+esc(r.chance_leader||"—")+'。原 SPI 第一名在新口径下保留 '+pct(r.spi_keeps_chance)+'。</p>':"";
+  return '<article class="within"><h3>'+(j===0?"A":"B")+' · '+esc(sideName(key))+' <span class="units">/ '+r.n+' 款模型</span></h3>'+
+   line("峰值通过率与 SPI 的秩相关",fmt(r.rho_peak))+
+   line("只选峰值第一，保留 SPI",pct(r.peak_keeps))+
+   '<p>峰值领先：<b>'+esc(r.peak_leader)+'</b><br>SPI 领先：<b>'+esc(r.spi_leader)+'</b></p>'+
+   '<p class="small">若改按周通过量选择，可保留 '+pct(r.raw_keeps)+' 的 SPI。并列时列出首个名称，保留率按并列者平均。</p>'+sensitivity+'</article>';
+ }).join("");
+}
+function selectModel(id,move=false){
+ current=compare.rows.find(x=>x.id===id)||compare.a[0];
+ state.model=current.name;
+ $("model").value=String(current.id);
+ flipPage=0;
+ profile();ranking();reversals();persist();
+ if(billing())alternatives();
+ if(move)$("modelBox").scrollIntoView({block:"nearest"});
+}
+function render(){
+ controls();
+ compare=analysis(db,view.pair,view.source);
+ expanded=false;
+ const selected=compare.rows.find(x=>x.name===state.model)||compare.a[0];
+ options("model",compare.rows.map(x=>String(x.id)),k=>db.models[Number(k)],String(selected.id));
+ summary();within();
+ if(!billing())alternatives();
+ selectModel(selected.id);
+ $("chart").scrollTop=0;
+}
+function start(){
+ if(!db.lanes.length&&!db.billing.length){
+  $("picker").textContent="这份快照只含单榜或单模型样本。加入至少两张有两款相同模型的榜单后即可比较。";
+  $("workspace").hidden=true;
+  $("views").hidden=true;
+  return;
+ }
+ $("views").hidden=!db.lanes.length||!db.billing.length;
+ if(!db.lanes.length)state.mode="billing";
+ if(!db.billing.length)state.mode="cross";
+ $("stamp").textContent="离线快照 · "+fmt(db.lanes.reduce((sum,l)=>sum+l.pairs.length,0))+" 组跨榜 · "+fmt(db.billing.length)+" 组换价";
+ $("terms").open=window.innerWidth>620;
+ if(db.availableFiles)for(const link of document.querySelectorAll("footer a")){
+  link.hidden=!db.availableFiles.includes(link.getAttribute("href").split(".")[0]);
+ }
+ presets();
+ $("crossTab").onclick=()=>{state.mode="cross";state.model="";render()};
+ $("billingTab").onclick=()=>{state.mode="billing";state.model="";render()};
+ $("billingReverse").onclick=()=>{state.origin=view.target;render()};
+ for(const key of ["channel","plan","source","target","block","scope","billPanel","billPlan"]){
+  $(key).onchange=e=>{state[key]=e.target.value;state.model="";render()};
+ }
+ $("reverse").onclick=()=>{[state.source,state.target]=[state.target,state.source];render()};
+ $("model").onchange=e=>selectModel(Number(e.target.value));
+ $("showAll").onclick=()=>{expanded=!expanded;ranking();$("chart").scrollTop=0};
+ $("chart").onclick=e=>{
+  const target=e.target.closest("[data-model]");
+  if(!target)return;
+  const from=target.closest(".right")?".right":".left";
+  selectModel(Number(target.dataset.model),window.innerWidth<981);
+  if(e.detail===0)$("chart").querySelector(from+" .active")?.focus({preventScroll:true});
+ };
+ $("flipBody").onclick=e=>{
+  const target=e.target.closest("[data-model]");
+  if(target)selectModel(Number(target.dataset.model),true);
+ };
+ $("mine").onchange=$("strong").onchange=()=>{flipPage=0;reversals()};
+ $("prev").onclick=()=>{flipPage--;reversals()};
+ $("next").onclick=()=>{flipPage++;reversals()};
+ $("controlBody").onclick=e=>{
+  const model=e.target.closest("[data-model]");
+  if(model){selectModel(Number(model.dataset.model),true);return}
+  const el=e.target.closest("[data-choice]");
+  if(!el)return;
+  const row=view.matching[Number(el.dataset.choice)];
+  Object.assign(state,{block:row.block,scope:row.scope,model:""});
+  render();$("summary").scrollIntoView({block:"start"});
+ };
+ render();
+}
+start();
+</script>
+</body>
+</html>

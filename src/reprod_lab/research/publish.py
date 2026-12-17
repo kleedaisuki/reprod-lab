@@ -54,11 +54,13 @@ def inventory(book: Mapping[Shelf, Sequence[Listing]]) -> Record:
 
 
 def _properties(data: Path, market: Path) -> None:
+    from reprod_lab.readers import transfer
     from reprod_lab.research import properties
 
     analytics: Path = market.parent / "properties"
     properties.run(market, analytics)
     properties.native_clusters(data, analytics)
+    transfer.build(market.parent)
 
 
 def _sparse(_data: Path, market: Path) -> None:
@@ -79,8 +81,10 @@ def _portfolio(data: Path, market: Path) -> None:
 
 def _robust(_data: Path, market: Path) -> None:
     from reprod_lab.planning import robust_menu
+    from reprod_lab.readers import robust
 
     robust_menu.run(market / "rows.csv", market.parent / "robust")
+    robust.build(market.parent)
 
 
 def _atlas(_data: Path, market: Path) -> None:
