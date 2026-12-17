@@ -26,3 +26,17 @@ htmlcov/
 /.temp/
 .DS_Store
 Thumbs.db
+
+# Adjacent-file builds from TeX editors. The published manuscript and its
+# vector figures live outside these scratch patterns.
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.pdf
+/paper/*.synctex*
+/paper/*.toc
+/paper/*.xdv
