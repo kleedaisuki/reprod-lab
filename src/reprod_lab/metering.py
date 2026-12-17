@@ -46,6 +46,8 @@ class Scenario:
     available: float = 1.0  # remaining/nominal capacity for plan meters
     # Model-specific changes to quota or task load, units = times nominal use.
     multipliers: dict[str, float] = field(default_factory=dict)
+    # The original fixed-effort comparison predates the separate policy.
+    persistent: bool = False
 
     def __post_init__(self) -> None:
         for value in (
@@ -159,7 +161,7 @@ def _quote_market(
         }, "router-reported-price"
     if not m.rates or not r.get("monthly_usd"):
         return None
-    if obs.panel == "automation":
+    if obs.panel in ("automation", "automation_legacy"):
         # Zapier quotes cached list cost, with no explicit write add-on.
         # Keep only overlapping models with the same base list card.
         if reference is None or any(
@@ -168,12 +170,16 @@ def _quote_market(
         ):
             return None
         debit, method = obs.usd, "cached-list-proxy"
-    elif obs.tokens and obs.panel in ("native", "vals", "rebench"):
+    elif obs.tokens and (
+        obs.panel.startswith(("native", "rebench")) or obs.panel == "vals"
+    ):
         # Native fields separate cache reads but not write TTL. Use standard
         # short-context writes, except on the verified three-class rebench traces.
-        split: Tokens = obs.tokens.as_writes if obs.panel == "native" else obs.tokens
+        split: Tokens = (
+            obs.tokens.as_writes if obs.panel.startswith("native") else obs.tokens
+        )
         debit, method = split.dot(m.rates), "gateway-tokens-base"
-    elif reference:
+    elif reference and not obs.token_only:
         ratio: float | None = _ratio(reference, m.rates)
         if ratio:
             debit, method = obs.usd * ratio, "proportional-card"
@@ -181,6 +187,8 @@ def _quote_market(
             debit, method = obs.tokens.dot(m.rates), "gateway-tokens-base"
         else:
             return None
+    elif obs.tokens:
+        debit, method = obs.tokens.dot(m.rates), "gateway-tokens-base"
     else:
         return None
     if debit <= 0:
@@ -225,7 +233,9 @@ def _quote_first_party(
     if m.pool == "claude-shared" and obs.tokens and m.rates and not s.reference:
         # Atlas rates apply directly to the token split. Treat native non-read
         # input as writes in the absence of a separate fresh-vs-write field.
-        split: Tokens = obs.tokens.as_writes if obs.panel == "native" else obs.tokens
+        split: Tokens = (
+            obs.tokens.as_writes if obs.panel.startswith("native") else obs.tokens
+        )
         usage["week"] = split.dot(m.rates)
         if m.five_hour_rates:
             usage["window"] = split.dot(m.five_hour_rates)
@@ -235,7 +245,7 @@ def _quote_first_party(
         method = "api-equivalent"
         three_class: bool = (
             m.pool in ("agy-gemini", "chatgpt-shared")
-            and obs.panel in ("native", "vals")
+            and (obs.panel.startswith("native") or obs.panel == "vals")
         ) or m.key.endswith("-hn")
         if three_class and obs.tokens and reference and not s.reference:
             # Revalue older leaderboard runs at the meter study's current
@@ -320,16 +330,22 @@ def _pools(catalog: Catalog, s: Scenario) -> Iterable[Meter]:
 
 
 def _members(obs: Observation, m: Meter, s: Scenario) -> bool:
-    if obs.model in s.omit or obs.effort == "persistent":
+    if obs.model in s.omit:
         return False
+    if obs.effort == "persistent":
+        return (
+            s.persistent and m.pool == "chatgpt-shared" and obs.model == "GPT-6.3 Astra"
+        )
     # A model with no selectable effort in Copilot is represented by its
     # single published headline variant, not by an optimized API menu.
     if (
         m.plan.startswith("GitHub Copilot")
         and m.row.get("configurable_reasoning") == "0"
     ):
-        if obs.panel == "automation":
+        if obs.panel in ("automation", "automation_legacy"):
             return False
+        if obs.headline is not None:
+            return obs.headline
         return obs.tokens is not None or obs.panel == "agents"
     return True
 
@@ -346,6 +362,8 @@ def meter_use(
         "outside-apps",
         "api-grant",
     ):
+        if obs.token_only and (m.pool != "claude-shared" or not m.rates or s.reference):
+            return None
         return _quote_first_party(obs, m, s, reference)
     return _quote_market(obs, m, s, reference)
 
@@ -383,7 +401,6 @@ def price_actions(
         for m in selected[obs.model]:
             if not _members(obs, m, scenario):
                 continue
-            pool: str = m.pool
             reference: Tokens | None = catalog.reference.get(obs.model)
             priced: tuple[dict[str, float], str] | None = meter_use(
                 obs, m, scenario, reference
@@ -391,42 +408,48 @@ def price_actions(
             if priced is None:
                 continue
             usage, method = priced
-            if scenario.windows is None:
-                usage.pop("window", None)
-            elif "window" in usage:
-                usage["window"] /= scenario.windows
-            if "month" in usage and not scenario.burst:
-                usage["month"] *= WEEKS_PER_MONTH
-            factor: float = (
-                scenario.multipliers.get(obs.model, 1.0) / scenario.available
-            )
-            coverage: tuple[float, ...] = (obs.p, *obs.repeats)
-            for j, p in enumerate(coverage[: scenario.max_tries]):
-                # At most k restarts, stop at the first verified solution.
-                # P(start r+1)=1-pass@r. Per-start spend is assumed constant
-                # for this scenario only; the paired study measures selection.
-                starts: float = 1 + fsum(1 - v for v in coverage[:j])
-                use: dict[str, float] = {
-                    f"{pool}:{key}": debit * factor * starts
-                    for key, debit in usage.items()
-                }
-                if scenario.agent_hours is not None:
-                    if not obs.seconds:
-                        continue
-                    use["agent-hours"] = (
-                        obs.seconds * starts / (scenario.agent_hours * 3600)
-                    )
-                if scenario.review_hours is not None:
-                    use["review-hours"] = (
-                        scenario.review_minutes * starts
-                        + scenario.failure_minutes * (starts - p)
-                    ) / (scenario.review_hours * 60)
-                name: str = obs.name
-                if pool in ("api-grant", "outside-apps", "agy-partner"):
-                    name += " / " + pool
-                if j:
-                    name += f" / ≤{j + 1}"
-                result[m.plan].append(
-                    Quote(obs, m, Action(name, p, use), method, starts, j + 1)
-                )
+            result[m.plan].extend(priced_policies(obs, m, usage, method, scenario))
     return dict(result)
+
+
+def priced_policies(
+    obs: Observation,
+    m: Meter,
+    usage: dict[str, float],
+    method: str,
+    scenario: Scenario,
+) -> Iterable[Quote]:
+    """Normalize native-period debits and attach the common execution constraints."""
+    pool: str = m.pool
+    usage = usage.copy()
+    if scenario.windows is None:
+        usage.pop("window", None)
+    elif "window" in usage:
+        usage["window"] /= scenario.windows
+    if "month" in usage and not scenario.burst:
+        usage["month"] *= WEEKS_PER_MONTH
+    factor: float = scenario.multipliers.get(obs.model, 1.0) / scenario.available
+    coverage: tuple[float, ...] = (obs.p, *obs.repeats)
+    for j, p in enumerate(coverage[: scenario.max_tries]):
+        # At most k restarts, stop at the first verified solution.
+        # P(start r+1)=1-pass@r. Per-start spend is assumed constant
+        # for this scenario only; the paired study measures selection.
+        starts: float = 1 + fsum(1 - v for v in coverage[:j])
+        use: dict[str, float] = {
+            f"{pool}:{key}": debit * factor * starts for key, debit in usage.items()
+        }
+        if scenario.agent_hours is not None:
+            if not obs.seconds:
+                continue
+            use["agent-hours"] = obs.seconds * starts / (scenario.agent_hours * 3600)
+        if scenario.review_hours is not None:
+            use["review-hours"] = (
+                scenario.review_minutes * starts
+                + scenario.failure_minutes * (starts - p)
+            ) / (scenario.review_hours * 60)
+        name: str = obs.name
+        if pool in ("api-grant", "outside-apps", "agy-partner"):
+            name += " / " + pool
+        if j:
+            name += f" / ≤{j + 1}"
+        yield Quote(obs, m, Action(name, p, use), method, starts, j + 1)

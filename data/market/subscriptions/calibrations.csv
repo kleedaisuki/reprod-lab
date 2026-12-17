@@ -1,0 +1,15 @@
+meter,date,fresh,read,out,write
+openai-plus-6s-ip,active,2,0.2,10,2
+openai-plus-61s-ip,active,2,0.1,10,2
+openai-plus-54-apr,2026-04-10,2.5,0.25,15,2.5
+openai-pro200-54-apr,2026-04-10,2.5,0.25,15,2.5
+openai-plus-55-may,2026-05-20,5,0.5,30,5
+openai-plus-54-acp,2026-06,2.5,0.25,15,2.5
+openai-pro100-56s-aug,2026-08-03,5,0.5,30,5
+openai-plus-56s-probe,2026-09-09,4,0.4,20,4
+openai-plus-6a-probe,2026-09-09,10,1,50,10
+openai-pro100-61s-oct,2026-10-01,2,0.1,10,2
+claude-pro-opus-5-5-oct,2026-10-02,4,0.2,20,5
+claude-max20-opus-5-5-oct,2026-10-01,4,0.2,20,5
+claude-max5-opus-4-6,2026-02-27,5,0.5,25,6.25
+claude-max20-opus-4-6,2026-02-28,5,0.5,25,6.25
