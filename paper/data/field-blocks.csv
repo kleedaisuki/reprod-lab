@@ -1,0 +1,11 @@
+split,block,issues,repositories,trials,passed,reported_usd
+March_to_AprilMay,train,46,36,2530,1377,2714.88489932
+March_to_AprilMay,test,64,50,3520,1814,3996.47445573
+March_to_April,train,46,36,2530,1377,2714.88489932
+March_to_April,test,43,39,2365,1214,2634.65021504
+March_to_May,train,46,36,2530,1377,2714.88489932
+March_to_May,test,21,15,1155,600,1361.82424069
+MarchApril_to_May,train,89,69,4895,2591,5349.53511436
+MarchApril_to_May,test,21,15,1155,600,1361.82424069
+March_to_unseen_repos,train,46,36,2530,1377,2714.88489932
+March_to_unseen_repos,test,54,43,2970,1562,3375.3280150699998

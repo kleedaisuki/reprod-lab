@@ -1,0 +1,11 @@
+cohort,target,anchor_a,anchor_b,held_out,triples_checked,nominal_top3,radius_optimal3,nominal_factor,optimal_factor,observed_nominal_kept,observed_radius_kept,slope_only_95_count
+domains,terminal,GPT-6.3 Astra,GPT-5.6 Luna,18,816,GPT-6.1 Terra|GPT-6.1 Sol|Gemini 4 Neon,GPT-6.1 Terra|GPT-6.1 Sol|Gemini 4 Neon,1.5718903805398798,1.5718903805398798,1.0,1.0,1
+domains,science,GPT-6.3 Astra,Gemini 3.8 Flash,18,816,GPT-6.1 Terra|GPT-6.1 Sol|Gemini 4 Neon,GPT-6.1 Terra|GPT-6.1 Sol|Gemini 4 Hydrogen,1.8994013954630473,1.927077511324693,1.0,1.0,1
+domains,documents,GPT-6.3 Astra,GPT-5.6 Luna,18,816,GPT-6 Luna|Claude Haiku 5.5|Kimi K3.1 Pro,GPT-6 Luna|Claude Haiku 5.5|Gemini 4 Hydrogen,1.5472261218851198,1.5921332919780342,1.0,1.0,1
+domains,automation,GPT-6.3 Astra,GPT-5.6 Luna,18,816,GPT-6.1 Terra|GPT-6 Luna|Gemini 4 Hydrogen,GPT-6.1 Terra|GPT-6 Luna|Gemini 4 Hydrogen,1.3409063446244562,1.3409063446244562,1.0,1.0,2
+six,terminal,GPT-6.3 Astra,GPT-5.6 Luna,17,680,GPT-6.1 Terra|GPT-6.1 Sol|GPT-6 Luna,GPT-6.1 Terra|GPT-6.1 Sol|GPT-6 Luna,1.8506672901100243,1.8506672901100243,1.0,1.0,2
+six,science,GPT-6.3 Astra,GPT-5.6 Luna,17,680,GPT-6.1 Sol|GPT-6.1 Terra|GPT-6 Astra,GPT-6.1 Sol|GPT-6.1 Terra|GPT-6 Luna,1.877422744084544,1.9719095273656257,1.0,1.0,2
+six,documents,Gemini 4 Carbon,GPT-6 Luna,17,680,GPT-6.1 Terra|GPT-6.3 Astra|GPT-6.1 Sol,GPT-6.1 Terra|GPT-6.3 Astra|GPT-6.1 Sol,1.659677493624975,1.659677493624975,0.3831942119178419,0.3831942119178419,2
+six,automation,GPT-6.3 Astra,GPT-5.6 Luna,17,680,GPT-6 Luna|GPT-6.1 Terra|GPT-6.1 Sol,GPT-6 Luna|GPT-6.1 Terra|GPT-6.1 Sol,1.5774327169298572,1.5774327169298572,1.0,1.0,2
+six,hle,GPT-6.3 Astra,GPT-5.6 Luna,17,680,GPT-6.1 Terra|GPT-6.1 Sol|GPT-6 Luna,GPT-6.1 Terra|GPT-6.1 Sol|GPT-6 Luna,1.685046243562088,1.685046243562088,1.0,1.0,2
+six,critpt,GPT-6.3 Astra,GPT-5.6 Luna,17,680,GPT-6.1 Terra|GPT-6 Luna|GPT-6.1 Sol,GPT-6.1 Terra|GPT-6 Luna|GPT-6.1 Sol,1.4168797714065242,1.4168797714065242,1.0,1.0,2
