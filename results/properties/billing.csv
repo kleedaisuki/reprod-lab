@@ -1,0 +1,1162 @@
+channel,plan,currency,panel,n,parallel,changed_mode,median_ratio,rho,pairs,strict,flips,robust_pairs,robust_flips,api_leader,sub_leader,api_pick_on_sub,sub_pick_on_api
+subscription,ChatGPT Plus,USD,automation,6,6,0,11.609494,0.88571429,15,15,2,12,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Plus,USD,automation_legacy,2,0,0,8.8911068,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Plus,USD,critpt,8,7,0,10.408207,0.95238095,28,28,2,20,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Plus,USD,documents,8,6,0,11.609494,0.95238095,28,28,2,23,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Plus,USD,gpqa,1,1,0,13.044375,,0,0,0,0,0,GPT-6 Astra,GPT-6 Astra,1,1
+subscription,ChatGPT Plus,USD,hle,8,8,0,10.174613,0.83333333,28,28,4,21,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Plus,USD,hle_text,5,5,0,10.174613,0.9,10,10,1,9,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Plus,USD,lcr,5,5,0,10.174613,0.7,10,10,2,8,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Plus,USD,mmmu,7,7,0,10.174613,0.89285714,21,21,2,18,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Plus,USD,native,8,8,0,10.735222,0.76190476,28,28,6,15,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Plus,USD,native21,1,1,0,13.044375,,0,0,0,0,0,GPT-6 Astra,GPT-6 Astra,1,1
+subscription,ChatGPT Plus,USD,native40,5,5,0,10.801468,0.9,10,10,1,7,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,ChatGPT Plus,USD,physics,6,6,0,9.3267281,0.94285714,15,15,1,13,1,GPT-6.2 Sol,GPT-6.3 Astra,0.64771176,0.67653897
+subscription,ChatGPT Plus,USD,scicode,5,5,0,10.174613,1,10,10,0,8,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Plus,USD,science,8,6,0,10.786624,0.92857143,28,28,3,26,2,GPT-6.2 Sol,GPT-6.3 Astra,0.57130307,0.7670224
+subscription,ChatGPT Plus,USD,tau3,1,1,0,13.044375,,0,0,0,0,0,GPT-6 Astra,GPT-6 Astra,1,1
+subscription,ChatGPT Plus,USD,tb21,1,1,0,13.044375,,0,0,0,0,0,GPT-6 Astra,GPT-6 Astra,1,1
+subscription,ChatGPT Plus,USD,tb40,7,5,0,10.174613,0.96428571,21,21,1,18,1,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Plus,USD,terminal,8,6,0,10.988794,0.88095238,28,28,3,23,1,GPT-6.2 Sol,GPT-6.3 Astra,0.49469119,0.88580969
+subscription,ChatGPT Plus,USD,vals,5,5,0,10.899845,0.7,10,10,2,8,1,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Plus,USD,vials,6,6,0,9.3267281,0.94285714,15,15,1,11,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,ChatGPT Pro 100,USD,automation,3,3,0,20.911137,1,3,3,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 100,USD,automation_legacy,2,0,0,22.007444,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 100,USD,critpt,5,3,0,22.059357,0.9,10,10,1,7,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 100,USD,documents,5,4,0,23.255112,0.9,10,10,1,9,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 100,USD,hle,5,5,0,20.911137,0.7,10,10,2,7,1,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 100,USD,hle_text,2,2,0,20.911137,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 100,USD,lcr,2,2,0,20.911137,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 100,USD,mmmu,4,4,0,20.911137,0.8,6,6,1,6,1,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 100,USD,native,5,5,0,24.385028,0.7,10,10,2,6,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 100,USD,native40,2,2,0,25.080592,1,1,1,0,1,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,ChatGPT Pro 100,USD,physics,5,4,0,23.255112,0.9,10,10,1,10,1,GPT-6.2 Sol,GPT-6.3 Astra,0.7899222,0.67653897
+subscription,ChatGPT Pro 100,USD,scicode,2,2,0,20.911137,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 100,USD,science,5,3,0,23.255112,0.9,10,10,1,9,1,GPT-6.2 Sol,GPT-6.3 Astra,0.69673736,0.7670224
+subscription,ChatGPT Pro 100,USD,tb40,4,2,0,22.780092,1,6,6,0,3,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 100,USD,terminal,5,3,0,23.255112,0.7,10,10,2,6,0,GPT-6.2 Sol,GPT-6.3 Astra,0.60330471,0.88580969
+subscription,ChatGPT Pro 100,USD,vals,5,5,0,24.912704,0.7,10,10,2,7,1,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 100,USD,vials,4,4,0,22.867995,1,6,6,0,4,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,ChatGPT Pro 200,USD,automation,3,3,0,20.911137,1,3,3,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 200,USD,automation_legacy,2,0,0,22.007416,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 200,USD,critpt,5,3,0,22.059357,0.9,10,10,1,7,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 200,USD,documents,5,4,0,23.25511,0.9,10,10,1,9,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 200,USD,hle,5,5,0,20.911137,0.7,10,10,2,7,1,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 200,USD,hle_text,2,2,0,20.911137,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 200,USD,lcr,2,2,0,20.911137,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 200,USD,mmmu,4,4,0,20.911137,0.8,6,6,1,6,1,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 200,USD,native,5,5,0,24.385025,0.7,10,10,2,6,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 200,USD,native40,2,2,0,25.080592,1,1,1,0,1,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,ChatGPT Pro 200,USD,physics,5,4,0,23.25511,0.9,10,10,1,10,1,GPT-6.2 Sol,GPT-6.3 Astra,0.78992209,0.67653897
+subscription,ChatGPT Pro 200,USD,scicode,2,2,0,20.911137,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 200,USD,science,5,3,0,23.25511,0.9,10,10,1,9,1,GPT-6.2 Sol,GPT-6.3 Astra,0.69673726,0.7670224
+subscription,ChatGPT Pro 200,USD,tb40,4,2,0,22.780091,1,6,6,0,3,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 200,USD,terminal,5,3,0,23.25511,0.7,10,10,2,6,0,GPT-6.2 Sol,GPT-6.3 Astra,0.60330462,0.88580969
+subscription,ChatGPT Pro 200,USD,vals,5,5,0,24.912702,0.7,10,10,2,7,1,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 200,USD,vials,4,4,0,22.867995,1,6,6,0,4,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,ChatGPT Pro 500,USD,automation,3,3,0,21.61754,1,3,3,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 500,USD,automation_legacy,2,0,0,21.133805,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 500,USD,critpt,5,3,0,22.610155,0.9,10,10,1,8,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 500,USD,documents,5,4,0,22.33197,0.9,10,10,1,9,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 500,USD,hle,5,5,0,21.61754,0.7,10,10,2,7,1,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 500,USD,hle_text,2,2,0,21.61754,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 500,USD,lcr,2,2,0,21.61754,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 500,USD,mmmu,4,4,0,21.61754,0.8,6,6,1,6,1,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 500,USD,native,5,5,0,23.417032,0.9,10,10,1,6,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 500,USD,native40,2,2,0,25.927844,1,1,1,0,1,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,ChatGPT Pro 500,USD,physics,5,4,0,22.867176,0.9,10,10,1,10,1,GPT-6.2 Sol,GPT-6.3 Astra,0.78992185,0.67653897
+subscription,ChatGPT Pro 500,USD,scicode,2,2,0,21.61754,1,1,1,0,1,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,ChatGPT Pro 500,USD,science,5,3,0,22.815844,0.9,10,10,1,9,1,GPT-6.2 Sol,GPT-6.3 Astra,0.69673704,0.7670224
+subscription,ChatGPT Pro 500,USD,tb40,4,2,0,22.695267,1,6,6,0,3,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 500,USD,terminal,5,3,0,23.048973,0.7,10,10,2,6,0,GPT-6.2 Sol,GPT-6.3 Astra,0.60330444,0.88580969
+subscription,ChatGPT Pro 500,USD,vals,5,5,0,24.735809,0.9,10,10,1,6,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,ChatGPT Pro 500,USD,vials,4,4,0,22.871322,1,6,6,0,4,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Claude Max,USD,automation,3,3,0,29.557684,1,3,3,0,2,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Max,USD,critpt,3,0,0,26.309953,0.5,3,3,1,1,0,Claude Sonnet 5.5,Claude Opus 5.5,0.80945142,0.8580117
+subscription,Claude Max,USD,documents,3,0,0,23.959148,1,3,3,0,2,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Max,USD,hle,3,0,0,25.864388,1,3,3,0,2,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Max,USD,hle_text,3,0,0,25.907679,0.5,3,3,1,2,0,Claude Sonnet 5.5,Claude Opus 5.5,0.8693339,0.78686473
+subscription,Claude Max,USD,lcr,3,0,0,23.748033,1,3,3,0,3,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Max,USD,mmmu,1,0,0,36.829775,,0,0,0,0,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Max,USD,native,3,3,0,27.404797,1,3,3,0,3,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Max,USD,native40,2,2,0,33.174869,1,1,1,0,1,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Max,USD,physics,3,0,0,29.149573,-0.5,3,3,2,2,2,Claude Fable 5.2,Claude Opus 5.5,0.31992599,0.73172247
+subscription,Claude Max,USD,scicode,3,0,0,24.897476,1,3,3,0,2,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Max,USD,science,3,0,0,30.68057,-0.5,3,3,2,2,1,Claude Fable 5.2,Claude Opus 5.5,0.21776297,0.97360339
+subscription,Claude Max,USD,tb40,3,0,0,29.825193,0.5,3,3,1,1,0,Claude Sonnet 5.5,Claude Opus 5.5,0.91367277,0.76936004
+subscription,Claude Max,USD,terminal,3,0,0,29.827441,0.5,3,3,1,1,0,Claude Sonnet 5.5,Claude Opus 5.5,0.90813698,0.77394253
+subscription,Claude Max,USD,vals,3,3,0,31.363846,0.5,3,3,1,1,0,Claude Sonnet 5.5,Claude Opus 5.5,0.88981059,0.81161919
+subscription,Claude Max,USD,vials,3,3,0,26.930346,0.5,3,3,1,2,0,Claude Sonnet 5.5,Claude Opus 5.5,0.99384137,0.60985394
+subscription,Claude Pro,USD,automation,2,2,0,35.720934,1,1,1,0,1,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Pro,USD,critpt,2,0,0,32.096115,-1,1,1,1,0,0,Claude Sonnet 5.5,Claude Opus 5.5,0.80945142,0.8580117
+subscription,Claude Pro,USD,documents,2,0,0,28.679755,1,1,1,0,0,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Pro,USD,hle,2,0,0,32.144238,1,1,1,0,1,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Pro,USD,hle_text,2,0,0,31.890867,-1,1,1,1,0,0,Claude Sonnet 5.5,Claude Opus 5.5,0.8693339,0.78686473
+subscription,Claude Pro,USD,lcr,2,0,0,28.290056,1,1,1,0,1,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Pro,USD,mmmu,1,0,0,36.829775,,0,0,0,0,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Pro,USD,native,2,2,0,33.174869,1,1,1,0,1,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Pro,USD,native40,2,2,0,33.174869,1,1,1,0,1,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Pro,USD,physics,2,0,0,35.136644,1,1,1,0,0,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Pro,USD,scicode,2,0,0,30.171403,1,1,1,0,0,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Pro,USD,science,2,0,0,36.95466,1,1,1,0,1,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Pro,USD,tb40,2,0,0,36.127104,-1,1,1,1,0,0,Claude Sonnet 5.5,Claude Opus 5.5,0.91367277,0.76936004
+subscription,Claude Pro,USD,terminal,2,0,0,36.132771,-1,1,1,1,0,0,Claude Sonnet 5.5,Claude Opus 5.5,0.90813698,0.77394253
+subscription,Claude Pro,USD,vals,2,2,0,37.396403,-1,1,1,1,0,0,Claude Sonnet 5.5,Claude Opus 5.5,0.88981059,0.81161919
+subscription,Claude Pro,USD,vials,2,2,0,35.681336,-1,1,1,1,0,0,Claude Sonnet 5.5,Claude Opus 5.5,0.99384137,0.60985394
+subscription,Claude Ultra,USD,automation,3,3,0,29.557684,1,3,3,0,2,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Ultra,USD,critpt,3,0,0,26.309953,0.5,3,3,1,1,0,Claude Sonnet 5.5,Claude Opus 5.5,0.80945142,0.8580117
+subscription,Claude Ultra,USD,documents,3,0,0,23.959148,1,3,3,0,2,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Ultra,USD,hle,3,0,0,25.864388,1,3,3,0,2,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Ultra,USD,hle_text,3,0,0,25.907679,0.5,3,3,1,2,0,Claude Sonnet 5.5,Claude Opus 5.5,0.8693339,0.78686473
+subscription,Claude Ultra,USD,lcr,3,0,0,23.748033,1,3,3,0,3,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Ultra,USD,mmmu,1,0,0,36.829775,,0,0,0,0,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Ultra,USD,native,3,3,0,27.404797,1,3,3,0,3,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Ultra,USD,native40,2,2,0,33.174869,1,1,1,0,1,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Claude Ultra,USD,physics,3,0,0,29.149573,-0.5,3,3,2,2,2,Claude Fable 5.2,Claude Opus 5.5,0.31992599,0.73172247
+subscription,Claude Ultra,USD,scicode,3,0,0,24.897476,1,3,3,0,2,0,Claude Sonnet 5.5,Claude Sonnet 5.5,1,1
+subscription,Claude Ultra,USD,science,3,0,0,30.68057,-0.5,3,3,2,2,1,Claude Fable 5.2,Claude Opus 5.5,0.21776297,0.97360339
+subscription,Claude Ultra,USD,tb40,3,0,0,29.825193,0.5,3,3,1,1,0,Claude Sonnet 5.5,Claude Opus 5.5,0.91367277,0.76936004
+subscription,Claude Ultra,USD,terminal,3,0,0,29.827441,0.5,3,3,1,1,0,Claude Sonnet 5.5,Claude Opus 5.5,0.90813698,0.77394253
+subscription,Claude Ultra,USD,vals,3,3,0,31.363846,0.5,3,3,1,1,0,Claude Sonnet 5.5,Claude Opus 5.5,0.88981059,0.81161919
+subscription,Claude Ultra,USD,vials,3,3,0,26.930346,0.5,3,3,1,2,0,Claude Sonnet 5.5,Claude Opus 5.5,0.99384137,0.60985394
+subscription,Command Code GOAT,USD,automation,6,6,0,2,0.82857143,15,15,2,13,0,GPT-6 Luna,Kimi K3.1 Pro,0.85451331,0.3900856
+subscription,Command Code GOAT,USD,critpt,27,26,0,2,0.84004884,351,351,49,307,31,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code GOAT,USD,documents,33,31,1,2,0.8368984,528,528,82,436,47,Muse Ember 1.1,DeepSeek V4.1 Flash 1214,0.5583268,0.35821315
+subscription,Command Code GOAT,USD,gpqa,18,18,0,2.0002806,0.88648091,153,153,20,133,8,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code GOAT,USD,hle,29,28,0,2,0.91280788,406,406,47,357,29,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code GOAT,USD,hle_text,26,26,0,2,0.86871795,325,325,43,290,32,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code GOAT,USD,ifbench,8,8,0,3.3,0.83333333,28,28,5,20,3,Qwen3.7 Plus,MiniMax M3,0.77378262,0.72591722
+subscription,Command Code GOAT,USD,lcr,26,26,0,2,0.93367521,325,325,32,288,19,GPT-6 Luna,GLM-5.3-Flash,0.35905043,0.55702481
+subscription,Command Code GOAT,USD,mmmu,18,18,0,2,0.94014448,153,153,12,132,6,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code GOAT,USD,native,25,25,0,2,0.95538462,300,300,22,274,12,Muse Ember 1.1,DeepSeek V4.1 Flash 1214,0.41917235,0.47713071
+subscription,Command Code GOAT,USD,native21,2,2,0,1.9602442,1,1,1,0,1,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code GOAT,USD,native40,19,19,0,2,0.94736842,171,171,15,157,8,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code GOAT,USD,physics,17,15,0,2,0.94362745,136,136,13,125,8,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code GOAT,USD,rebench,3,3,0,4.7,-0.5,3,3,2,2,2,GPT-5.6 Sol,MiniMax M3,0.55205528,0.77081395
+subscription,Command Code GOAT,USD,rebench_july,5,5,0,2,0.1,10,10,5,7,3,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code GOAT,USD,rebench_july_codex,1,1,0,2,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Command Code GOAT,USD,scicode,24,24,0,2,0.8173913,276,276,44,239,24,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code GOAT,USD,science,27,25,0,2,0.96764347,351,351,18,329,13,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code GOAT,USD,tau3,16,15,0,2,0.78235294,120,120,18,100,12,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code GOAT,USD,tb21,16,15,0,2,0.65,120,120,25,88,15,GPT-5.6 Luna,GLM-5.3-Flash,0.38488431,0.51963666
+subscription,Command Code GOAT,USD,tb40,27,25,0,2,0.97985348,351,351,15,319,7,Muse Ember,Muse Ember,1,1
+subscription,Command Code GOAT,USD,terminal,33,30,0,2,0.97927807,528,528,21,481,8,Muse Ember 1.1,DeepSeek V4.1 Flash 1214,0.93845077,0.2131172
+subscription,Command Code GOAT,USD,vals,11,11,0,2,0.9,55,55,7,51,4,Muse Ember 1.1,DeepSeek V4.1 Flash 1214,0.58803883,0.34011359
+subscription,Command Code GOAT,USD,vials,11,11,0,2,0.89090909,55,55,6,45,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Go,USD,automation,3,3,0,6,1,3,3,0,3,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Go,USD,critpt,18,17,0,6,0.98142415,153,153,6,138,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Go,USD,documents,23,22,0,6,0.95059289,253,253,15,214,4,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Go,USD,gpqa,13,13,0,8,0.96153846,78,78,4,69,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Go,USD,hle,21,20,0,6,0.97532468,210,210,10,188,4,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Go,USD,hle_text,18,18,0,7.5,0.97316821,153,153,8,135,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Go,USD,ifbench,7,7,0,9,0.96428571,21,21,1,16,0,Qwen3.7 Plus,Qwen3.7 Plus,1,1
+subscription,Command Code Go,USD,lcr,18,18,0,7.5,0.96078431,153,153,11,129,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Go,USD,mmmu,12,12,0,6,0.97902098,66,66,2,60,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Go,USD,native,17,17,0,6.0038343,0.96813725,136,136,6,128,2,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Go,USD,native21,2,2,0,5.8807327,1,1,1,0,1,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Go,USD,native40,12,12,0,6.0449447,0.95104895,66,66,4,62,3,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code Go,USD,physics,12,11,0,6,0.96503497,66,66,4,63,2,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Go,USD,rebench,2,2,0,9,1,1,1,0,1,0,MiniMax M3,MiniMax M3,1,1
+subscription,Command Code Go,USD,rebench_july,4,4,0,7,0.2,6,6,3,3,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Go,USD,scicode,16,16,0,7.5,0.98823529,120,120,3,113,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Go,USD,science,18,17,0,6,0.99380805,153,153,3,145,0,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Go,USD,tau3,11,10,0,8,0.95454545,55,55,4,43,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code Go,USD,tb21,11,10,0,8,0.89090909,55,55,6,47,2,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Go,USD,tb40,19,18,0,6,0.99649123,171,171,2,163,0,Muse Ember,Muse Ember,1,1
+subscription,Command Code Go,USD,terminal,23,21,0,6.1617578,0.99505929,253,253,5,237,0,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Go,USD,vals,8,8,0,6,1,28,28,0,26,0,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Go,USD,vials,7,7,0,6,0.96428571,21,21,1,15,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 10x,USD,automation,19,19,0,1,0.9754386,171,171,8,151,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 10x,USD,automation_legacy,2,0,0,0.99991814,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Command Code Max 10x,USD,critpt,45,44,0,1.5,0.97615283,990,990,50,888,14,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 10x,USD,documents,61,58,1,1.5,0.95589635,1830,1830,127,1568,30,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 10x,USD,gpqa,39,38,0,1.5,0.9659919,741,741,44,631,7,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Max 10x,USD,hle,47,45,0,1.5,0.98381129,1081,1081,49,972,10,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 10x,USD,hle_text,53,52,0,1.5,0.97113369,1378,1378,77,1197,14,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 10x,USD,ifbench,22,22,0,1.35,0.959345,231,231,16,191,0,GLM-5,GLM-5,1,1
+subscription,Command Code Max 10x,USD,lcr,53,52,0,1.5,0.95774875,1378,1378,85,1189,18,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 10x,USD,mmmu,41,41,0,1,0.96445993,820,820,52,701,11,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 10x,USD,native,44,41,0,1.4293838,0.96589147,946,946,63,841,14,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 10x,USD,native21,11,10,0,1,0.94545455,55,55,4,47,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Max 10x,USD,native21_terminus,3,3,0,0.99804294,1,3,3,0,2,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,Command Code Max 10x,USD,native40,32,29,0,1.3558425,0.96480938,496,496,34,447,9,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code Max 10x,USD,physics,27,25,0,1.5,0.97130647,351,351,16,325,2,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 10x,USD,rebench,11,11,0,1,0.86363636,55,55,7,38,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Command Code Max 10x,USD,rebench_claude,1,1,0,1,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Command Code Max 10x,USD,rebench_claude47,1,1,0,1,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,Command Code Max 10x,USD,rebench_codex,1,1,0,1,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Command Code Max 10x,USD,rebench_july,8,8,0,1.2650447,0.97619048,28,28,1,23,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Max 10x,USD,rebench_july_codex,1,1,0,1.5,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Command Code Max 10x,USD,rebench_junie,1,1,0,1,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Command Code Max 10x,USD,scicode,47,47,0,1.5,0.97178538,1081,1081,63,948,11,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 10x,USD,science,45,42,0,1.5,0.99354244,990,987,23,928,7,GPT-6.2 Sol,Muse Ember 1.1,0.94669429,0.7042048
+subscription,Command Code Max 10x,USD,tau3,35,33,0,1,0.95882353,595,595,33,500,10,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code Max 10x,USD,tb21,35,33,0,1,0.9557423,595,595,45,491,1,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Max 10x,USD,tb40,54,51,0,1.1047533,0.99085192,1431,1431,41,1337,7,Muse Ember,Muse Ember,1,1
+subscription,Command Code Max 10x,USD,terminal,61,57,0,1.336663,0.98974088,1830,1830,61,1707,14,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 10x,USD,vals,20,20,0,1.5,0.82706767,190,190,26,159,15,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 10x,USD,vials,20,20,0,1.2170239,0.98646617,190,190,5,159,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 20x,USD,automation,19,19,0,1,0.9754386,171,171,8,151,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 20x,USD,automation_legacy,2,0,0,0.99991814,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Command Code Max 20x,USD,critpt,45,44,0,1.5,0.97615283,990,990,50,888,14,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 20x,USD,documents,61,58,1,1.5,0.95589635,1830,1830,127,1568,30,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 20x,USD,gpqa,39,38,0,1.5,0.9659919,741,741,44,631,7,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Max 20x,USD,hle,47,45,0,1.5,0.98381129,1081,1081,49,972,10,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 20x,USD,hle_text,53,52,0,1.5,0.97113369,1378,1378,77,1197,14,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 20x,USD,ifbench,22,22,0,1.35,0.959345,231,231,16,191,0,GLM-5,GLM-5,1,1
+subscription,Command Code Max 20x,USD,lcr,53,52,0,1.5,0.95774875,1378,1378,85,1189,18,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 20x,USD,mmmu,41,41,0,1,0.96445993,820,820,52,701,11,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 20x,USD,native,44,41,0,1.4293838,0.96589147,946,946,63,841,14,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 20x,USD,native21,11,10,0,1,0.94545455,55,55,4,47,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Max 20x,USD,native21_terminus,3,3,0,0.99804294,1,3,3,0,2,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,Command Code Max 20x,USD,native40,32,29,0,1.3558425,0.96480938,496,496,34,447,9,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code Max 20x,USD,physics,27,25,0,1.5,0.97130647,351,351,16,325,2,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 20x,USD,rebench,11,11,0,1,0.86363636,55,55,7,38,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Command Code Max 20x,USD,rebench_claude,1,1,0,1,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Command Code Max 20x,USD,rebench_claude47,1,1,0,1,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,Command Code Max 20x,USD,rebench_codex,1,1,0,1,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Command Code Max 20x,USD,rebench_july,8,8,0,1.2650447,0.97619048,28,28,1,23,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Max 20x,USD,rebench_july_codex,1,1,0,1.5,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Command Code Max 20x,USD,rebench_junie,1,1,0,1,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Command Code Max 20x,USD,scicode,47,47,0,1.5,0.97178538,1081,1081,63,948,11,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Max 20x,USD,science,45,42,0,1.5,0.99354244,990,987,23,928,7,GPT-6.2 Sol,Muse Ember 1.1,0.94669429,0.7042048
+subscription,Command Code Max 20x,USD,tau3,35,33,0,1,0.95882353,595,595,33,500,10,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code Max 20x,USD,tb21,35,33,0,1,0.9557423,595,595,45,491,1,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Max 20x,USD,tb40,54,51,0,1.1047533,0.99085192,1431,1431,41,1337,7,Muse Ember,Muse Ember,1,1
+subscription,Command Code Max 20x,USD,terminal,61,57,0,1.336663,0.98974088,1830,1830,61,1707,14,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 20x,USD,vals,20,20,0,1.5,0.82706767,190,190,26,159,15,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Max 20x,USD,vials,20,20,0,1.2170239,0.98646617,190,190,5,159,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Pro,USD,automation,12,12,0,1,0.93706294,66,66,6,58,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Pro,USD,automation_legacy,1,0,0,0.99985501,,0,0,0,0,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Command Code Pro,USD,critpt,36,35,0,1.5,0.91969112,630,630,61,557,26,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Pro,USD,documents,48,46,1,1.5,0.86267911,1128,1128,161,935,80,Muse Ember 1.1,DeepSeek V4.1 Flash 1214,0.76135473,0.35821315
+subscription,Command Code Pro,USD,gpqa,30,30,0,1.5,0.90433815,435,435,54,361,22,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Pro,USD,hle,38,37,0,1.5,0.94178794,703,703,66,623,33,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Pro,USD,hle_text,40,40,0,1.5,0.86153846,780,780,111,667,59,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Pro,USD,ifbench,16,16,0,1.5001003,0.72352941,120,120,29,90,15,GPT-5.4 Mini,MiniMax M3,0.60064777,0.58416465
+subscription,Command Code Pro,USD,lcr,40,40,0,1.5,0.89005629,780,780,98,644,38,GPT-6 Luna,GLM-5.3-Flash,0.48961423,0.55702481
+subscription,Command Code Pro,USD,mmmu,32,32,0,1.5,0.94354839,496,496,43,423,16,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Pro,USD,native,33,33,0,1.5,0.95387701,528,528,40,471,13,Muse Ember 1.1,DeepSeek V4.1 Flash 1214,0.57159866,0.47713071
+subscription,Command Code Pro,USD,native21,6,6,0,1.0985214,1,15,15,0,14,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Pro,USD,native21_terminus,1,1,0,1,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Command Code Pro,USD,native40,24,24,0,1.5,0.96695652,276,276,17,248,7,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code Pro,USD,physics,21,19,0,1.5,0.96493506,210,210,14,192,7,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Pro,USD,rebench,6,6,0,1.25,0.37142857,15,15,5,11,5,GPT-5.6 Sol,MiniMax M3,0.68280522,0.77081395
+subscription,Command Code Pro,USD,rebench_codex,1,1,0,1,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Command Code Pro,USD,rebench_july,6,6,0,1.5,0.37142857,15,15,5,9,2,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Command Code Pro,USD,rebench_july_codex,1,1,0,1.5,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Command Code Pro,USD,scicode,36,36,0,1.5,0.88185328,630,630,84,530,31,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Command Code Pro,USD,science,36,34,0,1.5,0.97810971,630,627,28,590,11,GPT-6.2 Sol,Muse Ember 1.1,0.94669429,0.7042048
+subscription,Command Code Pro,USD,tau3,27,26,0,1.3515364,0.8980464,351,351,37,296,19,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Command Code Pro,USD,tb21,27,26,0,1.3480493,0.89194139,351,351,45,283,16,GPT-5.6 Luna,GLM-5.3-Flash,0.52484225,0.51963666
+subscription,Command Code Pro,USD,tb40,42,40,0,1.5,0.98800745,861,861,31,807,17,Muse Ember,Muse Ember,1,1
+subscription,Command Code Pro,USD,terminal,48,45,0,1.5,0.98686496,1128,1128,43,1057,22,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Command Code Pro,USD,vals,15,15,0,1.5,0.78928571,105,105,21,90,10,Muse Ember 1.1,DeepSeek V4.1 Flash 1214,0.80187113,0.34011359
+subscription,Command Code Pro,USD,vials,14,14,0,1.5,0.85054945,91,91,12,77,5,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Devin Max,USD,automation,7,7,0,4.348125,1,21,21,0,20,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Devin Max,USD,critpt,7,7,0,4.348125,1,21,21,0,17,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,documents,7,7,0,4.348125,1,21,21,0,20,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Devin Max,USD,gpqa,1,1,0,4.348125,,0,0,0,0,0,GPT-6 Astra,GPT-6 Astra,1,1
+subscription,Devin Max,USD,hle,7,7,0,4.348125,1,21,21,0,17,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,hle_text,5,5,0,4.348125,1,10,10,0,10,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,lcr,5,5,0,4.348125,1,10,10,0,9,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,mmmu,4,4,0,4.348125,1,6,6,0,5,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,native,7,7,0,4.348125,1,21,21,0,19,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,native21,1,1,0,4.348125,,0,0,0,0,0,GPT-6 Astra,GPT-6 Astra,1,1
+subscription,Devin Max,USD,native40,4,4,0,4.348125,1,6,6,0,6,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,physics,6,6,0,4.348125,1,15,15,0,11,0,Claude Fable 5.2,Claude Fable 5.2,1,1
+subscription,Devin Max,USD,scicode,5,5,0,4.348125,1,10,10,0,9,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,science,7,7,0,4.348125,1,21,21,0,18,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,tau3,1,1,0,4.348125,,0,0,0,0,0,GPT-6 Astra,GPT-6 Astra,1,1
+subscription,Devin Max,USD,tb21,1,1,0,4.348125,,0,0,0,0,0,GPT-6 Astra,GPT-6 Astra,1,1
+subscription,Devin Max,USD,tb40,7,7,0,4.348125,1,21,21,0,16,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,terminal,7,7,0,4.348125,1,21,21,0,17,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,vals,6,6,0,4.348125,1,15,15,0,13,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Max,USD,vials,6,6,0,4.348125,1,15,15,0,14,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Devin Pro,USD,automation,5,5,0,6.6638898,0.9,10,10,1,9,0,Gemini 4 Neon,Claude Haiku 5.5,0.62652705,0.97639983
+subscription,Devin Pro,USD,critpt,5,5,0,6.6638898,1,10,10,0,9,0,Claude Haiku 5.5,Claude Haiku 5.5,1,1
+subscription,Devin Pro,USD,documents,5,5,0,6.6638898,1,10,10,0,8,0,Claude Haiku 5.5,Claude Haiku 5.5,1,1
+subscription,Devin Pro,USD,gpqa,1,1,0,6.4001055,,0,0,0,0,0,Claude Fable 5.1,Claude Fable 5.1,1,1
+subscription,Devin Pro,USD,hle,5,5,0,6.6638898,0.9,10,10,1,9,0,Claude Haiku 5.5,Claude Haiku 5.5,1,1
+subscription,Devin Pro,USD,hle_text,4,4,0,6.7506582,1,6,6,0,6,0,Claude Haiku 5.5,Claude Haiku 5.5,1,1
+subscription,Devin Pro,USD,lcr,4,4,0,6.7506582,1,6,6,0,6,0,Claude Haiku 5.5,Claude Haiku 5.5,1,1
+subscription,Devin Pro,USD,mmmu,1,1,0,6.6638898,,0,0,0,0,0,Claude Opus 5.5,Claude Opus 5.5,1,1
+subscription,Devin Pro,USD,native,5,5,0,6.6638898,0.8,10,10,2,5,0,Gemini 4 Neon,Claude Haiku 5.5,0.70984736,0.86179218
+subscription,Devin Pro,USD,native40,4,4,0,6.7506582,1,6,6,0,3,0,Claude Haiku 5.5,Claude Haiku 5.5,1,1
+subscription,Devin Pro,USD,physics,4,4,0,6.7506582,0.4,6,6,2,3,0,Gemini 4 Neon,Claude Opus 5.5,0.6513385,0.963664
+subscription,Devin Pro,USD,scicode,4,4,0,6.7506582,1,6,6,0,6,0,Claude Haiku 5.5,Claude Haiku 5.5,1,1
+subscription,Devin Pro,USD,science,5,5,0,6.6638898,1,10,10,0,8,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Devin Pro,USD,tau3,1,1,0,6.4001055,,0,0,0,0,0,Claude Fable 5.1,Claude Fable 5.1,1,1
+subscription,Devin Pro,USD,tb21,1,1,0,6.4001055,,0,0,0,0,0,Claude Fable 5.1,Claude Fable 5.1,1,1
+subscription,Devin Pro,USD,tb40,5,5,0,6.6638898,0.7,10,10,2,7,0,Gemini 4 Neon,Claude Sonnet 5.5,0.64741279,0.8810297
+subscription,Devin Pro,USD,terminal,5,5,0,6.6638898,0.7,10,10,2,7,0,Gemini 4 Neon,Claude Sonnet 5.5,0.66321553,0.860037
+subscription,Devin Pro,USD,vals,4,4,0,6.7506582,0.4,6,6,2,3,0,Gemini 4 Neon,Claude Haiku 5.5,0.93533266,0.65403565
+subscription,Devin Pro,USD,vials,3,3,0,6.8374266,1,3,3,0,3,0,Claude Haiku 5.5,Claude Haiku 5.5,1,1
+subscription,GLM Coding Lite,USD,critpt,3,1,0,8.3361903,1,3,3,0,3,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Lite,USD,documents,3,1,0,9.5341268,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,gpqa,2,2,0,7.4539646,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,hle,3,1,0,8.8598759,0.5,3,3,1,2,0,GLM-5.3-Flash,GLM-5.4,0.92029259,0.49313336
+subscription,GLM Coding Lite,USD,hle_text,2,1,0,7.450001,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,lcr,2,1,0,7.9907657,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,mmmu,1,0,0,13.963307,,0,0,0,0,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Lite,USD,native,3,2,0,7.6898682,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,native40,2,1,0,6.5584025,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,physics,3,2,0,7.6536633,1,3,3,0,2,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,scicode,2,1,0,7.6742873,1,1,1,0,1,0,GLM-5.3,GLM-5.3,1,1
+subscription,GLM Coding Lite,USD,science,3,1,0,7.6845465,1,3,3,0,3,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Lite,USD,tau3,2,2,0,6.7561434,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,tb21,2,2,0,6.7816392,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,tb40,2,1,0,6.4761752,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,terminal,3,1,0,7.63464,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,vals,2,2,0,8.4880835,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Lite,USD,vials,1,1,0,5.4885708,,0,0,0,0,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,critpt,3,1,0,12.504286,1,3,3,0,3,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Max,USD,documents,3,1,0,14.30119,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,gpqa,2,2,0,11.180947,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,hle,3,1,0,13.289814,0.5,3,3,1,2,0,GLM-5.3-Flash,GLM-5.4,0.92029259,0.49313336
+subscription,GLM Coding Max,USD,hle_text,2,1,0,11.175002,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,lcr,2,1,0,11.986149,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,mmmu,1,0,0,20.94496,,0,0,0,0,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Max,USD,native,3,2,0,11.534802,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,native40,2,1,0,9.8376038,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,physics,3,2,0,11.480495,1,3,3,0,2,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,scicode,2,1,0,11.511431,1,1,1,0,1,0,GLM-5.3,GLM-5.3,1,1
+subscription,GLM Coding Max,USD,science,3,1,0,11.52682,1,3,3,0,3,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Max,USD,tau3,2,2,0,10.134215,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,tb21,2,2,0,10.172459,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,tb40,2,1,0,9.7142628,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,terminal,3,1,0,11.45196,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,vals,2,2,0,12.732125,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Max,USD,vials,1,1,0,8.2328561,,0,0,0,0,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,critpt,3,1,0,11.253857,1,3,3,0,3,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Pro,USD,documents,3,1,0,12.871071,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,gpqa,2,2,0,10.062852,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,hle,3,1,0,11.960833,0.5,3,3,1,2,0,GLM-5.3-Flash,GLM-5.4,0.92029259,0.49313336
+subscription,GLM Coding Pro,USD,hle_text,2,1,0,10.057501,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,lcr,2,1,0,10.787534,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,mmmu,1,0,0,18.850464,,0,0,0,0,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Pro,USD,native,3,2,0,10.381322,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,native40,2,1,0,8.8538434,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,physics,3,2,0,10.332445,1,3,3,0,2,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,scicode,2,1,0,10.360288,1,1,1,0,1,0,GLM-5.3,GLM-5.3,1,1
+subscription,GLM Coding Pro,USD,science,3,1,0,10.374138,1,3,3,0,3,0,GLM-5.4,GLM-5.4,1,1
+subscription,GLM Coding Pro,USD,tau3,2,2,0,9.1207936,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,tb21,2,2,0,9.155213,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,tb40,2,1,0,8.7428365,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,terminal,3,1,0,10.306764,1,3,3,0,3,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,vals,2,2,0,11.458913,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GLM Coding Pro,USD,vials,1,1,0,7.4095705,,0,0,0,0,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,GitHub Copilot Max,USD,automation,12,12,0,2,1,66,66,0,60,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Max,USD,automation_legacy,2,0,0,1.9998363,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Max,USD,critpt,21,21,0,2,0.9987013,210,210,1,194,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Max,USD,documents,22,20,0,2,0.98418972,231,231,6,199,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Max,USD,gpqa,8,6,0,2,1,28,28,0,26,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Max,USD,hle,20,19,0,2,1,190,190,0,178,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Max,USD,hle_text,17,15,0,2,0.99754902,136,136,1,129,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Max,USD,ifbench,2,1,0,2.4950814,1,1,1,0,1,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,GitHub Copilot Max,USD,lcr,17,15,1,2,1,136,136,0,119,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Max,USD,mmmu,15,14,0,2,0.99642857,105,105,1,100,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Max,USD,native,23,21,0,2,0.9416996,253,253,13,228,7,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Max,USD,native21,4,3,0,1.9226315,1,6,6,0,6,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Max,USD,native40,16,14,0,1.9998614,0.92647059,120,120,9,109,4,GPT-6.1 Sol,Claude Haiku 5.5,0.69577475,0.31473695
+subscription,GitHub Copilot Max,USD,physics,15,15,0,2,1,105,105,0,99,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Max,USD,rebench,1,1,0,2.6671313,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,GitHub Copilot Max,USD,rebench_july,4,4,0,2,1,6,6,0,4,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Max,USD,rebench_july_codex,1,1,0,2.5683323,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,GitHub Copilot Max,USD,scicode,16,15,0,2,0.99705882,120,120,1,112,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Max,USD,science,21,20,0,2,1,210,210,0,197,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Max,USD,tau3,7,5,0,2,0.89285714,21,21,2,14,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Max,USD,tb21,7,5,0,2,1,21,21,0,19,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Max,USD,tb40,21,19,0,2,0.9987013,210,210,1,184,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Max,USD,terminal,22,20,0,2,0.99548278,231,231,3,204,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Max,USD,vals,14,14,0,2,0.87692308,91,91,7,80,5,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Max,USD,vials,13,13,0,2,1,78,78,0,72,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,automation,6,6,0,1.5,1,15,15,0,14,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,critpt,9,9,0,1.5,1,36,36,0,35,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,documents,10,10,0,1.5,1,45,45,0,40,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,gpqa,5,5,0,1.5,1,10,10,0,10,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,hle,9,9,0,1.5,1,36,36,0,36,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,hle_text,10,10,0,1.5,1,45,45,0,43,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,ifbench,1,1,0,1.5,,0,0,0,0,0,GPT-5.3 Codex,GPT-5.3 Codex,1,1
+subscription,GitHub Copilot Pro,USD,lcr,10,10,0,1.5,1,45,45,0,37,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,mmmu,7,7,0,1.5,1,21,21,0,21,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,native,11,11,0,1.5,0.88181818,55,55,6,50,4,Gemini 4 Hydrogen,Claude Haiku 5.5,0.52841535,0.41468775
+subscription,GitHub Copilot Pro,USD,native21,3,3,0,1.4436342,1,3,3,0,3,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,native40,10,10,0,1.5107569,0.89090909,45,45,5,41,3,GPT-6 Luna,Claude Haiku 5.5,0.49112958,0.45256939
+subscription,GitHub Copilot Pro,USD,physics,7,7,0,1.5,1,21,21,0,20,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,GitHub Copilot Pro,USD,rebench_july,3,3,0,1.5,1,3,3,0,2,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,scicode,9,9,0,1.5,1,36,36,0,35,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,science,9,9,0,1.5,1,36,36,0,33,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,GitHub Copilot Pro,USD,tau3,4,4,0,1.5,1,6,6,0,4,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,tb21,4,4,0,1.5,1,6,6,0,6,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro,USD,tb40,10,10,0,1.5,1,45,45,0,40,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,GitHub Copilot Pro,USD,terminal,10,10,0,1.5,0.98787879,45,45,1,40,0,GPT-6.1 Terra,GPT-6.1 Terra,1,1
+subscription,GitHub Copilot Pro,USD,vals,6,6,0,1.5,0.65714286,15,15,3,12,1,GPT-6.1 Terra,Claude Haiku 5.5,0.84277008,0.34185989
+subscription,GitHub Copilot Pro,USD,vials,6,6,0,1.5,1,15,15,0,15,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,automation,12,12,0,1.7948718,1,66,66,0,60,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,automation_legacy,2,0,0,1.7947249,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,critpt,21,21,0,1.7948718,0.9987013,210,210,1,194,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,documents,22,20,0,1.7948718,0.98418972,231,231,6,199,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,gpqa,8,6,0,1.7948718,1,28,28,0,26,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,hle,20,19,0,1.7948718,1,190,190,0,178,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,hle_text,17,15,0,1.7948718,0.99754902,136,136,1,129,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,ifbench,2,1,0,2.2391756,1,1,1,0,1,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,lcr,17,15,1,1.7948718,1,136,136,0,119,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,mmmu,15,14,0,1.7948718,0.99642857,105,105,1,100,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,native,23,21,0,1.7948718,0.9416996,253,253,13,228,7,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,native21,4,3,0,1.7254385,1,6,6,0,6,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,native40,16,14,0,1.7947474,0.92647059,120,120,9,109,4,GPT-6.1 Sol,Claude Haiku 5.5,0.69577475,0.31473695
+subscription,GitHub Copilot Pro+,USD,physics,15,15,0,1.7948718,1,105,105,0,99,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,rebench,1,1,0,2.3935793,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,rebench_july,4,4,0,1.7948718,1,6,6,0,4,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,rebench_july_codex,1,1,0,2.3049136,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,scicode,16,15,0,1.7948718,0.99705882,120,120,1,112,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,science,21,20,0,1.7948718,1,210,210,0,197,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,tau3,7,5,0,1.7948718,0.89285714,21,21,2,14,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,tb21,7,5,0,1.7948718,1,21,21,0,19,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,GitHub Copilot Pro+,USD,tb40,21,19,0,1.7948718,0.9987013,210,210,1,184,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,terminal,22,20,0,1.7948718,0.99548278,231,231,3,204,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,vals,14,14,0,1.7948718,0.87692308,91,91,7,80,5,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,GitHub Copilot Pro+,USD,vials,13,13,0,1.7948718,1,78,78,0,72,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Google AI Pro,USD,automation,3,3,0,26.319316,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Pro,USD,critpt,3,3,0,26.319316,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Pro,USD,documents,3,3,0,26.319316,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Pro,USD,hle,3,3,0,26.319316,1,3,3,0,2,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Pro,USD,mmmu,1,1,0,8.7006003,,0,0,0,0,0,Gemini 4 Carbon,Gemini 4 Carbon,1,1
+subscription,Google AI Pro,USD,native,3,3,0,26.319316,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Pro,USD,physics,3,3,0,26.319316,1,3,3,0,2,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Pro,USD,science,3,3,0,26.319316,1,3,3,0,3,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Pro,USD,tb40,3,3,0,26.319316,1,3,3,0,2,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Pro,USD,terminal,3,3,0,26.319316,1,3,3,0,2,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Pro,USD,vals,3,3,0,26.319316,0.5,3,3,1,1,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Pro,USD,vials,1,1,0,8.7006003,,0,0,0,0,0,Gemini 4 Carbon,Gemini 4 Carbon,1,1
+subscription,Google AI Ultra 20x,USD,automation,3,3,0,47.614349,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 20x,USD,critpt,3,3,0,47.614349,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 20x,USD,documents,3,3,0,47.614349,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 20x,USD,hle,3,3,0,47.614349,1,3,3,0,2,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 20x,USD,mmmu,1,1,0,15.87145,,0,0,0,0,0,Gemini 4 Carbon,Gemini 4 Carbon,1,1
+subscription,Google AI Ultra 20x,USD,native,3,3,0,47.614349,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 20x,USD,physics,3,3,0,47.614349,1,3,3,0,2,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Ultra 20x,USD,science,3,3,0,47.614349,1,3,3,0,3,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Ultra 20x,USD,tb40,3,3,0,47.614349,1,3,3,0,2,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Ultra 20x,USD,terminal,3,3,0,47.614349,1,3,3,0,2,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 20x,USD,vals,3,3,0,47.614349,0.5,3,3,1,1,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Ultra 20x,USD,vials,1,1,0,15.87145,,0,0,0,0,0,Gemini 4 Carbon,Gemini 4 Carbon,1,1
+subscription,Google AI Ultra 5x,USD,automation,3,3,0,26.091359,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 5x,USD,critpt,3,3,0,26.091359,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 5x,USD,documents,3,3,0,26.091359,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 5x,USD,hle,3,3,0,26.091359,1,3,3,0,2,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 5x,USD,mmmu,1,1,0,8.6971197,,0,0,0,0,0,Gemini 4 Carbon,Gemini 4 Carbon,1,1
+subscription,Google AI Ultra 5x,USD,native,3,3,0,26.091359,1,3,3,0,3,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 5x,USD,physics,3,3,0,26.091359,1,3,3,0,2,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Ultra 5x,USD,science,3,3,0,26.091359,1,3,3,0,3,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Ultra 5x,USD,tb40,3,3,0,26.091359,1,3,3,0,2,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Ultra 5x,USD,terminal,3,3,0,26.091359,1,3,3,0,2,0,Gemini 4 Hydrogen,Gemini 4 Hydrogen,1,1
+subscription,Google AI Ultra 5x,USD,vals,3,3,0,26.091359,0.5,3,3,1,1,0,Gemini 4 Neon,Gemini 4 Neon,1,1
+subscription,Google AI Ultra 5x,USD,vials,1,1,0,8.6971197,,0,0,0,0,0,Gemini 4 Carbon,Gemini 4 Carbon,1,1
+subscription,JetBrains AI Pro,USD,automation,14,14,0,1.0145625,1,91,91,0,88,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro,USD,critpt,11,11,0,1.0145625,1,55,55,0,50,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro,USD,documents,19,19,0,1.0145625,1,171,171,0,154,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro,USD,gpqa,24,24,0,1.0145625,1,276,276,0,254,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro,USD,hle,10,10,0,1.0145625,1,45,45,0,44,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro,USD,hle_text,27,27,0,1.0145625,1,351,351,0,330,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro,USD,ifbench,18,18,0,1.0145625,1,153,153,0,143,0,GPT-5.4 Nano,GPT-5.4 Nano,1,1
+subscription,JetBrains AI Pro,USD,lcr,29,29,0,1.0145625,1,406,406,0,370,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro,USD,mmmu,24,24,0,1.0145625,1,276,276,0,247,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro,USD,native,16,16,0,1.0145625,1,120,120,0,114,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro,USD,native21,8,8,0,1.0145625,1,28,28,0,25,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro,USD,native21_terminus,4,4,0,1.0145625,1,6,6,0,5,0,Gemini 3.1 Pro,Gemini 3.1 Pro,1,1
+subscription,JetBrains AI Pro,USD,native40,16,16,0,1.0145625,1,120,120,0,114,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro,USD,physics,4,4,0,1.0145625,1,6,6,0,3,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro,USD,rebench,8,8,0,1.0145625,1,28,28,0,23,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,JetBrains AI Pro,USD,rebench_claude,1,1,0,1.0145625,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,JetBrains AI Pro,USD,rebench_claude47,1,1,0,1.0145625,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,JetBrains AI Pro,USD,rebench_codex,1,1,0,1.0145625,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,JetBrains AI Pro,USD,rebench_july,5,5,0,1.0145625,1,10,10,0,10,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro,USD,rebench_july_claude,1,1,0,1.0145625,,0,0,0,0,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,JetBrains AI Pro,USD,rebench_july_codex,1,1,0,1.0145625,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,JetBrains AI Pro,USD,rebench_junie,1,1,0,1.0145625,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,JetBrains AI Pro,USD,scicode,19,19,0,1.0145625,1,171,171,0,157,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro,USD,science,11,11,0,1.0145625,1,55,55,0,52,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro,USD,tau3,19,19,0,1.0145625,1,171,171,0,142,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro,USD,tb21,18,18,0,1.0145625,1,153,153,0,138,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro,USD,tb40,19,19,0,1.0145625,1,171,171,0,162,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro,USD,terminal,19,19,0,1.0145625,1,171,171,0,164,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro,USD,vals,3,3,0,1.0145625,1,3,3,0,3,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro,USD,vials,5,5,0,1.0145625,1,10,10,0,9,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,automation,14,14,0,1.0145625,1,91,91,0,88,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,critpt,11,11,0,1.0145625,1,55,55,0,50,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,documents,19,19,0,1.0145625,1,171,171,0,154,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,gpqa,24,24,0,1.0145625,1,276,276,0,254,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,hle,10,10,0,1.0145625,1,45,45,0,44,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,hle_text,27,27,0,1.0145625,1,351,351,0,330,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,ifbench,18,18,0,1.0145625,1,153,153,0,143,0,GPT-5.4 Nano,GPT-5.4 Nano,1,1
+subscription,JetBrains AI Pro Business,USD,lcr,29,29,0,1.0145625,1,406,406,0,370,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,mmmu,24,24,0,1.0145625,1,276,276,0,247,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,native,16,16,0,1.0145625,1,120,120,0,114,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,native21,8,8,0,1.0145625,1,28,28,0,25,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,native21_terminus,4,4,0,1.0145625,1,6,6,0,5,0,Gemini 3.1 Pro,Gemini 3.1 Pro,1,1
+subscription,JetBrains AI Pro Business,USD,native40,16,16,0,1.0145625,1,120,120,0,114,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,physics,4,4,0,1.0145625,1,6,6,0,3,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,rebench,8,8,0,1.0145625,1,28,28,0,23,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,rebench_claude,1,1,0,1.0145625,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,JetBrains AI Pro Business,USD,rebench_claude47,1,1,0,1.0145625,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,JetBrains AI Pro Business,USD,rebench_codex,1,1,0,1.0145625,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,JetBrains AI Pro Business,USD,rebench_july,5,5,0,1.0145625,1,10,10,0,10,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,rebench_july_claude,1,1,0,1.0145625,,0,0,0,0,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,JetBrains AI Pro Business,USD,rebench_july_codex,1,1,0,1.0145625,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,rebench_junie,1,1,0,1.0145625,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,JetBrains AI Pro Business,USD,scicode,19,19,0,1.0145625,1,171,171,0,157,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,science,11,11,0,1.0145625,1,55,55,0,52,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,tau3,19,19,0,1.0145625,1,171,171,0,142,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,tb21,18,18,0,1.0145625,1,153,153,0,138,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Pro Business,USD,tb40,19,19,0,1.0145625,1,171,171,0,162,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,terminal,19,19,0,1.0145625,1,171,171,0,164,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,vals,3,3,0,1.0145625,1,3,3,0,3,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Pro Business,USD,vials,5,5,0,1.0145625,1,10,10,0,9,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,automation,14,14,0,1.1836563,1,91,91,0,88,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,critpt,11,11,0,1.1836563,1,55,55,0,50,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,documents,19,19,0,1.1836563,1,171,171,0,154,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,gpqa,24,24,0,1.1836563,1,276,276,0,254,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,hle,10,10,0,1.1836563,1,45,45,0,44,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,hle_text,27,27,0,1.1836563,1,351,351,0,330,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,ifbench,18,18,0,1.1836563,1,153,153,0,143,0,GPT-5.4 Nano,GPT-5.4 Nano,1,1
+subscription,JetBrains AI Ultimate,USD,lcr,29,29,0,1.1836563,1,406,406,0,370,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,mmmu,24,24,0,1.1836563,1,276,276,0,247,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,native,16,16,0,1.1836563,1,120,120,0,114,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,native21,8,8,0,1.1836563,1,28,28,0,25,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,native21_terminus,4,4,0,1.1836563,1,6,6,0,5,0,Gemini 3.1 Pro,Gemini 3.1 Pro,1,1
+subscription,JetBrains AI Ultimate,USD,native40,16,16,0,1.1836563,1,120,120,0,114,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,physics,4,4,0,1.1836563,1,6,6,0,3,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,rebench,8,8,0,1.1836562,1,28,28,0,23,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,rebench_claude,1,1,0,1.1836563,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,JetBrains AI Ultimate,USD,rebench_claude47,1,1,0,1.1836563,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,JetBrains AI Ultimate,USD,rebench_codex,1,1,0,1.1836562,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,JetBrains AI Ultimate,USD,rebench_july,5,5,0,1.1836563,1,10,10,0,10,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,rebench_july_claude,1,1,0,1.1836562,,0,0,0,0,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,JetBrains AI Ultimate,USD,rebench_july_codex,1,1,0,1.1836563,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,rebench_junie,1,1,0,1.1836562,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,JetBrains AI Ultimate,USD,scicode,19,19,0,1.1836563,1,171,171,0,157,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,science,11,11,0,1.1836563,1,55,55,0,52,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,tau3,19,19,0,1.1836563,1,171,171,0,142,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,tb21,18,18,0,1.1836563,1,153,153,0,138,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate,USD,tb40,19,19,0,1.1836563,1,171,171,0,162,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,terminal,19,19,0,1.1836563,1,171,171,0,164,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,vals,3,3,0,1.1836563,1,3,3,0,3,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate,USD,vials,5,5,0,1.1836563,1,10,10,0,9,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,automation,14,14,0,1.1836563,1,91,91,0,88,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,critpt,11,11,0,1.1836563,1,55,55,0,50,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,documents,19,19,0,1.1836563,1,171,171,0,154,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,gpqa,24,24,0,1.1836563,1,276,276,0,254,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,hle,10,10,0,1.1836563,1,45,45,0,44,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,hle_text,27,27,0,1.1836563,1,351,351,0,330,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,ifbench,18,18,0,1.1836563,1,153,153,0,143,0,GPT-5.4 Nano,GPT-5.4 Nano,1,1
+subscription,JetBrains AI Ultimate Business,USD,lcr,29,29,0,1.1836563,1,406,406,0,370,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,mmmu,24,24,0,1.1836563,1,276,276,0,247,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,native,16,16,0,1.1836563,1,120,120,0,114,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,native21,8,8,0,1.1836563,1,28,28,0,25,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,native21_terminus,4,4,0,1.1836563,1,6,6,0,5,0,Gemini 3.1 Pro,Gemini 3.1 Pro,1,1
+subscription,JetBrains AI Ultimate Business,USD,native40,16,16,0,1.1836563,1,120,120,0,114,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,physics,4,4,0,1.1836563,1,6,6,0,3,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,rebench,8,8,0,1.1836562,1,28,28,0,23,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,rebench_claude,1,1,0,1.1836563,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,JetBrains AI Ultimate Business,USD,rebench_claude47,1,1,0,1.1836563,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,JetBrains AI Ultimate Business,USD,rebench_codex,1,1,0,1.1836562,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,JetBrains AI Ultimate Business,USD,rebench_july,5,5,0,1.1836563,1,10,10,0,10,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,rebench_july_claude,1,1,0,1.1836562,,0,0,0,0,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,JetBrains AI Ultimate Business,USD,rebench_july_codex,1,1,0,1.1836563,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,rebench_junie,1,1,0,1.1836562,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,JetBrains AI Ultimate Business,USD,scicode,19,19,0,1.1836563,1,171,171,0,157,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,science,11,11,0,1.1836563,1,55,55,0,52,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,tau3,19,19,0,1.1836563,1,171,171,0,142,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,tb21,18,18,0,1.1836563,1,153,153,0,138,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,JetBrains AI Ultimate Business,USD,tb40,19,19,0,1.1836563,1,171,171,0,162,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,terminal,19,19,0,1.1836563,1,171,171,0,164,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,vals,3,3,0,1.1836563,1,3,3,0,3,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,JetBrains AI Ultimate Business,USD,vials,5,5,0,1.1836563,1,10,10,0,9,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Expert,USD,automation,21,21,0,1.4,1,210,210,0,202,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Expert,USD,automation_legacy,2,0,0,1.3998854,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Kilo Pass Expert,USD,critpt,49,48,0,1.4,0.98826531,1176,1176,23,1081,10,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Expert,USD,documents,74,72,1,1.4,0.95101001,2701,2700,153,2373,62,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Expert,USD,gpqa,72,63,0,1.4,0.97819795,2556,2556,103,2265,26,Nova Micro,Nova Micro,1,1
+subscription,Kilo Pass Expert,USD,hle,57,56,0,1.4,0.99008297,1596,1596,40,1463,16,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Expert,USD,hle_text,81,72,0,1.4,0.96696025,3240,3240,155,2860,59,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Expert,USD,ifbench,53,45,0,1.4,0.98427673,1378,1378,45,1246,13,Nova Micro,Nova Micro,1,1
+subscription,Kilo Pass Expert,USD,lcr,85,76,0,1.4,0.98235294,3570,3570,127,3165,46,GPT-6 Luna,Qwen3.6 35B-A3B,0.84113795,0.18564655
+subscription,Kilo Pass Expert,USD,mmmu,69,64,0,1.4,0.97508221,2346,2346,102,2080,32,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Expert,USD,native,45,42,0,1.4,0.98616601,990,990,30,916,10,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Expert,USD,native21,11,10,0,1.347392,0.96363636,55,55,3,47,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Expert,USD,native21_terminus,3,3,0,1.3972601,1,3,3,0,2,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,Kilo Pass Expert,USD,native40,32,29,0,1.399903,0.98057185,496,496,20,460,7,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Kilo Pass Expert,USD,physics,28,26,0,1.4,0.99562124,378,378,5,355,0,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Expert,USD,rebench,16,16,0,1.4,0.64117647,120,120,22,95,17,GPT-5.6 Sol,Qwen3.6 35B-A3B,0.40712129,0.24726984
+subscription,Kilo Pass Expert,USD,rebench_claude,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Kilo Pass Expert,USD,rebench_claude47,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,Kilo Pass Expert,USD,rebench_codex,1,1,0,1.4,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Kilo Pass Expert,USD,rebench_glm47,1,1,0,1.959035,,0,0,0,0,0,GLM-4.7,GLM-4.7,1,1
+subscription,Kilo Pass Expert,USD,rebench_july,11,11,0,1.4,0.66363636,55,55,11,45,8,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Expert,USD,rebench_july_codex,1,1,0,1.4,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Kilo Pass Expert,USD,rebench_junie,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Kilo Pass Expert,USD,scicode,59,59,0,1.4,0.96820573,1711,1711,88,1500,23,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Expert,USD,science,49,46,0,1.4,0.99754977,1176,1170,10,1123,4,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Kilo Pass Expert,USD,tau3,55,51,0,1.4,0.90310245,1485,1485,148,1248,71,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Kilo Pass Expert,USD,tb21,54,50,0,1.4,0.93573471,1431,1431,109,1228,56,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Expert,USD,tb40,67,64,0,1.4,0.99751757,2211,2166,23,2081,5,Muse Ember,Muse Ember,1,1
+subscription,Kilo Pass Expert,USD,terminal,74,70,0,1.4,0.99667458,2701,2656,34,2544,10,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Expert,USD,vals,21,21,0,1.4,0.9012987,210,210,15,179,9,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Expert,USD,vials,20,20,0,1.4,0.97894737,190,190,7,163,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Pro,USD,automation,21,21,0,1.4,1,210,210,0,202,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Pro,USD,automation_legacy,2,0,0,1.3998854,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Kilo Pass Pro,USD,critpt,49,48,0,1.4,0.98826531,1176,1176,23,1081,10,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Pro,USD,documents,74,72,1,1.4,0.95101001,2701,2700,153,2373,62,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Pro,USD,gpqa,72,63,0,1.4,0.97819795,2556,2556,103,2265,26,Nova Micro,Nova Micro,1,1
+subscription,Kilo Pass Pro,USD,hle,57,56,0,1.4,0.99008297,1596,1596,40,1463,16,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Pro,USD,hle_text,81,72,0,1.4,0.96696025,3240,3240,155,2860,59,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Pro,USD,ifbench,53,45,0,1.4,0.98427673,1378,1378,45,1246,13,Nova Micro,Nova Micro,1,1
+subscription,Kilo Pass Pro,USD,lcr,85,76,0,1.4,0.98235294,3570,3570,127,3165,46,GPT-6 Luna,Qwen3.6 35B-A3B,0.84113795,0.18564655
+subscription,Kilo Pass Pro,USD,mmmu,69,64,0,1.4,0.97508221,2346,2346,102,2080,32,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Pro,USD,native,45,42,0,1.4,0.98616601,990,990,30,916,10,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Pro,USD,native21,11,10,0,1.347392,0.96363636,55,55,3,47,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Pro,USD,native21_terminus,3,3,0,1.3972601,1,3,3,0,2,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,Kilo Pass Pro,USD,native40,32,29,0,1.399903,0.98057185,496,496,20,460,7,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Kilo Pass Pro,USD,physics,28,26,0,1.4,0.99562124,378,378,5,355,0,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Pro,USD,rebench,16,16,0,1.4,0.64117647,120,120,22,95,17,GPT-5.6 Sol,Qwen3.6 35B-A3B,0.40712129,0.24726984
+subscription,Kilo Pass Pro,USD,rebench_claude,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Kilo Pass Pro,USD,rebench_claude47,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,Kilo Pass Pro,USD,rebench_codex,1,1,0,1.4,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Kilo Pass Pro,USD,rebench_glm47,1,1,0,1.959035,,0,0,0,0,0,GLM-4.7,GLM-4.7,1,1
+subscription,Kilo Pass Pro,USD,rebench_july,11,11,0,1.4,0.66363636,55,55,11,45,8,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Pro,USD,rebench_july_codex,1,1,0,1.4,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Kilo Pass Pro,USD,rebench_junie,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Kilo Pass Pro,USD,scicode,59,59,0,1.4,0.96820573,1711,1711,88,1500,23,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Pro,USD,science,49,46,0,1.4,0.99754977,1176,1170,10,1123,4,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Kilo Pass Pro,USD,tau3,55,51,0,1.4,0.90310245,1485,1485,148,1248,71,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Kilo Pass Pro,USD,tb21,54,50,0,1.4,0.93573471,1431,1431,109,1228,56,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Pro,USD,tb40,67,64,0,1.4,0.99751757,2211,2166,23,2081,5,Muse Ember,Muse Ember,1,1
+subscription,Kilo Pass Pro,USD,terminal,74,70,0,1.4,0.99667458,2701,2656,34,2544,10,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Pro,USD,vals,21,21,0,1.4,0.9012987,210,210,15,179,9,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Pro,USD,vials,20,20,0,1.4,0.97894737,190,190,7,163,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Starter,USD,automation,21,21,0,1.4,1,210,210,0,202,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Starter,USD,automation_legacy,2,0,0,1.3998854,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Kilo Pass Starter,USD,critpt,49,48,0,1.4,0.98826531,1176,1176,23,1081,10,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Starter,USD,documents,74,72,1,1.4,0.95101001,2701,2700,153,2373,62,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Starter,USD,gpqa,72,63,0,1.4,0.97819795,2556,2556,103,2265,26,Nova Micro,Nova Micro,1,1
+subscription,Kilo Pass Starter,USD,hle,57,56,0,1.4,0.99008297,1596,1596,40,1463,16,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Starter,USD,hle_text,81,72,0,1.4,0.96696025,3240,3240,155,2860,59,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Starter,USD,ifbench,53,45,0,1.4,0.98427673,1378,1378,45,1246,13,Nova Micro,Nova Micro,1,1
+subscription,Kilo Pass Starter,USD,lcr,85,76,0,1.4,0.98235294,3570,3570,127,3165,46,GPT-6 Luna,Qwen3.6 35B-A3B,0.84113795,0.18564655
+subscription,Kilo Pass Starter,USD,mmmu,69,64,0,1.4,0.97508221,2346,2346,102,2080,32,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Starter,USD,native,45,42,0,1.4,0.98616601,990,990,30,916,10,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Starter,USD,native21,11,10,0,1.347392,0.96363636,55,55,3,47,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Starter,USD,native21_terminus,3,3,0,1.3972601,1,3,3,0,2,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,Kilo Pass Starter,USD,native40,32,29,0,1.399903,0.98057185,496,496,20,460,7,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Kilo Pass Starter,USD,physics,28,26,0,1.4,0.99562124,378,378,5,355,0,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Starter,USD,rebench,16,16,0,1.4,0.64117647,120,120,22,95,17,GPT-5.6 Sol,Qwen3.6 35B-A3B,0.40712129,0.24726984
+subscription,Kilo Pass Starter,USD,rebench_claude,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Kilo Pass Starter,USD,rebench_claude47,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,Kilo Pass Starter,USD,rebench_codex,1,1,0,1.4,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Kilo Pass Starter,USD,rebench_glm47,1,1,0,1.959035,,0,0,0,0,0,GLM-4.7,GLM-4.7,1,1
+subscription,Kilo Pass Starter,USD,rebench_july,11,11,0,1.4,0.66363636,55,55,11,45,8,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Starter,USD,rebench_july_codex,1,1,0,1.4,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Kilo Pass Starter,USD,rebench_junie,1,1,0,1.4,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Kilo Pass Starter,USD,scicode,59,59,0,1.4,0.96820573,1711,1711,88,1500,23,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Kilo Pass Starter,USD,science,49,46,0,1.4,0.99754977,1176,1170,10,1123,4,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Kilo Pass Starter,USD,tau3,55,51,0,1.4,0.90310245,1485,1485,148,1248,71,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Kilo Pass Starter,USD,tb21,54,50,0,1.4,0.93573471,1431,1431,109,1228,56,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Kilo Pass Starter,USD,tb40,67,64,0,1.4,0.99751757,2211,2166,23,2081,5,Muse Ember,Muse Ember,1,1
+subscription,Kilo Pass Starter,USD,terminal,74,70,0,1.4,0.99667458,2701,2656,34,2544,10,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Starter,USD,vals,21,21,0,1.4,0.9012987,210,210,15,179,9,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,Kilo Pass Starter,USD,vials,20,20,0,1.4,0.97894737,190,190,7,163,1,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,MiMo Token Lite,USD,critpt,2,2,0,1.217042,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Lite,USD,documents,2,2,0,1.2171875,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Lite,USD,hle,2,2,0,1.2171875,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Lite,USD,hle_text,2,2,0,1.2171875,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Lite,USD,lcr,2,2,0,1.2171875,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Lite,USD,mmmu,1,1,0,1.1958333,,0,0,0,0,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Lite,USD,native,2,2,0,1.2167885,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Lite,USD,native40,2,2,0,1.2167885,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Lite,USD,physics,1,1,0,1.2367925,,0,0,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Lite,USD,scicode,2,2,0,1.2171875,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Lite,USD,science,2,2,0,1.2163657,1,1,1,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Lite,USD,tb40,2,2,0,1.2162658,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Lite,USD,terminal,2,2,0,1.2162658,1,1,1,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Lite,USD,vials,1,1,0,1.237942,,0,0,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,critpt,2,2,0,1.4604504,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Max,USD,documents,2,2,0,1.460625,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,hle,2,2,0,1.460625,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Max,USD,hle_text,2,2,0,1.460625,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,lcr,2,2,0,1.460625,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Max,USD,mmmu,1,1,0,1.435,,0,0,0,0,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Max,USD,native,2,2,0,1.4601461,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,native40,2,2,0,1.4601461,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,physics,1,1,0,1.484151,,0,0,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,scicode,2,2,0,1.460625,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Max,USD,science,2,2,0,1.4596389,1,1,1,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,tb40,2,2,0,1.459519,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,terminal,2,2,0,1.459519,1,1,1,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Max,USD,vials,1,1,0,1.4855304,,0,0,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,critpt,2,2,0,1.3535882,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Pro,USD,documents,2,2,0,1.35375,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,hle,2,2,0,1.35375,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Pro,USD,hle_text,2,2,0,1.35375,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,lcr,2,2,0,1.35375,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Pro,USD,mmmu,1,1,0,1.33,,0,0,0,0,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Pro,USD,native,2,2,0,1.3533062,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,native40,2,2,0,1.3533062,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,physics,1,1,0,1.3755546,,0,0,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,scicode,2,2,0,1.35375,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Pro,USD,science,2,2,0,1.352836,1,1,1,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,tb40,2,2,0,1.3527249,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,terminal,2,2,0,1.3527249,1,1,1,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Pro,USD,vials,1,1,0,1.3768331,,0,0,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,critpt,2,2,0,1.224463,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Standard,USD,documents,2,2,0,1.2246094,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,hle,2,2,0,1.2246094,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Standard,USD,hle_text,2,2,0,1.2246094,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,lcr,2,2,0,1.2246094,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Standard,USD,mmmu,1,1,0,1.203125,,0,0,0,0,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Standard,USD,native,2,2,0,1.2242079,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,native40,2,2,0,1.2242079,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,physics,1,1,0,1.2443339,,0,0,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,scicode,2,2,0,1.2246094,1,1,1,0,1,0,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,MiMo Token Standard,USD,science,2,2,0,1.2237826,1,1,1,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,tb40,2,2,0,1.2236821,1,1,1,0,1,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,terminal,2,2,0,1.2236821,1,1,1,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiMo Token Standard,USD,vials,1,1,0,1.2454905,,0,0,0,0,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,MiniMax M Plan Build,USD,critpt,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,documents,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,hle,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,hle_text,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,lcr,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,mmmu,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,scicode,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,science,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,tb40,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,terminal,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,vals,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Build,USD,vials,1,1,0,8.7439501,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,critpt,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,documents,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,hle,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,hle_text,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,lcr,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,mmmu,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,scicode,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,science,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,tb40,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,terminal,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,vals,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Explore,USD,vials,1,1,0,8.3941921,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,critpt,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,documents,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,hle,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,hle_text,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,lcr,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,mmmu,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,scicode,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,science,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,tb40,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,terminal,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,vals,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Go,USD,vials,1,1,0,6.9951601,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,critpt,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,documents,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,hle,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,hle_text,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,lcr,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,mmmu,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,scicode,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,science,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,tb40,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,terminal,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,vals,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,MiniMax M Plan Scale,USD,vials,1,1,0,8.8488775,,0,0,0,0,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,Muse Code Everyday,USD,critpt,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,documents,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,gpqa,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,hle,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,hle_text,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,lcr,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,mmmu,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,native,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,native40,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,scicode,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,science,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,tau3,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,tb21,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,tb40,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Everyday,USD,terminal,1,1,0,5.5656,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,critpt,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,documents,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,gpqa,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,hle,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,hle_text,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,lcr,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,mmmu,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,native,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,native40,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,scicode,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,science,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,tau3,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,tb21,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,tb40,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code High,USD,terminal,1,1,0,9.276,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,critpt,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,documents,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,gpqa,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,hle,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,hle_text,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,lcr,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,mmmu,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,native,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,native40,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,scicode,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,science,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,tau3,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,tb21,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,tb40,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Maximum,USD,terminal,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,critpt,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,documents,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,gpqa,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,hle,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,hle_text,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,lcr,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,mmmu,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,native,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,native40,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,scicode,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,science,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,tau3,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,tb21,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,tb40,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Muse Code Power,USD,terminal,1,1,0,11.1312,,0,0,0,0,0,Muse Spark 1.3,Muse Spark 1.3,1,1
+subscription,Ollama Max,USD,automation,1,1,0,3,,0,0,0,0,0,Kimi K3.1 Pro,Kimi K3.1 Pro,1,1
+subscription,Ollama Max,USD,critpt,13,13,0,3,0.98351648,78,78,2,71,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Max,USD,documents,16,16,0,3,0.97058824,120,120,4,107,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Max,USD,gpqa,8,8,0,3,0.97619048,28,28,1,25,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Max,USD,hle,15,15,0,3,0.98928571,105,105,2,93,1,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Max,USD,hle_text,12,12,0,3,0.99300699,66,66,1,57,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,Ollama Max,USD,ifbench,4,4,0,3,1,6,6,0,5,0,Kimi K2.6,Kimi K2.6,1,1
+subscription,Ollama Max,USD,lcr,12,12,0,3,0.99300699,66,66,1,60,1,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,Ollama Max,USD,mmmu,7,7,0,3,1,21,21,0,17,0,GLM-5.4,GLM-5.4,1,1
+subscription,Ollama Max,USD,native,12,12,0,3,1,66,66,0,63,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Max,USD,native40,9,9,0,3,1,36,36,0,36,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Max,USD,physics,8,8,0,3,1,28,28,0,26,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Max,USD,rebench,3,3,0,3,-0.5,3,3,2,1,0,MiniMax M3,Kimi K2.6,0.54876149,0.91114266
+subscription,Ollama Max,USD,rebench_july,2,2,0,2.25,-1,1,1,1,0,0,MiniMax M3,GLM-5.2,0.60211615,0.83040457
+subscription,Ollama Max,USD,scicode,12,12,0,3,0.95804196,66,66,3,61,2,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,Ollama Max,USD,science,13,13,0,3,1,78,78,0,74,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Max,USD,tau3,8,8,0,3,0.92857143,28,28,2,23,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Max,USD,tb21,8,8,0,3,0.85714286,28,28,3,26,2,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Max,USD,tb40,13,13,0,3,1,78,78,0,76,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,Ollama Max,USD,terminal,16,16,0,3,1,120,120,0,115,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Max,USD,vals,6,6,0,3,1,15,15,0,14,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Max,USD,vials,5,5,0,3,1,10,10,0,4,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,Ollama Pro,USD,automation,1,1,0,3,,0,0,0,0,0,Kimi K3.1 Pro,Kimi K3.1 Pro,1,1
+subscription,Ollama Pro,USD,critpt,13,13,0,3,0.98351648,78,78,2,71,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Pro,USD,documents,16,16,0,3,0.97058824,120,120,4,107,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Pro,USD,gpqa,8,8,0,3,0.97619048,28,28,1,25,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Pro,USD,hle,15,15,0,3,0.98928571,105,105,2,93,1,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Pro,USD,hle_text,12,12,0,3,0.99300699,66,66,1,57,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,Ollama Pro,USD,ifbench,4,4,0,3,1,6,6,0,5,0,Kimi K2.6,Kimi K2.6,1,1
+subscription,Ollama Pro,USD,lcr,12,12,0,3,0.99300699,66,66,1,60,1,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,Ollama Pro,USD,mmmu,7,7,0,3,1,21,21,0,17,0,GLM-5.4,GLM-5.4,1,1
+subscription,Ollama Pro,USD,native,12,12,0,3,1,66,66,0,63,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Pro,USD,native40,9,9,0,3,1,36,36,0,36,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Pro,USD,physics,8,8,0,3,1,28,28,0,26,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Pro,USD,rebench,3,3,0,3,-0.5,3,3,2,1,0,MiniMax M3,Kimi K2.6,0.54876149,0.91114266
+subscription,Ollama Pro,USD,rebench_july,2,2,0,2.25,-1,1,1,1,0,0,MiniMax M3,GLM-5.2,0.60211615,0.83040457
+subscription,Ollama Pro,USD,scicode,12,12,0,3,0.95804196,66,66,3,61,2,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,Ollama Pro,USD,science,13,13,0,3,1,78,78,0,74,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Pro,USD,tau3,8,8,0,3,0.92857143,28,28,2,23,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Pro,USD,tb21,8,8,0,3,0.85714286,28,28,3,26,2,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Pro,USD,tb40,13,13,0,3,1,78,78,0,76,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,Ollama Pro,USD,terminal,16,16,0,3,1,120,120,0,115,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Pro,USD,vals,6,6,0,3,1,15,15,0,14,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Pro,USD,vials,5,5,0,3,1,10,10,0,4,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,Ollama Team,USD,automation,1,1,0,2,,0,0,0,0,0,Kimi K3.1 Pro,Kimi K3.1 Pro,1,1
+subscription,Ollama Team,USD,critpt,13,13,0,2,0.98351648,78,78,2,71,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Team,USD,documents,16,16,0,2,0.97058824,120,120,4,107,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Team,USD,gpqa,8,8,0,2,0.97619048,28,28,1,25,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Team,USD,hle,15,15,0,2,0.98928571,105,105,2,93,1,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Team,USD,hle_text,12,12,0,2,0.99300699,66,66,1,57,0,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,Ollama Team,USD,ifbench,4,4,0,2,1,6,6,0,5,0,Kimi K2.6,Kimi K2.6,1,1
+subscription,Ollama Team,USD,lcr,12,12,0,2,0.99300699,66,66,1,60,1,MiniMax M3.1 Flash,MiniMax M3.1 Flash,1,1
+subscription,Ollama Team,USD,mmmu,7,7,0,2,1,21,21,0,17,0,GLM-5.4,GLM-5.4,1,1
+subscription,Ollama Team,USD,native,12,12,0,2,1,66,66,0,63,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Team,USD,native40,9,9,0,2,1,36,36,0,36,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Team,USD,physics,8,8,0,2,1,28,28,0,26,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Team,USD,rebench,3,3,0,2,-0.5,3,3,2,1,0,MiniMax M3,Kimi K2.6,0.54876149,0.91114266
+subscription,Ollama Team,USD,rebench_july,2,2,0,1.5,-1,1,1,1,0,0,MiniMax M3,GLM-5.2,0.60211615,0.83040457
+subscription,Ollama Team,USD,scicode,12,12,0,2,0.95804196,66,66,3,61,2,MiMo V2.6 Flash,MiMo V2.6 Flash,1,1
+subscription,Ollama Team,USD,science,13,13,0,2,1,78,78,0,74,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Team,USD,tau3,8,8,0,2,0.92857143,28,28,2,23,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Team,USD,tb21,8,8,0,2,0.85714286,28,28,3,26,2,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,Ollama Team,USD,tb40,13,13,0,2,1,78,78,0,76,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,Ollama Team,USD,terminal,16,16,0,2,1,120,120,0,115,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Team,USD,vals,6,6,0,2,1,15,15,0,14,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,Ollama Team,USD,vials,5,5,0,2,1,10,10,0,4,0,MiMo V2.6 Pro,MiMo V2.6 Pro,1,1
+subscription,OpenCode Go,USD,automation,4,4,0,1.5,0.4,6,6,2,5,1,GPT-6 Luna,Kimi K3.1 Pro,0.64088498,0.3900856
+subscription,OpenCode Go,USD,critpt,18,18,0,1.75,0.75644995,153,153,30,138,22,GPT-6 Luna,Muse Ember 1.1,0.59729556,0.41855326
+subscription,OpenCode Go,USD,documents,19,18,1,2.1453251,0.67192982,171,171,39,148,24,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go,USD,gpqa,6,6,0,5.4,0.82857143,15,15,2,14,1,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go,USD,hle,19,19,0,2,0.84561404,171,171,26,150,22,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go,USD,hle_text,13,13,0,2,0.84065934,78,78,11,72,9,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go,USD,ifbench,2,2,0,5.4,1,1,1,0,0,0,Qwen3.7 Plus,Qwen3.7 Plus,1,1
+subscription,OpenCode Go,USD,lcr,13,13,0,2,0.76373626,78,78,15,64,10,GPT-6 Luna,GLM-5.3-Flash,0.44881304,0.55702481
+subscription,OpenCode Go,USD,mmmu,12,12,0,1.75,0.88811189,66,66,8,58,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go,USD,native,15,15,0,6,0.85714286,105,105,13,99,11,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go,USD,native21,1,1,0,1.440313,,0,0,0,0,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go,USD,native40,11,11,0,6,0.74545455,55,55,11,53,9,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenCode Go,USD,physics,13,12,0,2.1414743,0.88461538,78,78,10,71,5,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go,USD,rebench,1,1,0,6,,0,0,0,0,0,MiniMax M3,MiniMax M3,1,1
+subscription,OpenCode Go,USD,rebench_july,2,2,0,3.75,1,1,1,0,1,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go,USD,scicode,13,13,0,2,0.86263736,78,78,11,74,10,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go,USD,science,18,17,0,2.2954149,0.89886481,153,153,17,135,9,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go,USD,tau3,6,6,0,5.4,0.94285714,15,15,1,14,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenCode Go,USD,tb21,6,6,0,5.4,0.6,15,15,4,12,3,GPT-5.6 Luna,GLM-5.3-Flash,0.48110539,0.51963666
+subscription,OpenCode Go,USD,tb40,14,13,0,2.0844295,0.89010989,91,91,9,85,7,MiMo V2.6 Pro,MiMo V2.6 Flash,0.30836794,0.8095132
+subscription,OpenCode Go,USD,terminal,19,18,0,2.1675045,0.92280702,171,171,15,159,9,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go,USD,vals,10,10,0,4,0.9030303,45,45,4,43,3,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go,USD,vials,7,7,0,1.5005605,0.42857143,21,21,7,13,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Plus,USD,automation,4,4,0,1.5,0.8,6,6,1,5,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Plus,USD,critpt,18,18,0,1.75,0.87616099,153,153,22,133,12,GPT-6 Luna,Muse Ember 1.1,0.59729556,0.41855326
+subscription,OpenCode Go Plus,USD,documents,19,18,1,2.1453251,0.80701754,171,171,31,147,17,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Plus,USD,gpqa,6,6,0,4.05,0.94285714,15,15,1,15,1,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go Plus,USD,hle,19,19,0,2,0.90526316,171,171,20,150,13,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Plus,USD,hle_text,13,13,0,2,0.93406593,78,78,7,72,6,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Plus,USD,ifbench,2,2,0,4.05,1,1,1,0,0,0,Qwen3.7 Plus,Qwen3.7 Plus,1,1
+subscription,OpenCode Go Plus,USD,lcr,13,13,0,2,0.85714286,78,78,11,63,5,GPT-6 Luna,GLM-5.3-Flash,0.59841739,0.55702481
+subscription,OpenCode Go Plus,USD,mmmu,12,12,0,1.75,0.95804196,66,66,5,60,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Plus,USD,native,15,15,0,3,0.88214286,105,105,11,96,8,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Plus,USD,native21,1,1,0,1.440313,,0,0,0,0,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go Plus,USD,native40,11,11,0,3,0.8,55,55,9,50,5,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenCode Go Plus,USD,physics,13,12,0,2.1414743,0.95604396,78,78,5,74,3,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Plus,USD,rebench,1,1,0,4.5,,0,0,0,0,0,MiniMax M3,MiniMax M3,1,1
+subscription,OpenCode Go Plus,USD,rebench_july,2,2,0,3,1,1,1,0,1,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go Plus,USD,scicode,13,13,0,2,0.93406593,78,78,7,70,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Plus,USD,science,18,17,0,2.2954149,0.96491228,153,153,10,134,3,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Plus,USD,tau3,6,6,0,4.05,0.94285714,15,15,1,14,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenCode Go Plus,USD,tb21,6,6,0,4.05,0.6,15,15,4,13,3,GPT-5.6 Luna,GLM-5.3-Flash,0.64147386,0.51963666
+subscription,OpenCode Go Plus,USD,tb40,14,13,0,2.0844295,0.93846154,91,91,7,86,6,MiMo V2.6 Pro,MiMo V2.6 Flash,0.61673587,0.8095132
+subscription,OpenCode Go Plus,USD,terminal,19,18,0,2.1675045,0.93508772,171,171,14,161,8,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Plus,USD,vals,10,10,0,2.5,0.86666667,45,45,5,42,3,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Plus,USD,vials,7,7,0,1.5005605,0.42857143,21,21,7,13,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Teams,USD,automation,4,4,0,1,0.4,6,6,2,5,1,GPT-6 Luna,Kimi K3.1 Pro,0.78878152,0.3900856
+subscription,OpenCode Go Teams,USD,critpt,18,18,0,1.125,0.77708978,153,153,28,136,18,GPT-6 Luna,Muse Ember 1.1,0.73513299,0.41855326
+subscription,OpenCode Go Teams,USD,documents,19,18,1,1.4302167,0.77368421,171,171,32,145,21,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Teams,USD,gpqa,6,6,0,2.925,0.94285714,15,15,1,14,1,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go Teams,USD,hle,19,19,0,1.25,0.84561404,171,171,26,147,16,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Teams,USD,hle_text,13,13,0,1.25,0.91208791,78,78,8,72,7,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Teams,USD,ifbench,2,2,0,2.925,1,1,1,0,0,0,Qwen3.7 Plus,Qwen3.7 Plus,1,1
+subscription,OpenCode Go Teams,USD,lcr,13,13,0,1.25,0.80769231,78,78,14,66,8,GPT-6 Luna,GLM-5.3-Flash,0.55238528,0.55702481
+subscription,OpenCode Go Teams,USD,mmmu,12,12,0,1.125,0.93706294,66,66,6,58,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Teams,USD,native,15,15,0,3.25,0.875,105,105,12,98,10,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Teams,USD,native21,1,1,0,0.96020867,,0,0,0,0,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go Teams,USD,native40,11,11,0,3.25,0.77272727,55,55,10,51,7,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenCode Go Teams,USD,physics,13,12,0,1.4276496,0.93956044,78,78,7,72,5,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Teams,USD,rebench,1,1,0,3.25,,0,0,0,0,0,MiniMax M3,MiniMax M3,1,1
+subscription,OpenCode Go Teams,USD,rebench_july,2,2,0,2.125,1,1,1,0,1,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,OpenCode Go Teams,USD,scicode,13,13,0,1.25,0.86263736,78,78,11,71,7,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenCode Go Teams,USD,science,18,17,0,1.4886099,0.92569659,153,153,13,138,9,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Teams,USD,tau3,6,6,0,2.925,0.94285714,15,15,1,14,1,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenCode Go Teams,USD,tb21,6,6,0,2.925,0.6,15,15,4,13,3,GPT-5.6 Luna,GLM-5.3-Flash,0.59212971,0.51963666
+subscription,OpenCode Go Teams,USD,tb40,14,13,0,1.347953,0.92527473,91,91,8,86,6,MiMo V2.6 Pro,MiMo V2.6 Flash,0.37952977,0.8095132
+subscription,OpenCode Go Teams,USD,terminal,19,18,0,1.445003,0.92631579,171,171,14,160,8,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Teams,USD,vals,10,10,0,2.25,0.9030303,45,45,4,43,3,Muse Ember 1.1,Muse Ember 1.1,1,1
+subscription,OpenCode Go Teams,USD,vials,7,7,0,1.0003737,0.53571429,21,21,6,13,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go,USD,automation,2,2,0,1.5,1,1,1,0,1,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go,USD,critpt,7,7,0,1.5,0.78571429,21,21,4,18,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go,USD,documents,8,6,0,6,0.73809524,28,28,7,23,4,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go,USD,gpqa,2,2,0,9,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go,USD,hle,8,8,0,3.75,0.85714286,28,28,3,25,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go,USD,hle_text,7,7,0,1.5,0.71428571,21,21,4,20,4,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go,USD,ifbench,1,1,0,6,,0,0,0,0,0,Kimi K2.7 Code,Kimi K2.7 Code,1,1
+subscription,OpenDesign Go,USD,lcr,7,6,0,6,0.67857143,21,21,6,17,4,GPT-6 Luna,GLM-5.3-Flash,0.22440652,0.55702481
+subscription,OpenDesign Go,USD,mmmu,3,3,0,1.5,1,3,3,0,2,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go,USD,native,6,6,0,4.1834237,0.82857143,15,15,2,15,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go,USD,native40,5,5,0,1.5215138,0.7,10,10,2,10,2,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go,USD,physics,5,3,0,5.8563835,0.8,10,10,2,7,1,GPT-6 Luna,DeepSeek V4.1 Flash 1214,0.84768249,0.25979212
+subscription,OpenDesign Go,USD,scicode,7,7,0,1.5,0.82142857,21,21,3,20,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go,USD,science,7,5,1,6,0.85714286,21,21,3,20,3,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go,USD,tau3,2,2,0,9,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go,USD,tb21,2,2,0,9,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go,USD,tb40,7,5,0,5.8580748,0.71428571,21,21,4,18,3,MiMo V2.6 Pro,GLM-5.3-Flash,0.28591247,0.43719675
+subscription,OpenDesign Go,USD,terminal,8,6,0,5.9276932,0.80952381,28,28,4,23,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go,USD,vals,4,4,0,7.077802,1,6,6,0,6,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go,USD,vials,5,5,0,3.2848648,-0.1,10,10,5,6,3,GPT-6 Luna,GLM-5.3-Flash,0.70628369,0.17729547
+subscription,OpenDesign Go Max,USD,automation,2,2,0,0.375,1,1,1,0,1,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Max,USD,critpt,7,7,0,0.375,0.78571429,21,21,4,18,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Max,USD,documents,8,6,0,1.5,0.73809524,28,28,7,23,4,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Max,USD,gpqa,2,2,0,2.25,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Max,USD,hle,8,8,0,0.9375,0.85714286,28,28,3,25,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Max,USD,hle_text,7,7,0,0.375,0.71428571,21,21,4,20,4,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Max,USD,ifbench,1,1,0,1.5,,0,0,0,0,0,Kimi K2.7 Code,Kimi K2.7 Code,1,1
+subscription,OpenDesign Go Max,USD,lcr,7,6,0,1.5,0.67857143,21,21,6,17,4,GPT-6 Luna,GLM-5.3-Flash,0.22440652,0.55702481
+subscription,OpenDesign Go Max,USD,mmmu,3,3,0,0.375,1,3,3,0,2,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Max,USD,native,6,6,0,1.0458559,0.82857143,15,15,2,15,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Max,USD,native40,5,5,0,0.38037844,0.7,10,10,2,10,2,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Max,USD,physics,5,3,0,1.4640959,0.8,10,10,2,7,1,GPT-6 Luna,DeepSeek V4.1 Flash 1214,0.84768249,0.25979212
+subscription,OpenDesign Go Max,USD,scicode,7,7,0,0.375,0.82142857,21,21,3,20,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Max,USD,science,7,5,1,1.5,0.85714286,21,21,3,20,3,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Max,USD,tau3,2,2,0,2.25,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Max,USD,tb21,2,2,0,2.25,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Max,USD,tb40,7,5,0,1.4645187,0.71428571,21,21,4,18,3,MiMo V2.6 Pro,GLM-5.3-Flash,0.28591247,0.43719675
+subscription,OpenDesign Go Max,USD,terminal,8,6,0,1.4819233,0.80952381,28,28,4,23,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Max,USD,vals,4,4,0,1.7694505,1,6,6,0,6,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Max,USD,vials,5,5,0,0.82121621,-0.1,10,10,5,6,3,GPT-6 Luna,GLM-5.3-Flash,0.70628369,0.17729547
+subscription,OpenDesign Go Plus,USD,automation,2,2,0,1,1,1,1,0,1,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Plus,USD,critpt,7,7,0,1,0.78571429,21,21,4,18,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Plus,USD,documents,8,6,0,4,0.73809524,28,28,7,23,4,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Plus,USD,gpqa,2,2,0,6,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Plus,USD,hle,8,8,0,2.5,0.85714286,28,28,3,25,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Plus,USD,hle_text,7,7,0,1,0.71428571,21,21,4,20,4,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Plus,USD,ifbench,1,1,0,4,,0,0,0,0,0,Kimi K2.7 Code,Kimi K2.7 Code,1,1
+subscription,OpenDesign Go Plus,USD,lcr,7,6,0,4,0.67857143,21,21,6,17,4,GPT-6 Luna,GLM-5.3-Flash,0.22440652,0.55702481
+subscription,OpenDesign Go Plus,USD,mmmu,3,3,0,1,1,3,3,0,2,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Plus,USD,native,6,6,0,2.7889491,0.82857143,15,15,2,15,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Plus,USD,native40,5,5,0,1.0143425,0.7,10,10,2,10,2,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Plus,USD,physics,5,3,0,3.9042557,0.8,10,10,2,7,1,GPT-6 Luna,DeepSeek V4.1 Flash 1214,0.84768249,0.25979212
+subscription,OpenDesign Go Plus,USD,scicode,7,7,0,1,0.82142857,21,21,3,20,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Plus,USD,science,7,5,1,4,0.85714286,21,21,3,20,3,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Plus,USD,tau3,2,2,0,6,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Plus,USD,tb21,2,2,0,6,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Plus,USD,tb40,7,5,0,3.9053832,0.71428571,21,21,4,18,3,MiMo V2.6 Pro,GLM-5.3-Flash,0.28591247,0.43719675
+subscription,OpenDesign Go Plus,USD,terminal,8,6,0,3.9517955,0.80952381,28,28,4,23,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Plus,USD,vals,4,4,0,4.7185347,1,6,6,0,6,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Plus,USD,vials,5,5,0,2.1899099,-0.1,10,10,5,6,3,GPT-6 Luna,GLM-5.3-Flash,0.70628369,0.17729547
+subscription,OpenDesign Go Pro,USD,automation,2,2,0,0.45,1,1,1,0,1,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Pro,USD,critpt,7,7,0,0.45,0.78571429,21,21,4,18,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Pro,USD,documents,8,6,0,1.8,0.73809524,28,28,7,23,4,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Pro,USD,gpqa,2,2,0,2.7,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Pro,USD,hle,8,8,0,1.125,0.85714286,28,28,3,25,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Pro,USD,hle_text,7,7,0,0.45,0.71428571,21,21,4,20,4,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Pro,USD,ifbench,1,1,0,1.8,,0,0,0,0,0,Kimi K2.7 Code,Kimi K2.7 Code,1,1
+subscription,OpenDesign Go Pro,USD,lcr,7,6,0,1.8,0.67857143,21,21,6,17,4,GPT-6 Luna,GLM-5.3-Flash,0.22440652,0.55702481
+subscription,OpenDesign Go Pro,USD,mmmu,3,3,0,0.45,1,3,3,0,2,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Pro,USD,native,6,6,0,1.2550271,0.82857143,15,15,2,15,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Pro,USD,native40,5,5,0,0.45645413,0.7,10,10,2,10,2,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Pro,USD,physics,5,3,0,1.7569151,0.8,10,10,2,7,1,GPT-6 Luna,DeepSeek V4.1 Flash 1214,0.84768249,0.25979212
+subscription,OpenDesign Go Pro,USD,scicode,7,7,0,0.45,0.82142857,21,21,3,20,3,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,OpenDesign Go Pro,USD,science,7,5,1,1.8,0.85714286,21,21,3,20,3,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Pro,USD,tau3,2,2,0,2.7,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Pro,USD,tb21,2,2,0,2.7,1,1,1,0,1,0,GLM-5.3-Flash,GLM-5.3-Flash,1,1
+subscription,OpenDesign Go Pro,USD,tb40,7,5,0,1.7574224,0.71428571,21,21,4,18,3,MiMo V2.6 Pro,GLM-5.3-Flash,0.28591247,0.43719675
+subscription,OpenDesign Go Pro,USD,terminal,8,6,0,1.778308,0.80952381,28,28,4,23,2,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Pro,USD,vals,4,4,0,2.1233406,1,6,6,0,6,0,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,1,1
+subscription,OpenDesign Go Pro,USD,vials,5,5,0,0.98545945,-0.1,10,10,5,6,3,GPT-6 Luna,GLM-5.3-Flash,0.70628369,0.17729547
+subscription,Warp Build,USD,automation,21,21,0,1,1,210,210,0,202,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Build,USD,automation_legacy,2,2,0,1,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Build,USD,critpt,19,19,0,1,1,171,171,0,157,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Build,USD,documents,29,29,0,1,1,406,406,0,364,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Build,USD,gpqa,19,19,0,1,1,171,171,0,152,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Build,USD,hle,20,20,0,1,1,190,190,0,177,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Build,USD,hle_text,26,26,0,1,1,325,325,0,307,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Build,USD,ifbench,10,10,0,1,1,45,45,0,44,0,Grok 4.3,Grok 4.3,1,1
+subscription,Warp Build,USD,lcr,27,27,0,1,1,351,351,0,314,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Build,USD,mmmu,23,23,0,1,1,253,253,0,231,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Build,USD,native,24,24,0,1,1,276,276,0,259,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Build,USD,native21,8,8,0,1,1,28,28,0,23,0,Grok 4.5,Grok 4.5,1,1
+subscription,Warp Build,USD,native21_terminus,4,4,0,1,1,6,6,0,5,0,Gemini 3.1 Pro,Gemini 3.1 Pro,1,1
+subscription,Warp Build,USD,native40,17,17,0,1,1,136,136,0,130,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Warp Build,USD,physics,14,14,0,1,1,91,91,0,79,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Build,USD,rebench,3,3,0,1,1,3,3,0,2,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Warp Build,USD,rebench_claude,1,1,0,1,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Warp Build,USD,rebench_codex,1,1,0,1,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Warp Build,USD,rebench_july,2,2,0,1,1,1,1,0,1,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Build,USD,rebench_junie,1,1,0,1,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Warp Build,USD,scicode,23,23,0,1,1,253,253,0,235,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Build,USD,science,19,19,0,1,1,171,171,0,161,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Build,USD,tau3,17,17,0,1,1,136,136,0,116,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Build,USD,tb21,17,17,0,1,1,136,136,0,120,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Build,USD,tb40,28,28,0,1,1,378,378,0,353,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Build,USD,terminal,29,29,0,1,1,406,406,0,382,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Build,USD,vals,11,11,0,1,1,55,55,0,49,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Build,USD,vials,12,12,0,1,1,66,66,0,61,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Business,USD,automation,21,21,0,0.4,1,210,210,0,202,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Business,USD,automation_legacy,2,2,0,0.4,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Business,USD,critpt,19,19,0,0.4,1,171,171,0,157,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Business,USD,documents,29,29,0,0.4,1,406,406,0,364,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Business,USD,gpqa,19,19,0,0.4,1,171,171,0,152,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Business,USD,hle,20,20,0,0.4,1,190,190,0,177,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Business,USD,hle_text,26,26,0,0.4,1,325,325,0,307,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Business,USD,ifbench,10,10,0,0.4,1,45,45,0,44,0,Grok 4.3,Grok 4.3,1,1
+subscription,Warp Business,USD,lcr,27,27,0,0.4,1,351,351,0,314,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Business,USD,mmmu,23,23,0,0.4,1,253,253,0,231,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Business,USD,native,24,24,0,0.4,1,276,276,0,259,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Business,USD,native21,8,8,0,0.4,1,28,28,0,23,0,Grok 4.5,Grok 4.5,1,1
+subscription,Warp Business,USD,native21_terminus,4,4,0,0.4,1,6,6,0,5,0,Gemini 3.1 Pro,Gemini 3.1 Pro,1,1
+subscription,Warp Business,USD,native40,17,17,0,0.4,1,136,136,0,130,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Warp Business,USD,physics,14,14,0,0.4,1,91,91,0,79,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Business,USD,rebench,3,3,0,0.4,1,3,3,0,2,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Warp Business,USD,rebench_claude,1,1,0,0.4,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Warp Business,USD,rebench_codex,1,1,0,0.4,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Warp Business,USD,rebench_july,2,2,0,0.4,1,1,1,0,1,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Business,USD,rebench_junie,1,1,0,0.4,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Warp Business,USD,scicode,23,23,0,0.4,1,253,253,0,235,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Business,USD,science,19,19,0,0.4,1,171,171,0,161,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Business,USD,tau3,17,17,0,0.4,1,136,136,0,116,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Business,USD,tb21,17,17,0,0.4,1,136,136,0,120,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Business,USD,tb40,28,28,0,0.4,1,378,378,0,353,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Business,USD,terminal,29,29,0,0.4,1,406,406,0,382,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Business,USD,vals,11,11,0,0.4,1,55,55,0,49,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Business,USD,vials,12,12,0,0.4,1,66,66,0,61,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Max,USD,automation,21,21,0,1,1,210,210,0,202,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Max,USD,automation_legacy,2,2,0,1,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Max,USD,critpt,19,19,0,1,1,171,171,0,157,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Max,USD,documents,29,29,0,1,1,406,406,0,364,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Max,USD,gpqa,19,19,0,1,1,171,171,0,152,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Max,USD,hle,20,20,0,1,1,190,190,0,177,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Max,USD,hle_text,26,26,0,1,1,325,325,0,307,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Max,USD,ifbench,10,10,0,1,1,45,45,0,44,0,Grok 4.3,Grok 4.3,1,1
+subscription,Warp Max,USD,lcr,27,27,0,1,1,351,351,0,314,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Max,USD,mmmu,23,23,0,1,1,253,253,0,231,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Max,USD,native,24,24,0,1,1,276,276,0,259,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Max,USD,native21,8,8,0,1,1,28,28,0,23,0,Grok 4.5,Grok 4.5,1,1
+subscription,Warp Max,USD,native21_terminus,4,4,0,1,1,6,6,0,5,0,Gemini 3.1 Pro,Gemini 3.1 Pro,1,1
+subscription,Warp Max,USD,native40,17,17,0,1,1,136,136,0,130,0,GPT-6.1 Sol,GPT-6.1 Sol,1,1
+subscription,Warp Max,USD,physics,14,14,0,1,1,91,91,0,79,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Max,USD,rebench,3,3,0,1,1,3,3,0,2,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Warp Max,USD,rebench_claude,1,1,0,1,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Warp Max,USD,rebench_codex,1,1,0,1,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Warp Max,USD,rebench_july,2,2,0,1,1,1,1,0,1,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Max,USD,rebench_junie,1,1,0,1,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Warp Max,USD,scicode,23,23,0,1,1,253,253,0,235,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Warp Max,USD,science,19,19,0,1,1,171,171,0,161,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Max,USD,tau3,17,17,0,1,1,136,136,0,116,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Max,USD,tb21,17,17,0,1,1,136,136,0,120,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Warp Max,USD,tb40,28,28,0,1,1,378,378,0,353,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Max,USD,terminal,29,29,0,1,1,406,406,0,382,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Max,USD,vals,11,11,0,1,1,55,55,0,49,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Warp Max,USD,vials,12,12,0,1,1,66,66,0,61,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,automation,16,16,0,0.45454545,1,120,120,0,115,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,automation_legacy,2,2,0,0.45454545,1,1,1,0,1,0,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Zed Pro,USD,critpt,19,18,0,0.45454545,0.99824561,171,171,1,154,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,documents,24,14,1,0.45454545,0.97304348,276,276,13,239,2,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,gpqa,18,16,0,0.45454545,0.99793602,153,153,1,136,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Zed Pro,USD,hle,18,16,0,0.45454545,1,153,153,0,142,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,hle_text,25,23,0,0.45454545,0.99769231,300,300,2,281,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,ifbench,13,12,0,0.45454545,0.99450549,78,78,1,71,0,Claude Haiku 4.5,Claude Haiku 4.5,1,1
+subscription,Zed Pro,USD,lcr,25,22,1,0.45454545,0.99846154,300,300,2,267,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,mmmu,21,20,0,0.45454545,0.98701299,210,210,4,185,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,native,21,18,0,0.45386076,0.95844156,210,210,10,190,4,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Zed Pro,USD,native21,8,7,0,0.43621404,0.92857143,28,28,2,23,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Zed Pro,USD,native21_terminus,3,3,0,0.45365588,1,3,3,0,2,0,Claude Fable 5,Claude Fable 5,1,1
+subscription,Zed Pro,USD,native40,15,12,0,0.44820325,0.95,105,105,7,94,2,GPT-6.1 Sol,Claude Haiku 5.5,0.69577475,0.31473695
+subscription,Zed Pro,USD,physics,11,8,0,0.45454545,0.9,55,55,7,40,2,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Zed Pro,USD,rebench,8,8,0,0.45454545,1,28,28,0,23,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Zed Pro,USD,rebench_claude,1,1,0,0.45454545,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Zed Pro,USD,rebench_claude47,1,1,0,0.45454545,,0,0,0,0,0,Claude Opus 4.7,Claude Opus 4.7,1,1
+subscription,Zed Pro,USD,rebench_codex,1,1,0,0.45454545,,0,0,0,0,0,GPT-5.5,GPT-5.5,1,1
+subscription,Zed Pro,USD,rebench_july,5,5,0,0.45454545,1,10,10,0,10,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Zed Pro,USD,rebench_july_codex,1,1,0,0.58371189,,0,0,0,0,0,GPT-5.6 Sol,GPT-5.6 Sol,1,1
+subscription,Zed Pro,USD,rebench_junie,1,1,0,0.45454545,,0,0,0,0,0,Claude Opus 4.8,Claude Opus 4.8,1,1
+subscription,Zed Pro,USD,scicode,19,18,0,0.45454545,0.99824561,171,171,1,160,0,GPT-6 Luna,GPT-6 Luna,1,1
+subscription,Zed Pro,USD,science,19,11,1,0.45454545,0.94210526,171,171,11,158,7,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Zed Pro,USD,tau3,15,13,0,0.45454545,1,105,105,0,86,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Zed Pro,USD,tb21,14,12,0,0.45454545,0.99120879,91,91,2,79,0,GPT-5.6 Luna,GPT-5.6 Luna,1,1
+subscription,Zed Pro,USD,tb40,24,15,1,0.45454545,0.96782609,276,276,13,245,5,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Zed Pro,USD,terminal,24,15,0,0.45454545,0.96782609,276,276,13,247,5,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Zed Pro,USD,vals,10,10,0,0.45454545,0.84242424,45,45,6,39,5,GPT-6.2 Sol,GPT-6.2 Sol,1,1
+subscription,Zed Pro,USD,vials,10,10,0,0.45454545,1,45,45,0,40,0,GPT-6 Luna,GPT-6 Luna,1,1
