@@ -1,0 +1,164 @@
+\section{How many settings should we keep?}\label{sec:selection}
+
+Consider a team that can support two configurations in production.
+Each requires testing, a compatible toolchain, and measurements of its
+own. The first choice is judged against idling. The second is judged
+against the first. Its value lies in the operating conditions in which
+it changes the dispatch, weighted by how much it improves the outcome
+there. We begin with individual settings sharing one meter, then put
+the model identities back.
+
+\subsection{The cost of deleting a setting}
+
+Suppose the output frontier has $h$ positive edges of widths $w_j$
+and decreasing slopes $m_j$. Keeping a subsequence of exposed vertices
+joins each intervening block into a chord. Its slope is the
+width-weighted mean of the old slopes.
+By Theorem~\ref{thm:geometry}, the lost index is exactly the squared
+error of replacing their slopes by that mean. This gives a precise
+language for the intended approximation: compress the marginal
+productivity of the menu.
+
+\begin{theorem}[Menu compression]\label{thm:selection}
+For $n$ routes on a common meter, let $I_k$ be the greatest SPI attainable
+with at most $k$ settings. Then $I-I_k$ is the minimum weighted squared
+error of quantizing the $m_j$ with $k$ free centers and one fixed center
+at zero. The sequence $I_k$ has decreasing increments. An optimal
+shortlist takes $O(n\log n+kh)$ time for $k\le h$.
+\end{theorem}
+
+\begin{proof}[Construction]
+The best $k$-setting menu may be chosen among the original exposed
+vertices. With all other retained settings fixed, adding a point $(N,S)$
+gives the integral of a maximum of affine functions of that point. This
+is convex, increasing in $S$ and decreasing in $N$. A point below the
+efficient chain can therefore be replaced by one of the chain vertices
+without loss. Iterate.
+
+Each retained vertex ends a block of the original edges. For a block
+$B$ with weighted mean $\bar m_B$ the lost SPI is
+$\sum_{j\in B}w_j(m_j-\bar m_B)^2$. Any tail beyond the last retained
+vertex maps to zero. Conversely, nearest-center assignments to sorted
+yields are contiguous. Replacing centers by means and keeping the
+block endpoints implements such a quantizer by real settings.
+
+In input order an edge from knot $i$ to $j$ contributes
+$A(i,j)=(p_j-p_i)^2/(d_j-d_i)$. A longest path with $k$ edges suffices~\cite{Bellman1957}:
+\[
+  H_{\ell}(j)=\max_{i<j}\{H_{\ell-1}(i)+A(i,j)\},
+  \qquad H_1(j)=A(0,j).
+\]
+Here $H_\ell(j)$ is the best $\ell$-link score ending at $j$. Concavity of $P$ makes the link
+weights anti-Monge. Thus the maximizing predecessors are monotone
+and each layer admits linear-time matrix search~\cite{selection-SMAWK}.
+Exchanging tails of two optimal paths of lengths $k-1$ and $k+1$
+gives $2I_k\ge I_{k-1}+I_{k+1}$.
+Appendix~\ref{app:selection} proves the exchange and gives both the
+linear-time layer and the divide-and-conquer implementation used here.
+\end{proof}
+
+In the three-route example, keeping B and C represents the last 40
+starts at zero and loses only $40(0.1)^2=0.4$ of 24.4 SPI. Thus the
+fastest setting can be the least costly one to drop. The lost area also
+prices a deployment decision: when another slot costs a fixed amount
+of index, stop buying slots once the next increment falls below that cost.
+
+\subsection{A sharp law for the number of slots}
+
+The nominal number of models is a poor measure of the difficulty of
+compression. The relevant scale is the ratio of the highest marginal
+yield to the root-mean-square yield,
+\[
+  \kappa=p_*\sqrt{N_f/I},\qquad 1\le\kappa\le p_*/p_f,
+  \qquad p_f=R/N_f .
+\]
+The right bound follows from the root-mean-square inequality. It gives
+a desk check from the most accurate and highest-throughput settings
+alone. For instance, if their probabilities are within a factor of
+1.5, two slots suffice for at least 92.3\% of full SPI and four for at
+least 98.4\% (Corollary~\ref{cor:selection-finite}).
+
+\begin{theorem}[Range versus slots]\label{thm:slots}
+Over finite positive-SPI common-meter menus with $\kappa\le K$, write
+$r_k(K)=\inf I_k/I$. For fixed $K>1$, worst-case relative loss is
+asymptotic to $c(K)/k^2$ as $k\to\infty$, with $c(\sqrt3)=1/4$.
+For $K\to\infty$, uniformly in integers $k\ge1$, set
+$u=(\log K)/(2k)$ and $T(u)=\tanh(u)/u$. Then
+\[
+        r_k(K)\sim T(u),\qquad 1-r_k(K)\sim1-T(u).
+\]
+\end{theorem}
+
+\paragraph{Why logarithmic range?}
+Normalize $m$ by $p_*$ and distribute mass in proportion to edge
+width. A density proportional to $x^{-3}$ on $[1/K,1]$ distributes
+squared energy equally across units of $\log x$. A single optimal
+representative for an interval $[l,r]$ recovers, before normalization,
+\[
+ \frac{\left(\int_l^r x^{-2}\,dx\right)^2}{\int_l^r x^{-3}\,dx}
+   =2\tanh\!\left(\tfrac12\log(r/l)\right).
+\]
+Concavity makes equal log lengths optimal. This produces the curve
+$T(u)$ exactly for the continuous example. Finite menus approximate
+it. A randomly shifted grid on $\log(x+a)$ gives the matching universal
+guarantee; the shift $a$ controls behavior near zero. The full argument
+and the exact fixed-range constant appear in
+Theorem~\ref{thm:selection-sharp} and Corollary~\ref{cor:selection-transition}.
+
+The two limits in Theorem~\ref{thm:slots} describe both scarce and
+abundant slots. At $k\sim(\log K)/2$ the worst retained fraction tends
+to 76.16\%. As $K\to\infty$ with $k\gg\log K$, the loss is asymptotic to
+$(\log K)^2/(12k^2)$. Inverting the curve gives a slot budget.
+For a 99\% guarantee across the whole range class, the smallest
+budget grows as $2.87\log K$: solve $T(u)=0.99$ and use $1/(2u)$.
+
+How many slots did the actual menus need? In the 766 direct and
+subscription menus with one binding meter,
+binary grades and at least three exposed settings, the median retained
+fractions for one, two and three settings are 94.56\%, 99.44\% and
+99.97\%. Three slots already reach the 99\% target for 649 of the
+766 menus (Figure~\ref{fig:compression}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/shortlist}
+\caption{Two slots on Plus. Relative weekly passes at each floor
+against all ten GPT-6.2 Sol (S) and Astra (A) settings on Terminal.
+The inset compares integrated retention and the all-floor guarantee.}
+\label{fig:shortlist}
+\Description{Sol Low with Sol High preserves the whole frontier up
+to 58.08 percent, its peak. Sol High with Astra XHigh retains at least
+69.65 percent through 66.16 percent, while keeping 86.40 percent of SPI.}
+\end{figure}
+
+\subsection{Guaranteeing quality and buying model identities}
+
+A second optimization arises when any feasible quality requirement
+may arrive. At a desired retention fraction $\rho$, a row covers the
+prices for which its surplus line is at least $\rho U(t)$. These prices
+form an interval because $U$ is convex. Covering the price axis with
+$k$ intervals and maximizing the guaranteed fraction gives a widest
+path algorithm (Proposition~\ref{prop:selection-uniform}). Rows useful
+for connecting two intervals can lie below the full envelope. For this
+problem we retain all rows on the Pareto frontier of solo volume of
+passes and pass probability.
+
+Figure~\ref{fig:shortlist} illustrates the choice. With two slots,
+Sol Low and High retain 99.56\% of integrated value. They top out
+at 58.08\% mean quality. Sol High and Astra XHigh instead guarantee
+69.65\% of volume at every feasible floor. With three slots, the union
+of the two pairs retains 99.98\% of the index and guarantees 83.94\%
+of volume. Complementarity depends on what the team promises to keep.
+
+\input{sections/figure-procurement}
+
+One model identity can unlock a bundle of settings. On a common meter,
+the marginal gain of adding model $j$ to a menu $A$ is
+$2\int_0^1(U_j-U_A)_+\,dt$. It decreases as $A$ grows. Under an
+identity cap this submodularity gives greedy selection its classical
+$1-1/e$ guarantee~\cite{Nemhauser1978}. The distinction from individual
+settings is structural. The grouped problem is NP-hard even for
+bundles of three settings; bounded yield range admits a polynomial-time
+approximation scheme. Proposition~\ref{prop:selection-groups} proves the
+bounds and gives an exact search that branches on model identities
+while solving for the best settings inside each candidate.

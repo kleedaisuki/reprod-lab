@@ -1,0 +1,479 @@
+\section{Transferring a ranking to new work}\label{app:transfer}
+
+The decision is which models to measure on a new workload.
+We first identify what changes between workloads, then show how
+two measurements can turn a ranking into a shortlist of provably
+minimum size. Throughout this appendix a candidate is one model
+with its available effort settings. The score for model \(g\) on
+workload \(e\) is its own \(I_{20,ge}\), under direct API pricing at
+\(\$20/W\) per week, unless otherwise stated. The buyer can compare
+models on a workload without specifying the relative value of a
+scientific result and a document answer.
+
+\subsection{Which comparisons travel?}
+
+We use four populations of tasks. Artificial Analysis runs the same
+mini-swe-agent harness three times per task on Terminal-Bench
+4.1 (Terminal; 66 tasks)~\cite{AATerminal} and on
+Terminal-Bench-Science 0.1 (Science; 70 tasks)~\cite{AAScience}.
+GDP.pdf (Documents)~\cite{AAGDP} requires all criteria to pass on
+an individual run. AutomationBench 1.5.3 (Automation)~\cite{Zapier} checks
+the final state of a simulated company. Both have 100 tasks and
+five runs per task. We average per-run success and cost over all
+attempts, including failures. We keep the 20 models with quotes on
+all four panels, give each model equal weight, and recompute its
+efficient menu on each panel. Each rank correlation is Spearman's
+\(\rho\) with midranks.
+
+\begin{table}
+  \caption{Transfer on 20 models. Columns \(p_*,I\) give
+  rank correlations. Of 190 pairs, \(D\)
+  reverse order by SPI and \(D_{10}\) still reverse under independent
+  10\% cost perturbations. Retention compares the transferred
+  winner with the target winner.}
+  \label{tab:transfer-balanced}
+  \centering\small
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    Workloads & \(p_*\) & \(I\) & \(D\) & \(D_{10}\) & Retention\\
+    \midrule
+    Terminal--Science    & .862 & .898 & 25 &  8 & 66.8\%\\
+    Terminal--Documents  & .747 & .083 & 88 & 73 & 35.2\%\\
+    Terminal--Automation & .843 & .602 & 54 & 43 & 78.8\%\\
+    Science--Documents   & .771 & $-.078$ & 101 & 84 & 5.8\%\\
+    Science--Automation  & .809 & .424 & 71 & 58 & 35.7\%\\
+    Documents--Automation & .709 & .755 & 38 & 29 & 100\%\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Figure~\ref{fig:transfer} and Table~\ref{tab:transfer-balanced}
+separate rank agreement from value retained. A winner transferred
+from \(a\) to \(b\) retains \(I_{20,g_a b}/\max_g I_{20,gb}\), where
+\(g_a\) maximizes source SPI. On Science, GPT-6.3 Astra leads and
+GPT-6 Luna ranks eleventh. On Documents, Luna leads and Astra
+ranks sixteenth. Moving in one direction retains 5.8\%, moving in
+the other 6.1\%. Their workloads' peak-success rankings still have
+correlation .771. Removing one provider at a time gives SPI
+correlations from \(-.152\) to .055 for this pair of workloads and
+.782 to .925 for Terminal--Science.
+
+For a uniform cost multiplier \(s\) on one model, \(I\) scales as
+\(1/s\): scale every start rate by \(1/s\) in the support problem.
+More generally, if every setting's cost lies between \(0.9\) and
+\(1.1\) times its measured cost, the two uniform scalings bound
+the entire feasible set from outside and inside. Thus an order
+persists precisely when the larger index exceeds the smaller by a
+factor greater than \(1.1/0.9\) under independent perturbations.
+Applying this test on both panels gives \(D_{10}\).
+These counts describe shared pairs of models rather than independent
+draws.
+
+\paragraph{Inside a single workload.}
+For a positive menu let \(N_*\) be its maximum starts per week,
+\(p_*\) its peak acceptance, and \(R\) its maximum passes per week.
+Then
+\[
+  I=N_*p_*^2 J,\qquad
+  J=\frac{R}{N_*p_*}\,\frac{I/R}{p_*}\le 1 .
+\]
+The two factors compare realized throughput and effective quality
+with the separate capacity and accuracy limits. Both are at most
+one by \(R\le N_*p_*\) and the marginal-yield formula of
+Theorem~\ref{thm:geometry}, since \(m(N)\le p_*\).
+A single setting attains \(J=1\). Multiple settings can put the
+lowest price and the highest acceptance far apart.
+
+Across all 77 priced direct-API models on Terminal,
+\(\rho(I,p_*)=.912\), yet choosing the highest measured \(p_*\)
+retains just 4.2\% of the best SPI. Kimi K3.1 Pro passes 68.18\%
+at \(\$5.266\) per attempt; Muse Ember 1.1 passes 54.04\% at
+\(\$0.139\). Both have one quoted setting. The latter exchanges a
+factor of 1.59 in squared success for a factor of 37.84 in capacity.
+On Science the corresponding correlation is .876 and the
+highest-acceptance choice retains 76.7\%. This distinction lets a
+buyer apply a required acceptance floor first and compare the
+remaining options by productive capacity.
+
+\subsection{Identifying what changed}
+
+For each pair of workloads we now admit all shared models and,
+within each model, intersect the available effort labels. This changes
+the population deliberately. Terminal and Science share 50 such
+models, with SPI correlation .888. Taking just the highest common
+effort per model gives .813. On Science and Documents the
+corresponding correlations are .201 and .109. Common labels hold
+the choice set fixed while allowing token use and acceptance to vary.
+
+\paragraph{Swapping the cost and acceptance vectors.}
+Write \(I_{ab}\) for SPI evaluated with the acceptance vector from
+\(a\) and the debit vector from \(b\), optimizing the frontier anew.
+Averaging log changes over the two orders of substitution gives
+\[
+  g_p=\sqrt{\frac{I_{ba}I_{bb}}{I_{aa}I_{ab}}},\qquad
+  g_d=\sqrt{\frac{I_{ab}I_{bb}}{I_{aa}I_{ba}}}.
+\]
+For positive scores, \(g_pg_d=I_{bb}/I_{aa}\). A single setting
+gives \(g_p=(p_b/p_a)^2\) and \(g_d=d_a/d_b\).
+The signed cost contribution to dispersion is
+\(\operatorname{Cov}(\log g_d,L)/\operatorname{Var}(L)\), where
+\(L=\log(I_{bb}/I_{aa})\) across models with all four scores positive.
+The two contributions sum to one, including when one offsets the
+other. This accounting identity allows acceptance and price to
+change together in the observed data.
+
+\begin{table}
+  \caption{Transfer from Terminal. Rank correlations with
+    target SPI over \(n\) shared models, updating neither,
+    acceptance, or debit. The last column gives the mean
+    share of the best target \(H_i\) retained by freezing the
+    source choice on \(h\) multi-effort models.}
+  \label{tab:transfer-swap}
+  \centering\small
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    Target & \(n\) & Source & New \(p\) & New \(d\) & \(h\) & Kept\\
+    \midrule
+    Science & 50 & .888 & .993 & .866 & 28 & 95.9\%\\
+    Documents & 77 & .536 & .588 & .676 & 34 & 91.8\%\\
+    Automation & 21 & .662 & .819 & .796 & 20 & 84.0\%\\
+    GPQA Diamond & 46 & .079 & .621 & .112 & 11 & 38.6\%\\
+    Vals 4.1 & 21 & .923 & .948 & .956 & 0 & ---\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+For the last column of Table~\ref{tab:transfer-swap}, we maximize
+\(H_i\) on the source, restrict to at least two common efforts
+and positive indices on both sides, and weight each model equally.
+The table identifies two useful regimes.
+On Science, replacing only the acceptance vector almost restores
+the target ranking. Costs account for 3.0\% of log-change dispersion.
+On Vals AI's evaluation~\cite{atlas-Vals} of the same 66 terminal tasks, costs
+account for 86.4\%. The first comparison suggests measuring
+acceptance on new work; the second suggests measuring actual debit
+when changing execution systems. Changing only the verifiers is
+another control. The official Terminal-Bench 4.0 and 4.1 panels~\cite{TBench} have
+43 models with matching effort labels and SPI correlation .998 at
+the originally reported prices. The official and Artificial Analysis
+4.1 panels have 39 such models and correlation .955, yet the
+Artificial Analysis choice retains 18.3\% on the official panel.
+These comparisons reuse tasks and measure implementation sensitivity.
+
+\paragraph{A paired task check.}
+We resampled the official 4.1 tasks using the recorded per-run
+dollar costs. We retained settings with 330 positive observed costs,
+total cost matching the published total to the nearest cent, and
+an exact match in the pass count. This gives 21 settings from 14
+models. For each of 4,096 draws we sampled 66 tasks with replacement,
+using the same multiplicities for all models, kept the five runs
+of a task together, and rebuilt every menu. The full-sample leader,
+Gemini 4 Hydrogen, ranks first on 54.5\% of draws and among the
+first three on 97.6\%. Its paired SPI difference from GPT-6.1 Terra
+has 2.5th and 97.5th percentiles of \(-.0661\) and \(+.0815\)
+per reported dollar. A shortlist preserves useful choices across
+changes in the mix of tasks.
+
+\subsection{How many models should be measured?}
+
+A new workload arrives with many candidate models. We want to
+evaluate a few reference models, called \emph{probes}, and decide
+which additional models merit evaluation. Our response variable is
+the log of economic output per common budget, complementing
+work on completing accuracy matrices~\cite{transfer-BenchPress}.
+
+\paragraph{Measure specialization after removing scale.}
+On a complete positive matrix set \(Y_{ge}=\log I_{20,ge}\).
+Subtract model and workload means and restore the grand mean:
+\[
+  E_{ge}=Y_{ge}-\bar Y_{g\cdot}-\bar Y_{\cdot e}+\bar Y_{\cdot\cdot}.
+\]
+This removes both workload-specific units and any price multiplier
+common to all deployments of a model. Following additive main
+effects and multiplicative interaction analysis~\cite{transfer-AMMI},
+take a singular value decomposition of \(E\). In the balanced
+four-workload matrix, the model, workload, and interaction terms
+account for 33.2\%, 41.5\%, and 25.4\% of the total centered sum of
+squares, respectively, after rounding. The leading singular component
+accounts for 90.6\% of \(\|E\|_F^2\). Its unit workload vector, oriented
+positive on Terminal, is
+\((.317,.621,-.661,-.277)\) in the order Terminal, Science,
+Documents, Automation. This direction captures the change in
+specialization seen in Figure~\ref{fig:transfer}. Retaining only one
+highest common effort still gives 87.6\%.
+
+Adding HLE-Diamond and CritPt v2 Hard yields a second useful
+direction. Holding the same 19 models throughout, the leading
+component explains 90.9\% of interaction on the original four
+workloads and 61.4\% on all six. The second component adds
+29.0\%, with positive coefficients on the two exam tasks and
+negative coefficients on the other four. These in-sample results
+motivate the following prediction experiment.
+
+\paragraph{Probe selection and identification.}
+Remove the entire target column and recompute the decomposition.
+Let \(r_g\) be model \(g\)'s source mean log SPI. Affinely rescale the
+leading left singular vector so its coordinates \(z_g\) range from
+0 to 1. Probe the models \(L,H\) attaining these endpoints, observing
+target log SPI \(\widetilde y_L,\widetilde y_H\). A probe is a model's
+entire measured effort menu. Estimate
+\[
+  \widehat y_g =
+  r_g+(1-z_g)(\widetilde y_L-r_L)+z_g(\widetilde y_H-r_H).
+\]
+When the target residual \(y_g-r_g\) is affine in \(z_g\), two exact
+probes identify all target scores. This occurs for a rank-one
+interaction on the complete matrix when the source workloads retain
+a nonzero contrast: restricting the workload vector to its training
+entries and recentering preserves the model direction.
+
+For a second left singular vector \(u\), put
+\(h_g=u_g-(1-z_g)u_L-z_gu_H\). Choose \(T\) maximizing \(|h_T|\),
+the point making the largest triangle with the two fixed endpoints.
+For \(h_T\ne0\), add \((h_g/h_T)(\widetilde y_T-\widehat y_T)\)
+to the two-probe estimate. The correction vanishes at the original
+two probes and attains the observed discrepancy at the third.
+It identifies every affine response in \((z_g,u_g)\), since the
+three noncollinear observations determine the plane. The coefficient
+on the third discrepancy has magnitude at most one.
+
+\subsection{A minimum shortlist from two probes}
+
+Let \(\mathcal M\) denote the remaining models. A buyer evaluating
+a shortlist \(Q\subseteq\mathcal M\) obtains its best measured SPI.
+The target is to retain at least \(e^{-\gamma}\) of the best
+remaining model's SPI, for every target profile in a specified
+uncertainty set. The tolerance \(\gamma\ge0\) is in log units.
+Suppose every model, probes included, satisfies
+\(y_g-r_g=\alpha+\beta z_g+\delta_g\), with
+\(|\delta_g|\le\epsilon\), and each probe has observation error at
+most \(\eta\) in log SPI. The offsets and slopes are unrestricted;
+errors range independently throughout their bounds.
+
+\begin{proposition}[Minimax probes]\label{prop:transfer-endpoints}
+Among two-probe designs, measuring the endpoints minimizes
+the largest absolute log prediction error on the remaining models.
+The exact worst-case radius is \(2\epsilon+\eta\).
+\end{proposition}
+
+\begin{proof}
+For any two distinct probe coordinates \(z_a,z_b\), write
+\(t=(z_g-z_a)/(z_b-z_a)\). The possible log scores for an
+unmeasured \(g\) form an interval centered on the affine prediction
+with radius
+\[
+  \epsilon+(\epsilon+\eta)(|1-t|+|t|).
+\]
+Indeed each probe's affine component lies within
+\(\epsilon+\eta\) of its measured residual from the source mean.
+The two components vary independently because a unique affine
+function interpolates any two values. Adding the free residual at
+\(g\) gives the asserted interval, whose midpoint minimizes worst
+absolute error. The endpoint design makes every \(t\) lie in
+\([0,1]\), attaining the lower bound simultaneously for all \(g\).
+\end{proof}
+
+Using a common pair of probes correlates the prediction errors.
+We can exploit that dependence in the selection step.
+
+\begin{theorem}[Minimum transfer shortlist]\label{thm:transfer-cover}
+Use the two endpoint probes under the error bounds above.
+Write \(D=[-2(\epsilon+\eta),2(\epsilon+\eta)]\) and define
+\[
+  f_g(v)=\widehat y_g+z_gv,\qquad
+  M(v)=\max_{g\in\mathcal M} f_g(v),\quad v\in D.
+\]
+A smallest sufficient \(Q\) is obtained as follows.
+\begin{enumerate}
+\item If \(\gamma<2\epsilon\), take all \(g\) for which
+\(M(v)-f_g(v)<2\epsilon-\gamma\) somewhere on \(D\).
+This is the unique minimum.
+\item If \(\gamma\ge 2\epsilon\), cover \(D\) with as few intervals
+\(\{v\in D:M(v)-f_g(v)\le\gamma-2\epsilon\}\)
+as possible and select their models.
+\end{enumerate}
+Both branches admit \(O(n\log n)\) time and \(O(n)\) space for
+\(n=|\mathcal M|\).
+\end{theorem}
+
+\begin{proof}
+Write \(e_L,e_H\) for the probe-specific residuals plus observation
+errors. Substituting the measurements gives
+\[
+  y_g=\widehat y_g-e_L+z_g(e_L-e_H)+\delta_g .
+\]
+The term \(-e_L\) cancels from every comparison. Any \(v=e_L-e_H\)
+in \(D\) is attainable by splitting the difference equally and
+choosing the common intercept and slope to reproduce both observed
+probes. The remaining \(\delta_g\)'s are still free.
+
+Fix \(v\) and a nonempty \(Q\). An omitted model \(j\) can gain
+\(\epsilon\) while every selected model loses \(\epsilon\).
+Thus the necessary and sufficient condition, for every omitted \(j\)
+and every \(v\), is
+\[
+  f_j(v)+2\epsilon-\gamma\le\max_{g\in Q} f_g(v).
+\]
+When \(\gamma<2\epsilon\), any model in the stated strict band
+violates this condition if omitted, even against \(M(v)\).
+The forced set includes every nominal maximizer at every \(v\),
+so its own envelope equals \(M\), proving sufficiency.
+
+When \(\gamma\ge2\epsilon\), the condition holds automatically
+for selected models. Taking the maximum over all \(j\) now gives
+exactly the covering condition. Each \(M-f_g\) is convex; intersecting
+\(n\) linear inequalities gives its sublevel interval. The same
+intersection with strict inequalities tests the first branch.
+For the cover, start at the left endpoint; among intervals containing
+the current point, take one extending furthest right. It can replace
+the first interval in an optimal continuation while preserving the
+covered prefix. Iterating proves optimality.
+
+Direct intersection takes \(O(n^2)\) time. To accelerate it, build
+\(M\) once. Sort lines by slope, keeping the highest intercept at
+equal slopes. Append each line to a stack, removing the previous
+line whenever its new crossing precedes or equals its starting
+point. Each line enters and leaves at most once. Clip the result to
+\(D\). For any \(g\), the slopes of \(M-f_g\) are the same sorted
+slopes shifted by \(-z_g\). One binary search for a sign change
+locates a minimum, using the appropriate endpoint if the slopes
+have one sign. In the first branch its value settles membership.
+In the second, binary search on each monotone side at the stored
+breakpoints and linear interpolation give both ends of the closed
+interval. Thus all intervals, including their sorting and the final
+scan, take \(O(n\log n)\) time with linear storage.
+\end{proof}
+
+\paragraph{Unequal test costs.}
+For fixed probes and positive evaluation costs \(w_g\), the forced
+set is still optimal in the first branch. In the second, write
+\([l_g,r'_g]\) for a nonempty interval clipped to \(D=[a,b]\).
+For \(a<b\), let \(V(x)\) be the minimum cost of extending a prefix
+that has reached \(x\). Compute
+\[
+  V(b)=0,\qquad
+  V(x)=\min_{g:\,l_g\le x<r'_g}\{w_g+V(r'_g)\}.
+\]
+Any continuation must include an interval extending past \(x\);
+one such interval can be used first. The recursion visits only
+\(a\) and right endpoints in decreasing order. Direct evaluation
+costs \(O(n^2)\). Equivalently, traverse the same edges forward:
+initialize the cost of reaching \(a\) to zero. At each right
+endpoint \(r'_g\), interval \(g\) offers its fee plus the minimum
+cost of reaching an endpoint in \([l_g,r'_g)\), including \(a\)
+when eligible. A range-minimum tree over the sorted endpoints
+handles all queries and updates in \(O(n\log n)\) total time.
+For \(a=b\), choose the cheapest interval containing that
+point. The result is a threshold on the evaluation budget:
+it prices a guaranteed fraction of the available production rate.
+
+\paragraph{How much error can a fixed number of tests absorb?}
+Take exact probe observations and require full retention,
+\(\eta=\gamma=0\). Define the entry radius of \(g\) by
+\[
+  \tau_g=\tfrac12\min_{v\in\mathbb R}
+  \max\{\,|v|,\ M(v)-f_g(v)\,\},
+\]
+extending the lines to the whole real axis. This is a linear
+program in two variables. A model is forced exactly when
+\(\tau_g<\epsilon\): if the strict gap occurs at an endpoint,
+continuity lets us move slightly inside. Thus the \(k\) smallest
+entry radii give a shortlist of size \(k<n\) with the largest
+guaranteed radius, the \((k+1)\)-st smallest \(\tau_g\). At radius
+zero one keeps a nominal maximizer. The factor \(e^{\tau_{(k+1)}}\)
+measures tolerance to multiplicative departures from an affine
+target profile; it is a property of the decision, independent of
+the measured residuals on the withheld candidates.
+
+\subsection{Whole-workload holdouts}
+
+\begin{table}
+  \caption{Two probes and 18 withheld models per fold.
+    Rank correlations compare scale, nearest and contrast
+    estimates. The last columns give the factor error and
+    first-choice retention for the contrast estimate.}
+  \label{tab:transfer-holdouts}
+  \centering\small
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    Target & Scale & Near & Contrast & Error & First\\
+    \midrule
+    Terminal   & .730 & .878 & .853 & 1.44 & 100\%\\
+    Science    & .521 & .874 & .917 & 1.82 & 100\%\\
+    Documents  & .478 & .866 & .825 & 1.84 & 100\%\\
+    Automation & .783 & .606 & .938 & 1.46 & 78.8\%\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Each fold refits the interaction directions after removing the
+target, then reads only the two measured probe scores on it.
+In the four-workload cohort the probes are GPT-6.3 Astra and
+GPT-5.6 Luna except when Science is withheld, where Gemini 3.8
+Flash replaces Luna. The \emph{scale} baseline adds to \(r_g\) the
+mean correction across the two probes. The \emph{nearest} baseline
+chooses the source whose probe log ratio is closest to the target
+log ratio, then adjusts its mean using those probes.
+\emph{Contrast} uses the affine estimate.
+The error factor is
+\(\exp(\operatorname{mean}_g|\widehat y_g-y_g|)\)
+on the withheld models.
+
+Table~\ref{tab:transfer-holdouts} compares target SPI for the top
+forecast with the maximum SPI over withheld models.
+The first three by contrast contain a target winner in all four folds.
+A uniformly sampled three-model shortlist would retain 39.0--54.3\%
+in expectation across the folds, averaging over all triples.
+
+The optimal three-test tolerance factors \(e^{\tau_{(4)}}\) are
+1.572, 1.927, 1.592 and 1.341 in table order. For the forecast's
+first three the corresponding factors are 1.572, 1.899, 1.547
+and 1.341. These are conditional guarantees under the specified
+residual bounds, separate from the observed retentions.
+In the Science fold, the certified choice replaces Gemini 4 Neon
+with Gemini 4 Hydrogen while retaining GPT-6.1 Terra and GPT-6.1 Sol.
+The latter two models remain the first two by forecast; the extra
+test buys exposure to a different slope.
+
+For a separate check, we enumerated all triples in the four folds
+of 18 candidates and the six folds of 17 candidates, 7,344 triples
+in all. For each triple, the worst missed log score occurs at a
+slope interval endpoint or at a crossing of two selected lines:
+between crossings the selected maximum is affine and the outside
+maximum convex. Evaluating these points confirmed the certified
+three-test threshold in every fold, with a challenge
+\(10^{-6}\) above the claimed log radius.
+
+\begin{table}[b]
+  \caption{Adding a third probe on six workloads. Each fold
+    holds out the same 16 models from both methods. Columns
+    2--3 report rank correlation, columns 4--5 best-of-three
+    retention. The second direction expands the range of
+    specializations covered by the probes.}
+  \label{tab:transfer-third}
+  \centering\small
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Correlation} & \multicolumn{2}{c}{Retention}\\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Target & Two & Three & Two & Three\\
+    \midrule
+    Terminal   & .718 & .768 & 100\% & 100\%\\
+    Science    & .729 & .859 & 100\% & 100\%\\
+    Documents  & .326 & .782 & 38.3\% & 100\%\\
+    Automation & .806 & .844 & 100\% & 100\%\\
+    HLE-Diamond & .703 & .753 & 100\% & 100\%\\
+    CritPt v2 Hard & .815 & .679 & 100\% & 96.2\%\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+The six-workload comparison in Table~\ref{tab:transfer-third}
+excludes all three probes from both methods to isolate the value
+of the additional measurement. On Documents it reduces the
+error factor from 3.96 to 2.05, and the shortlist recovers the
+winner. The top forecast alone retains 15.0\% there. This is the
+decision for which a second direction is useful: identifying a
+small set to evaluate on the new workload. The costs of probing
+and testing finalists are one-time evaluation costs, distinct
+from each finalist's steady-state SPI.

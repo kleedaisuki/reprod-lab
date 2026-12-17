@@ -1,0 +1,160 @@
+\section{Reproducing the measurements and decisions}\label{app:reproducibility}
+
+A reader can recover every model and purchase menu from two quantities
+per route: its mean reward and its vector of resource debits. In
+this snapshot, even the most complex purchase menu takes only
+two simultaneous resource constraints to reconstruct.
+The \emph{Evidence Companion} contains the measurements, numerical results
+and a self-contained \emph{Evidence Atlas}. The \emph{Reproduction Kit}
+contains the full experimental procedures. Both refer to the
+December 17, 2026 snapshot.
+
+\subsection{Which records belong together?}
+
+The \emph{Measurement coverage} ledger identifies a setting by workload,
+model label and effort, retaining its harness, release and source identity.
+Of 5,506 settings, 4,870 admit at least one price. The other 636 preserve
+their measured outcome. The \emph{Priced settings} ledger adds the payment
+channel and product. For example, a single evaluation can identify a
+benchmark bill, a direct tariff and several subscription debits. We join
+on setting identity and carry the same $p_i$ into every such calculation
+(Table~\ref{tab:reproducibility-ledgers}).
+
+\begin{table}[t]
+\caption{Price assignments to measured settings. Rows count
+setting--payment pairs; multiple rows can refer to one observation.}
+\label{tab:reproducibility-ledgers}
+\small
+\begin{tabularx}{\columnwidth}{@{}l r X@{}}
+\toprule
+Channel & Rows & Price identified by the record\\
+\midrule
+Direct API & 2,708 & 2,114 token repricings and 594 matched cost proxies\\
+Subscription & 42,614 & Resource debits for 78 products\\
+Hosted & 930 & Third-party deployment estimates\\
+Board & 4,387 & 4,362 published costs and 25 reconstructions\\
+Archive & 1,009 & Historical tariffs or bill proxies\\
+Retired & 1,795 & 22 earlier subscription offers\\
+\midrule
+Total & 53,443 & 45 workload panels\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The \emph{Panel Register} gives the task unit, repetition count and scoring
+rule. Forty-three panels grade binary outcomes. FrontierCode-AA and
+the Coding Agent Index grade partial credit; their output unit is a
+score equivalent. The \emph{Model menus} ledger groups efforts within
+one paid model, and the \emph{Purchase menus} ledger groups eligible
+models within one purchase. The \emph{Tier evidence} ledger records
+the client, observation period, meter unit, reference and transfer
+assumption for each allowance scenario. Customer prices refer to
+ordinary recurring terms. Independent grants enter as separate resources
+when claimed. The \emph{Data Dictionary} defines the units and joins;
+the \emph{Citation Register} links the extracts to the original sources.
+
+\subsection{A hand reconstruction}
+
+Take GPT-6.2 Sol on the Artificial Analysis version of Terminal-Bench
+4.1~\cite{AATerminal}. The High effort has $p=115/198$. Pricing its
+mean token vector at the direct tariff~\cite{tariffs-OpenAIAPI} gives
+\$0.7705673 per start. At \$20 per month its debit is
+$d=Wc/20=0.1675261$. The implied weekly totals are 5.9692 starts,
+3.4670 passes and $H=2.0136$. The observed-allowance transfer to
+ChatGPT Plus changes this debit to 0.0164651, giving $H=20.4880$
+under that calibration (Appendix~\ref{app:tariffs}).
+
+All five API settings enter the same calculation. In increasing order
+of debit, Low, High and Max form the upper boundary with the origin.
+Their successive contributions $(\Delta p)^2/\Delta d$ are
+1.885402, 0.446398 and 0.003590. The total $I=2.335389$ uses the
+unrounded measurements. This calculation recovers the optimal
+single setting (High), the largest raw output (Low), and the capacity
+of the menu from the same five pairs.
+
+\subsection{Independent reconstruction of every menu}
+
+A resource attaining the largest debit of every route suffices for
+the scalar calculation. All 25,004 model menus and 2,102 of the
+2,174 purchase menus have this property. Each of the remaining 72
+purchase menus has exactly two resource constraints. In this snapshot
+a complete independent reconstruction is therefore elementary.
+For each such menu include the origin and each full-capacity single
+route. For every pair $i,j$, solve
+\[
+  \begin{bmatrix}a_{1i}&a_{1j}\\a_{2i}&a_{2j}\end{bmatrix}
+  \begin{bmatrix}x_i\\x_j\end{bmatrix}
+  =\begin{bmatrix}1\\1\end{bmatrix}.
+\]
+Keep the nonnegative solutions of nonsingular systems. This exhausts
+the basic feasible allocations: at most two variables can be positive,
+and a vertex with two positive variables requires both constraints
+to bind. Map each nonzero allocation to $(1/N,S/N)$ and apply the
+same scalar boundary calculation. The Atlas implements this procedure
+directly from the debit vectors. For each reported value $z$, measure
+the discrepancy by $|\hat z-z|/\max\{1,|z|\}$. Across all 27,178
+menus, the maximum discrepancy was $6.40\times10^{-16}$ or less
+for $I$ and $3.02\times10^{-16}$ or less for $R$. Integrating the
+piecewise affine debit formula for $q/D(q)$ independently in the
+Atlas gives a maximum discrepancy below $6.65\times10^{-16}$ for
+$A_{\rm pool}$. All three reconstructions start from the published
+measurements.
+
+\subsection{Replication checklist}
+
+\begin{enumerate}
+\item \textbf{Hold the workload fixed.} Average the bill over all
+starts, including failures. On issue panels with unequal repetitions,
+average within issue first and then give each issue equal weight
+within the stated cohort~\cite{NebiusTrajectories,SWERebenchBib}.
+Keep versions of AutomationBench and their task populations
+separate~\cite{Zapier}. The native and Artificial Analysis terminal
+runs share a task set and use different execution protocols~\cite{TBench,AATerminal}.
+\item \textbf{Attach prices once.} Use the active direct or seat
+ledger for a current purchase. A shared-meter constraint sums all
+charged starts. Scale a direct menu by the monthly cash remaining
+after whole products are paid for. The baseline uses sufficient
+short windows, zero peak-price share and headless Claude usage.
+The tariff alternatives change the relevant debit vectors before
+reoptimizing.
+\item \textbf{Match the decision.} For the quality experiments,
+allow one personal USD product per family and a direct cash balance.
+On each fixed-cart interval interpolate $D_C(q)$, then compute
+$q/D_C(q)$ for positive $q$. At a switch the interval ending there
+owns the point, and the next interval gives the right limit.
+When renewals may change the purchase, average starts and passes by
+time before taking their ratio (Appendix~\ref{app:renewal}).
+For a constrained dispatch, the \emph{Procurement requests} identify
+the objective, admissible routes, workloads and resource caps.
+Compare the attained objective against its recorded bound;
+allocations can tie (Appendix~\ref{app:planning}).
+\item \textbf{Resample common tasks together.} In the native
+cluster analysis, 21 reconciled settings on 14 models share 66 tasks.
+Each of 4,096 draws resamples the 66 task identifiers with replacement
+using the same multiplicities for all models, retaining five executions,
+their costs and grades per task. The random stream uses seed sequence
+$(117,13)$. Refit the menu on every draw. Repricing copies of a task
+inherit its multiplicity.
+\end{enumerate}
+
+\paragraph{Resources and integrity.}
+The numerical reconstruction uses a general-purpose CPU, Python 3.14.7,
+NumPy 2.5.5 and SciPy 1.18.1 with HiGHS for linear and mixed-integer
+optimization~\cite{reproducibility-HiGHS}. The frozen inputs permit
+offline recomputation. The Atlas runs independently in a browser;
+our offline runs in Chrome 158 used about 160 MB of JavaScript heap
+after loading the ledger and 230 MB with the full price table open.
+SHA-256 digests identify the uncompressed records, and the market
+manifest links results to the input versions used to generate them.
+
+\paragraph{Data credit.}
+We selected numeric trials and aggregated usage and outcomes from the
+Nebius SWE-rebench trajectory compilation~\cite{NebiusTrajectories},
+matched weekly plan summaries from Wokey~\cite{tariffs-ClaudeWokey},
+and converted measured Claude counts from tokenusage.dev's research
+note 009 to millions~\cite{reproducibility-Tokenusage}.
+These source compilations carry CC BY 4.0 attribution~\cite{reproducibility-CC}.
+The accompanying notices identify the original sources and changes.
+The VulcanBench extracts retain the authors' license and
+notice~\cite{practice-VulcanOpenAI,practice-Astra62}.
+Each source's terms govern its own material.

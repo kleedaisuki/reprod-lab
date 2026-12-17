@@ -1,0 +1,217 @@
+\section{What changes when the bill changes?}\label{sec:price}
+
+\subsection{The matched experiment}
+
+We freeze a task population, harness, model release, effort and fallback
+policy. We then change the bill. This separates what the system achieved
+from the rate at which a buyer could afford to do it. All numerical
+purchase comparisons below are conditional projections from the
+December 17, 2026 snapshot. Our principal workload, \emph{Terminal}, is
+Artificial Analysis (AA) Terminal-Bench 4.1: 66 tasks, three runs per
+task, a common mini-swe-agent harness~\cite{AATerminal}. We retain the
+native and Vals executions of this task set as separate panels.
+
+The ledger spans 45 panels, including 43 with binary grades. Of 5,506
+measured settings, 4,870 have a defensible price in at least one channel.
+Attaching alternative bills yields 53,443 priced rows, including 78 active
+subscription products and 22 historical offers. We distinguish direct
+APIs, third-party hosting, original benchmark charges, historical tariffs,
+and active or retired subscriptions. Of 2,708 direct rows, 2,114
+reconstruct published token tariffs and 594 use the bill for a matched
+workflow, including evaluated fallback configurations. We use binary
+panels for claims about passes. The atlas reports the two graded panels
+in score units (Appendix~\ref{app:atlas}).
+
+For an effort with direct charge $c_i$, monthly seat fee $f$ and
+single-route debit $d_i$, the ratio of seat to cash starts at equal
+spend is
+\begin{equation}\label{eq:subsidy}
+                      G_i=\frac{Wc_i}{f d_i}.
+\end{equation}
+This is the buyer's effective subsidy, a ratio of purchasing powers.
+It prices the whole allowance devoted to this route. When it changes
+with the route, adding the resulting dollar equivalents across models
+would spend the same balance several times.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/prices}
+\caption{Repricing identical terminal runs at \$20 per month.
+(a,b) Filled markers maximize single-effort $H_i$ for each model.
+XH and P denote XHigh and Persistent. (c) Each point prices one of
+eight models on its common effort menu. Contours give equal weekly
+subscription SPI. GPT-6.3 Astra moves above the Sol contour through
+its exchange rate, while both models keep their preferred effort.}
+\label{fig:prices}
+\Description{Sol High and both Astra Low settings maximize the
+respective model's single-setting score. The Sol menu leads on API at
+2.335. A 23.22-fold gain lifts 6.3 Astra from 2.069 to 48.03 on Plus,
+ahead of Sol at 23.76.}
+\end{figure*}
+
+\paragraph{How to read an effort ladder.}
+A common multiplier $g$ on the volumes of all efforts multiplies
+$U,F,I$ and $R$ by $g$ and preserves the optimal job shares.
+The same effort advice therefore survives an exchange-rate change
+\emph{within} a model while model rankings can reverse. To compare
+fees, write $I_{20}=20I/f$ for weekly SPI per \$20 of monthly spend.
+A purchase still costs the full fee.
+
+Take the 43 efforts shared by ChatGPT Plus and direct billing on
+Terminal. Sol High costs \$0.771 per attempt at direct tariffs. Using
+the calibrated \$46.80 weekly equivalent for that model gives 60.73
+starts on Plus. Its $115/198$ pass fraction yields 35.28 expected
+passes and 20.49 SPI. Low buys 133.70 starts and 50.64 passes, but
+only 19.18 SPI. Advice to use High is a statement about the objective.
+The calibration uses a six-window Plus observation; Pro tiers have
+their own measurements and clocks~\cite{tariffs-GPTPlus,tariffs-GPTLimits,tariffs-GPTPro}.
+
+\begin{table}[t]
+\caption{Reading an effort ladder on Terminal. Each API column uses
+\$20/month. The subscription is ChatGPT Plus for GPT models and Claude
+Pro for Opus. $H$ uses one setting and $I$ the model's entire menu.}
+\label{tab:effort}
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{API}&\multicolumn{2}{c}{Subscription}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Model & Best $H$ & $H$ & $I$ & $H$ & $I$\\
+\midrule
+GPT-6.2 Sol   & High   & 2.014&2.335&20.49&23.76\\
+GPT-6.2 Astra & Low    & 1.505&1.556&11.45&11.84\\
+GPT-6.3 Astra & Low    & 1.964&2.069&45.60&48.03\\
+Opus 5.5      & Medium & 0.320&0.333&13.59&14.13\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\input{sections/figure-displacement}
+
+The exchange-rate advantage of 6.3 Astra over 6.2 Sol need only exceed
+$2.335/2.069=1.129$ to reverse their integrated ranking. The observed
+ratio of weekly equivalents is $106.80/46.80=2.282$
+(Figure~\ref{fig:prices}). The threshold for maximum passes $R$ is 1.229;
+for all quality floors together it is 1.440. On document tasks, the
+integrated threshold rises to 3.205 and Sol stays ahead.
+
+The useful quantity to carry between markets is the \emph{exchange
+rate at indifference}. To replace B with A at every operating point,
+A needs at least $\sup_q F_B(q)/F_A(q)$ times its current capacity,
+taking the ratio where B delivers positive output. Theorem~\ref{thm:order}
+gives the same threshold from prices. A change in the allowance moves
+the buyer across these thresholds. A change of work moves the thresholds
+themselves. If B can serve a quality beyond A's reach, the replacement
+rate is infinite: volume can compensate for cost, but it cannot buy
+access to a missing quality level.
+
+Table~\ref{tab:effort} includes Claude Opus 5.5 under the benchmark's
+default fallback policy, with its workflow bill and an independently
+calibrated noninteractive Claude Code meter~\cite{tariffs-Atlas,tariffs-AnthropicAPI}.
+Medium alone retains 96.2\% of that model's Claude Pro SPI. Increasing
+the failure loss to one success favors High. A guarantee on the pass
+fraction would instead direct us to the corresponding edge of $P$.
+
+\input{sections/displacement}
+
+\subsection{A price change has two effects}\label{sec:exchange}
+
+A new bill makes the old dispatch cheaper or dearer. It also makes
+a different dispatch attractive. There is an exact way to separate
+the two effects. Compare matched routes in one shared pool under two
+tariffs, writing primes for the new tariff and $g_i=N_i'/N_i=d_i/d_i'$ for
+each route's volume multiplier. Hold the pass probabilities fixed.
+Let $T_i$ be the set of prices at which the old rule selects route
+$i$, assigning ties consistently. Define
+\[
+ e_i=\frac{2}{I}\int_{T_i}U(t)\,dt,\qquad
+ \ell_i(q)=d_ix_i(q),
+\]
+where $x(q)$ is an optimal full-budget dispatch at the specified
+floor. Each vector sums to one. The first is a share of surplus area;
+the second is a share of the bill.
+
+\begin{theorem}[Repricing a rule and a recipe]\label{thm:exchange}
+Take $q$ with $F(q)>0$. With primed weights evaluated on the new bill,
+\begin{equation}\label{eq:exchange}
+\begin{aligned}
+ \sum_i e_i g_i
+    &\ \le\ \frac{I'}{I}\ \le\
+         \left(\sum_i e'_i/g_i\right)^{-1},\\
+ \left(\sum_i \ell_i(q)/g_i\right)^{-1}
+    &\ \le\ \frac{F'(q)}{F(q)}\ \le\
+         \sum_i \ell'_i(q)g_i .
+\end{aligned}
+\end{equation}
+The left sides are attainable. The first keeps the old route at each
+price. The second keeps the old fractions of jobs at the target quality.
+\end{theorem}
+
+\begin{proof}
+At a price won by $i$, retaining the same route scales its surplus by
+$g_i$. Integrate. At a fixed quality, running the same job counts under
+the new bill costs $\sum_i d_i x_i/g_i$ weekly allowances.
+Divide all counts by this cost. The mean is unchanged and volume scales
+by the reciprocal. Exchange the two tariffs to obtain the upper bounds.
+\end{proof}
+
+The arithmetic and harmonic means trade places because the commitments
+differ. A price policy fixes \emph{which} configuration to run, then
+uses its new volume. A quality policy fixes a \emph{recipe}, then scales
+all ingredients together. At a differentiable point $e_i$ and $\ell_i$
+are the corresponding elasticities with respect to $N_i$
+(Appendices~\ref{app:geometry} and~\ref{app:tariffs}).
+
+\paragraph{A new tariff can be worth learning.}
+On the 43 shared GPT settings replaying the API decision at each price
+realizes $9.51$ times the original integrated surplus. Choosing anew
+at Plus rates realizes $19.68$ times. Thus $1-9.51/19.68=51.7\%$ of the repriced
+menu's value comes from changing dispatch. At $q=0.60$ the corresponding
+share is 11.3\%. By contrast, the matched Google AI Pro rule captures
+over 99.9\% of the repriced SPI as it stands.
+Appendix~\ref{app:exposure} applies both experiments to 1,778 matched
+transfers.
+
+\input{sections/figure-compression}
+
+\paragraph{What a higher tier buys.}
+Consider the \$10 OpenCode Go and the \$40 Go Plus
+plans~\cite{tariffs-Go,tariffs-GoCard}. On the terminal frontier the
+Ember allowance grows fourfold and the Kimi allowance doubles. Under Go,
+Kimi carries 0.19\% of the surplus area but 96.50\% of the bill at a
+60\% floor. Both tariffs assign 42.14\% of jobs to Kimi at that floor; under
+Go Plus they cost 98.22\% of that meter.
+Equation~\eqref{eq:exchange} gives the exact volume multiplier
+$[0.0350/4+0.9650/2]^{-1}=2.036$. The integrated multiplier is 3.996.
+The same upgrade is a fourfold purchase of one service and a twofold
+purchase of another.
+
+\paragraph{The alternative use of cash.}
+A customer committed to a specific model wants the matched price ratio.
+A customer free to substitute models wants the best use of the money.
+On Terminal, 74 of the 78 current subscriptions beat equal-spend API
+access on their respective shared settings; 29 beat the unrestricted
+direct menu. These comparisons use each plan's own billing unit,
+including 22 yuan-denominated offers at the stated reference conversion
+(Appendix~\ref{app:atlas}). The direct menu itself is a valuable option.
+The highest single-route success probability among 77 API model labels
+belongs to Kimi K3.1 Pro. Its SPI is 4.2\% of the best model's, despite
+a rank correlation of 0.912 between peak quality and SPI across all 77.
+A high correlation describes the whole list. A buyer pays the opportunity
+cost at its top.
+
+\paragraph{What a model release contributes.}
+Consider DeepSeek V4.1 Flash Max, an open-weight model with a direct
+API. Moving from the October to the December revision raises terminal
+successes from 64 to 105 in 198 attempts each. Squared success rises
+$2.69\times$, while benchmark-priced volume falls to $0.70$ of its
+previous level. The off-peak direct price then doubles volume and
+Go adds another factor of ten. Of the resulting $37.68\times$ change in
+single-setting value per dollar, a factor of twenty is available by
+changing the purchase and timing of \emph{the same} December execution
+\cite{atlas-DeepSeek,tariffs-GoCard}. Still-listed older models also
+supply useful options. At a 65\% floor, the direct optimum gives
+79.09\% of Terminal starts to 6.2 Astra XHigh, raising passes from
+1.154 to 1.177 per week at \$20 per month. That route adds less than
+0.002\% to the unrestricted integrated score.

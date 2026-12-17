@@ -1,0 +1,108 @@
+% Main entry point. Build with pdfLaTeX, BibTeX, and two more pdfLaTeX passes.
+\documentclass[sigconf,screen,anonymous,nonacm]{acmart}
+\input{preamble}
+
+\title[Mathematical Principles of Model Selection]{What Does an AI Subscription Buy?\texorpdfstring{\\}{ }Mathematical Principles of Model Selection}
+\author{Anonymous}
+
+\begin{document}
+\begin{abstract}
+A model subscription buys the right to allocate scarce inference across
+tasks. How much useful work does that right produce when there is always
+another job? We represent a purchase by the attainable pairs of jobs
+started and accepted per week. One purchase can replace another for
+every failure cost precisely when it can match each output with at
+most as many failures. A new model earns its place by covering the
+return on the work it displaces. A symmetry between per-job and
+per-week accounting singles out a quadratic index;
+its centroid gives an executable policy. Averaging over quality targets
+reveals a different quantity, the value of pooling, which we bound
+sharply using the best single setting.
+We prove that a fixed purchase preserves the same worst-case fraction
+against three informed buyers: one who knows the failure cost, one who knows
+the quality target, and one who can also change purchases at renewal. Selecting individual reasoning
+settings becomes scalar quantization, with a sharp law for the number of
+slots needed as heterogeneity grows. We evaluate 78 subscriptions on
+a ledger spanning 45 benchmark panels, and check the link to practice
+with account traces and held-out task replays. In a terminal workload
+at \$40 per month, the index-maximizing purchase can deliver an estimated
+7.33 passes per week at 60\% mean quality. Buying for that requirement
+yields 71.83. A third purchase guarantees 64.4\% of the best attainable
+output at \emph{every} feasible quality.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10003752.10003809</concept_id>
+<concept_desc>Theory of computation~Design and analysis of algorithms</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10002950.10003714</concept_id>
+<concept_desc>Mathematics of computing~Mathematical analysis</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010257</concept_id>
+<concept_desc>Computing methodologies~Machine learning</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Theory of computation~Design and analysis of algorithms}
+\ccsdesc[300]{Mathematics of computing~Mathematical analysis}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+\keywords{model selection, inference economics, resource allocation, quantization, robust optimization}
+
+\begin{teaserfigure}
+\centering
+\includegraphics[width=\textwidth]{figures/decisions}
+\caption{Three optimal uses of the same \$40. Each column asks a different question of the same
+Artificial Analysis Terminal-Bench 4.1 runs. Bars share a scale within a column.
+The second purchase includes one cent of API calls; the third combines ChatGPT Plus, Command Code GOAT
+and OpenCode Go. The right column compares each fixed purchase with a buyer who knows the
+quality requirement in advance. Section~\ref{sec:purchase} derives all three decisions.}
+\label{fig:choices}
+\Description{Go Plus maximizes integrated value. Plus with Google AI Pro maximizes passes at a sixty percent floor. Plus with GOAT and Go preserves at least sixty-four percent of the attainable output under all achievable floors.}
+\end{teaserfigure}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/primitives}
+\input{sections/geometry}
+\input{sections/pooling}
+\input{sections/prices}
+\input{sections/selection}
+\input{sections/purchase}
+\input{sections/transfer}
+\input{sections/field}
+\input{sections/discussion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{bib/core,bib/literature,bib/geometry,bib/pooling,bib/selection,bib/renewal,bib/planning,bib/tariffs,bib/experiments,bib/transfer,bib/field,bib/practice,bib/atlas,bib/reproducibility,bib/clocks}
+
+\newpage
+\appendix
+\input{appendix/guide}
+\input{appendix/geometry}
+\input{appendix/certificates}
+\input{appendix/selection}
+\input{appendix/renewal}
+\input{appendix/commitment}
+\input{appendix/planning}
+\input{appendix/tariffs}
+\input{appendix/exposure}
+\input{appendix/experiments}
+\input{appendix/pooling}
+\input{appendix/transfer}
+\input{appendix/field}
+\input{appendix/practice}
+\input{appendix/clocks}
+\input{appendix/discovery}
+\input{appendix/reproducibility}
+\input{appendix/receipt}
+\clearpage
+\input{appendix/atlas}
+\clearpage
+\end{document}

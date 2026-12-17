@@ -1,0 +1,78 @@
+\section{Accounting for a change of meter}\label{app:exposure}
+
+A capacity multiplier and the option to change effort both increase
+the service available after an upgrade. To identify the part attributable
+to dispatch, we restrict the buyer to the same set of executions on both
+sides of a repricing.
+
+\paragraph{Sample construction.}
+Match panel, versioned execution, model and effort, requiring identical
+grades. For the API-to-seat study use current USD subscriptions with a
+direct API comparison. For upgrades use adjacent tiers of the same
+billing unit within a family and currency. Keep binary panels with at
+least two shared priced settings, positive SPI, and a common limiting
+resource for all matched routes within each of the two contracts.
+This last property can be read from the debit vectors: intersect the
+sets of largest-charge coordinates, retaining ties. A coordinate in
+the intersection bounds every nonnegative combination. Uniformly
+normalize both tariffs to the same spending rate within currency. The
+resulting ratios compare rates per unit expenditure. A whole-purchase
+comparison at actual fees is obtained by multiplying by the fee ratio.
+
+\paragraph{Attributing the change.}
+Integrate the surplus of route $i$ over its winning interval $[l_i,h_i]$:
+\[
+ e_i=\frac{N_i(h_i-l_i)(2p_i-l_i-h_i)}{I}.
+\]
+In each matched pair let $G_I=I'/I$ and $G_q=F'(q)/F(q)$. The shares
+of repriced value attributable to redispatch are
+\[
+ \Delta_I=1-\frac{\sum_i e_i g_i}{G_I},\qquad
+ \Delta_q=1-\frac{1}{G_q\sum_i\ell_i(q)/g_i}.
+\]
+Both depend on the direction of transfer. Theorem~\ref{thm:exchange}
+places both in $[0,1]$. A common scalar multiplier makes both zero.
+With heterogeneous multipliers, only settings on the old winning
+regions contribute to the value of the frozen policy; an originally
+unused setting can enter through the redispatch term.
+
+\begin{table}[t]
+\caption{Where learning the new bill contributes over 10\% of the
+new value. $\Delta$ columns count cases exceeding that threshold,
+not average shares. $n_{.6}$ counts shared menus that can reach
+a 60\% floor. Indented rows are subsets.}
+\label{tab:exposure}
+\centering
+\small
+\input{tables/exposure}
+\end{table}
+
+The 976 API comparisons span 26 panels and 52 products. Among them
+407 price every matched API row with a token card. The 802 upgrades
+span 32 panels. These counts differ from the 952 whole-cart comparisons
+in Appendix~\ref{app:tariffs}: the present experiment intersects
+routes and fixes the resource structure, while the latter credits entry
+to and exit from the menu and permits independently funded API top-ups.
+
+\paragraph{Reconstructing the opening exchange.}
+In the API rule on the 43 common Plus settings, GPT-6.1 Terra, 6.2 Sol,
+6.2 Astra and 6.3 Astra carry approximately 44.62\%, 49.06\%, 0.34\%
+and 5.99\% of the surplus area, respectively. Their capacity
+multipliers are 6.96, 10.17, 7.61 and 23.22. The weighted mean gives
+9.51. All the exposed Plus settings belong to 6.3 Astra; the upper
+bound is 23.22. The optimized ratio is 19.68. Restrict instead to
+the 60\% requirement. Sol High and 6.3 Astra Medium take 16.22\% and
+83.78\% of the API \emph{bill}, giving a frozen gain of 19.22.
+A 5:95 split of \emph{jobs} between 6.3 Astra Low and Medium raises
+the gain to 21.67. Both calculations transfer the same measured
+execution probabilities.
+
+\paragraph{A second use of the matched frontiers.}
+We take the centroid policy on each subscription restricted to
+the matched routes. We then optimize for its exact average quality.
+The resulting throughput ratio has median 1.073 across the 976
+comparisons. It exceeds 1.10 on 437, and exceeds one by more than
+$10^{-8}$ on exactly the 651 with at least three exposed nonzero
+vertices, as predicted by Corollary~\ref{cor:geometry-recover}.
+The contribution of interpolation can thus be measured at constant
+quality, separate from a change of tariff.

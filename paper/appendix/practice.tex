@@ -1,0 +1,126 @@
+\section{When effort advice travels}\label{app:practice}
+
+A practitioner suggested Sol High and Astra Low as familiar choices
+after seeing a worked comparison. We treat that response as motivation
+for a retrospective check, not as evidence of market share. The Opus
+question was open: which setting wins? We distinguish published advice,
+outside runs and the account measurements used for calibration. Only the
+last group enters our estimates of plan capacity.
+
+\subsection{Three checks on published choices}
+
+For a fixed setting, write $h=p^2/c$ for its single-row score per
+dollar of spending capacity and $p/c$ for accepted jobs per dollar.
+A move from $j$ to $i$ improves $h$ precisely when
+$c_i/c_j<(p_i/p_j)^2$, for positive pass rates.
+Table~\ref{tab:practice-checks} applies this test using the benchmark's
+recorded costs. Each comparison includes every binary panel in the study
+with both settings, prices and a common harness. Panels are counted once
+each; some reuse tasks under revised graders. The counts describe scope
+rather than independent votes.
+
+\begin{table}[t]
+\caption{How often the first setting wins. The last column is the
+median within-panel ratio $h_i/h_j$.}\label{tab:practice-checks}
+\small
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
+\toprule
+First versus second & Higher $p$ & Higher $h$ & Ratio\\
+\midrule
+GPT-6 Astra Low vs.\ 5.6 Sol High & 9/12 & 8/12 & 1.36\\
+Opus 5.5 Medium vs.\ 5 Max & 9/11 & 11/11 & 5.48\\
+Opus 5.5 Medium vs.\ 5.5 High & 1/12 & 10/12 & 1.11\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Changing model and effort together.}
+The September Codex discussion and OpenAI's guidance
+suggest trying GPT-6 Astra Low after GPT-5.6 Sol
+High~\cite{practice-Forum,practice-OpenAI}. These are the releases
+in the first row. A separate VulcanBench evaluation of 23 coding
+tasks~\cite{practice-VulcanOpenAI} reports 22 versus 20 full functional
+passes, at standard API-equivalent costs of \$1.72 versus \$2.05
+per attempt. The implied advantage is $1.44\times$ in $h$ but
+$3.13\times$ in passes per serial hour: mean runtimes were 4.22 and
+12.02 minutes. The same migration advice has different value at a
+cash bottleneck and at a time bottleneck.
+
+\paragraph{Choosing an effort within a release.}
+Anthropic reported that Opus 5.5 at its Medium default exceeded Opus 5
+Max on Terminal-Bench 4.0 at about one fifth the
+cost~\cite{practice-Opus}. The independent benchmark implementation
+in our panel gives 104 versus 97 passes in 198 attempts each, at
+\$4.04 versus \$19.29. Within 5.5, High more often raises accuracy
+while Medium more often raises $h$.
+
+The distinction also appears outside the study panels. On VulcanBench,
+Opus 5.5 Low and Medium passed 17 and 23 of 23 tasks at \$1.70 and
+\$2.84 per attempt~\cite{practice-VulcanOpus}. Low delivered more
+passes per dollar (0.436 versus 0.352); Medium had the largest $h$
+of the five settings (0.352 versus 0.322 for Low). The unit here
+is the deployed Claude Code policy: three Medium runs used fallback.
+We use full functional passes throughout, separate from the project's
+code-quality rating.
+
+\subsection{When a cheaper model and a faster model should share work}
+
+The November VulcanBench releases~\cite{practice-Sol62,practice-Astra62}
+provide a particularly clean way to isolate the resource effect. The
+two GPT-6.2 models ran in Codex 0.166.0 on November 18 and 23.
+Task and issue hashes match across all ten settings. Each of the 230
+runs passed its functional tests, so $R$ and $I_C$ coincide on this
+empirical workload. Within each model Low minimizes both mean cost and
+mean duration. The two remaining choices trade off:
+Sol Low costs \$0.233 and takes 165.3 seconds; Astra Low costs \$0.521
+and takes 103.2 seconds. We reconstructed the reported solver costs
+from fresh input, cache hits and output at the releases' standard
+prices, to within one microdollar per run.
+
+Let $T_i$ denote hours per attempt and let $k$ dollars of inference
+budget replenish per available serial agent-hour.
+Below \$5.08 per hour, Sol Low exhausts the cash first and is optimal.
+Above \$18.18 per hour, Astra Low exhausts the time first and is optimal.
+Between the two, assign fraction $w$ of starts to Astra and the
+rest to Sol. Both resources bind when
+\[
+  w=\frac{kT_{\rm Sol}-c_{\rm Sol}}
+    {c_{\rm Astra}-c_{\rm Sol}+k(T_{\rm Sol}-T_{\rm Astra})}.
+\]
+At $k=10$, the best single setting delivers 21.78 passes per hour.
+Assigning 49.08\% of jobs to Astra yields 26.70, a 22.61\% gain.
+Here the benefit of mixing comes entirely from using two scarce
+resources together, even though every setting solves every task.
+
+We resampled the 23 tasks with replacement 4,096 times, using the
+same draw for all ten settings. Holding the estimated mix fixed and
+reselecting the best pure setting in each draw gives a central 95\%
+range of 12.69--25.90\% for the gain. Reoptimizing the mix in every
+draw gives 17.91--28.41\%. These ranges vary task composition at the
+recorded prices and runtimes.
+
+\subsection{What to measure before upgrading}
+
+\paragraph{Measure acceptance alongside time.}
+A September field report~\cite{practice-Hours} recorded 17.6 agent-hours
+for 49\% of a Claude Pro week and 0.30 hours for 9\% of a ChatGPT Plus
+week. Those rates imply $10.78\times$ as many agent-hours for the first
+plan. The missing quantity is the ratio of accepted jobs per agent-hour:
+the second plan would tie at $10.78\times$ the first plan's yield.
+The report covered 15 tasks versus one. Logging accepted jobs on a
+common queue would turn this threshold into a purchase comparison.
+
+\paragraph{Match the quota to the required quality.}
+One Go Plus user saw 24\% monthly and 48\% weekly usage while the
+largest individual model share was estimated at
+11--13\%~\cite{practice-GoGauge}. With all spending inside both
+periods, a shared weekly cap of half a month predicts
+$0.24/0.50=0.48$. A separate user documented unequal upgrade factors
+across models~\cite{practice-GoUpgrade}. Using the December
+terms~\cite{tariffs-Go,tariffs-GoCard}, the fourfold fee increase
+buys four times the Ember 1.1 quota and twice the Kimi K3.1 Pro
+quota. On Terminal-Bench 4.1 with both routes available, the integrated
+score grows almost fourfold. At $q=0.60$, Kimi handles 42.14\% of
+starts and consumes 96.5\% of Go's quota. The upgrade therefore raises
+$F_C(q)$ from 3.60 to 7.33 passes per week, much closer to the
+multiplier of the route that consumes the budget.

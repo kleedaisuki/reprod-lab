@@ -1,0 +1,46 @@
+\section*{Guide to the appendices}
+The proofs, evidence and research record use the same notation as the
+article. The page numbers below link directly to each construction.
+In the empirical sections, a panel fixes the task population, harness
+and grading rule. A row is a measured setting. An offer is a payment
+contract. The same row can be priced through several offers.
+
+\begingroup\small
+\newcommand{\entrypoint}[2]{\ref{app:#1}&\hyperref[app:#1]{#2}&\pageref{app:#1}\\}
+\begin{center}
+\begin{tabularx}{\columnwidth}{@{}lXr@{}}
+\toprule
+& \textbf{Proofs and algorithms} & Page\\
+\entrypoint{geometry}{Frontier, score, centroid and sensitivity}
+\entrypoint{certificates}{Machine-checked polygon identities}
+\entrypoint{selection}{Optimal menus, compression and pooling limits}
+\entrypoint{renewal}{Whole purchases and finite renewal schedules}
+\entrypoint{commitment}{Uniform guarantees across 42 markets}
+\entrypoint{planning}{Joint procurement and constrained routing}
+\midrule
+&\textbf{Measurements and experiments}&\\
+\entrypoint{tariffs}{Token receipts, account meters and upgrades}
+\entrypoint{exposure}{Repricing with and without redispatch}
+\entrypoint{experiments}{Meter schedules, score resolution and pooling}
+\entrypoint{transfer}{Rank transfer and minimum pilot designs}
+\entrypoint{field}{Account probes and held-out retry policies}
+\entrypoint{practice}{Practitioner recommendations and clocks}
+\entrypoint{clocks}{Renewal cuts, human work and finite queues}
+\midrule
+&\textbf{Research record and numerical atlas}&\\
+\entrypoint{discovery}{Human--AI research dialogue}
+\entrypoint{reproducibility}{Reproduction, sources and the \$40 dispatch}
+\entrypoint{atlas}{Panels, settings, subscriptions and vintages}
+\bottomrule
+\end{tabularx}
+\end{center}
+\endgroup
+
+\paragraph{Reading the numbers.}
+The marginal frequencies are measurements; optimal rates under
+alternative billing rules are calculated quantities. The worked receipts
+in Appendix~\ref{app:tariffs} and the ledger of decision certificates in
+Appendix~\ref{app:commitment} support a pencil-and-paper reconstruction.
+The \emph{Evidence Companion} provides the complete numerical tables
+and an independent interactive evaluator. The \emph{Reproduction Kit}
+rebuilds the analyses from the dated inputs.

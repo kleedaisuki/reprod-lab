@@ -1,0 +1,518 @@
+\section{How a price reaches a decision}\label{app:tariffs}
+
+A run of GPT-6.2 Sol High on the terminal benchmark costs \$0.77057
+at the direct API tariff. In the subscription experiment the same
+run costs 1.6465\% of a ChatGPT Plus week. These two prices describe
+the same work. Moving from one to the other requires two observations:
+a receipt for an attempt, including failed attempts, and an exchange
+rate for the relevant plan, model, and billing period. We give enough
+of both to reconstruct the \$20 and \$40 decisions.
+
+\subsection{One execution, several price contracts}
+\label{sec:tariffs-receipts}
+
+Fix the benchmark release, harness, model release, effort, and any
+fallback policy. In each token class, divide the sum over all model calls
+by the number of attempted tasks. Count reasoning inside billed output
+once. For fresh input, cache creation, cache reads and output, respectively,
+let $z_i$ be this vector in millions of tokens and $\pi_i$ the four unit
+prices. Then $c_i=z_i^\top\pi_i$. A creation price includes the underlying
+input charge; remove cached tokens from an inclusive input total. For a
+monthly cash amount $b$, a start uses $Wc_i/b$ of an average week's
+cash, where $W=365.2425/84=4.348125$.
+
+The experiments keep five price contracts distinct. The \emph{benchmark}
+bill reconstructs what the evaluation priced. The \emph{direct} menu
+replays the trajectory against a currently quoted first-party tariff,
+including still-listed older releases. When the measured policy includes
+a fallback or an unresolved context premium, its compatible measured bill
+serves as a proxy. The \emph{hosted} menu uses the named intermediary's
+endpoint and price, including separately hosted open weights
+\cite{tariffs-OpenRouter}. An \emph{archive} retains former prices and
+historical runs with aggregate-only bills. A \emph{subscription} admits
+the routes supported by the specified client and charges the corresponding
+meter. This design holds acceptance fixed across price contracts and
+preserves the original policy in comparisons across time.
+
+Table~\ref{tab:tariffs-receipts} gives the terminal receipts behind the
+worked examples. The GPT tariffs use short standard requests with
+30-minute writes \cite{tariffs-OpenAIAPI,tariffs-Sol,tariffs-Astra}.
+For example, the three nonzero charges on Sol High sum to
+\[
+ 2.5(0.0953437)+0.1(2.2499953)+10(0.0307209).
+\]
+The two Astras have the same direct price vector, so their difference
+on this task comes from success rates and the quantities of tokens used.
+For Claude, the benchmark's default fallback policy is the unit of
+evaluation \cite{tariffs-AAOpus}; its observed bill agrees here with
+five-minute writing rates \cite{tariffs-AnthropicAPI}. Gemini writes cost
+ordinary input at the snapshot \cite{tariffs-GoogleAPI}.
+For Ember, Kimi and DeepSeek we use standard Meta, five-minute Moonshot
+and off-peak DeepSeek prices, respectively
+\cite{tariffs-Meta,tariffs-Kimi,atlas-DeepSeek}.
+For Flash 1214 the benchmark's \$1.25748 and the off-peak \$0.62874
+describe the very same token vector. Table~\ref{tab:tariffs-receipts}
+contains all vertices of the direct, ChatGPT Plus, Google AI Pro,
+Claude Pro, OpenCode Go, Go Plus and Command Code GOAT frontiers,
+as well as all five named efforts of the two GPT-6.2 models and Opus.
+Quantities and charges are rounded independently.
+
+\begin{table*}[t]
+\caption{Reconstructing the terminal examples on December 17, 2026.
+Each row gives successes $y$ out of $66\times3$ attempts on
+AA Terminal-Bench 4.1 \cite{AATerminal}, mean disjoint quantities in
+millions per attempt, and USD per attempt. Fresh input is zero in this
+accounting: the benchmark assigns new input to writes. The four rates
+are fresh/write/read/output in USD per million; blank entries carry
+the preceding rate.}
+\label{tab:tariffs-receipts}
+\centering
+\normalsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrlr@{}}
+\toprule
+Model & Effort & $y$ & Write & Read & Output & Rate vector & $c_i$ \\
+\midrule
+GPT-6.2 Sol & Low & 75 & 0.0441623 & 1.2929677 & 0.0110336 & 2/2.5/0.1/10 & 0.3500388\\
+ & Medium & 106 & 0.0812089 & 2.5245424 & 0.0222012 && 0.6774887\\
+ & High & 115 & 0.0953437 & 2.2499953 & 0.0307209 && 0.7705673\\
+ & XHigh & 109 & 0.1086863 & 2.9887943 & 0.0363292 && 0.9338873\\
+ & Max & 119 & 0.1413912 & 3.9280339 & 0.0547254 && 1.2935358\\
+\midrule
+GPT-6.2 Astra & Low & 101 & 0.0292745 & 0.5274700 & 0.0072914 & 8/10/0.4/40 & 0.7953902\\
+ & Medium & 117 & 0.0581070 & 1.3911601 & 0.0154341 && 1.7548992\\
+ & High & 123 & 0.0773954 & 1.9473679 & 0.0236617 && 2.4993687\\
+ & XHigh & 131 & 0.0868982 & 2.0652201 & 0.0296430 && 2.8807905\\
+ & Max & 128 & 0.1241231 & 2.9498417 & 0.0559208 && 4.6579987\\
+\midrule
+GPT-6.3 Astra & Low & 96 & 0.0213052 & 0.3565640 & 0.0048732 & 8/10/0.4/40 & 0.5506072\\
+ & Medium & 120 & 0.0461437 & 0.8565705 & 0.0113134 && 1.2566019\\
+ & XHigh & 132 & 0.0955563 & 2.5915960 & 0.0276060 && 3.0964429\\
+\midrule
+Claude Opus 5.5 & Low & 62 & 0.0897620 & 4.3659544 & 0.0377825 & 4/5/0.2/20 & 2.0776505\\
+ & Medium & 105 & 0.1605555 & 8.6355752 & 0.0756543 && 4.0429787\\
+ & High & 111 & 0.1976835 & 10.6346223 & 0.1001782 && 5.1189052\\
+ & XHigh & 118 & 0.3124628 & 19.1304666 & 0.1694975 && 8.7783563\\
+ & Max & 117 & 0.4405458 & 29.2378924 & 0.2529484 && 13.1092761\\
+Claude Sonnet 5.5 & High & 87 & 0.2166331 & 8.7808954 & 0.0766550 & 2/2.5/0.1/10 & 2.1862227\\
+ & Max & 129 & 1.0818920 & 61.1741903 & 0.3824293 && 12.6464416\\
+\midrule
+Gemini 4 Hydrogen & High & 111 & 0.6515928 & 12.2276826 & 0.1205600 & 1.5/1.5/0.075/7.5 & 2.7986650\\
+Gemini 4 Neon & Low & 65 & 0.2724111 & 1.7673925 & 0.0332647 & 3/3/0.15/15 & 1.5813122\\
+ & High & 126 & 0.6527620 & 8.1536149 & 0.1158921 && 4.9197102\\
+ & XHigh & 129 & 0.8704650 & 10.5211031 & 0.1671309 && 6.6965233\\
+Gemini 4 Carbon & High & 131 & 1.0437084 & 13.3212176 & 0.1606953 & 4/4/0.2/20 & 10.0529842\\
+\midrule
+Muse Ember 1.1 & Max & 107 & 0.4282338 & 25.3884715 & 0.1668425 & 0.07/0.07/0.002/0.35 & 0.1391482\\
+Kimi K3.1 Pro & Max & 135 & 0.5625519 & 14.9161672 & 0.1157227 & 2/2/0.2/10 & 5.2655643\\
+DeepSeek V4.1 Flash 1214 & Max & 105 & 1.6772787 & 56.4567984 & 0.3462940 & 0.15/0.15/0.003/0.6 & 0.6287386\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Estimating how much work a seat buys}
+\label{sec:tariffs-meters}
+
+An observed dollar amount $v$ for a span that consumes $u$ percent
+of a weekly meter implies $100v/u$ dollars per week \emph{for that
+traffic}. Pooling comparable spans means dividing sums of charges by
+sums of fractions. Match the clock, billing generation, execution mode,
+token weights, and model first. When a vendor quotes a common balance
+with model-specific purchasing power $B_{ji}$, set
+$a_{\mathrm{week},i}=c_i/B_{ji}$. A monthly face amount $M_{ji}$
+and a five-hour amount $L_{ji}$ with $h$ usable windows instead give
+$Wc_i/M_{ji}$ and $c_i/(hL_{ji})$. Each applicable constraint acts
+on the \emph{sum} over settings. A route used alone has
+$d_i=\max_r a_{ri}$; a mix retains the full matrix. We study continuous
+supply with ample windows and a compatible region, using standard
+recurring prices, off-peak execution where available, and core plan
+allowances. One-time promotions expire, and activated API grants fund
+their own provider-restricted pools \cite{tariffs-ClaudeGrant}.
+
+\paragraph{Codex: a ratio of two account readings.}
+Plus has a weekly and a shorter clock. Pro has a weekly clock with
+three paid tiers \cite{tariffs-GPTLimits,tariffs-PlanPro}. A December 12
+report prices a five-hour window at \$7.80 for 6.2 Sol, \$5.83 for
+6.2 Astra, and \$17.80 for 6.3 Astra \cite{tariffs-GPTPlus}. Its
+six-window conversion gives weekly equivalents of \$46.80, \$35.00
+and \$106.80, respectively, using the reported rounding. The base
+transfer prices terminal attempts in the benchmark's API dollars.
+Thus Sol High buys $46.80/0.7705673=60.7345$ starts and
+$60.7345(115/198)=35.275$ successes per week. In the 6.3 Astra menu,
+Low buys 193.97 starts and Medium 84.99. The choice at a 60\% mean
+uses both. Section~\ref{sec:tariffs-sensitivity} revalues the same
+receipt in the meter's three token classes.
+
+The Pro projections use the tier-specific estimates of ModelDial
+\cite{tariffs-GPTPro}. From Pro 100 through 500, weekly equivalents
+are \$534.83, \$1,069.66 and \$2,568.00 for 6.2 Sol; \$477.53,
+\$955.05 and \$2,292.86 for 6.2 Astra; \$1,000.78, \$2,001.56 and
+\$4,805.27 for 6.3 Astra. These reproduce the source's monthly
+estimates times $12/52$; $W$ converts actual recurring fees throughout.
+
+Independent meter readings supply an alternative calibration. Valuing
+fresh/read/output at $8/0.4/40$, the 6.3 Astra Plus receipt of
+197,875 fresh, 34,421,376 cached and 56,619 output tokens gives
+$\$17.61631/0.16=\$110.10$ per week \cite{tariffs-GPT67551}.
+A Pro 100 receipt for 142,678 fresh, 7,173,760 cached and 30,824
+output tokens gives
+$\$5.243888/0.004655788411=\$1{,}126.32$ \cite{tariffs-GPT68526}.
+The ratio per dollar is 2.046 across these cache-heavy accounts.
+A separate input-heavy Low probe on Pro 200 and 500 gives \$1,096
+and \$2,548, respectively, or $0.930$ times the lower tier's
+per-dollar yield \cite{tariffs-GPT67942}. Each pair defines its own
+scenario. Matching token composition keeps the second comparison from
+silently changing the denominator of the first.
+
+\paragraph{Claude Code: a meter with its own token weights.}
+Atlas measured Ultra using isolated workloads and full percentage-point
+transitions \cite{tariffs-Atlas}. Let $T$ be millions of tokens per
+percentage point of interactive Ultra, in the same order as $z_i$:
+$(4.7,4.1,150,1.1)$ for Opus 5.5, $(6.8,5.9,220,1.5)$ for Sonnet
+5.5 and $(1.3,1.1,43,0.3)$ for Fable 5.2. With capacity fractions
+$\eta_j=0.1,0.5,1$ for Pro, Max and Ultra, the headless weekly debit is
+\[
+ a_{\mathrm{week},i}
+   =\frac{1.25}{100\eta_j}\sum_{a=1}^4\frac{z_{ia}}{T_a}.
+\]
+The 1.25 is Atlas's measured weekly mode factor. Applied to Opus High
+on Pro this gives $0.026273$ of a week, hence 38.06 starts and 21.34
+successes. Max and Ultra share a separate ceiling of half their own
+week across all Fable versions; Pro's Fable calls require extra paid
+usage \cite{tariffs-ClaudePlans,tariffs-ClaudeFable}. A token meter
+also changes the relative price of efforts within a model.
+
+The baseline carries Ultra's fit to Pro and Max at the stated plan
+ratios. An independent comparison aligns seven-day gateway windows by
+their \emph{ending instant} \cite{tariffs-ClaudeWokey}. The three
+complete windows ending November 23, November 30 and December 7 give
+Max/Pro capacity ratios of 5.173, 5.150 and 4.610, and Ultra/Pro ratios
+of 9.620, 9.776 and 9.345. For example, on December 7 the Pro, Max
+and Ultra medians were \$170.19, \$784.54 and \$1,590.36 across
+138, 10 and 115 accounts. The corresponding per-dollar ratios to Pro
+are 0.922 and 0.934. The later \$204.99 Pro reading comes from a
+different week. For each same-window comparison with medians $v_j$,
+rescale the weekly debit on tier $j$ by $\eta_j v_{\rm Ultra}/v_j$;
+this preserves the measured Ultra anchor and the model-specific weights.
+
+\paragraph{Antigravity: the binding clock.}
+The Google AI Pro and two Ultra tiers offer a shared Gemini pool
+\cite{tariffs-GooglePlans,tariffs-GoogleAccess}. For Neon and Hydrogen
+use weekly/five-hour USD equivalents of $121/30$, $600/150$ and
+$2190/600$; for Carbon use $40/10$, $200/50$ and $730/200$.
+The December Pro and Ultra 20$\times$ estimates come from gateway fits
+\cite{tariffs-GoogleMeters}. The 20-fold short-window ratio for Neon
+becomes 18.10 over a week. On Ultra 5$\times$, a December 2 Carbon
+receipt prices $0.072112/2.091600/0.129889$ million tokens at
+$4/0.2/20$ for \$3.304548. The two meter changes, 6.59 and 1.65
+percentage points, imply \$50.15 per short window and \$200.28 per
+week \cite{tariffs-Google5CN}. Projecting the observed threefold
+Carbon weight gives the \$600 Neon estimate used here.
+
+\paragraph{Aggregators: shared balances with route-specific ceilings.}
+OpenCode Go, Go Plus and Command Code GOAT charge \$10, \$40 and
+\$10 per month \cite{tariffs-Go,tariffs-GoCard,tariffs-GOAT,tariffs-GOATLimits}.
+For the three terminal routes that matter, these balances have a simple
+representation. In the order Ember, Kimi, Flash 1214, the monthly face
+amounts are
+\[
+ \begin{array}{lrrr}
+     & \text{Ember} & \text{Kimi} & \text{Flash}\\
+ \text{Go}       &60&60&100\\
+ \text{Go Plus}  &240&120&200\\
+ \text{GOAT}     &20&60&100 .
+ \end{array}
+\]
+The charges on these routes equal those in
+Table~\ref{tab:tariffs-receipts}. The three amounts are alternatives:
+a month of any one route spends the same balance. Weekly and five-hour
+ceilings are 50\% and 20\% of the respective amounts, so the monthly
+clock binds under sustained, distributed use. On Go the Ember route
+alone buys $60/(W\cdot0.1391482)=99.17$ starts per week. GOAT instead
+buys $100/(W\cdot0.6287386)=36.58$ Flash starts. The two are independent
+purchases, hence simultaneously attainable.
+
+\subsection{Which alternative does a subsidy displace?}
+\label{sec:tariffs-gains}
+
+For a seat with monthly fee $f_j$, the price per fully utilized
+attempt is $f_jd_i/W$. Relative to the same direct job at $c_i$,
+its purchasing power is
+\[
+  G_i=\frac{Wc_i}{f_jd_i}.
+\]
+The factor $p_i$ cancels when comparing successes and $p_i^2$ cancels
+when comparing $H_i$. A start-price ratio remains meaningful even at
+$p_i=0$. The associated full-use discount is $1-1/G_i$. This is a
+measure of value to the buyer. On 6.3 Astra the four Codex tiers from
+Plus to Pro 500 have $G_i=23.22,43.52,43.52,41.79$ under the base
+calibration, whereas on 6.2 Sol the first two have 10.17 and 23.26.
+
+Two price vectors can also differ within one credit balance. Kilo Pass
+offers up to 40\% extra credits on mature monthly subscriptions
+\cite{tariffs-Kilo}. For Kimi K3.1 Pro the gateway quotes
+$5/0.2/20$ for the three nonzero classes in the receipt, pricing a
+start at \$8.11045 \cite{experiments-KiloModels}. Relative to
+Moonshot the resulting gain is $1.4(5.26556/8.11045)=0.909$.
+The same nominal bonus has a different value on each token mix.
+
+For a seat menu $J$ and the unrestricted direct menu $D$, write
+$M=J\cap D$ for matched settings. Denote the weekly SPI of a full
+seat restricted to $X$ by $I_j(X)$, and of \$20 in monthly direct
+spend on $X$ by $I_a(X)$. With positive common indices, the gains
+at equal spend satisfy
+\[
+\begin{aligned}
+ G_{\rm same}&=\frac{20 I_j(M)}{f_j I_a(M)},&
+ G_{\rm all}&=\frac{20 I_j(J)}{f_j I_a(D)},\\
+ G_{\rm all}&=\frac{I_j(J)}{I_j(M)}\,G_{\rm same}\,
+                \frac{I_a(M)}{I_a(D)} .
+\end{aligned}
+\]
+The first factor values access exclusive to the seat; the last
+prices the option to switch direct providers. Reoptimizing each side
+of $G_{\rm same}$ captures the ability to change effort when a tariff
+changes. A fraction $u$ of all seat resources scales the full-menu gain
+to $uG_{\rm all}$; parity requires $u=1/G_{\rm all}$.
+
+\begin{table}[t]
+\caption{One seat, two API comparisons. Monthly USD fees, weekly
+SPI at \$20 per month, and gains against the same settings or all
+direct alternatives. The latter menu has $I_a(D)=9.6813$.}
+\label{tab:tariffs-tiers}
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Tier & $f_j$ & $I_{20}$ & $G_{\rm same}$ & $G_{\rm all}$\\
+\midrule
+ChatGPT Plus & 20 & 48.03 & 19.68 & 4.96\\
+Pro 100 & 100 & 90.02 & 36.88 & 9.30\\
+Pro 200 & 200 & 90.02 & 36.88 & 9.30\\
+Pro 500 & 500 & 86.45 & 35.41 & 8.93\\
+\midrule
+Claude Pro & 20 & 14.25 & 32.71 & 1.47\\
+Max & 100 & 14.25 & 32.64 & 1.47\\
+Ultra & 200 & 14.25 & 32.64 & 1.47\\
+\midrule
+Google AI Pro & 19.99 & 13.96 & 26.31 & 1.44\\
+Ultra $5\times$ & 99.99 & 13.84 & 26.09 & 1.43\\
+Ultra $20\times$ & 199.99 & 25.26 & 47.60 & 2.61\\
+\midrule
+OpenCode Go & 10 & 58.03 & 6.00 & 5.99\\
+Go Plus & 40 & 57.97 & 5.99 & 5.99\\
+Command Code GOAT & 10 & 20.76 & 2.15 & 2.14\\
+GitHub Copilot Pro & 10 & 3.29 & 1.50 & 0.34\\
+Copilot Pro+ & 39 & 4.38 & 1.79 & 0.45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Consider Copilot Pro+ in Table~\ref{tab:tariffs-tiers}. Its 3,900
+base and 3,100 flex credits give \$70 in face value for \$39
+\cite{tariffs-Copilot}. On the 90 settings shared with the direct
+menu this gives $70/39=1.795$ times the purchasing power.
+Opening the direct menu changes its index from 2.4415 to 9.6813.
+The seat's corresponding gain is $1.795(2.4415/9.6813)=0.453$.
+This also separates two effects of upgrading from Copilot Pro:
+on the 38 common settings, output per dollar rises by 1.197 times;
+the additional settings contribute a further factor of 1.112,
+for a net 1.330 times. In general, compute the common-menu ratio
+first, then multiply by the ratio of each tier's full-to-common
+index. This allows gains and losses of access in either direction.
+
+\paragraph{How good can one tier multiplier be?}
+Write $g_i=N_{Hi}/N_{Li}$ for the capacity ratio when upgrading
+from $L$ to $H$ and $r_i=g_if_L/f_H$ for output per dollar on a
+fixed job. If these $r_i$ span $[a,b']$, a single multiplier $m$
+has worst multiplicative error $\max(m/a,b'/m)$. Both endpoints
+occur; equating the errors gives $m=\sqrt{ab'}$ and error
+$\sqrt{b'/a}$. Of the 27 paid chat routes on OpenCode Go, five
+double capacity on Plus, five triple it and 17 quadruple it.
+The fee quadruples, so even the best scalar misses some routes by
+a factor of $\sqrt{2}$. Across 780 matched panel--model--effort
+observations for Command Code Go to GOAT the range is
+$0.25$ to $5/3$, giving a factor of $2.58$
+\cite{tariffs-CommandGo,tariffs-GOAT}. Observations here are price
+comparisons, and the same route can occur on several panels.
+
+\subsection{Which allowance is worth expanding?}
+\label{sec:tariffs-exposure}
+
+\begin{proposition}[Exposure of a quality target]
+\label{prop:tariffs-elasticity}
+Consider the single-pool exchange of Theorem~\ref{thm:exchange}.
+At a feasible floor $q$ with positive output, take an optimal blend
+with fractions $w_i$ of starts. Its quota fractions are
+\[
+  \ell_i(q)=\frac{w_i/N_i}{\sum_j w_j/N_j}.
+\]
+Where the optimal blend is stable,
+$\partial\log F(q)/\partial\log N_i=\ell_i(q)$.
+If $w$ is still optimal after repricing, the exact multiplier is
+\[
+ \frac{F_H(q)}{F_L(q)}
+   =\left(\sum_i\frac{\ell_i^L(q)}{g_i}\right)^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+The full pool buys $1/\sum_i(w_i/N_i)$ starts. Multiply this by the
+mean $\sum_i w_i p_i$ for successes per week. The blend meets the
+floor exactly when $\sum_i w_i p_i\ge q$. Differentiate
+at fixed $w$, or substitute $g_iN_i$ in the denominator to obtain
+the finite ratio. Keeping the same blend is always feasible, which
+gives the lower bound of Theorem~\ref{thm:exchange} even when the
+new optimum moves. Applying the same argument backwards gives the
+upper bound. On a binding edge with endpoint rates $p_1<q<p_2$,
+the fraction of jobs assigned to endpoint 2 is
+$(q-p_1)/(p_2-p_1)$, independent of the two prices.
+\end{proof}
+
+For the Go plans, Ember and Kimi are the two efficient endpoints.
+At $q=0.60$ the Kimi fraction of jobs is
+$(0.60-107/198)/(28/198)=0.42143$. On Go this absorbs
+$\ell_{\rm Kimi}=96.50\%$ of the pool. Doubling Kimi's allowance
+and quadrupling Ember's therefore delivers the factor
+\[
+  (0.9649903/2+0.0350097/4)^{-1}=2.03563 .
+\]
+Compare the SPI exposure $e_i$ in
+Section~\ref{sec:geometry-sensitivity}. The two support lines cross
+at $t_0=0.536566$ on Go. Only Kimi operates between $t_0$ and its
+peak $p_{\rm Kimi}$, hence its share of total support area is
+\[
+ e_{\rm Kimi}
+  =\frac{N_{\rm Kimi}(p_{\rm Kimi}-t_0)^2}{I}
+  =0.001906 .
+\]
+Thus Kimi accounts for just 0.19\% of marginal SPI exposure but
+96.50\% of the exposure at a 60\% quality requirement. On Go Plus
+the corresponding values are 0.093\% and 98.22\%. This explains why
+the very same upgrade multiplies integrated SPI by 3.996 and
+quality-constrained output by 2.036.
+
+\subsection{Upgrading versus spending the difference}
+\label{sec:tariffs-upgrades}
+
+Let the price increment be $\delta=f_H-f_L>0$ per month.
+With independent resources, a lower seat plus the difference in
+direct spend has support $U_L(t)+(\delta/20)U_a(t)$, where $U_a$
+uses \$20 per month. Integration gives the upgrade test
+\[
+  \frac{I_H-I_L}{(\delta/20)I_a}>1 .
+\]
+This test values the \emph{increment}. With a known quality target,
+combine the two independent pools first and then apply one constraint
+$S\ge qN$. Merge the bands by descending marginal yield, scaling
+API widths by $\delta/20$. On an edge $S=mN+b_0$ where the quality
+constraint binds, $q=m+b_0/N$. Thus $D(q)=q/F(q)=1/N$ is affine
+between endpoint means; below the maximum-throughput mean it equals
+$q/R$. Compare the two inverse costs at the union of their knots,
+splitting at zeros of their difference and at feasibility endpoints.
+
+For Go Plus against Go plus \$30 of direct spend, the latter wins
+between $59.539\%$ and $61.234\%$ required acceptance. At 60\%,
+separately enforcing the floor on Go and on the API gives
+$3.6004+3.6315=7.2319$ successes per week. Pooling yields 7.3474:
+Go runs 2.602 Kimi and 0.689 Ember starts, while the direct API
+runs 8.954 Sol High starts. This just clears Go Plus's 7.3292.
+A larger switch occurs at \$39. Copilot Pro+ delivers 8.545 weekly
+SPI against 15.685 for Pro plus \$29 in API calls, yet it wins in
+passes above a mean of 55.469\%, delivering 8.473 versus 4.447
+at 60\%.
+
+\begin{table}[t]
+\caption{Upgrade or keep the lower tier and spend the difference
+on API calls? Rows compare SPI; columns compare passes per week at
+$q=0.60$. Both choices attain the target in 488 comparisons.}
+\label{tab:tariffs-upgrades}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+SPI winner & Upgrade wins & Cash wins & Tie\\
+\midrule
+Upgrade & 243 & 27 & 12\\
+Cash & 39 & 145 & 11\\
+Tie & 0 & 0 & 11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We pair each higher recurring price with its nearest lower observed
+tier in the same family, currency and billing unit on the same panel.
+A valid comparison also requires a positive direct menu. For local
+prices the sensitivity uses the December 16 ECB conversion,
+$1.0704/7.1843$ USD per CNY \cite{atlas-ECB}. Across 32 binary panels
+and 51 distinct pairs, 952 comparisons qualify. Varying the failure
+price changes the winner in 495; cash weakly dominates in 296,
+upgrading in 147, and 14 tie throughout. Table~\ref{tab:tariffs-upgrades}
+compares objectives. Among 454 comparisons with two strict winners,
+66 reverse direction; in 45 the winner's margin exceeds 10\% under
+each objective. We counted a tie within $10^{-8}$ relative or
+$10^{-10}$ absolute tolerance. These are counts of covered decisions;
+panels can share tasks. Independently optimizing starts against each
+resource constraint at the midpoints of all 1,792 quality intervals
+recovers every interval winner.
+
+\subsection{Receipts for the two fixed-budget purchases}
+\label{sec:tariffs-carts}
+
+\paragraph{Twenty dollars.}
+For a terminal workload, add the two \$10 menus, GOAT and Go.
+At maximum throughput their 36.579 Flash and 99.168 Ember starts
+produce $19.398+53.591=72.989$ successes per week. The overall
+acceptance fraction is 0.537682. At that same target Plus allocates
+70.192 starts to 6.3 Astra Low and 54.235 to Medium for 66.902
+successes. At 60\%, Plus instead mixes 4.372 Low and 83.075 Medium,
+yielding 52.469 successes compared with 7.201 on the two \$10 plans.
+At 67\%, Kimi on both plans makes the two-seat alternative feasible
+again, with 3.823 successes per week. The two integrated values are
+39.393 for GOAT plus Go and 48.033 for Plus.
+
+\paragraph{Forty dollars.}
+Go Plus attains 60\% with 7.067 Ember and 5.148 Kimi starts. Compare
+a \$20 Plus seat, a \$19.99 Google AI Pro seat and the remaining cent
+in direct API spend. The LP assigns 84.991 starts to 6.3 Astra Medium,
+23.443 to Hydrogen High, 11.259 to Neon High and 0.01653 to direct
+Ember Max. Substitution in Table~\ref{tab:tariffs-receipts} gives
+$N=119.710$ and $S=71.826$ per week. The two paid seats alone give
+71.820. The tenfold difference from Go Plus at this target comes from
+the availability of moderately priced, high-acceptance starts. The
+integrated ranking favors Go Plus, 115.949 to 61.993, because of
+its large volume of inexpensive Ember work.
+
+\subsection{Changing the price basis on the same runs}
+\label{sec:tariffs-sensitivity}
+
+\paragraph{Meter denomination.}
+The Codex purchased-credit schedule prices new input, cached reads
+and output, with no separate creation premium \cite{tariffs-Codex}.
+To transfer those relative weights to the included meter, replace
+each GPT creation price by its fresh-input price in the seat debit,
+leaving direct tariffs and the measured weekly anchors fixed. Thus
+6.3 Astra Medium goes from \$1.25660 to
+$\$1.25660-2(0.0461437)=\$1.16431$ in meter-equivalent units.
+This increases Plus's terminal SPI from 48.033 to 52.038.
+At \$20 the interior interval favoring GOAT plus Go over Plus
+moves from $52.127$--$54.150\%$ to $53.583$--$54.042\%$.
+At the two-seat maximum-throughput mean of $53.7682\%$ the pair
+still gives 72.989 against 72.317 on Plus. At \$40 the Plus and
+Google cart, including its cent of direct spend, rises from 71.826
+to 76.044 successes at 60\%. The distinction matters most near
+a purchase switch.
+
+\paragraph{Cache realization.}
+For the 135 terminal choices with replayable direct list prices,
+move a fraction $\xi$ of the \emph{previously cached reads} to
+fresh input, keeping the execution fixed
+\cite{tariffs-OpenAICache,tariffs-Meta}. If $z_{iR}$ denotes the
+read quantity, then
+\[
+ c_i(\xi)=c_i(0)+\xi z_{iR}(\pi_{iF}-\pi_{iR}) .
+\]
+The best single route minimizes $c_i(\xi)/p_i^2$ among positive
+scores. Its switches are therefore intersections on a lower envelope
+of lines. Ember Max costs $\$0.139148+\$1.726416\xi$ and retains
+the lead throughout $[0,1]$. Yet repricing and reoptimizing the entire
+menu reduces $I_{20}$ from 9.681 to 4.327 at $\xi=0.10$ and to
+0.725 at $\xi=1$. The identity of the best model can remain stable
+while the value of the available budget changes substantially.

@@ -1,0 +1,401 @@
+\section{Two coordinates for a production frontier}\label{app:geometry}
+
+This appendix proves Theorems~\ref{thm:geometry}, \ref{thm:order},
+and~\ref{thm:centroid}. The useful correspondence is between a
+\emph{debit per start} and the \emph{number of starts bought with one
+period's resources}. A supporting line in one description supplies
+both a price and a throughput in the other. We fix a workload and a
+purchased cart $C$, and suppress $C$ when there is just one cart.
+
+\subsection{From dispatch to the frontier}
+
+Let $A\ge 0$ have finitely many columns, each with a positive entry,
+and let $p_i\in[0,1]$. A column describes how much of every replenishing
+resource one start uses on average, including the cost of unsuccessful
+work. The mean-resource model has feasible dispatch rates and outputs
+\[
+  X=\{x\ge 0:Ax\le\mathbf 1\},\qquad
+  \mathcal K_C=\{(\mathbf 1^\top x,p^\top x):x\in X\}.
+\]
+Both sets are compact convex polytopes. We write $N$ for starts and $S$
+for successes per period, $R=\max S$, and $p_*=\max_i p_i$. We give the
+construction for $R>0$; when $R=0$ the support, the supply and the index
+all vanish.
+
+For a common pool with charges $d_i=c_i/B$, the coefficients $d_ix_i$
+are fractions of the pool. Adding the unused share at the origin shows
+that $\mathcal K_C$ is the convex hull of zero and the solo points
+$(1/d_i,p_i/d_i)$. Equivalently, a vector of job fractions $w$ with
+$\mathbf 1^\top w=1$ has mean charge $d=\sum_i d_iw_i$ and pass rate
+$p^\top w$. At saturation it delivers $p^\top w/d$ successes; the
+associated pool fractions are $w_i d_i/d$. With several meters the
+limiting debit of the same job mix is $\max_r(Aw)_r$. Maximizing over
+mixes at each allowed debit thus retains complementarity across meters.
+
+Use the nondecreasing, flat-extended efficient boundary
+\[
+\begin{aligned}
+ s(n)&=\max\{p^\top x:x\in X,\ \mathbf 1^\top x\le n\},\\
+ P(d)&=\max\{p^\top w:w\ge 0,\ \mathbf 1^\top w\le 1,\ Aw\le d\mathbf 1\}.
+\end{aligned}
+\]
+The two coordinates $n,d$ range over all nonnegative values. In $P$,
+unused probability is an idle choice. With one pool this is the upper
+concave envelope of zero and the $(d_i,p_i)$, flat after its peak.
+Both functions start at zero and are piecewise linear by polyhedral projection
+and concave by mixing feasible solutions. For $n>0$, substitution $x=nw$ gives
+\[
+                 s(n)=nP(1/n).
+\]
+This perspective transformation~\cite{Boyd2004} maps an edge
+$P(d)=t+rd$ to $s(n)=r+tn$. The two axes exchange slopes and
+intercepts. The first slope of $P$ is $R$ and that of $s$ is $p_*$,
+by applying the identity to the two final plateaus.
+In particular, $S\le tN+r$ on the entire feasible set if and only
+if $P(d)\le t+rd$ at every debit, for $t,r\ge0$. The smallest such
+$r$ is the support value $U(t)$.
+
+For clarity, the following calculations index the \emph{knots} of $P$
+rather than the primitive columns. List its nonzero efficient vertices
+$(d_i,p_i)$ in increasing debit order, $i=1,\ldots,k$, with
+$(d_0,p_0)=(0,0)$. Remove intermediate collinear points, and set
+\[
+ r_i=\frac{p_i-p_{i-1}}{d_i-d_{i-1}},\quad
+ t_i=p_i-d_i r_i,\quad r_{k+1}=0,\quad t_{k+1}=p_*.
+\]
+Thus $r_1=R$, $t_1=0$ and $t_{i+1}-t_i=d_i(r_i-r_{i+1})$.
+A knot corresponds to the attainable output
+$(N_i,S_i)=(1/d_i,p_i/d_i)$. Indeed a maximizing dispatch for $s(N_i)$
+uses all $N_i$ starts, since $s$ is strictly increasing up to its first
+maximizer. Pick any such dispatch $x^{(i)}$. To interpolate two knots
+by a job share $\theta$ for the second, take job mix
+\[
+       (1-\theta)d_i x^{(i)}+\theta d_{i+1}x^{(i+1)}.
+\]
+Its mean probability and debit interpolate linearly: the resource
+constraints give the debit upper bound, and strict increase of $P$
+forces equality. In particular a target $p_i<q<p_{i+1}$ uses
+$\theta=(q-p_i)/(p_{i+1}-p_i)$. This is a dispatch prescription even
+when either knot itself uses several routes.
+
+\subsection{Two exact sums and the square calibration}
+
+Write $m(n)=s'(n)$ away from the knots. It decreases from $p_*$
+to zero. A price $t\in[0,1]$ selects just the prefix of positive
+marginal surplus in $s(n)-tn$. Thus
+\[
+\begin{aligned}
+ U(t)&=\max_{(N,S)\in\mathcal K_C}(S-tN)\\
+     &=\max_{n\ge0}\{s(n)-tn\}
+       =\int_0^\infty (m(n)-t)_+\,dn .
+\end{aligned}
+\]
+The middle equality follows because $t\ge0$ and any optimizer for
+$s(n)$ uses at most $n$ starts. Integrating a triangle of height
+$m(n)$ gives
+\[
+ I=2\int_0^1 U(t)\,dt
+   =\int_0^\infty m(n)^2\,dn
+   =\sum_j \frac{(\Delta S_j)^2}{\Delta N_j},
+\]
+where the last sum traverses the output arc in increasing starts.
+
+Now read the same support in input order. For $t_i\le t\le t_{i+1}$,
+the two supporting slopes bracketing the output vertex $i$ give
+\[
+          U(t)=(p_i-t)/d_i,\qquad U(t_i)=r_i.
+\]
+Above $p_*$ the value is zero. Summing twice the trapezoid areas
+and then collecting terms of equal slope gives
+\[
+\begin{aligned}
+ I&=\sum_{i=1}^k(t_{i+1}-t_i)(r_i+r_{i+1})\\
+  &=\sum_{i=1}^k d_i(r_i^2-r_{i+1}^2)
+    =\sum_{i=1}^k(d_i-d_{i-1})r_i^2\\
+  &=\int_0^\infty P'(d)^2\,dd .
+\end{aligned}
+\]
+This proves the projective identity by finite summation. The first
+sum allocates the score to operating regions; the third allocates it
+to improvements over cheaper input knots.
+
+\paragraph{Calibration.}
+Fix one unit of time and one unit of accepted work. Suppose the same
+local scoring rule applies on either graph: a segment of width $a$
+and slope $z$ contributes $a\phi(z)$, with $\phi(0)=0$ and
+$\phi(1)=1$. A perfect single route of debit $d$ scores $d\phi(1/d)$
+in input coordinates and $1/d$ in output coordinates. Equality for
+every $d>0$ forces $\phi(z)=z^2$ for all $z>0$. The preceding
+calculation establishes sufficiency on all finite menus. For one
+imperfect route the result is $H_i=N_i p_i^2$.
+
+There is also a characterization at the level of services. Suppose
+a valuation uses only $U$, adds across independent pools, and values
+an isolated row of volume $w$ and pass rate $z$ at $w f(z)$. A band
+of width $w_j$ and yield $m_j$ contributes $w_j(m_j-t)_+$ to $U$,
+exactly the support of a separate row with these parameters. Independent
+pools add their supports because their allocations can be chosen
+separately. Hence the valuation is forced to be $\sum_j w_j f(m_j)$.
+The square calibration therefore determines the extension from a
+single row to every cart, including those with shared meters.
+
+More generally, ordering carts by every $U(t)$ is equivalent to
+ordering them by all such valuations with increasing convex $f$
+and $f(0)=0$. For necessity use $f(z)=(z-t)_+$. For sufficiency,
+interpolate $f$ linearly on the union of the two yield sets and
+zero. The interpolant is a nonnegative sum of hinges $(z-t)_+$:
+use the first slope at zero and the slope increments at subsequent
+knots. Each hinge contributes exactly $U(t)$. Thus a guarantee
+uniform over prices also covers every one of these calibrations.
+
+\paragraph{Reservation prices.}
+If price comparisons start at $\tau\in[0,1)$, set
+$t=\tau+(1-\tau)u$ and measure surplus in units of $1-\tau$. The corresponding
+support is $U(t)/(1-\tau)$ with yields $(m-\tau)_+/(1-\tau)$. Therefore
+\[
+  I_\tau=\frac{2}{(1-\tau)^2}\int_\tau^1 U(t)\,dt
+      =\int_0^\infty\left(\frac{(m(n)-\tau)_+}{1-\tau}\right)^2dn .
+\]
+This keeps a perfect service's value fixed. Equivalently replace
+each route's $p_i$ by $(p_i-\tau)_+/(1-\tau)$ and rebuild the
+envelope: dropping negative-surplus routes always frees resources.
+A known guessing rate supplies one possible reservation price.
+
+\subsection{Prices and quality floors give the same order}
+
+A quality floor $q$ asks for the most successes subject to $S\ge qN$.
+We assign $F(q)=0$ when only idling meets it. Set $D(0)=0$ and,
+for $q>0$, set $D(q)=q/F(q)$ with value $+\infty$ when $F(q)=0$.
+
+\begin{proposition}[Price--quality transform]\label{prop:geometry-polar}
+The inverse debit is $D(q)=\inf\{d:P(d)\ge q\}$. In particular
+$D$ interpolates the input knots, including the origin. The exact
+transforms, for $q>0$ and $t<1$ respectively, are
+\[
+\begin{aligned}
+ F(q)&=\min_{0\le t<q}\frac{q}{q-t}U(t),\\
+ U(t)&=\max_{t<q\le1}(1-t/q)F(q).
+\end{aligned}
+\]
+At the remaining endpoints $F(0)=U(0)=R$ and $U(1)=0$.
+\end{proposition}
+
+\begin{proof}
+For any positive feasible point meeting $q$, take $w=qx/S$.
+Then $\mathbf 1^\top w\le1$, $p^\top w=q$, and $Aw\le(q/S)\mathbf1$.
+Conversely any $w$ achieving at least $q$ at debit $d>0$ yields
+$x=w/d$ with mean at least $q$ and $S\ge q/d$. This proves the
+inverse identity. Near the origin the allowed idle fraction gives
+$D(q)=q/R$ up to the first positive input knot: throughput is constant
+there.
+
+On the one hand $S-tN\ge(1-t/q)S$ whenever $S\ge qN$ and $0\le t<q$.
+On the other hand, if $p_{i-1}<q\le p_i$, then the inverse identity
+gives $D(q)=(q-t_i)/r_i$. As $t_i<q$ and $U(t_i)=r_i$, equality
+holds at $t_i$. For $q>p_*$ use $t=p_*$. This proves the first
+formula. To reverse it, take the mean $q=S/N$ of a positive-surplus
+maximizer at $t$. Then $q>t$, and $F(q)\ge S$ gives equality.
+If $U(t)=0$, all the candidate products vanish.
+\end{proof}
+
+\begin{corollary}[A joint certificate]\label{cor:geometry-ratio}
+Let $A,B$ here designate two carts with $R_B>0$. The largest
+uniformly retained fraction is
+\[
+ \rho(A:B)=\inf_{U_B(t)>0}\frac{U_A(t)}{U_B(t)}
+           =\inf_{F_B(q)>0}\frac{F_A(q)}{F_B(q)} .
+\]
+Both infima are attained. One can choose simultaneous witnesses:
+a mean $q$ at an efficient vertex of $B$ and a switch price $t<q$
+of $A$, allowing zero.
+\end{corollary}
+
+\begin{proof}
+Both transforms preserve pointwise inequalities and commute with
+nonnegative scaling. Hence the same multipliers $\rho$ work for
+$U_A\ge\rho U_B$ and $F_A\ge\rho F_B$.
+
+If $p_{*,A}<p_{*,B}$, choose $q=p_{*,B}$ and $t=p_{*,A}$; both
+ratios are zero. Otherwise $D_A$ is finite and convex on
+$[0,p_{*,B}]$. To check $D_B\ge\rho D_A$, it suffices to check
+the knots of $D_B$, since the difference is concave on each edge.
+The origin gives equality and the first edge includes the $q=0$
+throughput limit. Thus a positive knot $q$ of $B$ attains the
+second infimum. Take $t$ given by the first transform for $A$.
+Then
+\[
+ \rho U_B(t)\le U_A(t)
+   =(1-t/q)\rho F_B(q)\le\rho U_B(t).
+\]
+Since $t<q\le p_{*,B}$, the price denominator is positive, including
+when the carts have identical peak quality.
+\end{proof}
+
+The certificate has an operational form. Every point $(N,S)$ of
+$B$ can be replaced in $A$ at scale $\rho$ by a dispatch with at
+most $\rho N$ starts and at least $\rho S$ successes. Indeed
+$s(n)=\min_{0\le t\le1}\{U(t)+tn\}$ by a supporting slope,
+using zero on the plateau. Consequently $U_A\ge\rho U_B$
+implies $s_A(\rho n)\ge\rho s_B(n)$; the converse follows by
+maximizing surplus. A price witness and a quality witness certify
+the same physical rate guarantee.
+
+\subsection{Centroid dispatch and its cost of dispersion}
+
+Write $\delta_i=t_{i+1}-t_i$. Each input knot is optimal for a
+price interval of length $\delta_i$. Under a uniform price on
+$[0,1]$ use dispatch $x^{(i)}$ in that interval and idle above
+$p_*$. The mean dispatch $z=\sum_i\delta_i x^{(i)}$ is feasible.
+Its totals follow by summation by parts:
+\[
+\begin{aligned}
+  \mathbf 1^\top z
+     &=\sum_i\delta_i/d_i=\sum_i(r_i-r_{i+1})=R,\\
+  p^\top z
+     &=\sum_i p_i(r_i-r_{i+1})
+       =\sum_i r_i(p_i-p_{i-1})=I .
+\end{aligned}
+\]
+Thus $I$ also measures expected \emph{gross} successes under this
+specific dispatch law, including idle prices. Operationally one can
+omit idle time and time-share the full dispatches in proportions
+$\delta_i/p_*$. The resulting fixed dispatch $z/p_*$ has
+\[
+ N_{\rm ctr}=R/p_*,\qquad S_{\rm ctr}=I/p_*,\qquad
+ p_{\rm ctr}=I/R .
+\]
+It is feasible by convexity even when different meters bind.
+Equivalently, choose the job recipe $d_i x^{(i)}$ with probability
+$\alpha_i=(r_i-r_{i+1})/R$ and run at $R/p_*$ starts per period:
+indeed $\sum_i\alpha_i d_i x^{(i)}=z/R$. For one pool these shares
+spend exactly the full allowance.
+
+A nonnegative step function $h$ has filled-area centroid height
+$\int h^2/(2\int h)$. The areas under $m$ and $P'$ are $R$ and
+$p_*$ respectively, and their squared integrals coincide. Hence
+twice the first height is $p_{\rm ctr}$, twice the second is
+$S_{\rm ctr}$. This identifies both centroids with a single dispatch.
+
+There is a useful exact accounting of the gap to $Rp_*$. Draw
+$D_c=d_i$ with probability $\alpha_i$, independently twice to give
+$D_c,D'_c$. On each interval $(d_{i-1},d_i)$ the survival probability
+of $D_c$ is $r_i/R$ by telescoping. Integrating once and then squaring
+the survival probability before integrating gives
+\[
+ \E[D_c]=p_*/R,\qquad
+ \E[\min(D_c,D'_c)]=I/R^2 .
+\]
+Using $2\min(u,v)=u+v-|u-v|$ yields
+\[
+ I=R p_*(1-G_c),\qquad
+ G_c=\frac{\E|D_c-D'_c|}{2\E[D_c]}.
+\]
+The Gini coefficient here describes the debit levels of the
+\emph{chosen recipes}. It measures how far the fastest point and
+the most reliable point are separated by the intervening trade-offs.
+
+\begin{corollary}[Recovering throughput]\label{cor:geometry-recover}
+Let $Q_c=p_i$ on the same draw that gives $D_c=d_i$. Reoptimizing
+at the centroid pass rate multiplies its throughput by
+\[
+ \frac{F(p_{\rm ctr})}{S_{\rm ctr}}
+ =\frac{\E[D(Q_c)]}{D(\E[Q_c])}\ \ge\ 1 .
+\]
+The improvement is strict exactly when the frontier has at least
+three nonzero efficient vertices.
+\end{corollary}
+
+\begin{proof}
+Use $D(Q_c)=D_c$, $\E[Q_c]=I/R$ and $F(q)=q/D(q)$.
+Jensen's inequality gives the bound. All $\alpha_i$ are positive,
+so equality requires $D$ to be affine from $p_1$ to $p_*$. This
+holds precisely for one or two knots after collinear points have
+been removed. Interpolation at $I/R$ implements the optimal
+replacement using at most two recipes.
+\end{proof}
+
+\subsection{What a marginal improvement buys}
+\label{sec:geometry-sensitivity}
+
+Return to primitive routes $i$. To distinguish a larger allowance
+from a change in tariff, write $Ax\le h$ with $h>0$, where $h=\mathbf1$
+recovers the original normalization. For each price, choose optimal
+primal and dual solutions $x(t),y(t)$ to
+\[
+\begin{aligned}
+ U(t)&=\max_{x\ge0,\ Ax\le h}(p-t\mathbf1)^\top x\\
+     &=\min_{y\ge0,\ A^\top y\ge p-t\mathbf1} h^\top y .
+\end{aligned}
+\]
+Linear programming duality gives equality~\cite{Dantzig1963}.
+One can choose $x$ piecewise constant and $y$ piecewise affine in
+$t$ by selecting an optimal basis on each interval.
+
+\begin{proposition}[Dispatch and scarcity shares]\label{prop:geometry-shares}
+Define $g=2\int_0^1 x(t)\,dt$ and $v=2\int_0^1 y(t)\,dt$.
+Then $g$ is a subgradient of $I$ in $p$, and $v$ is a supergradient
+in $h$. In particular,
+\[
+ \mathbf1^\top g=2R,\qquad p^\top g=2I,\qquad h^\top v=I .
+\]
+The route probabilities $g/(2R)$ give the centroid dispatch by
+jobs. Where the derivatives exist, the probability elasticities
+$p_i g_i/I$ sum to two and the capacity elasticities $h_r v_r/I$
+sum to one.
+\end{proposition}
+
+\begin{proof}
+Hold the selected primal solutions fixed as $p$ varies. Their
+integrated value is an affine lower bound tight at $p$. Hold the
+dual solutions fixed as $h$ varies to obtain the affine upper
+bound. The first two equalities follow from centroid dispatch,
+the last from strong duality.
+
+In fact, every subgradient comes from such a dispatch. Extend
+$I=2\int_0^1 U(t)\,dt$ to unrestricted $p$ and fix a direction
+$a$. The pricewise right derivative is
+$\max_{x\in X_t} a^\top x$, where $X_t$ is the maximizing face:
+this is the derivative of a finite maximum of affine functions
+\cite{geometry-Danskin}. Compactness bounds the difference
+quotients uniformly, permitting integration. Except at finitely
+many ties between distinct lines, $X_t$ is constant on each of
+finitely many intervals. Thus the possible $g$ form a compact
+convex set (a weighted sum of these faces), whose maximum in
+direction $a$ equals this integrated derivative. A subgradient
+outside that set would exceed the derivative in a separating
+direction~\cite{Rockafellar1970}.
+\end{proof}
+
+\paragraph{Tariff attribution.}
+The joint weights
+\[
+       L_{ri}=\frac{2a_{ri}}{I}\int_0^1 y_r(t)x_i(t)\,dt
+\]
+allocate one unit of value across meter--route pairs.
+Complementary slackness gives both marginals:
+\[
+ \sum_i L_{ri}=\frac{h_r v_r}{I},\qquad
+ \sum_r L_{ri}=\frac{2}{I}\int_0^1 (p_i-t)x_i(t)\,dt .
+\]
+For a single pool the second expression is the fraction of total
+support area earned by route $i$. At a stable exposed knot it
+equals $d_i(r_i^2-r_{i+1}^2)/I$.
+
+If the primal and dual optima are unique for almost every $t$,
+$L_{ri}$ is also minus the elasticity of $I$ in a positive
+$a_{ri}$. For a perturbation $A'=A+\epsilon E$, use primes to
+denote the new solutions. Feasibility and duality give
+\[
+ -\epsilon {y'}^\top E x\le U'(t)-U(t)
+                        \le-\epsilon y^\top E x'.
+\]
+Here the prime denotes a changed tariff. For small perturbations
+preserving nonnegativity, a positive entry in each column bounds
+the primal optima uniformly. A sufficiently large constant dual
+vector is feasible for every $t$; since $h>0$ it also bounds the
+dual optima. The sandwich gives convergence of optimum values;
+at prices with unique solutions every accumulation point of the
+optimizers is then the original optimizer. Dividing by $\epsilon$
+and integrating using the uniform bounds yields derivative
+$-2\int_0^1 y^\top E x\,dt$. The share identities themselves hold
+for any optimal selection, including ties.

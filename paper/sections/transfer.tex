@@ -1,0 +1,119 @@
+\section{Choosing for several kinds of work}\label{sec:transfer}
+
+The preceding results let us change a price while holding the job
+fixed. Changing the job can change both $p_i$ and $d_i$. Deciding
+what to carry over requires separating two questions: which rankings
+travel, and which \emph{sets of options} travel?
+
+\subsection{Transport a comparison, then test it}
+
+We hold fixed the 20 direct-API models priced on Terminal, scientific
+agent workflows, long-document questions and automation
+tasks~\cite{AATerminal,AAScience,AAGDP,Zapier}. Every model retains its
+measured settings on each task family. The unit of output varies
+across families, so we compare ranks and fractions of the best
+attainable value \emph{within} each family.
+
+Terminal and Science have SPI rank correlation $0.898$.
+Science and Documents have peak pass-rate correlation $0.771$ but
+SPI rank correlation $-0.078$. The Science winner retains only 5.8\%
+on Documents. Figure~\ref{fig:transfer} locates the change: the
+three highlighted models have different comparative advantages
+across the tasks. A second analysis intersects available effort sets.
+On 50 models common to Terminal and Science, replacing only the
+pass probabilities preserves a rank correlation of $0.993$ with
+the source; replacing only charges leaves $0.866$. The useful next
+measurement for this transfer is the cost of the new work.
+
+A change of grader provides a particularly clean comparison.
+The Terminal-Bench team regraded stored artifacts for version
+4.1~\cite{TBenchVerifiers}. Among 226 AA configurations matched
+by identity, all four measured token totals and total bill between 4.0
+and 4.1, the rank correlation of single-setting scores is 0.99856.
+Yet Sol's preferred 6.2 effort changes from Medium to High.
+Rechecking neighboring settings can matter even when the broad ordering
+survives.
+
+\paragraph{How to spend two probes.}
+Suppose a new team can afford a small pilot. Remove the target
+workload and form the matrix of log SPI on the others, subtracting
+model and workload means and adding the grand mean. The leading
+singular component accounts for 90.6\% of the interaction energy
+in the four-domain cohort before holding out a column. This suggests
+an experiment: after holding out a domain, refit that direction
+and measure the two models at its extremes. Interpolate the target
+departures from their respective historical means along this axis.
+It takes two points to determine a shift and a slope.
+
+With two models measured and 18 withheld per fold, the predicted
+top three include the actual winner among those 18 in all four
+leave-one-domain-out trials. Picking just the first recovers the
+winner in three; on Automation it retains 78.8\%. This is evidence
+for a \emph{pilot design} on these workloads. The construction also
+gives a way to control the cost of a new trial: bounded residuals
+turn selection into coverage of an interval of possible slopes.
+Appendix~\ref{app:transfer} derives the minimum trial set, including
+unequal measurement costs, and evaluates the method on a broader
+six-domain cohort.
+
+\subsection{A shortlist before the workload is known}
+
+Let $I_e(M)$ denote the value of enabling only the identities in $M$
+on workload $e$ and let $G$ denote the full candidate set. For an
+unknown workload mix a useful objective is
+\[
+           \max_{|M|\le k}\ \min_e\, I_e(M)/I_e(G).
+\]
+Its unit is a fraction of each environment's own production
+opportunity. A group can expose several settings, and the dispatcher
+can observe both $e$ and $t$ before choosing among them. On a
+common meter, partition $[0,1]$ at each route's pass rate and at all
+positive intersections of the surplus lines, including those hidden
+below the full envelope. Their order is fixed between adjacent events for \emph{every}
+subset. Trapezoidal integration on that grid turns the search into
+finite weighted coverage. Appendix~\ref{app:planning} gives a
+branch-and-bound algorithm and an extension to bounded workload shares.
+
+On ChatGPT Plus, jointly selecting GPT-6 Luna and GPT-6.3 Astra
+retains at least 99.25\% of full-menu SPI across the four workloads.
+Adding one model at a time to maximize the current worst fraction
+retains 25.05\%. The two-model choice is valuable because Luna covers
+Documents while Astra covers the other three. This experiment and the
+compression theorem price two different freedoms: how many operating
+points fit on one frontier, and how many identities preserve several
+frontiers at once.
+
+\subsection{A specified mix within the same week}
+
+A lottery over next week's customers and a fixed mixture of jobs
+on one account can have the same frequency table. In the lottery the
+whole budget is available to whichever customer arrives. In the mixture
+the customers compete for that budget. This is why a weighted average
+of separately optimized scores need not describe the joint service.
+
+When the job mix is fixed, model the starts directly. A team requires
+60\% Terminal and 40\% Science starts, at least 60\% mean acceptance
+\emph{in each class}, at most two subscriptions, two models and four
+settings. Its monthly cap is \$50. Linear constraints handle routing,
+resource balances and the class mix. One set of binary decisions buys
+seats and enables settings. Those decisions stay the same across all
+prices in the SPI integral.
+
+For each fixed deployment the support function is convex piecewise
+linear in $t$. Chords between sampled prices give an upper bound on
+the integral. Maximize that bound with a single set of purchase
+variables shared by the sampled dispatches. Evaluate the winning
+deployment exactly and insert its missing knots. A deployment whose
+knots are already present has an exact upper bound. This yields
+a finite algorithm with a certificate at each iteration
+(Proposition~\ref{prop:planning-fixed}).
+
+The successive upper bounds are 46.453, 39.413 and 39.291.
+The chosen deployment buys Plus and Google AI Pro and retains \$10.01
+for the API. It enables Astra 6.3 Low and Medium and Gemini 4 Neon
+Medium and High. The resulting 39.291 SPI retains 92.85\% of the
+42.318 attainable with the identity and effort limits relaxed.
+At zero admission price the same deployment can pass 62.73 jobs per
+week. Table~\ref{tab:planning-dispatch} reconstructs all five
+dispatch regions and identifies the price at which an extra API
+dollar changes its most productive use.

@@ -1,0 +1,207 @@
+\section{When a purchase travels across measurements}\label{app:experiments}
+
+First buy access; then allocate work. To measure the value of knowing
+the quality floor at purchase, we give \emph{both} buyers that floor
+and optimal dispatch after purchase. We then vary the measurements
+used to select the subscriptions.
+
+\subsection{The cost of learning the requirement late}
+
+We use individual subscriptions at recurring US dollar prices on
+December~17, 2026, with sufficient windows and off-peak rates. A
+buyer may combine one tier per family and spend the balance on direct
+API calls. Each subscription has its own meter. We study three views of
+Terminal-Bench 4.1 (Artificial Analysis, the native board and
+Vals)~\cite{AATerminal,TBench,atlas-Vals}, Terminal-Bench-Science,
+GDP.pdf and AutomationBench~\cite{AAScience,AAGDP,Zapier}. The three
+terminal views share work but change the execution or evaluation
+protocol. Each comparison uses just one panel throughout.
+
+Let $C_I$ maximize $I_C$ at budget $b$. For each of the 42 combinations
+in Table~\ref{tab:experiments-grid}, compute
+\[
+  \rho_{\mathrm{shared}}=\inf_{q:F_{C_I}(q)>0}\frac{F_{C_I}(q)}{\Fix(q)},\qquad
+  \gamma=\sup_{q:\Fix(q)>0}\frac{\Rot(q)}{\Fix(q)}.
+\]
+The first quantity measures how much of the best fixed throughput
+the SPI buyer retains wherever that buyer can serve the work.
+The second prices the option to change purchases at renewal, subject
+to the same cap \emph{each} cycle and a pooled requirement across
+cycles. The two extrema may occur at different floors.
+
+\begin{table*}[t]
+\caption{Six workloads at seven monthly budgets. Each cell reports
+$\rho_{\mathrm{shared}}/\gamma$: minimum retained throughput of the SPI purchase on
+its feasible range, then maximum renewal multiplier. A superscript
+$+$ marks a strictly higher achievable quality with a different
+purchase. On the full feasible range those cells have zero minimum
+retention.}
+\label{tab:experiments-grid}
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\input{tables/experiments-grid}
+\end{tabular*}
+\end{table*}
+
+On each joint interval the ratio of two positive throughputs equals
+the inverse ratio of their affine costs. Its derivative has constant
+sign. Thus evaluating the combined knots and the limits immediately
+to their right gives both extrema; at zero we use raw throughput.
+This accounts for a whole seat losing eligibility just above its
+peak. We use 681 inverse-cost segments for the optimal fixed purchases
+and 261 for the SPI purchases. The renewal hull uses the attainable
+endpoints of the former (Appendix~\ref{app:renewal}).
+
+A different purchase extends the quality range in 22 of 42 cells.
+Even \emph{within} the shared range the SPI buyer loses over half
+the achievable output somewhere in 13 cells. At the single floor
+$q=0.60$, 35 cells allow positive service. Of these, 13 favor
+floor-aware procurement strictly, 11 retain less than half under
+SPI-first purchasing, and four of the 11 lose service altogether.
+We count relative differences above $10^{-8}$ as strict.
+
+The table separates two sources of value. On AA Terminal at \$100,
+\$200 and \$500 the SPI purchase maximizes throughput at every floor
+it reaches. A buyer with a higher target can instead obtain a
+smaller volume of more reliable work from a different cart. Pooling
+that work across renewals can preserve much of the original volume
+near the boundary. All 34 cells that switch purchases as the floor
+rises admit a strict renewal gain somewhere; 26 admit over 10\%.
+The eight cells served throughout by a single cart have $\gamma=1$,
+as follows directly from convexity of that cart's feasible set.
+
+\subsection{Which purchase survives meter changes?}
+
+We recompute the full fixed frontier at \$20 and \$40 on the five
+panels where 60\% is attainable. We hold task outcomes fixed and
+enumerate the product of the following family-level alternatives,
+including the base schedule in each family:
+
+\begin{itemize}
+\item For ChatGPT Plus, replace the weekly API-priced volume of
+GPT-6.3 Astra, \$106.80, by \$110.10, transferring a cache-heavy
+High observation to the model's other settings
+\cite{tariffs-GPTPlus,tariffs-GPT67551}.
+\item For Claude Pro, use the three same-week Pro-to-Ultra ratios
+from weeks ending November~23, November~30 and December~7, or the
+model-specific residuals of an Opus--Sonnet--Opus account
+measurement. The former multiply Pro capacity by 1.040, 1.023
+or 1.070; the latter multiply Opus~5.5 and Sonnet~5.5 capacity by
+1.061 and 0.991 respectively
+\cite{experiments-Claude,experiments-ProABA}.
+\item For Google AI Pro, use the lower or upper quartile of the
+meter fits for each model, a separate Hydrogen fit, or ModelDial's
+monthly estimate on a weekly basis. For Neon the resulting capacity
+range is 0.869--1.050 times the base
+\cite{tariffs-GoogleMeters,tariffs-GPTPro}.
+\item For Kilo Pass, substitute the December~17 gateway quote on
+DeepSeek V4 Pro 0813, which halves the measured route's unit prices
+\cite{experiments-KiloModels}.
+\end{itemize}
+
+Other tariffs stay fixed. Schedules with identical resource debits
+on the panel count once. The result is $2\cdot5\cdot5\cdot2=100$
+schedules, or 50 where the Kilo change has no matched route.
+We use the range across calibrations; the combinations share
+measurements and carry no probability weights.
+
+\begin{table*}[t]
+\caption{Reoptimizing at $q=0.60$ under $M$ distinct meter schedules
+per budget. Each cell's purchase stays optimal across all its schedules.
+Volumes are successes per saturated week at that floor. The interval
+gives the common range of floors around 60\% over which the same
+purchase remains optimal, rounded inward. P: ChatGPT Plus;
+G: Google AI Pro; D: Command Code GOAT together with OpenCode Go.
+Unspent cash buys API service.}
+\label{tab:experiments-calibrations}
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrcrrcrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\$20 per month} & \multicolumn{3}{c}{\$40 per month}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Panel & $M$ & Cart & Volume & Floor (\%) & Cart & Volume & Floor (\%)\\
+\midrule
+\input{tables/experiments-calibrations}
+\end{tabular*}
+\end{table*}
+
+All ten decisions in Table~\ref{tab:experiments-calibrations} persist
+across the 800 recomputations. Their intervals of optimality overlap
+from 59.59\% to 60.46\%. At \$40 on Science, SPI alternates between
+Google AI Pro and Claude Pro as the second seat; knowing the floor
+always selects Google AI Pro. At \$40 on AA Terminal, SPI always
+selects OpenCode Go Plus for 7.329 weekly successes at 60\%. The
+floor-aware buyer obtains 69.39--74.39 with Plus and Google AI Pro,
+or 9.47--10.15 times as much.
+
+\subsection{How much capacity must the buyer actually realize?}
+
+The previous sweep changes individual debits. We now ask how far
+\emph{all} subscription capacities could fall together before the
+buyer should switch to a more cash-intensive alternative. Let
+$\beta\in[0,1]$ be the common fraction realized. API charges and
+monthly seat fees remain fixed. Let $r_C$ be unspent monthly dollars
+and $U_{\rm api}$ the support bought by one recurring monthly dollar.
+Lemma~\ref{lem:renewal-grid} gives, for $q>0$,
+\[
+\begin{aligned}
+  F_{C,\beta}(q)&=\min_{t\in T_C(q)} \ell_{Ct}(\beta),\\
+  \ell_{Ct}(\beta)&=\frac{q}{q-t}\left(
+   \beta\sum_{j\in C}U_j(t)+r_C U_{\rm api}(t)\right).
+\end{aligned}
+\]
+Here $T_C(q)$ contains zero and all marginal yields below $q$ of
+the included seats and funded API. A rival $C'$ beats $C$ precisely
+when, for some $t\in T_C(q)$,
+\[
+  \ell_{C'u}(\beta)>\ell_{Ct}(\beta)
+  \quad\text{for every }u\in T_{C'}(q).
+\]
+Each such test intersects open half-lines in one variable. Taking
+the supremum over all improving intervals finds the first switch
+as capacity falls from one. The test allows either cart to leave a
+cash balance, including the one cent left by Plus and Google AI Pro.
+
+On AA Terminal at 60\%, we enumerate all 60 affordable carts at \$20
+and all 783 at \$40. Across the 100 meter schedules the first switch
+occurs at 4.48--4.61\% of subscription capacity for \$20 and at
+14.61--18.47\% for \$40. In every schedule the first alternative at
+\$20 is pure API. At \$40 it is Plus with \$20 in API calls.
+Thus the first response to reduced access at \$40 is to replace
+the \emph{second} subscription. In the base case the two switch
+points are 4.61\% and 15.48\%, respectively.
+
+\subsection{Resolution of benchmark scores}
+
+AA Terminal records three runs on each of 66 tasks per configuration
+\cite{AATerminal}. Consider changing up to $h$ binary grades per
+configuration at unchanged charges. The same configuration has the
+same revised score on every billing channel. Define $p^\pm$ by
+shifting every score by $\pm h/198$ and clipping to $[0,1]$.
+This tests sensitivity to rescoring the observed runs, with $h=3$
+allowing a whole three-run task to change grades in each setting.
+
+Write $L=F_C(q;p^-)$ for the nominated purchase and
+$H=\max_{C'\ne C}F_{C'}(q;p^+)$ for its strongest alternative.
+For fixed starts, increasing a score increases successes and relaxes
+the quality constraint. Therefore at any intermediate score vector,
+with dispatch reoptimized, the nominated purchase retains at least
+$\min\{1,L/H\}$ of the optimum. This bound allows different
+extremes for the two sides even when they share configurations.
+The same monotonicity applies to $I_C$: increasing a score raises
+the support at each price. We verify the SPI choice by comparing
+its lower endpoint with every competing upper endpoint.
+
+At \$20 and $q=0.60$, Plus remains optimal in all 100 schedules
+even for $h=3$: the lowest $L$ is 41.81 successes per week and the
+largest $H$ is 21.92. At \$40 the Plus and Google AI Pro purchase
+retains at least 92.63\% for $h=1$ and 72.02\% for $h=3$, taking
+the minimum bound across schedules. The SPI winner remains OpenCode
+Go Plus in both experiments. Comparing the nominated purchase at
+$p^-$ with that SPI winner at $p^+$ gives respective throughput
+advantages of at least $8.38\times$ and $6.17\times$. The larger
+decision, to buy for a known floor, thus survives even where the
+identity of the second seat has less separation.

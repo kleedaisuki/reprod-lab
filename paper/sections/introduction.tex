@@ -1,0 +1,81 @@
+\section{The object of choice}\label{sec:intro}
+
+A developer with a backlog of repairs wants to buy a month of help.
+One plan offers a large allowance, another a better solver. A leaderboard
+supplies a pass rate and an average bill for each reasoning setting.
+A colleague offers a third kind of evidence: how far a particular job
+moved the usage meter. What calculation turns these observations into
+a choice?
+
+Start with a change of units. If a job consumes one percent of a weekly
+balance and passes half the time, the plan can start 100 such jobs and
+finish 50 in an average week. Halving the charge doubles both flows.
+Improving the solver to 75\% changes just one of them. A maintainer who
+has to inspect all 100 attempts can tell the difference. Keeping both
+numbers gives a way to ask what a better solver, a larger allowance,
+or an hour of review is worth.
+
+Now let the buyer change settings. A reliable solver can supply
+enough successes to let a faster one handle more work while their
+\emph{combined} pass rate stays at 60\%. How much of either solver
+to buy depends on its partner. A list sorted by individual scores
+has discarded precisely this information.
+
+Figure~\ref{fig:choices} follows three buyers. One values a wide range
+of uses. One promises 60\% acceptance. One must name a purchase today
+and guarantee a fraction of what a fully informed buyer could deliver
+tomorrow. All three can dispatch optimally after buying. All three
+buy differently. On the first purchase, raising mean quality from
+54.04\% to 60\% sends 42.14\% of starts yet 98.22\% of the balance
+to a second solver. Knowing the target \emph{before} purchase multiplies
+output by 9.8 at the same budget.
+
+\paragraph{The principle.}
+What would this choice let us do that our other options cannot?
+A dispatcher chooses an outcome. A buyer chooses which outcomes
+will still be attainable when the job arrives. To value a purchase
+we must say both \emph{what can substitute for what} and \emph{when
+the substitution can be made}.
+
+\paragraph{Results.}
+We first ask when a buyer can choose without attaching a price to
+failure. One purchase can replace another if it can match each useful
+output with at most as much unsuccessful work. When neither can do
+this, a ranking expresses a preference about which opportunities to
+give up. We make one such preference explicit.
+Two views of the same frontier connect leaderboard interpolation
+to weekly production. A common rule for measuring both
+graphs forces a square. It yields the single-setting desk calculation
+``weekly starts times squared pass rate'' and an exact integral for a
+whole menu. We show how to read an allocation from the integral and how
+to value a price change by holding the old dispatch rule fixed.
+
+An operating price and a minimum quality impose different dispatch
+rules, yet induce the same dominance order on purchases. A single
+route conceals a distinction: integrating over quality floors and
+valuing surplus across prices both give $Np^2$. A menu reveals the
+value of pooling. We show how to read the potential gain from the
+best single setting, then ask how much of a whole menu survives a
+limit on deployed settings. We derive a sharp compression law, an exact path algorithm,
+and the change in computational structure when several settings share
+one model identity.
+
+Finally, we separate choices within a week from purchases across weeks.
+Alternating two whole purchases suffices for optimal long-run pooled
+quality. We give an implementable schedule, solve a finite number of
+renewals, and show why the uniform guarantee of a fixed purchase survives
+this expansion of the benchmark. In one measured workload, the expansion
+raises an informed buyer's output from 3.82 to 10.37 weekly passes
+at one floor yet leaves every fixed buyer's worst fraction unchanged.
+
+\paragraph{Evidence.}
+We join measured outcomes to dated billing rules and account traces.
+We use the resulting data in three ways: reprice identical work, transport
+a fixed menu to other workloads, and replay frozen decisions on held-out
+jobs. The primary estimand is the rate of \emph{distinct new jobs} that
+would pass a stated acceptance test under sustained demand. A task count
+on a benchmark sets the resolution of the estimates. The depletion and
+replenishment of resources set the production rate.
+
+The appendices give constructions, proofs, numerical ledgers and a
+record of how the questions evolved (Appendix~\ref{app:discovery}).

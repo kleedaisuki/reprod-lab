@@ -1,0 +1,19 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/pooling-bounds}
+\caption{How much can pooling add? We count each positive-SPI frontier
+shape once across individual models and full menus, identifying common
+rescalings of starts. (a) Among 789 two-edge shapes, GLM-5 on HLE text
+nearly attains the ceiling $\log\sqrt r/(1+\sqrt r)$ at its own span:
+27.8081\% versus 27.8089\%. Its two standalone SPI scores are 3.48 and
+3.51. (b) The bound $\beta_h$ increases with every edge; observed maxima
+need not. Dots are spread horizontally within each count.
+(c) Of 3,360 shapes, only the one attained by the full direct API on HLE
+text exceeds 50\%. Panels (a) and (c) use logarithmic horizontal axes.}
+\label{fig:pooling-bounds}
+\Description{For two positive edges the bound peaks at 27.8465 percent;
+the GLM-5 point lies almost on the curve. From one to twelve edges the
+sharp upper bound rises from zero to 79.52 percent. At a yield range of
+1.5 the largest possible premium is 23.31 percent. The full direct API
+on HLE text reaches 51.26 percent with twelve edges and range 9.44.}
+\end{figure*}

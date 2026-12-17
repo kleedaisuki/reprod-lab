@@ -1,0 +1,327 @@
+\section{From measured debits to held-out work}\label{app:field}
+
+Two observations connect a leaderboard to a purchasing decision.
+First, a settled account reading prices the actual work. Second, a
+failed attempt changes the population that a retry sees. We test
+the first link on paid accounts and the second on paired trajectories
+with recorded bills and grades (Figure~\ref{fig:field}). The
+experiments use distinct sources of evidence. A public account meter
+measures depletion; a trajectory replay estimates how a policy would
+have used the measured attempts.
+
+\subsection{One account, two plans, three pools}
+
+On November 19, 2026, subvalue measured a Google AI Pro account,
+upgraded it to Ultra $5\times$ with a fresh balance, and repeated
+the protocol with Antigravity CLI 1.5.12~\cite{field-Pro,field-Ultra}.
+The logs provide a weekly balance before and after each call, tokens,
+and the corresponding API list price. The operator ran a bug fix, a
+parser and a multi-file change in fresh directories. Passing required
+the original JavaScript tests to succeed unchanged.
+
+\paragraph{Predicting a meter reading.}
+For each plan and model $i$, divide the sum of weekly balance drops
+during the initial probes by their total API-priced cost. Denote the
+result, in fractions of a week per dollar, by $k_i$. The alternative
+$k$ combines all probes charged to the same pool before dividing.
+We retain the ordered probe blocks preceding the graded tasks and
+exclude the preliminary smoke runs. The Pro shared pool has 30 probes
+and three models (Gemini 3.8 Flash, 4 Hydrogen and 4 Neon); Pro
+Argon has four probes and a separate pool. Ultra combines those four
+models and Carbon in one pool. Its initial block has 49 charged probes
+and one zero-cost server error. The replacement probe followed the
+graded tasks and stays outside the fit.
+
+Let $C_i$ be the recorded API price of the subsequent tasks on model
+$i$, $D_i$ their observed weekly depletion, and $\widehat D_i$ either
+$k_iC_i$ or $kC_i$. We first test the conversion \emph{given} the
+task bill. Two errors answer different questions:
+\[
+ e_{\rm pool}=\frac{|\sum_i(\widehat D_i-D_i)|}{\sum_iD_i},
+ \qquad
+ e_{\rm route}=\frac{\sum_i|\widehat D_i-D_i|}{\sum_iD_i}.
+\]
+All 78 retained runs passed: nine per model, except for six Pro Argon
+runs. They identify a price contrast at a common observed grade.
+
+On the shared Pro pool, both estimators give $e_{\rm route}=1.12\%$
+over 27 runs and 4.500 weekly percentage points. This includes all
+three readings flagged for possible concurrent use. The six Argon
+runs consumed 4.952 points of their own pool. On Ultra, the probe
+exchange is approximately \$600 per weekly pool for Flash, Hydrogen
+and Neon, and \$200 for Argon and Carbon. The 45 graded runs consume
+2.24724 points together. The common rate predicts 2.24966 points,
+giving $e_{\rm pool}=0.108\%$ but $e_{\rm route}=52.94\%$.
+Even the best single rate fitted to the \emph{graded} bills incurs
+$45.74\%$ route error: minimizing $\sum_i C_i|k-D_i/C_i|$ selects a
+$C_i$-weighted median of the observed rates. Separate probe estimates
+give $e_{\rm route}=0.00472\%$, near meter precision. The benefit is
+specific to the heterogeneous pool. A pooled calibration worked on
+the homogeneous Pro pool.
+
+\paragraph{Predicting future work.}
+Now let the decision precede the bill. For each model with three
+complete rounds, forecast round three using the mean API bill from
+the first two rounds of the same three tasks and a frozen probe
+conversion. Ultra route error falls from $50.39\%$ with a common rate
+to $16.56\%$ with model rates. Extrapolating the first two rounds'
+measured debit directly gives $16.57\%$. Model rates recover the
+held-out order in all ten model pairs, versus eight with the common
+rate. Both select Hydrogen first. In the last round, three Hydrogen
+passes consume $0.04619$ Ultra points and $0.24160$ Pro points.
+The ratio of these observed debits gives $5.23\times$ the quota-limited
+pass rate on Ultra for this task mix. Pro route error is $13.66\%$
+under either probe conversion. Once the meter is calibrated, variation
+in the amount of work per attempt drives the forecasting error.
+
+\begin{table}
+  \caption{Three measured Google AI Pro cycles on the same six issues.
+  The bill and depletion cover all six attempts. $N$, $R$ and $H$
+  extrapolate to one normalized pool.}
+  \label{tab:field-issues}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Gemini 4 & Pass & USD & Points & $N$ & $R$ & $H$\\
+    \midrule
+    Hydrogen Med. & 4 & 1.291 & 2.666 & 225.1 & 150.1 & 100.0\\
+    Neon Low & 5 & 1.938 & 3.201 & 187.4 & 156.2 & 130.2\\
+    Neon Med. & 5 & 3.774 & 5.586 & 107.4 & 89.5 & 74.6\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{When outputs differ.}
+On the same date, a separate SubscriptionBench operator ran six
+SWE-bench Verified issues through Antigravity with a common prompt,
+one pass and a 60-minute limit~\cite{field-SubscriptionBench}.
+Table~\ref{tab:field-issues} uses the published valid grades and
+pool consumption from cycles 9, 10 and 12. The export's default
+normalization divides five-hour depletion by 3.5; we use the
+exported numbers. A common conversion factor cancels from the
+within-pool ranking. For $s$ resolutions in $n$ valid starts and
+$z$ points of depletion, $(N,R,H)=100(n,s,s^2/n)/z$.
+Counting starts chooses Hydrogen. For a common \$105 API allowance,
+the logged bills also favor Hydrogen over Neon Low by 325.4 to
+270.9 resolutions per allowance. Measured depletion puts Neon Low
+first on both $R$ and $H$. Its margin in $R$ is 4.1\%; one grade
+could change the order. The cleanest matched contrast is between
+the two Neon settings: the same five resolutions in count, with
+Low using 42.7\% less pool. These observations measure completed
+cycles and their charges; the pool rates are linear projections.
+
+\subsection{What two attempts reveal about a new pairing}
+
+A verified retry is itself a route: start $i$, and on failure launch
+$j$ afresh from the original task state. One task earns at most
+one acceptance. For binary grade $Y_i$ and bill $C_i$ on that task,
+\[
+ \begin{aligned}
+ p_{ij}&=\E[Y_i+(1-Y_i)Y_j],\\
+ c_{ij}&=\E[C_i+(1-Y_i)C_j].
+ \end{aligned}
+\]
+The second draw is distinct even when $i=j$. A verifier supplies
+the first grade; the example prices inference and treats verification
+as an available service. Any resource used by the verifier can enter
+the corresponding debit column. For $p_i>0$, set $g=p_{ij}/p_i$
+and $h=c_{ij}/c_i$. The retry multiplies $R$ for this route by
+$g/h$ and $H$ by $g^2/h$. Thus $g<h<g^2$ precisely describes an
+increase in $H$ alongside a decrease in raw pass rate per dollar.
+
+\paragraph{From a diagonal to a menu.}
+Let $\theta_i$ be the conditional success probability on a random
+task. Fresh executions are independent given the task. For
+$p_i=\E\theta_i$ and $u_i=\mathrm{pass@2}_i$, the probability of
+at least one success in two fresh trials,
+\[
+ u_i=2p_i-\E\theta_i^2,\qquad
+ \sigma_i^2=\mathrm{Var}(\theta_i)=2p_i-u_i-p_i^2 .
+\]
+Thus a second statistic per row identifies the dispersion in task
+difficulty seen by that route. This is precisely the scale that
+controls how much two routes can overlap.
+
+\begin{proposition}[A menu from repeat rates]\label{prop:field-pass2}
+Given these population moments, the sharp lower bound for each
+retry pair is
+\[
+ L_{ij}=\max\{p_i,p_j,p_i+p_j-p_ip_j-\sigma_i\sigma_j\}.
+\]
+It equals $u_i$ on the diagonal. Over rows with $\sigma_i>0$, set
+\[
+ a=\min_i p_i/\sigma_i,\qquad b=\min_i(1-p_i)/\sigma_i .
+\]
+If $ab\ge1$, one task distribution attains all bounds simultaneously.
+For fixed expected debits, dispatch optimized at $L$ then maximizes
+worst-case support at every price, and worst-case integrated value,
+over joint task laws with the given moments.
+\end{proposition}
+
+\begin{proof}
+The pairwise claim is the bounded covariance result of
+H{\"o}ssjer and Sj{\"o}lander~\cite[Theorem~2]{field-Covariance}
+applied to $\theta_i,\theta_j$: the largest possible product mean
+is $\min\{p_i,p_j,p_ip_j+\sigma_i\sigma_j\}$. Subtract it from
+$p_i+p_j$. The diagonal follows from the moment identity.
+
+For simultaneous attainment, take a common random variable $Z$
+on $\{-a,1/a\}$ with probabilities $1/(1+a^2)$ and
+$a^2/(1+a^2)$. It has mean zero and variance one. The condition
+$1/a\le b$ keeps \emph{all} $\theta_i=p_i+\sigma_i Z$ in $[0,1]$.
+Every covariance now equals $\sigma_i\sigma_j$. Constant rows work
+unchanged; if every row is constant, take $\theta_i=p_i$ directly.
+At fixed debits the same dispatch is feasible under every joint law.
+Its value is nondecreasing in every acceptance probability. The common
+construction therefore minimizes the value of every dispatch at once,
+including each member of a price-indexed policy. Optimizing at this
+law gives both maximin statements.
+\end{proof}
+
+The common construction describes just two kinds of tasks, with all
+rows finding the same kind easier. It certifies the value of a decision
+from marginal repeat rates. For pricing a retry using only row means,
+we use $c_i+(1-p_i)c_j$. This is exact when $Y_i$ and the potential
+bill $C_j$ are uncorrelated. Their covariance is the correction that
+a paired bill supplies. The empirical comparison below separates
+this pricing approximation from the success estimate.
+
+\subsection{Freezing a decision across issue months}
+
+\paragraph{Matched population and split.}
+The Python Spring 2026 SWE-rebench trajectory release
+\cite{NebiusTrajectories,SWERebenchBib} supplies a common
+\texttt{swelike-py} panel with five trials per route on each of
+110 issues in 79 repositories. We use the eleven costed configurations
+in the paired extract: two Opus 4.8 configurations, Sonnet 4.6,
+Gemini 3.5 Flash and 3.1 Pro Preview, GLM-5.1, GPT-5.4 Medium,
+GPT-5.5 Medium and XHigh, Kimi K2.6, and MiniMax M3.
+We keep all 6,050 canonical executions, including errors and failed
+attempts. The bill is the cost of the selected trajectory; upstream
+restarts preceding that selection are outside this accounting unit.
+
+Split by issue creation month, keeping all executions of an issue
+together. March supplies 46 issues, 2,530 attempts, 1,377 passes and
+\$2,714.88 of recorded cost. April--May supplies 64 further issues,
+3,520 attempts, 1,814 passes and \$3,996.47. This is a retrospective
+replay by task vintage. The split determines what the decision can
+learn, independently of the models' release dates.
+
+\paragraph{Information available to the decision.}
+Evaluate all 11 base routes and 121 ordered retries. For each task
+and pair, average the outcome and bill formulas over the 25 possible
+run pairs, or 20 ordered pairs of distinct runs on the diagonal.
+Give each task equal weight. For $r$ runs and $f$ failures on a task,
+the diagonal pass@2 estimate is $1-f(f-1)/(r(r-1))$
+\cite{field-PassK}. These products integrate out the choice of runs;
+the task remains the observation unit.
+
+The \emph{independent} predictor combines marginal rows as if the
+retry received an independent task, giving $p_i+(1-p_i)p_j$ and
+$c_i+(1-p_i)c_j$. The \emph{repeat} predictor substitutes $L_{ij}$
+using only the two pass statistics per route. We project the empirical
+variance onto $[0,p_i(1-p_i)]$ before taking its square root. In March
+all eleven estimates are interior, and $ab=1.017$. The repeat predictor
+therefore has the simultaneous interpretation of
+Proposition~\ref{prop:field-pass2} at these fitted moments and fixed
+costs. The \emph{paired} predictor uses the full joint data. Two
+additional fits replace just the grade or just the cost in the
+independent predictor by its paired mean.
+
+\paragraph{Decision score.}
+Fit every switch and the stopping price on the training block. For
+each interval $[\ell,h)$ assigned to route $i$ there, retain the
+assignment on the held-out block and use its actual paired estimates
+$p'_i,c'_i$. The contribution to integrated value per dollar is
+\[
+  2\int_\ell^h\frac{p'_i-t}{c'_i}\,dt
+  =\frac{(h-\ell)(2p'_i-\ell-h)}{c'_i}.
+\]
+An idle interval earns zero. The expression retains losses after a
+distribution shift. Sum these terms and divide by the SPI of the
+best menu refitted on the held-out block. That oracle knows the
+held-out distribution but still makes the same choice for every
+new task at a given price. Figure~\ref{fig:field}(b) accumulates
+the difference of the two integrals through $t$ and divides by the
+oracle's full integral.
+
+\begin{table}
+  \caption{Held-out value as a percentage of the corresponding
+  full-menu oracle. The first column uses March to predict April--May;
+  the second restricts that holdout to new repositories. The third
+  is a five-fold task split of native Terminal-Bench 4.1.}
+  \label{tab:field-transfer}
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Information or rule & 64 issues & 54 new & Terminal\\
+    \midrule
+    Highest $p$ alone & 42.6 & 42.9 & 10.4\\
+    Highest $R$ alone & 92.5 & 93.8 & 37.5\\
+    Highest $H$ alone & 92.5 & 93.8 & 67.1\\
+    Single-run menu & 93.7 & 95.3 & 72.6\\
+    \midrule
+    Independent & 71.3 & 74.0 & 70.2\\
+    Paired costs only & 72.2 & 74.9 & 65.8\\
+    Paired grades only & 96.3 & 97.2 & 82.6\\
+    Repeat (pass@2) & 95.9 & 97.0 & 80.8\\
+    Paired grades and costs & 96.2 & 97.2 & 80.3\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Which measurements carry the decision?}
+On the 64 later issues the oracle reaches 0.46092 equivalents
+per dollar. The independent, repeat and paired rules deliver
+0.32845, 0.44216 and 0.44361, respectively. Their mean absolute
+errors in predicting the 121 retry pass fractions are 17.30, 1.91
+and 2.66 percentage points. The separate grade and cost substitutions
+in Table~\ref{tab:field-transfer} identify the main source of the
+gain: learning which failures persist on the same task. A single
+extra number per model captures nearly all of this decision value.
+A single-route rule in the table optimizes its stated training
+criterion over all 132 routes and stops at its fitted pass fraction.
+The single-run menu instead switches among the 11 original routes.
+
+The operating choices explain the gap. In March the cheapest, best
+throughput and highest-$H$ choices all select GPT-5.4 Medium.
+The paired policy runs it once below $t=0.3364$, retries with the
+same setting after failure up to $0.6622$, then starts Gemini 3.5
+Flash with a GPT-5.5 XHigh retry until $0.7113$. With loss
+$\lambda=1$ the retry raises held-out net output from 0.0868 to
+0.2177 per dollar while raw successes fall from 0.8148 to 0.6136.
+Among all 121 ordered retries, 33 lie in the $g<h<g^2$ region
+in March. For those same 33 on the later issues, the median
+throughput multiplier is 0.886 and the median $H$ multiplier is
+1.080. The choice of objective changes which work gets done.
+
+\paragraph{Transfer checks.}
+The 54 issues from the 43 repositories absent in March supply the
+second column. With March--April as training and May as test, the
+independent, repeat and paired rules retain 70.4\%, 95.9\% and
+95.6\%. For a paired resampling check, draw the 79 repositories
+with replacement 4,096 times (seed 117), using a common multiplicity
+on both sides of the March cutoff and refitting each policy and
+oracle. The middle 95\% of the repeat-minus-independent differences
+span $+10.2$ to $+41.3$ percentage points. Paired minus repeat
+spans $-3.2$ to $+1.6$ points. This measures sensitivity to the
+repository mix.
+
+\paragraph{A second task family.}
+The native Terminal-Bench 4.1 panel~\cite{TBench} gives 24
+configurations with positive recorded costs on all 330 attempts
+and matching aggregate success counts: 7,920 runs on 66 tasks.
+Use each recorded trajectory bill and the binary test grade,
+counting ungraded errors as failures. Sort task identifiers by
+SHA-256 of their UTF-8 bytes and assign zero-based ranks modulo
+five. Recompute all estimates on four folds and evaluate the frozen
+switches on the fifth. Sum realized and oracle values weighted by
+the number of held-out tasks before taking their ratio. The repeat
+rule retains 80.8\% against 70.2\% under independence. Restricting
+to the 21 configurations whose mean trial bill agrees with the
+published charge within 0.1\% leaves the frontier results unchanged.
+The two task families give the same practical prescription: record
+a second execution on the same task and publish its joint success
+statistic alongside the average bill.

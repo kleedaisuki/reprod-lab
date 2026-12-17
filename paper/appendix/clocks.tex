@@ -1,0 +1,259 @@
+\section{From a weekly rate to delivered work}\label{app:clocks}
+
+A user who exhausts a quota has two operational choices: resume the
+current job at renewal, or start a fresh job. Both can spend exactly
+the same allowance. The difference in useful output depends on which
+job the reset interrupts. We first price that interruption, then put
+agent time, review and the value of completed work into the same units.
+
+\subsection{Which clock supplies the work?}
+
+Fix one route and an endless queue of new jobs. Each start draws an
+independent copy of $(X,Y,T)$: its full debit as a fraction of a
+funding period, its eventual binary grade, and its agent-hours. Let
+$\mu=\E X>0$, $p=\E Y$, and let $L$ be the length of the funding
+period in weeks ($1$ for a week and $W$ for a month). Assume
+$X>0$ with finite mean. When work can resume across resets at zero
+extra charge, the saturated weekly rates are
+\[
+  n=\frac{1}{L\mu},\qquad S_0=np,\qquad
+  \text{agent-hours}=n\E T .
+\]
+Indeed, divide accumulated rewards by accumulated charges and apply
+the renewal-reward theorem \cite{literature-Gallager2013}. Correlation
+between success and cost is preserved. Charging failures in $\mu$
+makes the ratio valid even when they take longer than successes.
+
+This construction uses one binding meter. We checked proportionality
+of all active credit debits within each fixed route, trial by trial.
+Spend an outer allowance in successive weekly portions, splitting
+each portion into tranches that fit a short window. For instance,
+OpenCode Go offers half the monthly amount per week and a fifth per
+five hours \cite{tariffs-Go}. Starting at a weekly reset gives the
+monthly fractions
+\[
+  (0.2,0.2,0.1;\;0.2,0.2,0.1).
+\]
+There are six opportunities for interruption per month but only five
+full windows' worth of credit. Their weekly rates are $6/W=1.380$
+and $5/W=1.150$. Waiting for the first eligible weekly reset in the
+month still leaves three weeks in a 28-day month. For mixed routes,
+the resource matrix retains the separate clocks.
+
+We used the native Terminal-Bench 4.1 trial records \cite{TBench},
+whose harnesses and five runs per task distinguish them from the
+three-run AA panel. The 36 settings with complete usage and attributable
+duration on all $66\times5$ trials support 315 setting--seat transfers
+across 29 plans. The largest short-window demand is 12.143 full
+windows per week, below the continuous pace of $168/5=33.6$.
+Execution can bind earlier. With $k$ slots available continuously,
+a necessary condition for sustaining the meter rate is
+$n\E T\le168k$. Eleven transfers require more than one slot.
+For Sol 6.2 Max on the three ChatGPT Pro tiers the projected meter
+supports 326.06, 652.11 and 1,565.57 passes per week; realizing these
+rates requires at least two, three and six slots. A single worker
+imposes the same ceiling $168p/\E T=306.38$ on each tier.
+
+\subsection{Pricing a reset that discards unfinished work}
+\label{sec:clocks-boundary}
+
+For a tranche of size $v$, start new tasks until the first index
+$\tau$ with $\sum_{j\le\tau}X_j\ge v$. Consume only the tranche;
+an exact fit earns its grade. Let
+\[
+ O_v=\sum_{j\le\tau}X_j-v,\qquad
+ Z_v=Y_\tau\,\mathbf{1}_{\{O_v>0\}} .
+\]
+The overshoot $O_v$ measures work avoided by discarding the
+unfinished job. The lost grade $Z_v$ measures what completion would
+have bought.
+
+\begin{proposition}[The price of resuming]\label{prop:clocks-boundary}
+For a fixed dispatch rule the change in expected $S-tN$ per tranche,
+discard minus resume at the long-run rate, is
+\[
+  \Delta_v(t)=(p-t)\frac{\E O_v}{\mu}-\E Z_v .
+\]
+For $\kappa$ tranches per week on average, let $N_\times,S_\times$
+be the weekly start and pass rates under discard. Then
+\[
+ \max(0,p-\kappa/n)\le S_\times/N_\times\le p.
+\]
+If $X$ has finite second moment and coefficient of variation
+$\mathrm{cv}$, the weekly count satisfies
+\[
+ np-\kappa\le S_\times\le np+\kappa p(1+\mathrm{cv}^2).
+\]
+\end{proposition}
+\begin{proof}
+The decision to start job $j$ depends only on earlier draws. Wald's
+identity therefore gives $\mu\E\tau=v+\E O_v$ and expected
+passes $p\E\tau-\E Z_v$. Subtract the resumed value
+$(p-t)v/\mu$. Summing over the calendar gives $N_\times\ge n$
+and at most $\kappa$ lost successes per week. The upper count bound
+uses Lorden's inequality $\E O_v\le \E[X^2]/\mu$
+\cite{clocks-Lorden}; stopping at an exact fit sets the excess to zero.
+\end{proof}
+
+For large tranches and nonarithmetic $X$ with finite second moment,
+the key renewal theorem \cite{literature-Gallager2013} gives
+\[
+  \Delta_v(t)\longrightarrow
+  \frac{p-t}{2}(1+\mathrm{cv}^2)-\frac{\E[XY]}{\mu}.
+\]
+To see this, condition on the balance $u$ before a start. The
+overshoot kernel $\E[(X-u)_+]$ integrates to $\E[X^2]/2$.
+The lost-grade kernel $\E[Y\mathbf{1}_{\{X>u\}}]$ integrates to
+$\E[XY]$. Both decrease with $u$. Dividing their integrals by $\mu$
+gives the limiting means. The second term is the fraction of all
+spend on successes: a cut is more likely to interrupt a costly job.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=\columnwidth]{figures/clocks.pdf}
+\caption{A reset trades the last job for more fresh starts. Each
+point compares discard with resume on one setting and seat. The
+dashed line marks equal weekly passes. On the solid curve the product
+of the two ratios is one, so single-route SPI is unchanged.}
+\label{fig:clocks}
+\Description{Scatterplot of 315 transfers. Right of the vertical line,
+purple circles between the curve and the horizontal axis indicate
+more passes but lower SPI. Teal triangles above the curve improve SPI.
+Blue squares to the left lose throughput. Gray points have overlapping
+numerical bounds.}
+\end{figure}
+
+\paragraph{An empirical decision boundary.}
+For Gemini 4 Hydrogen High on Google AI Pro, passing jobs spend 45.72\%
+of all credit at $p=56.36\%$ and $\mathrm{cv}=1.652$. Resuming yields
+28.70 passes per week. Discarding yields 31.06--31.12 but reduces
+the acceptance fraction to 52.28--52.46\%. The two values of $S-tN$
+cross at $t=(S_\times-S_0)/(N_\times-n)$, between 0.278 and 0.288.
+Thus a measured price of failed starts can decide whether to retain
+the job. For Sol 6.2 Max on Plus, passing work absorbs 61.74\% of
+the bill and $\mathrm{cv}=0.830$. Discarding lowers passes from
+28.53 to 27.92--27.98 and increases starts, making resumption the
+better choice at every nonnegative admission price.
+
+The single-route index equals passes times acceptance fraction:
+$H=S^2/N$. Figure~\ref{fig:clocks} separates these two effects.
+In 175 of the 315 transfers the numerical bounds establish higher
+raw throughput after discard. Of these, 126 have lower $H$, 43 have
+higher $H$, and six straddle equality. A hard cut can thus raise
+throughput while making a given quality target harder to meet.
+
+\paragraph{Numerical reconstruction.}
+On an integer cost grid, write $f(z)=\E[z^X]$ and $h(z)=\E[Yz^X]$
+with $X$ now in ticks. The coefficients of $1/(1-f)$ count completed
+prefixes, including the empty one. Sum those coefficients strictly
+before the tranche limit to count starts. Sum the coefficients of
+$h/(1-f)$ through the limit to count successes, retaining the grade
+of an exact fit. We used the largest tranche as the grid span and
+the smallest power of two greater than $512$ times its mean number
+of full-job equivalents, with at least 2,048 grid points. Rounding
+debits up and down brackets counts on each common sequence of jobs.
+The resulting pass-count intervals have width below 0.44\% of $np$.
+These intervals quantify discretization.
+
+The approximation also has a practical scale. Among the 194 transfers
+with $n/\kappa\ge5$, compare $np$ and $np+\kappa\Delta_\infty(0)$,
+where $\Delta_\infty$ denotes the large-tranche limit. Measure each
+error to the farther endpoint of its interval and divide by $np$.
+The median drops from 1.422\% to 0.093\%. In 164 cases the larger
+corrected error is below even the smaller uncorrected error. The
+discrete calculation remains applicable to short final tranches.
+
+\subsection{Changing the unit from passes to expert work}
+\label{sec:clocks-hours}
+
+Let $h$ denote a task's estimated expert-hours and
+$\omega=h/\E h$. For a fixed policy, the completed volume in units
+of the mean arriving job is
+\[
+  \frac{\E[\omega Y]}{L\mu}
+   =\frac{p+\operatorname{Cov}(\omega,Y)}{L\mu}.
+\]
+Multiply by $\E h$ for reference hours per week. In the boundary
+calculation the same substitution replaces $Y$ by $\omega Y$ and
+$p$ by $\E[\omega Y]$. The joint observation of time and grade
+preserves the kinds of tasks a model solves.
+
+Terminal-Bench contributors estimate best-case hours for a focused
+domain expert \cite{clocks-Template}. Across the 66 tasks the mean
+is 6.542 hours and the median 4. We join each task's weight to its
+five trials per configuration. Using the published grading rules
+\cite{clocks-Grading}, a positive grade counts after disqualifications,
+missing grades receive zero and all starts retain their costs.
+For the hour comparison we use the 62 configurations whose reconstructed
+success totals and multi-attempt scores agree with the board.
+
+On Astra 6.3 Max, 225 of 330 trials pass, carrying 1,557.75 expert-hours;
+on Sol 6.2 Max, 203 pass, carrying 1,524.15 hours. The ratio of completed
+jobs is $225/203=1.108$, whereas that of completed expert work is
+$1{,}557.75/1{,}524.15=1.022$. The allowable cost premium on this
+workload therefore changes from 10.8\% to 2.2\% when the buyer pays
+for reference hours. Across all 62 settings, assigning each of the
+17 model families equal total weight, the mean absolute errors of
+$p$ and $p^2$ as predictors of $\E[\omega Y]$ are 2.52 and 16.01
+percentage points. The square in SPI prices reliability. Reference
+hours instead attach value to the identity of each accepted task.
+Measuring net labor savings would additionally require observed manual
+time displaced and the cost of verification.
+
+\subsection{A calendar slice for a team with limited review time}
+\label{sec:clocks-calendar}
+
+Let $D$ fresh tickets arrive each week. With a fixed route, a review
+cost of $r$ minutes per attempt and $u$ additional minutes on failure,
+a mean-resource estimate is
+\[
+ p\min\left\{D,\ n,\ \frac{A_{\rm time}}{\E T},\
+             \frac{V}{r+u(1-p)}\right\},
+\]
+where $A_{\rm time}$ is available agent-hours and $V$ is review
+minutes. Sending the three service limits to infinity recovers the
+meter rate. The grade matters to both the numerator and the review
+budget. For example, among 550 GPT-5.5 Medium trials on 110 Python
+issues \cite{NebiusTrajectories,SWERebenchBib}, 323 successes and
+223 failures both ended in a submission. A detector that flags only
+other exits identifies three of 226 failures and flags one successful
+run. Grading the issue itself supplies the outcome used here and in
+Appendix~\ref{app:field}.
+
+For a finite slice set $D=20$, with five separate windows providing
+four agent-hours each and 180 review minutes, $r=3$, $u=8$. A task
+can resume at the next window; weekly and amortized monthly charges
+persist. The experiment trains a blind assignment on 46 native tasks,
+freezes it, and estimates the mean number of distinct graded deliveries
+on the other 20. Two random permutations and all 66 circular shifts
+give 132 held-out sets, with 64 random orders and trial draws each.
+For each set, a distributional forecast instead samples 20 distinct
+training tasks and their joint charges, durations and grades and
+runs the same calendar. Each ticket receives one attempt. Averaging
+absolute errors of the held-out means first over sets and then over
+29 plans gives the following errors in weekly jobs:
+\[
+\begin{array}{lr}
+ \text{Affordable starts, capped at arrivals} &8.81\\
+ \text{Arrivals times acceptance rate} &3.10\\
+ \text{Affordable starts times acceptance rate} &2.15\\
+ \text{All mean resource constraints} &1.85\\
+ \text{Joint training-task replay} &1.62 .
+\end{array}
+\]
+Replay improves on the quota-times-acceptance estimate on 27 plans.
+The comparison measures the value of retaining joint timing and
+outcome information under the specified calendar.
+
+For a delivery commitment, the same replay produces a service curve.
+Let $B_j=\Pr\{J\ge j\}$ for the number $J$ delivered. Its area
+$\sum_{j=1}^D B_j$ is $\E J$. Twice the area times the vertical
+centroid equals $\sum_{j=1}^D B_j^2=\E\min(J_1,J_2)$ for two
+independent draws from that distribution. In a separate service
+experiment we spread task pairs over 32 balanced rounds of 66 shifts
+with four draws each (seed 117). Across these 8,448 simulated weeks
+on Plus, the blind one-attempt policy averages 12.15 jobs, the lower
+of two weeks averages 10.89, and 62.5\% of weeks reach 12. Thus the
+same measurements support three questions: how much the seat can
+supply, what a particular team can finish, and how often it can meet
+a target.

@@ -1,0 +1,107 @@
+\subsection{How far can one read from a summary?}
+\label{app:pooling-data}
+
+A procurement officer has SPI scores and a shortlist of products,
+but her clients are still deciding how to write the service agreement.
+She can use the pooling bounds to identify choices that win under
+\emph{either} uniform sweep, and focus measurement on the others.
+
+\paragraph{The screening rule.}
+Write $I^\star$ for the largest SPI in a comparison. The pooled floor
+area of this leader is at least $I^\star$. For any other menu $B$ with
+$h$ positive edges, let $b(K)$ denote the bound on the premium in
+Theorem~\ref{thm:range-premium}. Its pooled floor area is at most
+\[
+ I_B\left(1+\min\left\{
+     \sqrt{1-(H_B/I_B)^2},\;\beta_h,\;b(\kappa_B)
+                         \right\}\right).
+\]
+For two edges we can further use the span bound of
+Theorem~\ref{thm:steps-premium}. Drop the menu when the ceiling
+is strictly below $I^\star$. A useful special case requires just the
+edge count: a lead exceeding 27.8465\% over a two-edge competitor
+settles both comparisons. This threshold is sharp given those
+summaries: take a one-edge leader and rescale the extremal two-edge
+menu to the desired SPI ratio. The same test applies to any pair
+and to any convex combination of the two valuations.
+
+\begin{table}[t]
+\caption{How many choices can summaries settle? A pair is settled
+when the higher SPI exceeds the other's area ceiling. A winner is
+settled when all rivals are eliminated. Columns show numbers of
+pairs (P) and contests with a unique settled winner (W).}
+\label{tab:area-screen}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{API models}&\multicolumn{2}{c}{Equal-fee plans}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Information used & P & W & P & W\\
+\midrule
+All comparisons            &34,400&25&1,979&154\\
+\midrule
+SPI only ($2I$)             &25,096&7 &1,268&75\\
+SPI and edge count         &32,705&18&1,566&110\\
+SPI and best point         &33,303&19&1,723&131\\
+Combined ceilings          &33,720&21&1,774&137\\
+\midrule
+Actual strict agreements   &34,094&24&1,940&148\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Reconstruction.}
+We calculate $A_{\rm pool}$ for every one of the 27,178 model and
+purchase menus. We sum the exact edge increments in
+Section~\ref{sec:pooling} and independently integrate $q/D(q)$ on
+each affine segment of $D$. Both methods compare unrounded rates.
+Among 26,519 positive menus, 20,507 different frontiers reduce to
+3,360 shapes after replacing each input knot $(d,p)$ by $(Rd,p)$.
+This removes the common scale of a price change. Rounding the keys to
+anywhere from nine to twelve significant digits gives the same count.
+The 659 remaining menus have both areas zero.
+
+For $h=1,2,3,4,5$ and $h\ge6$ the respective counts of shapes are
+1,617, 789, 335, 231, 166 and 222. Median premia are 0, 6.13, 10.39,
+14.86, 18.66 and 25.12 percent. Figure~\ref{fig:pooling-bounds}
+shows the empirical ranges alongside the sharp limits.
+On HLE text the full direct menu has twelve efficient points and
+the largest premium: its two weekly values at \$20 per month are
+474.97 and 718.42. For the two-point example in the main text,
+GLM-5's standard and reasoning modes cost \$0.007734 and \$0.112340
+per job at direct prices. Their pass rates, 7.646\% and 29.286\%,
+give a squared accuracy ratio of 14.67 against a price ratio of 14.53.
+
+\paragraph{Comparisons.}
+We form contests on binary panels with at least two positive choices.
+A model contest includes every priced effort of each direct API model
+at \$20 monthly. A subscription contest fixes the actual recurring USD
+fee and compares the full product menus, including workspace offers.
+Every contest gets one vote. Ties use relative tolerance $10^{-10}$.
+Table~\ref{tab:area-screen} compares the bounds with direct evaluation.
+Combined screening leaves only 30 of 1,145 API candidates and 175 of
+765 subscription candidates across their respective contests.
+
+Among models, 306 pairs exchange order. The only change at the top
+is on FrontierPhysics~\cite{pool-Physics}. Its 54 tasks each have
+three runs; acceptance requires the full pass criterion. Among 28
+positive model menus, Muse Ember 1.1 leads in SPI at 0.20839 versus
+GPT-6.2 Sol at 0.20463. For Ember the fastest route is also the most
+accurate. Sol has three exposed efforts. Its floor area of 0.24921
+gives up 0.11582 below Ember's peak of $13/162$ and gains 0.15664
+above it. Switching to Sol trades 1.80\% of SPI for 19.59\% more
+floor area. Requiring every effort to have a token-priced bill leaves
+24 eligible panels and this same change at the top.
+
+For subscriptions, 35 pairs reverse and four tie under both rules.
+Of 154 contests on 32 panels, three have the same tied winners under
+both rules and three change winners. At \$200 on GDP.pdf, MiniMax M
+Plan Scale gives way to ChatGPT Pro 200; at \$20 on the spring
+SWE-rebench panel OpenCode Go Teams gives way to Command Code Pro;
+at \$200 on AA Terminal-Bench 2.1 OpenDesign Go Max gives way to
+Command Code Max 20x. Restricting the population to personal offers
+leaves 128 contests, four shared ties, and two switches, both on
+GDP.pdf. One is the \$200 comparison above. The other is the six-way
+\$20 contest in Figure~\ref{fig:pooling}, where the top two purchases'
+inverse debits cross at 21.4072\% and 27.7438\%. The net area gain is
+1.71745 passes per week.

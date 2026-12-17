@@ -1,0 +1,202 @@
+\section{One frontier, three readings}\label{sec:geometry}
+
+For one purchase, suppress the subscript $C$. Let $s(n)$ be the most
+passes attainable with \emph{at most} $n$ starts. As $n$ ranges from
+zero to the throughput-maximizing volume $N_f$, $s$ traces the efficient
+boundary. Beyond it $s$ stays at $R$. Write $m(n)=s'(n)$ between knots.
+The staircase of marginal yields $m$ begins at peak quality $p_*$
+and decreases to zero.
+
+A marginal yield measures the value of one more start \emph{after
+reallocation}. In Figure~\ref{fig:geometry}, moving from B to A adds
+40 starts and four passes. The marginal yield is $0.1$, even though A
+passes $0.4$ of its own starts. The difference pays for shifting existing
+work from B to A. This is the intuition behind the entire construction.
+
+\subsection{The leaderboard and its transpose}
+
+Look at a leaderboard in the familiar coordinates of charge per start
+and mean quality. On a shared meter, draw the increasing upper concave
+envelope $P(d)$ of the points $(d_i,p_i)$ and the origin. A straight
+segment interpolates \emph{shares of jobs}. The spacing of reasoning
+labels plays no part. This interpolation is familiar from RouterBench
+\cite{literature-Hu2024}. An average of the curve's height over its
+debit range survives a common horizontal rescaling. Weekly production
+should vary inversely with that scale. We obtain this behavior by
+integrating the \emph{squared slopes}. For several meters let $P(d)$ maximize $p^\top w$ over
+job fractions $w\ge0$ with $\mathbf1^\top w\le1$ and $Aw\le d\mathbf1$.
+Unused mass represents the option to idle. The substitution $x=nw$ gives
+the perspective identity~\cite{Boyd2004}
+\[
+                         s(n)=nP(1/n).
+\]
+Thus a line $p=t+rd$ becomes $S=r+tN$. The price $t$ and the surplus
+$r$ are ordinary geometric features of the original leaderboard.
+
+\input{sections/figure-centroid}
+
+\begin{theorem}[Production geometry]\label{thm:geometry}
+For any nonempty finite menu with bounded start rates, the following
+quantities coincide:
+\begin{equation}\label{eq:energy}
+\begin{aligned}
+ I &:= 2\int_0^1 U(t)\,dt =\int_0^\infty m(n)^2\,dn\\
+   &= \int_0^\infty P'(d)^2\,dd
+    = \sum_{j=1}^h \frac{(p_j-p_{j-1})^2}{d_j-d_{j-1}} .
+\end{aligned}
+\end{equation}
+The sum runs over the nonzero efficient knots in increasing debit
+order, starting at $(d_0,p_0)=(0,0)$. Among rules assigning width
+times a function of slope to each segment, the square is uniquely
+determined by using the same rule in both coordinates, assigning zero
+to flat segments and one to a perfect one-job service.
+\end{theorem}
+
+\begin{proof}
+At price $t$, follow the frontier until its slope falls below $t$.
+Hence $U(t)=\int_0^\infty(m(n)-t)_+\,dn$. Integrating the triangle under
+each hinge gives the first identity. In the debit view let
+$r_j=\Delta p_j/\Delta d_j$ be the incoming slope at knot $j$, and set
+$r_{h+1}=0$. Knot $j$ wins from price $p_j-d_jr_j$ to
+$p_j-d_jr_{j+1}$. On this band $U$ is linear from $r_j$ to $r_{j+1}$.
+Its doubled area is $d_j(r_j^2-r_{j+1}^2)$. Summing these areas telescopes
+to $\sum_j\Delta d_j r_j^2$.
+Finally a perfect route of debit $d$ scores $d\,\phi(1/d)$ on the first
+graph and $\phi(1)/d$ on the second. With $\phi(1)=1$ and $d$ arbitrary,
+the common rule is $\phi(z)=z^2$.
+\end{proof}
+
+We call $I$ the \emph{saturated productivity index} (SPI). A perfect
+service producing $n$ passes every week scores $n$; this fixes the unit,
+perfect-job equivalents per week. For one route the theorem gives
+\[
+       \underbrace{S_i=N_i p_i}_{\text{expected passes}},\qquad
+       \underbrace{H_i=N_i p_i^2}_{\text{single-route SPI}} .
+\]
+This distinction matters even with exact pass rates. The second power
+measures the value of being usable across a wider range of prices.
+It arises from an integral over decisions. A retry involves a different
+experiment, with a second charge and a conditional probability.
+
+For a quick comparison, a route with $a$ times the success probability
+can sustain up to $a^2$ times the debit at equal single-route SPI. To
+value an entire menu, sort by debit, keep the best row at each price,
+then discard any row matched or beaten in quality by a cheaper row.
+With the origin included, remove a middle point whenever the next
+slope is at least as large as the preceding slope. The last expression in~\eqref{eq:energy}
+then takes one pass over the surviving edges. Apply the same rule to the
+projected frontier for several meters. Appendix~\ref{app:certificates}
+gives a machine-checked finite proof of the area and moment identities.
+
+\subsection{What the index averages}
+
+The definition integrates over a uniform \emph{break-even probability}
+$t$. Equivalently, it averages the optimal net return under density
+$2/(1+\lambda)^3$ on failure losses. This is a declared reference
+valuation. A team with a measured loss distribution can integrate
+against that distribution; a team that knows its loss can simply evaluate
+one support line.
+
+There is a useful sense in which a single-row convention determines
+the whole menu. A frontier edge of width $w$ and marginal yield $m$
+adds $w(m-t)_+$ to $U(t)$. For all price decisions it behaves exactly
+like a separate service offering $w$ starts at quality $m$. Independent
+services add their support values. Thus any valuation that depends
+only on the support curve, adds across independent services, and scores
+one row at $wf(m)$ must score the menu at $\sum_j w_j f(m_j)$.
+The choice $f(m)=m$ gives raw throughput. The symmetry in
+Theorem~\ref{thm:geometry} selects $f(m)=m^2$. Both read the same
+staircase.
+
+\subsection{From a centroid back to a policy}
+
+Let $x^*(t)$ be a surplus-maximizing dispatch, taking the idle choice
+for $t\ge p_*$. Write $N(t),S(t)$ for its two rates. Every marginal
+segment is active on a price interval of length equal to its slope.
+This gives a second reading of the very same integral.
+
+\begin{theorem}[Centroid dispatch]\label{thm:centroid}
+For $R>0$, the uniform price sweep has
+$\int_0^1N(t)\,dt=R$ and $\int_0^1 S(t)\,dt=I$.
+The time average of the active dispatches is feasible and delivers
+\[
+ \bar N=R/p_*,\quad \bar S=I/p_*,\quad \bar p=I/R .
+\]
+In debit order the share of \emph{jobs} assigned to knot $j$ is
+$\alpha_j=(r_j-r_{j+1})/R$. The centroid height of the area under
+$m$ is $\bar p/2$; that under $P'$ is $\bar S/2$.
+\end{theorem}
+
+\begin{proof}
+A segment contributes its width times $m$ to integrated starts, and its
+width times $m^2$ to integrated passes. Divide by the active interval
+length $p_*$ to obtain the time average. Knot $j$ supplies $1/d_j$
+starts over a price interval of length $d_j(r_j-r_{j+1})$. Finally
+a filled strip of height $m$ has center height $m/2$.
+\end{proof}
+
+In Figure~\ref{fig:centroid}, route A wins on one eighth of active
+time but accounts for one quarter of starts. The induced policy delivers
+30.5 passes per active week at 61\% quality. Once that quality itself
+becomes the target, assign 95\% of jobs to B and 5\% to C instead.
+The same quality now yields 34.86 passes. The difference has an exact
+explanation: the inverse debit is convex, so paying the average debit
+of several policies costs at least as much as buying their average
+quality efficiently. The improvement is strict precisely when the
+efficient chain has at least three nonzero vertices
+(Corollary~\ref{cor:geometry-recover}). Across 976 matched API and seat
+menus this reoptimization on the seat raises median throughput by
+7.3\%. The 651 strict gains are exactly the cases with at least three
+exposed nonzero vertices (Appendix~\ref{app:exposure}).
+
+\subsection{When can one purchase replace another?}
+
+Define $D(q)=q/F(q)$ for $q>0$, with $+\infty$ when positive production
+is infeasible, and set $D(0)=0$. This minimum required debit is the inverse of $P$ up to its
+peak, including the initial ray where $F(q)=R$. It is piecewise linear
+even when passes as a function of required quality look sharply curved.
+
+\begin{theorem}[One order for two decisions]\label{thm:order}
+For $0<q\le1$ and $0\le t<1$,
+\begin{equation}\label{eq:polar}
+ \begin{aligned}
+ F(q)&=\min_{0\le t<q}\frac{q}{q-t}\,U(t),\\
+ U(t)&=\max_{t<q\le1}(1-t/q)F(q).
+ \end{aligned}
+\end{equation}
+Consequently a menu retains at least a fraction $\rho$ of another's
+surplus at every price exactly when it retains at least $\rho$ of its
+passes at every quality floor. The same guarantee applies to every
+additive calibration with increasing convex $f$ and $f(0)=0$.
+\end{theorem}
+
+\begin{proof}
+If $S\ge qN$, then $S-tN\ge(1-t/q)S$. The edge of $P$ containing
+the target quality has equation $q=t+rD(q)$ with $r=U(t)$, achieving
+equality in the first transform. Above the peak choose $t=p_*$.
+Conversely take $q=S/N$ at any positive-surplus optimum to attain the
+second transform. Both preserve order and scale. Decompose a convex
+calibration into nonnegative price hinges on the finite yield set.
+Appendix~\ref{app:geometry} gives the construction, including simultaneous
+witnesses to the worst retained fraction.
+\end{proof}
+
+\input{sections/figure-pooling}
+
+\paragraph{Replacement precedes ranking.}
+Here is the decision content of the theorem. Suppose A delivers at least as
+many passes as B at every quality floor. Take any output of B with $S>0$ and
+set $q=S/N$. A can deliver at least $S$ at that quality. Slow it down
+to exactly $S$: it uses at most $N$ starts, hence causes at most as
+many failures. Conversely, the ability to do this for each output
+implies the floor comparison. Thus every buyer who prefers more passes
+and fewer failures can use A in place of B, even one whose cost of
+review grows nonlinearly. If neither purchase can replace the other,
+each wins for some \emph{linear} failure cost. At that point the
+missing input is how the buyer values the lost work.
+
+A price is a slope, a quality threshold a ray from the origin. Their
+numerical values usually differ. For the teaching example, $q=0.5$
+calls for equal job shares of A and B. The supporting price is only
+$t=0.1$, where those two routes tie. A quality requirement can therefore
+be translated into a dispatch price \emph{after} we see the menu.

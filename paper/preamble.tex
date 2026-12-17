@@ -1,0 +1,32 @@
+% The proceedings layout, typography, theorem styles and references are acmart's.
+\usepackage{mathtools}
+\usepackage{array,tabularx,multirow,makecell}
+\usepackage{algpseudocode}
+\usepackage{placeins}
+\usepackage{xurl}
+\settopmatter{printfolios=true,printacmref=false}
+\setcopyright{none}
+\acmYear{2026}
+\copyrightyear{2026}
+\acmConference[Research manuscript]{Research manuscript}{December 2026}{}
+\citestyle{acmnumeric}
+\AtBeginDocument{%
+  \providecommand\BibTeX{{Bib\TeX}}%
+  \theoremstyle{acmdefinition}%
+  \newtheorem{remark}[theorem]{Remark}%
+  \theoremstyle{acmplain}}
+\definecolor{MarketTeal}{HTML}{00796F}
+\definecolor{MarketIndigo}{HTML}{344F89}
+\definecolor{MarketOrange}{HTML}{B5541C}
+\newcommand{\SPI}{\mathrm{SPI}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kset}{\mathcal K}
+\newcommand{\Fix}{F_b^{\mathrm{fix}}}
+\newcommand{\Rot}{F_b^{\mathrm{rot}}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\asinh}{asinh}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\term}[1]{\emph{#1}}

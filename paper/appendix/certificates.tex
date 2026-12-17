@@ -1,0 +1,28 @@
+\section{A checked polygon certificate}\label{app:certificates}
+
+The equivalence in Appendix~\ref{app:geometry} admits a local check.
+List the nonzero vertices in decreasing order of starts. For neighbors
+$a,b$ write $\Phi_i=S_i^2/N_i$. Then
+\[
+ \Phi_a+\frac{(p_b-p_a)^2}{d_b-d_a}
+ =\frac{(S_a-S_b)^2}{N_a-N_b}+\Phi_b .
+\]
+Thus any contiguous run can be checked in isolation: the discrepancy
+between its two energy sums depends only on its endpoints. The initial
+debit edge contributes $\Phi_1$ and the final output edge contributes
+$\Phi_k$, closing the identity. This cancellation holds even before
+checking concavity.
+
+We used Lean~4.36 to verify the identities for all nonempty
+rational chains with strictly decreasing positive starts. Ordering the
+successive output slopes between zero and one adds a second certificate:
+at every rational price, the selected vertex or idle option attains the
+maximum over the whole list and zero. Twice the trapezoidal sum of
+these maxima at the switch prices, including both endpoints of $[0,1]$,
+equals either energy. Weighting each vertex by its price width also
+recovers $R$ from starts and $I$ from passes. The proof checks the
+finite sums; affine interpolation gives the integral.
+
+For $(N,S)=(100,40),(60,36),(30,24)$ the checked totals are
+$R=40$, $I=122/5$, and $U(1/4)=21$. The two energy decompositions are
+$16+6+12/5$ and $2/5+24/5+96/5$.

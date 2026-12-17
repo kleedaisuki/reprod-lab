@@ -1,0 +1,509 @@
+\section{From a monthly purchase to a renewal schedule}\label{app:renewal}
+
+Theorem~\ref{thm:renewal} has a constructive interpretation.
+The same finite list of marginal yields suffices to price a fixed
+cart, choose a sequence of whole purchases over a specified horizon,
+and compute the limiting value of changing purchases at renewal.
+We give the construction and a certificate for each decision.
+
+\subsection{Two coordinates for a quality requirement}
+
+For a fixed workload, each cart $C\in\mathcal C_b$ contains at
+most one tier from each family. Its monthly fees total
+$f(C)=\sum_{j\in C} f_j\le b$. It can spend up to $b-f(C)$ on
+direct API service. In
+weekly units this last constraint reads
+$W\sum_{i\in\mathrm{API}}c_i x_i\le b-f(C)$.
+Write the dispatch constraints as $x\ge0$, $A_Cx\le h_C$, including
+that cash row and all shared resources. Each cart has a compact
+polygon $\mathcal K_C$ of weekly starts and successes $(N,S)$,
+including the idle point. The floor $q$ tests the sum of the signed
+surpluses $x_i(p_i-q)$ over all routes. Thus a route can fund the
+quality deficit of a different route, even across subscriptions.
+
+For $q>0$ define $D_C(q)=q/F_C(q)$, with value $+\infty$ when
+positive service is infeasible. Set $D_C(0)=0$ and keep the raw
+optimum $F_C(0)$ separately. The following perspective transform
+of the dispatch problem is useful \cite{renewal-Charnes1962}:
+\[
+\begin{aligned}
+D_C(q)=\min_{z,d\ge0}\;&d\\
+\text{subject to}\quad
+&A_Cz\le d h_C,\quad p^\top z=q,\quad
+\mathbf 1^\top z\le1 .
+\end{aligned}
+\]
+Indeed, set $d=q/S$ and $z=dx$. Conversely, positive $q$ implies
+$d>0$ by boundedness, and $x=z/d$ satisfies the floor.
+The value is convex and piecewise affine in $q$ by polyhedral
+projection. Along a binding edge $S=a+tN$ with $a>0$, it equals
+$(q-t)/a=1/N$. When the floor is slack, $D_C(q)=q/F_C(0)$
+is a line through the origin. Its slope gives the reciprocal
+of the maximum weekly successes. Recover the actual starts on
+this part from the raw optimum.
+
+A second form uses a price for surplus. For $0\le t<q$ define
+\[
+L_C(q,t)=\frac{q}{q-t} U_C(t),\qquad
+U_C(t)=\max_{\mathcal K_C}(S-tN).
+\]
+Linear programming duality gives $F_C(q)=\inf_{0\le t<q}L_C(q,t)$:
+the multiplier $\eta\ge0$ on $S-qN$ yields the objective
+$S+\eta(S-qN)$ and $t=q\eta/(1+\eta)$.
+For a cart with peak quality below $q$, a price at that peak
+certifies zero output. We use zero for this optimization value
+and mark the cart unavailable for positive service.
+
+\begin{lemma}[One price grid]\label{lem:renewal-grid}
+Suppose each cart combines independent subscriptions and a
+linearly scalable API channel. Let $T$ contain zero and every
+support breakpoint of these lanes, including
+the price where each support reaches zero. For any predetermined
+time shares $\theta_C\ge0$, $\sum_C\theta_C=1$, the maximum
+weekly successes at pooled floor $q>0$ equal
+\[
+\min_{\substack{t\in T\\t<q}}\;\sum_C\theta_C L_C(q,t).
+\]
+\end{lemma}
+\begin{proof}
+The time-weighted Minkowski sum of the cart polygons has support
+$\sum_C\theta_C U_C(t)$. Independent lanes within each cart also
+add their supports, so this sum is affine between consecutive grid
+prices. Dividing by $q-t$ gives a function with constant derivative
+sign on each open interval. On the final interval ending at $q$,
+the ratio either diverges as $t$ approaches $q$ or is constant,
+since the numerator is affine and nonnegative. The minimum
+therefore occurs at a grid price strictly below $q$.
+\end{proof}
+
+\subsection{Whole purchases and exact switching points}
+
+For a monthly dollar of API service let $U_0(t)$ denote weekly
+support. Define the incremental support of subscription $j$ as
+$g_j(t)=U_j(t)-f_j U_0(t)$. For every complete cart,
+\[
+ U_C(t)=b U_0(t)+\sum_{j\in C}g_j(t).
+\]
+This identity accounts for the displaced API spend. It applies
+when lanes have independent budgets and the cash channel scales
+linearly. All constraints internal to a seat, such as a model
+subcap within a common allowance, enter its own support.
+
+\paragraph{Prefix pruning.}
+Process the families as a multiple-choice knapsack
+\cite{renewal-Sinha1979}, keeping the option to skip each family.
+Store the fee, the number of seats if limited, and the sum of
+the vectors $(g_j(t))_{t\in T}$. A prefix dominates another if
+it costs weakly less, uses weakly fewer limited slots, and its
+vector is componentwise at least as large. Any continuation
+of the latter can be appended to the former: future families are
+disjoint from those processed. Vector addition preserves the
+order. Lemma~\ref{lem:renewal-grid} proves that replacement
+preserves or improves every floor, including when that cart
+occupies only part of a renewal schedule. After the last family,
+vector dominance suffices because the residual cash is already
+priced. Keep one witness for ties.
+
+\paragraph{Recovering every fixed winner.}
+Combine the independent lanes of each surviving cart by sorting
+their efficient edges in decreasing order of marginal yield,
+scaling the API widths by the residual monthly dollars. This is
+the upper boundary of the Minkowski sum: at each supporting price
+each lane takes precisely its segments of greater yield, with ties
+available fractionally. Transform the successive positive vertices
+to $(S/N,1/N)$ and prepend the inverse origin after sorting by
+increasing quality. At equal quality keep the cheapest point.
+For positive $q$,
+\[
+ D_b^{\rm fix}(q)=\min_{C\in\mathcal C_b}D_C(q),\qquad
+ F_b^{\rm fix}(q)=q/D_b^{\rm fix}(q).
+\]
+Two overlapping affine pieces have at most one strict crossing.
+Merge two ordered envelopes by splitting at that crossing and at
+either piece's upper endpoint. Repeat in balanced pairs. Use
+intervals $(q_0,q_1]$ with zero included on the first piece.
+A cart still attains its peak at $q_1$; the next piece records the
+right limit. A switch on a continuous edge is a tie. A switch
+at a disappearing cart can be a jump.
+
+\paragraph{Size of the calculation.}
+Let $M=|T|$ and let $P_j$ count candidate prefixes at stage $j$
+before pruning. Pairwise dominance checks take
+$O(M\sum_j P_j^2)$ operations and $O(M\max_j P_j)$ working
+space, excluding purchase witnesses. The number of retained
+incomparable prefixes controls the next stage's cost.
+Given $K$ surviving affine segments, the pairwise merges take
+time linear in the sum of intermediate envelope lengths.
+A general line-segment envelope algorithm also gives
+$O(K\log K)$ time for the envelope step
+\cite{renewal-Hershberger1989}.
+
+On the AA Terminal-Bench 4.1 panel the personal USD menus contain
+47 subscriptions in 16 families, with 126 distinct grid prices
+including zero. Table~\ref{tab:renewal-size} counts feasible
+purchases by convolving the family fee polynomials
+$1+\sum_{j\text{ in family}} z^{100 f_j}$, retaining terms up
+to the budget in cents. The constant term represents pure API.
+
+\begin{table}[t]
+\caption{From whole purchases to quality intervals. Kept carts
+survive support pruning; pieces precede the lower envelope.}
+\label{tab:renewal-size}
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Budget & Feasible carts & Kept & Pieces & Intervals\\
+\midrule
+\$20  & 60 & 3 & 18 & 8\\
+\$100 & 74,685 & 67 & 1,264 & 12\\
+\$500 & 119,147,386 & 796 & 24,135 & 39\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An exact program for a finite renewal horizon}
+
+Assume $n$ equal billing periods. Each purchase must respect $b$
+in its own period. Each period can realize the same rates from
+its chosen polygon, with fresh allowances, stable terms and
+costless switching. Quality applies to the ratio of cumulative
+expected successes to cumulative expected starts.
+
+\begin{proposition}[A finite game of purchase counts]
+\label{prop:renewal-counts}
+For $q>0$, the optimal average weekly rate over $n$ periods is
+the value of
+\[
+\begin{aligned}
+ F_{b,n}(q)=\max_{s,k}\;&s\\
+ \text{subject to}\quad
+ ns&\le\sum_C k_C L_C(q,t) &&(t\in T,\ t<q),\\
+ \sum_C k_C&=n,\qquad k_C\in\mathbb Z_{\ge0}.
+\end{aligned}
+\]
+The carts may be restricted to the survivors of prefix pruning.
+The same optimum holds with a pooled expected quality requirement
+at every period prefix.
+\end{proposition}
+\begin{proof}
+For fixed counts $k_C$, average the dispatches in periods buying
+$C$; their average lies in $\mathcal K_C$ by convexity. Repeating
+this dispatch in each of the $k_C$ periods realizes the same
+totals. The best common rate follows from
+Lemma~\ref{lem:renewal-grid} with $\theta_C=k_C/n$. The
+inequalities impose precisely that minimum. Recover the dispatch
+by intersecting the weighted polygon with $S\ge qN$. Order the
+periods by decreasing $S-qN$. Each prefix has mean surplus at
+least the overall mean, which is nonnegative.
+\end{proof}
+
+At $n=1$ the program prices a fixed purchase. For general $n$
+the buyer selects a distribution on whole carts whose masses
+are multiples of $1/n$, against a common quality price.
+Relaxing the counts gives arbitrary time shares and hence
+$F_b^{\rm rot}(q)$. This relaxation mixes individually affordable
+carts. It keeps the fee cap in every period. If each period
+itself must satisfy $S\ge qN$, every constituent rate is bounded
+by $F_b^{\rm fix}(q)$, achieved by repeating the best fixed choice.
+
+\subsection{When and how to rotate}
+
+The relaxed output polygon is
+$\operatorname{conv}(\bigcup_C\mathcal K_C)$: a time average
+is a convex combination and every set of shares can be approached
+by integer counts. The support at price $t$ is $\max_C U_C(t)$.
+Thus for positive floors,
+\[
+\begin{aligned}
+ F_b^{\rm fix}(q)&=\max_C\inf_{0\le t<q}L_C(q,t),\\
+ F_b^{\rm rot}(q)&=\inf_{0\le t<q}\max_C L_C(q,t).
+\end{aligned}
+\]
+The order of these operations prices flexibility. For rotation
+the outer support can acquire new breakpoints at cart crossings.
+The finite grid of Lemma~\ref{lem:renewal-grid} applies after
+specifying time shares.
+
+\paragraph{A certificate for exact attainment.}
+Let $\eta^*\ge0$ be an optimal multiplier for the relaxed polygon,
+and set $V=F_b^{\rm rot}(q)$. For any feasible point $(N,S)$
+of one cart, write $\sigma=S-qN$ and
+$\delta=V-(S+\eta^*\sigma)\ge0$. The exact identity
+\[
+ V-S=\delta+\eta^*\sigma
+\]
+separates the loss of support from the price of excess quality.
+Averaging it over a feasible schedule preserves both nonnegative
+terms on the right in aggregate. For each cart exposed by this
+multiplier, the surpluses of its points with $\delta=0$ form a
+closed interval $[\ell_C,u_C]$. If $\eta^*>0$, a horizon of $n$
+attains $V$ exactly if and only if there are counts on these
+exposed carts totaling $n$ such that
+\[
+ \sum_C k_C\ell_C\le0\le\sum_C k_Cu_C .
+\]
+Necessity follows because every period must have zero support
+loss and total surplus must vanish. Sufficiency follows by taking
+surpluses in the intervals that sum to zero and ordering them
+as in Proposition~\ref{prop:renewal-counts}. For a zero multiplier,
+only the right inequality is needed. In particular, at positive
+price a fixed cart suffices precisely when one exposed interval
+contains zero.
+
+\paragraph{Two operating points.}
+The optimum lies at a vertex or on an edge of the relaxed
+polygon. In the latter case the two endpoints suffice. In inverse
+coordinates this operation takes the lower convex envelope of
+$D_b^{\rm fix}$: the perspective of a time mixture is linear in
+shares of starts. One may also see this directly by taking any
+inverse points $(q_j,d_j)$ with $d_j>0$, witnesses of output
+$q_j/d_j$ and quality at least $q_j$. For weights $u_j\ge0$ summing to
+one, the time fractions $u_j d_j/\sum_i u_i d_i$ give success
+rate $\sum_j u_j q_j/\sum_j u_j d_j$ and mean quality at least
+$\sum_j u_j q_j$. Adding weight at the inverse origin scales
+both coordinates equally, preserving output at a weaker floor.
+Conversely, an optimal time mixture at a binding floor gives such
+a combination by weighting the constituent actual qualities and
+inverse starts by their fractions of starts. At a slack floor,
+scale toward the inverse origin. Each constituent lies on or above
+its cart's inverse curve. This proves equality. At a jump the
+attained point is cheaper than the right limit, so only attained
+endpoints and the origin are needed in the lower hull.
+
+For a genuine rotation label the phases $L,H$ with
+$p_L=S_L/N_L<q<p_H=S_H/N_H$ and $S_L>S_H$.
+The shares of starts and time assigned to $L$ are respectively
+\[
+ u=\frac{p_H-q}{p_H-p_L},\qquad
+ w_L=\frac{u/N_L}{u/N_L+(1-u)/N_H}.
+\]
+Equivalently, $w_L$ balances the signed surpluses of the two
+phases. The optimal weekly output is $w_L S_L+(1-w_L)S_H$.
+
+\paragraph{An online schedule with a bound at every prefix.}
+At period $n$ select $L$ when $\lfloor nw_L\rfloor$ increases
+and $H$ otherwise. Among schedules restricted to these two
+operating points this attains the largest possible number of $L$
+periods in every feasible prefix. Indeed the surplus inequality
+is exactly $k_n\le n w_L$ for the cumulative number $k_n$ of $L$
+periods. If $\bar S_n$ denotes its average rate, then
+\[
+ 0\le V-\bar S_n
+ =\frac{nw_L-\lfloor nw_L\rfloor}{n}(S_L-S_H)
+ <\frac{S_L-S_H}{n}.
+\]
+The exact count program can improve on this guarantee by
+retuning dispatch within the selected periods. For variable
+durations with constant rates per unit time, take $L$ whenever
+its cumulative duration including the next period would stay
+within $w_L$ times the elapsed time including that period.
+Otherwise take $H$. The shortfall in $L$ time stays below the
+longest period: taking $L$ decreases the shortfall, and choosing
+$H$ means the new shortfall is less than the current duration.
+The error bound then uses longest duration divided by elapsed
+time in place of $1/n$.
+
+\paragraph{A sharper rule when the horizon is known.}
+Idling gives a second way to round. Each operating point and
+the idle point span a feasible ray segment. Let $J_n$ denote
+the best average output using these two segments over $n$
+equal periods. The following formula needs only the endpoints.
+
+\begin{proposition}[Two-sided renewal rounding]
+\label{prop:renewal-rounding}
+Put $r_n=nw_L-\lfloor nw_L\rfloor$. For a genuine rotation,
+\[
+\begin{aligned}
+ 0\le V-F_{b,n}(q)&\le V-J_n,\\
+ n(V-J_n)&=\min\left\{r_n(S_L-S_H),
+                     \frac{(1-r_n)V}{1-w_L}\right\}.
+\end{aligned}
+\]
+There are arbitrarily large horizons with $V-F_{b,n}(q)$ of
+order $O(n^{-2})$ or smaller.
+\end{proposition}
+\begin{proof}
+Fix $k$ periods of type $L$. Run the $n-k$ high-quality
+periods in full: each contributes both output and surplus.
+In units of full low-quality periods the supported amount is
+\[
+ \min\left\{k,\frac{(n-k)w_L}{1-w_L}\right\}.
+\]
+This follows by balancing surplus, and uniform thinning of the
+low-quality dispatch realizes the amount. Up to $nw_L$ the
+total output increases with $k$ at slope $S_L-S_H$. Beyond
+$nw_L$ it equals $(n-k)V/(1-w_L)$ and decreases.
+The best integer count therefore rounds down or up. Running
+the high-quality periods first preserves every prefix.
+
+For rational $w_L$, multiples of its denominator attain $V$.
+Otherwise, among the $M+1$ fractional parts of $j w_L$,
+$0\le j\le M$, two lie in the same one of $M$ equal bins.
+Their index difference $n\le M$ gives
+$\min(r_n,1-r_n)<1/M\le 1/n$. Irrationality forces an unbounded
+sequence of such $n$ as $M$ grows. Substitution yields the claim.
+\end{proof}
+
+\subsection{The arithmetic of the horizon}
+
+The upper bound has a matching converse when the supporting
+line exposes two distinct operating points. The resulting
+loss depends on how closely the desired time share aligns with
+an integer number of purchases.
+
+\begin{theorem}[Renewal alignment]\label{thm:renewal-alignment}
+In the equal-period setting of Proposition~\ref{prop:renewal-counts},
+suppose $\eta^*>0$ and each exposed cart touches the optimal
+supporting line at a single point, either $L$ or $H$, with
+$\sigma_L<0<\sigma_H$. Both points occur. There are constants
+$0<c\le C'<\infty$ independent of $n$ such that
+\[
+ c\,\|nw_L\|_{\mathbb Z}
+ \le n(V-F_{b,n}(q))
+ \le C'\,\|nw_L\|_{\mathbb Z},
+\]
+where $\|u\|_{\mathbb Z}$ denotes distance to the nearest
+integer. In particular, horizon $n$ attains $V$ exactly when
+$nw_L$ is integral.
+\end{theorem}
+\begin{proof}
+Set $\Gamma=\sigma_H-\sigma_L$, so $w_L=\sigma_H/\Gamma$.
+Because there are finitely many polygon vertices and each
+exposed cart has a unique maximizing point, there exist
+$0\le\eta_-<\eta^*<\eta_+$ such that the same point maximizes
+$S+\eta\sigma$ \emph{within its own cart} throughout this
+interval. Let $\Delta$ be the least support loss at $\eta^*$
+among all other carts, or $+\infty$ if all carts are exposed.
+Then $\Delta>0$. Put
+\[
+ B_-=\Gamma(\eta^*-\eta_-),\qquad
+ B_+=\Gamma(\eta_+-\eta^*).
+\]
+We claim the one-sided certificate
+\[
+ n(V-F_{b,n}(q))\ge
+ \min\{\Delta,B_-r_n,B_+(1-r_n)\}.
+\]
+Any period using another cart incurs at least $\Delta$, by
+the support-loss identity. Otherwise let $k$ count periods
+buying carts of type $L$, regardless of their actual dispatch.
+The sum of surpluses at the cart maximizers is
+$Z=\Gamma(nw_L-k)$. At either endpoint multiplier $\eta$,
+the scheduled points satisfy
+\[
+ \sum_{j=1}^n(S_j+\eta\sigma_j)
+ \le nV+(\eta-\eta^*)Z.
+\]
+The left side bounds total successes from above because
+$\sum_j\sigma_j\ge0$. Use $\eta_-$ when $k\le nw_L$ and
+$\eta_+$ otherwise. The integer spacing gives the claim.
+Take $c=\min\{2\Delta,B_-,B_+\}$ and use
+Proposition~\ref{prop:renewal-rounding} for the upper bound with
+$C'=\max\{S_L-S_H,V/(1-w_L)\}$.
+\end{proof}
+
+The certificate is constructive. With $k=\lfloor nw_L\rfloor$,
+the original points leave $\Gamma r_n$ units of surplus.
+If tied dispatches at $\eta_-$ can spend that much within
+the selected carts, interpolating on their supporting faces
+uses the entire surplus and realizes loss $B_-r_n$ in total.
+With $k=\lceil nw_L\rceil$ and noninteger $nw_L$, the analogous
+operation at $\eta_+$ supplies $\Gamma(1-r_n)$ units of surplus.
+Whichever branch meets the lower bound is globally optimal.
+The same certificate applies after prefix pruning, since that
+step preserves the value for every horizon.
+
+\subsection{A numerical certificate and a transfer rule}
+
+At \$20 per month and $q=0.67$ on AA Terminal-Bench 4.1,
+Command Code GOAT plus OpenCode Go is the best fixed cart,
+with 3.82266 successes per week. At the rotating optimum, Plus
+uses GPT-6.3 Astra XHigh and both \$10 subscriptions use Kimi
+K3.1 Pro Max. The two weekly operating points are
+\[
+\begin{aligned}
+ (N_L,S_L)&=(34.49119,22.99413),\\
+ (N_H,S_H)&=(5.24124,3.57357).
+\end{aligned}
+\]
+The line through them
+has slope $t^*=0.66395170$ and intercept $0.09364260$.
+The third surviving cart, Google AI Pro plus \$0.01 for API,
+has support below $0.000008$ at that price. Thus the line
+certifies the upper bound; its intersection with $S=0.67N$
+attains 10.37324 successes per week. Plus supplies 78\% of starts
+in just 35.01275\% of the time. The remaining cycles supply the
+surplus that makes those starts feasible.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/finite-horizon.pdf}
+\caption{Whole purchases over one to 24 billing cycles at \$20 per
+cycle and $q=0.67$. Circles give the horizon-specific optimum,
+squares the online prefix policy, and the dashed line the renewal
+limit. Bars measure extra successes per week from optimizing
+dispatch beyond two-sided rounding.}
+\label{fig:renewal-horizon}
+\Description{The two-cycle optimum reaches 7.981 successes per
+week while the prefix rule achieves 3.574. Over three or twelve
+cycles the values nearly coincide: 10.063 and 10.047. Both approach
+10.373 with fluctuations tied to the billing horizon.}
+\end{figure}
+
+For a two-period horizon, buy $H$ first and use 53.876\% of the
+Plus operating point in the second period. Rounding up with
+thinning attains the exact 7.98098 weekly optimum. In twelve
+equal periods the prefix rule repeats $H,H,L$ four times.
+Its mean output is 10.04709 at 67.01982\% pooled quality.
+There are $\binom{14}{2}=91$ count triples over the three
+surviving carts. Evaluating Proposition~\ref{prop:renewal-counts}
+on these triples yields 10.06302 with the same four and eight
+purchases: each Plus period can now run 34.43340 XHigh and
+0.14242 Medium starts per week. For every horizon from 2 through
+24 we enumerated all count triples and recovered the winning
+dispatch with a separate linear program on the original route
+charges. Two-sided rounding attained at least 98.88\% of the
+finite optimum for these horizons (Figure~\ref{fig:renewal-horizon}).
+
+In fact, the entire sequence has a closed form. The two
+within-cart supports retain the indicated points from
+$\eta_-=5.36078$ to $\eta_+=200$, bracketing
+$\eta^*=109.77484$. These endpoints come from the Plus tie
+between XHigh and Medium, and between XHigh and idling,
+respectively. Evaluating both carts at both endpoint multipliers
+certifies the interval by linearity. The third cart's loss
+$\Delta=10.37238$ exceeds $B_-B_+/(B_-+B_+)=8.56279$,
+the largest possible value of the two-branch minimum.
+For every $n\ge2$,
+\[
+ n(V-F_{b,n}(0.67))=\min\{B_-r_n,B_+(1-r_n)\},
+\]
+where $B_-\simeq18.47216$ and $B_+\simeq15.96197$.
+Indeed, for $n\ge3$ the floor schedule includes at least one
+Plus period. Moving that period toward Medium can spend up to
+5.31931 units of surplus, more than $\Gamma=0.17691$.
+In the ceiling schedule, thinning Plus spends exactly the
+available surplus because idling ties at $\eta_+$. At $n=2$
+the ceiling branch wins. Thus a single within-cart adjustment
+explains the full finite-horizon pattern.
+
+\paragraph{Transfer of the entire curve.}
+If acceptance scales by $\alpha\in(0,1]$ while charges and
+feasible starts stay fixed, every output pair maps to
+$(N,\alpha S)$. For fixed, finite-horizon and rotating policies
+alike, the transformed curve satisfies
+\[
+ F_{\alpha}(q)=\alpha F(q/\alpha).
+\]
+Targets above the scaled peak are infeasible for positive service.
+This is also the exact maximin value over simultaneous
+probability intervals $[\alpha p_i,\overline p_i]$:
+each dispatch's reward and surplus are componentwise increasing
+in acceptance, and the joint lower vector is admissible. Its
+optimizer meets the floor in every state, and that state bounds
+the value even if dispatch adapts to realized probabilities.
+For example, at 90\% realization and a 60\% target, the \$20 fixed
+cart must be read at nominal quality $2/3$. Plus supplies
+$0.9\cdot22.99413=20.69471$ successes per week. The shift in
+the required operating point is part of the transfer.

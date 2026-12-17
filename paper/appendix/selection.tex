@@ -1,0 +1,545 @@
+\section{How many settings earn their place?}\label{app:selection}
+
+Consider a menu of $n$ routes on a single workload with one limiting
+meter. Route $i$ has probability $p_i$ and uses fraction $d_i>0$ per
+start. The same analysis applies when one resource attains the largest
+fractional debit for every route: by nonnegativity it also binds first
+for every mixture. Selecting a route makes it available at every admission
+price $t$. Dispatch then chooses the best available line
+$L_i(t)=(p_i-t)/d_i$ or idles. This order of decisions gives two
+complementary compression problems. One preserves the \emph{area} under
+the upper envelope. The other preserves its \emph{height at every price}.
+We prove Theorem~\ref{thm:selection} and give exact algorithms for both.
+
+\subsection{Deletion is scalar quantization}
+
+Let $I>0$ be the full-menu SPI, $I_k$ the best SPI with at most $k$
+individual routes, and $I_0=0$. On the efficient output arc from zero
+to the first throughput maximum $(N_f,R)$, write $w_j$ for successive
+increments in starts and $m_j$ for the associated marginal yields in
+decreasing order. Merge collinear edges. There are $h$ edges,
+$\sum_j w_j=N_f$, $m_1=p_*$, and $I=\sum_j w_jm_j^2$ by
+Theorem~\ref{thm:geometry}.
+
+\begin{lemma}[One free idle level]\label{lem:selection-quantizer}
+For $k\ge1$,
+\[
+ I-I_k=\min_{c_1,\ldots,c_k\ge0}
+       \sum_{j=1}^h w_j\min_{0\le i\le k}(m_j-c_i)^2,\quad c_0=0 .
+\]
+In particular a quantizer yields an explicit list of routes.
+\end{lemma}
+
+\begin{proof}
+Fix all slots except one. As a function of its output point $(N,S)$,
+the objective integrates the maximum of $S-tN$ and the other options.
+It is convex, increasing in $S$ and decreasing in $N$ in the weak sense.
+The upper boundary at at most $N$ starts dominates the point and is
+a mixture of two consecutive efficient vertices, possibly including
+zero. By convexity one endpoint does at least as well. Repeating leaves
+only exposed routes; choosing zero or a duplicate releases a slot.
+
+Keeping a subsequence of vertices replaces every intervening block
+$J$ by a chord of slope $\bar m_J=\sum_{j\in J}w_jm_j/\sum_{j\in J}w_j$.
+Its lost contribution is precisely $\sum_{j\in J}w_j(m_j-\bar m_J)^2$.
+The tail after the last retained vertex contributes its entire squared
+mass to the loss, as if assigned to zero. Conversely, assign the decreasing
+$m_j$ to nearest centers, breaking ties consistently. The cells are
+contiguous and the zero cell is a suffix. Replace each other occupied
+center by its weighted mean and retain the route at that block's right
+endpoint. This realizes loss no greater than the proposed distortion,
+proving equality.
+\end{proof}
+
+This reduction turns an economic decision into weighted one-dimensional
+clustering with a prescribed reconstruction for unused capacity.
+The centers describe marginal output; the deployed objects are the
+\emph{endpoints}, so no synthetic model is needed.
+
+\subsection{An exact path algorithm and decreasing slot values}
+
+Index the same $h$ exposed routes in increasing debit order, the reverse
+of their output order. Add $(d_0,p_0)=(0,0)$. Every subsequence is
+concave in input coordinates. By Theorem~\ref{thm:geometry} the credit
+of a link $i\to j$ and the best path ending at $j$ are
+\[
+ \begin{aligned}
+ A(i,j)&=(p_j-p_i)^2/(d_j-d_i),\\
+ H_1(j)&=A(0,j),\\
+ H_\ell(j)&=\max_{\ell-1\le i<j}
+                 \{H_{\ell-1}(i)+A(i,j)\}.
+ \end{aligned}
+\]
+Splitting a chord can only increase its total credit by convexity of
+the square. Thus $I_\ell=\max_{j\ge\ell} H_\ell(j)$ for $\ell\le h$,
+and $I_\ell=I$ thereafter.
+
+\begin{proposition}[Slot values]\label{prop:selection-monge}
+After $O(n\log n)$ preprocessing, all optimal values up to $k$ slots
+and a realizing path take $O(kh)$ arithmetic operations and $O(kh)$ space.
+Moreover $2I_k\ge I_{k-1}+I_{k+1}$ for every $k\ge1$.
+\end{proposition}
+
+\begin{proof}
+For $a<b<c<d$, the link weights satisfy
+\[
+ A(a,c)+A(b,d)\ \ge\ A(a,d)+A(b,c).
+\]
+Indeed, let $s=(P(y)-P(x))/(y-x)$ along the input polygon. Away from knots
+the mixed derivative of $(y-x)s^2$ is
+\[
+ \frac{2(P'(x)-s)(s-P'(y))}{y-x}\ge0 .
+\]
+Integrate on $[d_a,d_b]\times[d_c,d_d]$, splitting at knots. The same
+inequality holds with $d$ a dummy sink $T$ of zero incoming credits:
+extending the interval left adds greater slopes, so $A(a,c)\ge A(b,c)$.
+
+For layer $\ell\ge2$, rows are destinations $j\ge\ell$, columns predecessors
+$i\ge\ell-1$. Adding the previous score to a column preserves the
+inequality. Fill $i\ge j$ with $-1-i$. A weak preference for a later
+column in any row then implies the same preference in every later row:
+both entries must already be valid in the first comparison. Thus row
+maxima are totally monotone. SMAWK~\cite{selection-SMAWK} takes $O(h)$
+entry queries per layer; store the maximizing predecessors for traceback.
+A simpler variant bisects the destination range and restricts either
+half by the middle row's rightmost maximizer. It takes $O(kh\log(h+1))$
+time and is the variant used for the experiments. The path structure
+connects Monge optimization~\cite{selection-Monge} and fast scalar
+clustering~\cite{selection-Gronlund}.
+
+For $1\le k<h$, append $T$ to two optimal paths
+$0=u_0<\cdots<u_k=T$ and $0=v_0<\cdots<v_{k+2}=T$.
+Since $u_0<v_1$ and $u_k>v_{k+1}$, there is an $i$ with
+$u_i\le v_{i+1}<v_{i+2}\le u_{i+1}$. Exchange tails using the two
+links $u_i\to v_{i+2}$ and $v_{i+1}\to u_{i+1}$. Each new path retains
+$k$ routes. The displayed inequality, with equality for coincident
+outer and inner endpoints, preserves or increases the combined score.
+Saturation covers $k\ge h$.
+\end{proof}
+
+The diminishing increment prices an extra deployment slot. For a fixed
+overhead in SPI units, stop when the next increment falls below that
+overhead. If each route instead consumes a fixed fee from the same
+cash budget, rescale each $I_k$ by its remaining budget fraction before
+comparing the choices.
+
+\subsection{Finite menus and the sharp high-resolution law}
+
+Let $p_f=R/N_f$, $\kappa=p_*\sqrt{N_f/I}$.
+The weighted root-mean-square yield lies between $p_f$ and $p_*$,
+so $1\le\kappa\le p_*/p_f$. Normalize the staircase to a scalar source:
+$X=m_j/p_*$ with mass $w_j/N_f$. Its second moment is
+$M=\E X^2=\kappa^{-2}$. Relative SPI loss equals the optimal distortion
+in Lemma~\ref{lem:selection-quantizer} for $X$, divided by $M$.
+
+\begin{corollary}[Three slot certificates]\label{cor:selection-finite}
+For $1\le k\le h$, each of the following bounds holds:
+\[
+ \begin{aligned}
+ I_k/I&\ge k/h,\\
+ I_k/I&\ge 1-2\tanh^2\!\left(\frac{\asinh\kappa}{2k+1}\right),\\
+ I_k/I&\ge \left(1+\frac{\kappa^2}{3(2k-1)^2}\right)^{-1}.
+ \end{aligned}
+\]
+\end{corollary}
+
+\begin{proof}
+A uniform sample of $k$ exposed routes contains a designated winner
+at any fixed price with probability $k/h$. Integrate over prices.
+
+For the second bound put $\tau=\sqrt M$, $u=\asinh(X/\tau)$ and
+$\alpha=\asinh(\kappa)/(2k+1)$. Snap $u$ to the nearest
+$v\in\{0,2\alpha,\ldots,2k\alpha\}$ and reconstruct at
+$\tau\sinh(v)/\cosh\alpha$. The snapping error is at most $\alpha$.
+Since $\tau\sinh(u\pm\alpha)/\cosh\alpha$ equals
+$X\pm\tanh(\alpha)\sqrt{X^2+\tau^2}$, the expected squared loss is
+at most $2M\tanh^2\alpha$.
+
+For the third bound put $\Delta=1/(k-1/2)$. Shift the infinite grid of
+spacing $\Delta$ by a uniform phase in $[0,\Delta)$. The nearest grid
+point to any fixed $x\in[0,1]$ is $x+H$ with
+$H$ uniform on $[-\Delta/2,\Delta/2]$. Every such point is at most
+$1+\Delta/2=k\Delta$, so only the first $k$ nonnegative grid points
+can be needed, up to null events. Replace a negative point by the fixed
+zero. Rescale every positive grid point by a common $a>0$. The expected
+distortion is at most
+$(1-a)^2 M+a^2\Delta^2/12$. Minimize at $a=M/(M+\Delta^2/12)$.
+Some deterministic phase performs at least as well as this average.
+\end{proof}
+
+For example, $p_*/p_f\le 1.5$ alone certifies $12/13$ of the integral
+with two settings. The uniform phase was used to prove existence; the
+path algorithm actually finds the best settings.
+
+The classical high-resolution law for a fixed scalar density $f$ involves
+$(\int f^{1/3})^3/12$~\cite{selection-PanterDite,selection-GrayNeuhoff,selection-GrafLuschgy}.
+Here each individual finite menu eventually has zero compression loss.
+The next result allows the menu to change with $k$ and obtains a sharp
+uniform constant. Its upper bound works even for discrete sources.
+
+\begin{theorem}[Sharp range-dependent compression]\label{thm:selection-sharp}
+For fixed $K>1$, let
+\[
+ L_k(K)=\sup_{\kappa\le K}(1-I_k/I)
+\]
+over finite single-pool menus with positive SPI. For $z>-1$ define
+\[
+ f_z(x)=\frac{\sqrt{1+z}}{(1+zx^2)^{3/2}},\qquad
+ T_z=\int_0^1\frac{dx}{\sqrt{1+zx^2}} .
+\]
+Choose $z$ so that $f_z$ on $[0,1]$ has second moment $K^{-2}$.
+Then
+\[
+ \lim_{k\to\infty} k^2L_k(K)
+ =\frac{(K^2+z)T_z^2}{12}
+ =\frac{K^2}{12}\left(\int_0^1 f_z^{1/3}\right)^3 .
+\]
+The same limit holds for the supremum restricted to $\kappa=K$.
+For $K=\sqrt3$ the least favorable
+density is uniform and the constant is $1/4$. For $K=1$ the loss is zero.
+\end{theorem}
+
+\begin{proof}
+The distribution function of $f_z$ is
+$x\sqrt{(1+z)/(1+zx^2)}$. At interior $x$ it increases strictly from
+zero to one as $z$ ranges from $-1$ to infinity. Thus the second moment
+varies continuously and strictly from one to zero, specifying $z$ uniquely.
+To see why this density arises, let $f$ be any density on $[0,1]$ of
+second moment $M\ge K^{-2}$. H\"older's inequality gives
+\[
+ \frac{(\int f^{1/3})^3}{M}
+ \le (M^{-1}+z)T_z^2\le (K^2+z)T_z^2 .
+\]
+Apply it to $[(1+zx^2)f]^{1/3}$ and $(1+zx^2)^{-1/3}$.
+Equality throughout singles out $f_z$. Its cube root suggests a grid
+that also works for changing discrete menus.
+
+\emph{Uniform upper bound.}
+Compress the coordinate by
+$g(x)=\int_0^x(1+zv^2)^{-1/2}\,dv$. Write $\phi=g^{-1}$ and $T=T_z$.
+Use the shifted grid from Corollary~\ref{cor:selection-finite} on $[0,T]$
+with $\Delta=T/(k-1/2)$, this time reconstructing at $\phi$ of the
+grid point. The map has a smooth extension past both endpoints: it is
+a scaled hyperbolic sine for positive $z$, the identity at zero, and
+a scaled sine for negative $z$. For large $k$ the extension is increasing
+on the required interval; clip its outputs to $[0,1]$. The zero level
+again absorbs all negative points.
+
+For fixed $x$, Taylor expansion at $g(x)$ gives
+\[
+ \E_H\!\left[(\phi(g(x)+H)-x)^2\right]
+ =\frac{\Delta^2}{12}(1+zx^2)+O_z(\Delta^4).
+\]
+Indeed $\phi'(g(x))^2=1+zx^2$, the cubic term averages to zero, and the
+derivatives are bounded uniformly on a compact extension. The bound
+thus holds for every law of $X$, even a different law for each $k$.
+Averaging and dividing by $M\ge K^{-2}$ gives
+\[
+ L_k(K)\le \frac{(K^2+z)T^2}{12(k-1/2)^2}+O_K(k^{-4}).
+\]
+
+\emph{Matching menus.}
+First take $X$ with density $f_z$. Its optimal distortion is $O(k^{-2})$
+by the upper construction. Each nearest-center cell $J$ contributes at
+least $(\min_J f_z)|J|^3/12$, since even the best constant for uniform
+mass is its midpoint. Positivity of the minimum density forces the
+largest cell to shrink. With at most $k+1$ cells, Jensen's inequality
+bounds the distortion from below by
+\[
+ \frac{1}{12(k+1)^2}
+ \left(\sum_J |J|\min_J f_z^{1/3}\right)^3 .
+\]
+The sum tends to $\int f_z^{1/3}$. Integrating
+$(1+zx^2)f_z(x)$ gives $1+z/K^2=\sqrt{1+z}\,T$, which yields the
+stated equality of constants.
+
+To attain the limit with finite menus, split $[0,1]$ into $k^3$
+equal intervals for $k\ge2$. Move each interval's mass to its conditional
+root-mean-square location. On the last interval split its mass between
+the two endpoints instead, preserving its conditional second moment.
+This keeps the maximum exactly one and all atoms positive. Squared
+distance to any center set clipped to $[0,1]$ is $2$-Lipschitz there;
+therefore even the optimal distortion moves by at most $2/k^3$.
+Order the atoms by decreasing value. Use their masses as output widths
+and their values as slopes. Each accumulated endpoint $(N,S)$ is
+implemented by a route $(d,p)=(1/N,S/N)$, giving precisely this
+staircase and $\kappa=K$. Finally, $K=1$ requires $X=1$ almost surely.
+\end{proof}
+
+\subsection{How the slot budget should grow with range}
+
+A logarithmic grid reveals a second law. It controls menus that become
+more heterogeneous even as the number of available settings grows.
+
+\begin{corollary}[Joint range and slot limit]\label{cor:selection-transition}
+Write $T(u)=\tanh(u)/u$ for $u>0$ and $T(0)=1$. For every $K>1$,
+$k\ge1$ and shift $a>0$, set
+\[
+ u=\frac{\log K}{2k},\qquad
+ \delta=\frac{1}{2k}\log\frac{2(1+a)}{a}.
+\]
+Then
+\[
+ 1-T(u)\ \le\ L_k(K)\ \le\ (1+Ka)^2\{1-T(\delta)\}.
+\]
+As $K\to\infty$, uniformly in the integer $k\ge1$,
+\[
+ L_k(K)\sim 1-T(u),\qquad 1-L_k(K)\sim T(u).
+\]
+\end{corollary}
+
+\begin{proof}
+\emph{The hard source.}
+Use a density proportional to $x^{-3}$ on $[1/K,1]$.
+Its support ensures $\kappa\le K$. Omitting the common normalization,
+its second moment is $\log K$: each unit of log range contributes one
+unit of squared energy. On a cell $[l,r]$ of log length $v=\log(r/l)$,
+the optimal constant recovers exactly
+\[
+ \frac{\big(\int_l^r x^{-2}\,dx\big)^2}{\int_l^r x^{-3}\,dx}
+ =2\frac{r-l}{r+l}=2\tanh(v/2).
+\]
+The idle cell recovers zero. Jensen's inequality for the concave
+hyperbolic tangent bounds total recovered energy by $2k\tanh u$.
+Equal log lengths attain the bound: assign each cell its mean
+$2lr/(l+r)$. The exact retained fraction of this source is $T(u)$.
+Finite menus approximate it arbitrarily well for fixed
+$K,k$ by rounding $X$ upward on a refining grid ending at one,
+using the Lipschitz argument above.
+
+One can sharpen this side while imposing $\kappa=K$ exactly. Take
+the same density on $[e^{-H},1]$ where $H>0$ solves
+$(e^{2H}-1)/(2H)=K^2$. The left side increases from one, and
+$H>\log K$. The second moment is now exactly $K^{-2}$. The
+moment-preserving discretization of Theorem~\ref{thm:selection-sharp}
+gives the stronger lower bound $1-T(H/(2k))$ on worst loss.
+
+\emph{The shifted log grid.}
+In $[\log a,\log(2(1+a)))$ place $k$ equally spaced points with a
+uniform random phase of period $2\delta$. Reconstruct a grid value
+$v$ at $e^v-a$, clipped to $[0,1]$. For any $x$, the infinite periodic
+extension contains exactly one point, up to ties, such that
+\[
+ Z=\frac{e^v}{x+a}\in[1-\tanh\delta,1+\tanh\delta].
+\]
+Indeed the log length of this interval is $2\delta$. The chosen point
+is below the upper grid boundary. If it lies below the lower boundary,
+its clipped reconstruction is the free zero. Under the uniform phase,
+$Z$ has density $1/(2\delta z)$ on the displayed interval. Thus
+$\E Z=\E Z^2=T(\delta)$, and the expected squared error at $x$ is
+at most $(x+a)^2(1-T(\delta))$. Now
+$\E[(X+a)^2]/M\le(1+a/\sqrt M)^2\le(1+Ka)^2$.
+Selecting a phase with at most the average distortion proves the bound.
+
+\emph{Uniformity.}
+Take $L=\log K$ and $a=1/(KL^2)$, so
+$\delta/u=1+O(\log L/L)$ independently of $k$.
+Since $1-T(u)=\int_0^1\tanh^2(uv)\,dv$ and $\tanh(s)/s$ decreases,
+the loss ratio is at most $(1+L^{-2})^2(\delta/u)^2$.
+For retention use $T(\delta)/T(u)\ge u/\delta$ and
+$T(u)\ge T(L/2)$. The retention ratio is at least
+$u/\delta-O(L^{-2}/T(L/2))$. Both relative errors are therefore
+$O(\log L/L)$ uniformly.
+\end{proof}
+
+Thus fixed $k$ retains asymptotically $2k/\log K$ in the worst case.
+At $k\sim(\log K)/2$ the retained fraction tends to $\tanh(1)$,
+about $76.2\%$. When $k/\log K\to\infty$, the worst loss is instead
+asymptotic to $(\log K)^2/(12k^2)$.
+
+\input{appendix/figure-bounds}
+\input{appendix/steps}
+\input{appendix/range}
+
+\subsection{Protecting every quality floor with one path}
+
+Fix the reference menu $B$ and write $R=U_B(0)>0$ here.
+By Theorem~\ref{thm:order}, the minimum retained fraction
+$\rho(A:B)$ over prices with $U_B(t)>0$ also protects every feasible
+mean quality floor of positive value. The representative-set objective
+is related to planar regret minimization~\cite{selection-Asudeh}.
+Our lines price a debit, allow idle service and must preserve the
+reference's terminal quality. We can also maximize area subject to
+a required fraction.
+
+Prune a row if one other row has both weakly higher $S_i=p_i/d_i$ and
+weakly higher $p_i$, keeping one copy of ties. Indeed its positive
+line is $S_i(1-t/p_i)$ up to $p_i$. Keep all remaining positive rows,
+including those below the full envelope. Number these $m$ rows in order
+of increasing $p_i$. Their $S_i$ decrease strictly and their $d_i$
+increase strictly.
+
+\begin{proposition}[A path of overlapping certificates]\label{prop:selection-uniform}
+Suppose the eligible rows are a subset of $B$ and reach its peak $p_*$.
+Define, for $i<j$,
+\[
+ r_{ij}=\frac{p_j-p_i}{d_j-d_i},\quad
+ t_{ij}=p_i-d_i r_{ij},\quad
+ e_{ij}=\frac{r_{ij}}{U_B(t_{ij})}.
+\]
+The optimum uniform retention with at most $k$ rows is $Z_k(m)$, where
+\[
+ \begin{aligned}
+ Z_1(j)&=S_j/R,\\
+ Z_\ell(j)&=\max\left\{Z_{\ell-1}(j),
+    \max_{i<j}\min\{Z_{\ell-1}(i),e_{ij}\}\right\}.
+ \end{aligned}
+\]
+Among menus attaining this optimum, or any feasible positive retention
+threshold, maximum SPI takes
+$O(n\log(n+1)+m^2(k+\log(m+1)))$ time, with $n=|B|$.
+\end{proposition}
+
+\begin{proof}
+At a desired fraction $\gamma>0$, row $i$ covers the prices
+$t\in[0,p_*]$ satisfying $L_i(t)\ge\gamma U_B(t)$.
+This set is an interval by convexity of $U_B$. A first row covers zero
+exactly when $S_i/R\ge\gamma$. The last row must attain $p_*$ to cover
+prices arbitrarily near it. At $t_{ij}\in(0,p_i)$ the two lines meet
+at height $r_{ij}$. If $e_{ij}\ge\gamma$, their covered intervals
+intersect there.
+
+Consequently any path starting above the required fraction, following
+such links and ending at $m$, covers the whole price axis up to $p_*$.
+\emph{The link crossings need not be visited in price order}: connectedness
+suffices. Conversely, follow the active lines of a feasible menu in
+price order. They form such a path, since every actual switch meets
+the target. Maximizing the bottleneck proves the recurrence. Binary
+search among full-menu switches evaluates each $e_{ij}$ in
+$O(\log(n+1))$ time. If $m<n$, the bound
+$m^2\log(n+1)=O(n\log(n+1)+m^2\log(m+1))$ follows by splitting at
+$m=\sqrt n$.
+
+\emph{Recovering maximum area.}
+With the bottleneck fixed at $\gamma$, enforce concavity as well:
+the next slope may not exceed the previous one. Initialize the
+incoming state at $i$ with slope $S_i$ and credit $p_i S_i$ if
+$S_i\ge\gamma R$. The following sweep gives one layer of the program.
+Here a history stores its last slope, accumulated credit and a
+predecessor. Link credit is $A(i,j)$ from the input formula, now on
+the retained Pareto rows.
+
+\begin{algorithmic}
+\For{each possible middle row $i$}
+ \State $v\gets-\infty$
+ \For{links $i\to j$ in decreasing order of $r_{ij}$}
+  \While{the next incoming slope is at least $r_{ij}$}
+   \State Read its score $u$; advance the pointer.
+   \State $v\gets\max\{u,v\}$; retain the winning history.
+  \EndWhile
+  \If{$e_{ij}\ge\gamma$ and $v>-\infty$}
+   \State Give link $i\to j$ score $v+A(i,j)$.
+   \State Record the predecessor attaining $v$.
+  \EndIf
+ \EndFor
+\EndFor
+\end{algorithmic}
+
+Take the highest credit ending at $m$ over layers $1,\ldots,k$.
+The incoming lists are in decreasing slope order: pre-sort the incident
+edge indices once and read the available states in that order each
+layer. Equal slopes implement collinear subdivisions. Every constructed
+path now has its stated area, and a feasible menu's active path is
+among them. Sorting costs $O(m^2\log(m+1))$; each layer scans each
+edge a constant number of times. Traceback takes $O(km^2)$ space.
+Sorting the histories afresh per layer, as in the experiments, gives
+the simpler $O(n\log(n+1)+km^2\log(m+1))$ bound.
+\end{proof}
+
+A zero guard reduces to ordinary SPI selection. When the available
+peak is lower than the reference peak, the uniform optimum is zero,
+and SPI resolves the tie. For a known guard alone there is also a
+direct feasibility check: repeatedly choose the covering interval
+that reaches farthest from the first uncovered price. Exchanging the
+first interval of any cover for this one leaves at most the same
+suffix to cover.
+
+\paragraph{A setting that bridges two regimes.}
+Consider four routes $(d_i,p_i)$ equal to $(1,0.5)$, $(2,0.6)$,
+$(3,0.8)$ and $(7,0.9)$. The second lies below the chord from the
+first to the third, yet it is the best companion to the fourth when
+two slots must protect all prices. Their lines meet at $t=0.48$ with
+height $0.06$, or $9/16$ of the full envelope there, and start at
+$3/5$ of full throughput. Pairing the fourth with the first or third
+retains only $6/11$ or $8/15$ uniformly. The second row earns a place
+by spreading its contribution across the prices the fourth leaves open.
+
+\subsection{Charging by model identity}
+
+A model activation makes a bundle of settings available. Let $g\ge1$ be
+the model cap, in addition to an optional route cap $k$. The following
+results concern a common meter and count each model once, independently
+of how frequently it is dispatched.
+
+\begin{proposition}[Model selection]\label{prop:selection-groups}
+With only a model cap, greedy marginal SPI attains at least
+$1-(1-1/g)^g$ of optimum. For unrestricted ranges and bundle sizes,
+no polynomial algorithm improves on $1-1/e$ by a fixed positive
+constant unless $\mathrm{P}=\mathrm{NP}$. With a bounded ratio
+$p_*/p_f$, a polynomial-time approximation scheme exists even with a
+simultaneous route cap. A fully polynomial scheme would imply
+$\mathrm{P}=\mathrm{NP}$ already for bundles of size three and
+$p_*/p_f\le2$.
+\end{proposition}
+
+\begin{proof}
+On a shared meter the gain from adding model $J$ to a menu $A$ is
+$2\int_0^1 (U_J-U_A)_+\,dt$. It decreases as $A$ grows. Thus SPI is
+normalized, monotone and submodular on model sets; apply the
+cardinality guarantee of \citet{Nemhauser1978}.
+
+For the matching hardness threshold, represent a universe of $u$
+elements by probabilities $p_j=a^{j-u}$, $1\le j\le u$, with
+integer $a>1$, and debits $d_j=p_j^2$. Make one model for each set
+in maximum coverage. All distinct selected points are exposed.
+The first contributes one and successive points $p<q$ contribute
+$(q-p)/(q+p)\in[(a-1)/(a+1),1]$. Thus an $\alpha$ approximation to
+SPI gives an $\alpha(a-1)/(a+1)$ approximation to maximum coverage.
+For any fixed improvement over $1-1/e$, a sufficiently large constant
+$a$ preserves a strict improvement, with polynomial bit length.
+Apply the maximum-coverage threshold of \citet{selection-Feige}.
+
+For bounded range and $0<\epsilon<1$, Corollary~\ref{cor:selection-finite}
+gives $s=O(\epsilon^{-1/2})$ routes retaining $1-\epsilon$ of the full
+value. If both caps admit $s$, use the optimal $s$-route path. If
+$k\le g$, the $k$-route optimum is exact. Otherwise $g<s$ in the
+remaining case; enumerate at most $g$ identities and optimize the
+route cap within each union. This is polynomial for fixed $\epsilon$.
+
+For the last assertion take three-dimensional matching~\cite{Karp1972}
+on three sets of size $v$, each element incident to a triple. Space
+the $3v$ probabilities equally on $[1/2,1]$ with gap $\delta$, keep
+$d=p^2$, and give each triple its three rows. With $v$ activations,
+the full value is attained exactly by a perfect matching. Dropping
+an interior point of probability $p$ loses
+\[
+ \frac{\delta}{2p-\delta}+\frac{\delta}{2p+\delta}
+  -\frac{\delta}{p}
+ =\frac{\delta^3}{p(4p^2-\delta^2)}
+ \ge\delta^3/4 .
+\]
+An endpoint costs at least $\delta/2$; dropping multiple points loses
+at least as much by monotonicity. The full value is at most
+$1+\tfrac12\ln 2$, using $(q-p)/(q+p)\le\tfrac12\ln(q/p)$.
+Accuracy $\epsilon=\delta^3/8$ therefore decides the matching instance
+at inverse-polynomial precision.
+\end{proof}
+
+\paragraph{Exact search with both caps.}
+At a node, keep a list of allowed models and a subset already activated.
+If $s$ model slots remain, relax the identity constraint and solve
+the route problem over the allowed union. Cap the route count by $k$
+and by the number of rows in the activated models plus the $s$ largest
+remaining bundles. This upper-bounds every completion. For integrated
+SPI one may compress each model separately before this step. For a
+uniform guarantee, keep the reference $B$ fixed across nodes and apply
+Proposition~\ref{prop:selection-uniform} to the available rows.
+The lexicographic score $(\min\{\rho(A:B),\gamma\},I_A)$ gives the
+guarded problem, or uniform maximization at $\gamma=1$.
+
+If the relaxed solution needs at most $s$ new models, it attains the
+bound. Otherwise list any $s+1$ required new models. Every feasible
+completion must omit one. Branch on the first omission, activating
+its predecessors and excluding the omitted model. This partitions the
+completions and gives an exact branch-and-bound algorithm with the
+appropriate route solver at each node.

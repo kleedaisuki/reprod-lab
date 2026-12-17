@@ -1,0 +1,472 @@
+\section{Buying once and routing repeatedly}\label{app:planning}
+
+A small deployment can support many operating points. We give algorithms
+for three decisions: which resources to activate for a known stream of
+jobs, which models to keep across possible environments, and which
+subscription tiers to buy before learning their metering schedules. In
+each case we fix the purchase first and optimize dispatch after the
+operating conditions become known.
+
+\subsection{Observable task classes and shared resources}
+
+A route \(i\) specifies a class \(e(i)\), model \(m(i)\), mode
+\(h(i)\) (model and effort), and payment channel. The class is known
+before routing. For an unlimited stream with positive class shares
+\(\pi_e\) summing to one, write
+\(N_e=\sum_{i:e(i)=e}x_i\) and \(S_e=\sum_{i:e(i)=e}p_ix_i\).
+The \(x_i\) are weekly start rates. A deployment \(C=(y,z,v)\) uses
+binary switches for seats \(j\), models \(m\), and modes \(h\).
+Let \(f_j\) be a recurring fee, \(\kappa_m\) an optional monthly setup
+charge, and \(c_i\) the marginal cash price (zero for included work).
+A purchase and dispatch satisfy
+\[
+\begin{aligned}
+ f^\top y+\kappa^\top z+W c^\top x&\le b,\\
+ \sum_i a_{ri} x_i&\le y_{j(r)}
+                 &&\text{(seat meters)},\\
+ Lx&\le \ell &&\text{(shared limits)},\\
+ N_e&=\pi_e N,\quad S_e\ge q_eN_e,
+   & S&\ge qN,\\
+ 0\le x_i&\le M_i z_{m(i)}, & x_i&\le M_i v_{h(i)} .
+\end{aligned}
+\]
+Here \(W=365.2425/84\) weeks per month. A seat meter \(r\) charges all
+classes served by its owner \(j(r)\), including overlapping resource
+limits. A bundled credit balance can have its own meter under the same
+switch. The rows of \(L\) can debit agent hours, expected minutes of
+review per start, or a separate cash cap. For example, a review charge
+of \(u\) minutes per attempt and \(v'\) extra per failure contributes
+\(u+v'(1-p_i)\). Cardinality limits on each kind of switch and inequalities
+\(\sum_{j\in J} y_j\le1\) for mutually exclusive tiers complete the
+purchase set \(\mathcal C_b\).
+
+Choose \(M_i\) as the tightest standalone bound from positive resource
+charges, before imposing class shares or quality. All routes have a
+finite bound. For routes sharing a switch and the same limiting
+resource, one may replace the individual links by a single inequality
+\(\sum_i x_i/M_i\le\text{switch}\) over that group: each unit of
+\(x_i/M_i\) consumes the entire resource. This strengthens the continuous
+relaxation while preserving every feasible deployment.
+
+At fixed \(t\), maximizing \(S-tN\) gives a mixed-integer linear
+program (MILP), or a linear program (LP) given \(C\).
+At \(t=0\) it maximizes successes; at \(t=\lambda/(1+\lambda)\)
+multiplying its value by \(1+\lambda\) gives successes less \(\lambda\)
+times failures. The output is executable: within class \(e\) give
+route \(i\) fraction \(x_i/N_e\) whenever \(N_e>0\). This realizes the
+rates in the fluid model using only the observed class.
+
+\subsection{Exact integration with shared purchases}
+
+For an unknown admission price we optimize
+\(\max_{C\in\mathcal C_b}I_C\). All supports vanish above
+\(T=\sum_e\pi_e\max_{i:e(i)=e}p_i\), by the share constraints.
+Take a grid \(P\) containing \(0,T\); use \([a,b']\sim P\) for
+successive prices. Define the chord sum
+\[
+ Q_P(C)=\sum_{[a,b']\sim P}
+ (b'-a)\bigl[U_C(a)+U_C(b')\bigr].
+\]
+Maximize this sum with one copy of \(x\) and all dispatch constraints
+at each price, sharing the \emph{same} \(y,z,v\). Each copy sees the
+same residual budget because it represents a different operating
+condition. Its objective weight is the sum of its adjacent interval
+widths. The known zero endpoint can be dropped.
+
+\begin{lemma}[Value of a grid refinement]\label{lem:planning-gap}
+At any interior kink \(\tau\) of \(U_C\), let
+\(J_\tau=N(\tau^-)-N(\tau^+)\) be the drop in optimal starts.
+For mesh width \(\delta\) and any upper bound \(\overline N\) on
+weekly starts,
+\[
+\begin{aligned}
+ Q_P(C)-I_C
+ &=\sum_{[a,b']\sim P}\;\sum_{a<\tau<b'}
+    J_\tau(\tau-a)(b'-\tau)\\
+ &\le \overline N\delta^2/4 .
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+The support is the maximum of finitely many lines with slope
+\(-N\), one per vertex of the fixed LP. On an interval it is an affine
+function plus the hinges \(J_\tau(t-\tau)_+\). Twice the trapezoidal
+area of one unit hinge exceeds twice its integral by
+\((b'-a)(b'-\tau)-(b'-\tau)^2\). The nonnegative slope jumps sum to
+at most \(\overline N\).
+\end{proof}
+
+\paragraph{Recovering a deployment's curve.}
+Use a bicriteria LP search~\cite{planning-Aneja}. Start with an
+optimal vertex at zero and the idle point at \(T\). For two supported
+points \(A,B\), ordered by decreasing starts, query the fixed LP at
+their crossing
+\[
+ \tau=(S_A-S_B)/(N_A-N_B).
+\]
+If a vertex beats both lines, recurse on the two new pairs. Otherwise
+each line is optimal up to the crossing from its own side: a competing
+line below it at both endpoints stays below throughout. Select extreme
+optimizers at ties, discard duplicates, and keep each positive-length
+interval. The search uses a linear number of LP calls in the number of
+exposed pieces. A dispatch \((N,S)\) on \([a,b']\) contributes
+\((b'-a)[2S-(a+b')N]\) to \(I_C\).
+
+\paragraph{Adaptive purchase algorithm.}
+Use exact subproblem optima; return zero immediately if \(T=0\).
+\par\noindent\begin{minipage}{\linewidth}
+\begin{algorithmic}[1]
+\State \(P\gets\{0,T\}\), \(L_*\gets0\), \(C_*\gets\varnothing\)
+\Loop
+  \State \(C\gets\arg\max_D Q_P(D)\) by the shared MILP
+  \State \(H_*\gets Q_P(C)\)
+  \State Recover \(I_C\) and the set of kinks \(K_C\) by LP
+  \If{\(I_C>L_*\)}
+     \State \((C_*,L_*)\gets(C,I_C)\)
+  \EndIf
+  \If{\(H_*\le L_*\)}
+     \State \Return \(C_*,L_*\)
+  \EndIf
+  \State \(P\gets P\cup K_C\)
+\EndLoop
+\end{algorithmic}
+\end{minipage}\par
+
+\begin{proposition}\label{prop:planning-fixed}
+The algorithm returns an optimal fixed deployment after at most
+\(\lvert\mathcal C_b\rvert+1\) master solves. At any iteration the
+incumbent and the master optimum bracket the true optimum.
+\end{proposition}
+\begin{proof}
+The incumbent is feasible. Lemma~\ref{lem:planning-gap} bounds every
+deployment above by its chord sum. Refining at the winner's kinks
+makes that deployment exact on every subsequent grid. Thus every
+iteration with a strict gap must expose a previously unrefined winner.
+There are finitely many switch patterns.
+\end{proof}
+
+A practical upper bound is the solver's dual bound on the master.
+An LP relaxation excluding a given seat also bounds all purchases
+omitting it. If this value falls below the incumbent, that seat can
+be fixed on in subsequent solves.
+
+\subsection{Which resource should the next dollar buy?}
+
+\begin{proposition}[Cash as a pool extension]\label{prop:planning-extension}
+Suppose every route in a pool \(j\) has matching seat and cash
+versions with identical outcomes and other resource charges. Let
+the cash price be \(c_i\) and its seat debit \(c_i/B_j\).
+For disjoint pools, merge each pair into one start rate \(x_i\).
+The exact monthly cash requirement is
+\[
+  W\sum_j \left[\sum_{i\in j} c_i x_i-B_j\right]_+ .
+\]
+\end{proposition}
+\begin{proof}
+A seat pays for at most \(B_j\) dollars per week. Fill it up to that
+amount and pay the remaining charges in cash, splitting a route at
+the boundary. The split preserves every class, success and labor rate.
+\end{proof}
+
+This identity separates the pool to expand from the tasks billed
+to each channel. It also gives an operational rule. Introduce weekly
+extensions \(u_j\ge0\), raise the pool limits to \(B_j+u_j\), and
+bound \(W\sum_j u_j\) by the residual monthly budget. At an optimum
+any positive extension goes to a pool of maximal shadow value per
+dollar, by complementary slackness~\cite{Boyd2004}.
+
+\paragraph{A two-class deployment.}
+Consider the terminal and science panels in proportions \(60{:}40\)
+by starts, with a \(60\%\) success floor \emph{in each class}. At
+\(\$50\) per month, allow direct API spending and up to two USD
+subscriptions, one tier per brand, two models and four modes.
+The comparison admits 3,366 routes after screening and uses 413
+binary variables. The first master chooses ChatGPT Plus and Google
+AI Pro, GPT-6.3 Astra Low and Medium, and Gemini 4 Neon Medium and
+High. The three successive upper bounds are \(46.453\), \(39.413\)
+and \(39.291\). The first purchase attains \(39.291\), retaining
+\(92.85\%\) of the \(42.318\) available with unrestricted models and
+modes. Table~\ref{tab:planning-dispatch} gives its five active policies.
+
+\begin{table}[t]
+\caption{One \(\$50\) deployment, five dispatches. Top: success
+fractions and API dollars per start, rounded for display. Bottom:
+the policy starting at \(t\) lasts until the next row or \(0.67515\).
+The last column integrates that interval. The residual \(\$10.01\)
+per month expands a different pool at high admission prices.}
+\label{tab:planning-dispatch}
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Terminal} & \multicolumn{2}{c}{Science}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Mode & \(p\) & \(c\) & \(p\) & \(c\)\\
+\midrule
+Astra Low    & 0.48485 & 0.55061 & 0.41905 &  0.63323\\
+Astra Medium & 0.60606 & 1.25660 & 0.73333 &  2.39825\\
+Neon Medium  & 0.55051 & 2.92415 & 0.54762 &  4.92600\\
+Neon High    & 0.63636 & 4.91971 & 0.65714 & 10.14961\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+From \(t\) & Starts & Successes & Cash pool & \(\Delta I\)\\
+\midrule
+0       & 104.55 & 62.73 & Astra & 31.246\\
+0.35275 &  86.00 & 56.19 & Astra &  2.665\\
+0.40969 &  81.72 & 54.43 & Astra &  5.328\\
+0.64280 &  80.72 & 53.79 & Neon  &  0.038\\
+0.65697 &  41.77 & 28.20 & Neon  &  0.014\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At zero admission price, the science stream mixes Astra Low
+(\(41.90\%\) success) and Medium (\(73.33\%\)). Sending \(57.58\%\)
+to Medium reaches the science floor exactly. From \(t=0.35275\)
+all science work uses Medium. From \(0.40969\) all Neon work uses
+High. The remaining switches can be read directly from the prices.
+
+In these last three intervals, let \(A\) denote Astra Medium,
+\(D\) Neon High, and use subscripts \(T,S\) for terminal and science.
+A pure \(A\) bundle has
+\(\bar p=0.6p_{AT}+0.4p_{AS}=0.65697\) and mean cash price
+\(\bar c=0.6c_{AT}+0.4c_{AS}=\$1.71326\). Replacing \(z_D\) of
+the terminal starts by \(D\) yields objective and pool limits
+\[
+\begin{aligned}
+ &(\bar p-t)N+(p_{DT}-p_{AT})z_D,\qquad 0\le z_D\le0.6N,\\
+ &\bar c N-c_{AT}z_D\le B_A+u_A,\qquad
+ c_{DT}z_D\le B_D+u_D .
+\end{aligned}
+\]
+The weekly API-equivalent allowances on these routes are
+\(B_A=\$106.80\), \(B_D=\$121.00\), with
+\(u_A+u_D\le \$10.01/W\).
+While both limits bind and \(0<z_D<0.6N\), marginal values are
+\[
+ \alpha_A=\frac{\bar p-t}{\bar c},\qquad
+ \alpha_D=\frac{p_{DT}-p_{AT}+c_{AT}\alpha_A}{c_{DT}} .
+\]
+Expanding Neon frees Astra capacity as well as improving accuracy.
+Here \(p_{DT}-p_{AT}=0.03030\) and
+\(c_{DT}-c_{AT}=\$3.66311\). Equating the two marginal values gives
+\[
+ t_{\rm switch}=\bar p-\bar c\,
+       \frac{p_{DT}-p_{AT}}{c_{DT}-c_{AT}}=0.64280 .
+\]
+At \(t=\bar p\) a pure Astra bundle breaks even, so the final active
+policy sends every terminal start to Neon. Its own break-even price
+is \(0.6p_{DT}+0.4p_{AS}=0.67515\). Thus the last three boundaries
+follow directly from the route success rates and prices.
+
+\subsection{One shortlist across environments}
+
+Now a deployment may face entirely different workloads in different
+periods. The unit of comparison is the fraction of each environment's
+full-menu SPI. On a given contract let \(G\) be the observed groups
+(models, families or providers); a group enables all its measured
+routes. For a common limiting pool within each environment put
+\[
+\begin{aligned}
+ u_{eg}(t)&=\max_{i\in(e,g)}[(p_i-t)/d_i]_+,\\
+ I_e(M)&=2\int_0^1\max_{g\in M}u_{eg}(t)\,dt,\\
+ r_e(M)&=I_e(M)/I_e(G),\qquad |M|\le k .
+\end{aligned}
+\]
+Empty maxima are zero. Use environments with \(I_e(G)>0\) and
+keep the denominator fixed when restricting eligibility. The ratio
+is invariant to a common rescaling of an environment's charges.
+
+\paragraph{Exact adversarial weights.}
+Let \(w\) range over the probability simplex with feasible interval
+bounds on each coordinate. Time shares give the score
+\(\sum_e w_e r_e\). A required bundle measured in full-menu production
+time gives \(1/\sum_e w_e/r_e\): producing the target for environment
+\(e\) takes \(w_e/r_e\) periods. Positive demand at zero retention
+gives zero bundle score. To minimize either score, start each weight at
+its lower bound and distribute the remaining mass in increasing order
+of retention up to each upper bound. An exchange from higher to lower
+retention weakly decreases both scores. For unrestricted weights both
+minima equal \(\min_e r_e\). Write \(\Phi(r)\) for either minimized
+score.
+
+\paragraph{Exact finite representation.}
+For each environment collect 0, 1, all hit rates and all intersections
+of positive route lines in the unit interval. Sort the distinct events
+\(t_\ell\). Let \(w_\ell'\) be the sum of adjacent interval widths
+(one width at an endpoint). Between successive events every subset's
+best line is fixed, hence
+\[
+ r_e(M)=\sum_\ell\max_{g\in M}
+ \frac{w_\ell' u_{eg}(t_\ell)}{I_e(G)}.
+\]
+There are \(O(n_e^2)\) events for \(n_e\) rows. Before forming the
+grid one can remove a group dominated on every panel by a single
+eligible substitute, preserving required groups and one representative
+of each tie. Check the substitute's knots and endpoints: its envelope
+minus the other envelope is concave between its own knots.
+
+\paragraph{Search with a hard slot budget.}
+Each coordinate is a sum of maxima and has diminishing returns. We
+exploit this property \emph{before} minimizing across environments, in
+the spirit of robust submodular selection~\cite{planning-Krause}.
+At a prefix \(M\), let \(R\) be the suffix of available groups and
+\(h=k-|M|\). Write \(\Delta_e(g\mid M)=r_e(M\cup\{g\})-r_e(M)\).
+An upper vector for all completions has coordinates
+\[
+ B_e=\min\left\{r_e(M\cup R),\
+ r_e(M)+\operatorname{top}_h\{\Delta_e(g\mid M):g\in R\}\right\},
+\]
+where \(\operatorname{top}_h\) sums the largest up to \(h\) entries.
+Monotonicity gives the first bound; summing decreasing marginal
+increments gives the second. Since \(\Phi\) is coordinatewise
+nondecreasing, \(\Phi(B)\) bounds every descendant.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{algorithmic}[1]
+\Procedure{Search}{$M,R$}
+  \State Update the incumbent with \(M\) and \(\Phi(r(M))\)
+  \If{\(|M|=k\) or \(\Phi(B)\) cannot improve it}
+     \State \Return
+  \EndIf
+  \State Order \(R\) by decreasing \(\Phi(r(M\cup\{g\}))\)
+  \For{each \(g\) in that order}
+    \State \Call{Search}{$M\cup\{g\}$, suffix after $g$}
+  \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{minipage}\par
+
+Start with the required groups and all eligible optional groups.
+To break ties by mean retention, compare first the bound on worst
+retention, then the mean of the same upper vector.
+The children partition all proper extensions by their first new group,
+so this finite search returns the optimum. The worst case is
+combinatorial: giving each group a unit-yield route on precisely the
+panels it covers makes full minimum retention equivalent to set
+cover~\cite{Karp1972}.
+
+\paragraph{Work4.}
+Take the terminal, science, document and automation environments on
+ChatGPT Plus. With unrestricted weights the best singleton, GPT-6.1
+Sol, retains \(24.59\%\). Adding its best partner, GPT-6.3 Astra,
+reaches \(25.05\%\). Choosing both slots jointly gives GPT-6 Luna
+and GPT-6.3 Astra. Astra reproduces both terminal and science
+frontiers; Luna and Astra together recover all automation value and
+\(54.490/54.904=99.25\%\) of the document value. A third slot for
+GPT-6.1 Sol closes that last gap. The optimizer can thus identify the
+smallest deployment reaching any prescribed retention by increasing
+the slot cap until the target is met.
+
+\subsection{Tier choices under uncertain metering schedules}
+
+Consider one workload with independent seats and linear direct API
+spending. For a fixed purchase, each seat's dispatch can be optimized
+separately at every price. Maximizing a sum over a product set adds the
+support values; integration then adds the SPIs. This factorization also
+applies to a known admission price. Shared quality, labor or mode
+constraints use the coupled program above.
+
+\paragraph{All budgets and local schedules.}
+Let \(\eta>0\) be weekly API SPI per monthly dollar, \(b>0\) the
+monthly budget, and \(a=\eta b\). Each family \(g\) offers a finite
+set of tiers \(j\), including a zero-fee skip. Its possible schedules
+\(\omega_g\) reprice the entire family together. For each tier and
+schedule, rebuild the menu from the repriced routes and put
+\[
+ \gamma_{gj}(\omega_g)=I_{gj}(\omega_g)-\eta f_{gj}.
+\]
+Here \(\gamma_{gj}\) denotes a weekly gain over spending the fee on the
+API. For a cart \(C\) choosing one entry \(C_g\) per family under
+\(\sum_g f_{g,C_g}\le b\), the value in world \(\omega\) is
+\[
+ V_\omega(C)=a+\sum_g \gamma_{g,C_g}(\omega_g),\qquad
+ O_\omega=\max_{C\in\mathcal C_b}V_\omega(C).
+\]
+The term \(a\) funds the residual API by subtracting each purchased
+fee's opportunity cost exactly once.
+
+For any fixed schedule the optimal value is a line of slope \(\eta\)
+plus steps at newly affordable, higher-gain carts. To obtain all steps,
+initialize a chain with fee and gain \((0,0)\), add every option of
+the next family to every surviving pair, and retain only pairs of
+strictly increasing gain in increasing fee order. Every discarded pair
+has a cheaper or equally priced substitute with at least as much gain,
+and every future suffix is common to both. Induction proves optimality
+for every budget. With integer fee units up to \(B'\), a dense version
+takes \(O(B'\sum_g |J_g|)\) operations for tier sets \(J_g\); the
+undominated chain also handles arbitrary fee spacings.
+
+\paragraph{Protecting absolute or relative production.}
+Suppose \(\omega\) ranges over a finite product of family schedules.
+The largest guaranteed SPI is another grouped knapsack, using each
+tier's minimum local gain. To protect \emph{relative} performance,
+maximize \(\min_\omega V_\omega(C)/O_\omega\). This is a relative
+regret objective~\cite{planning-Averbakh}, with a positive benchmark
+\(O_\omega\ge a\).
+
+\begin{proposition}[Separation by a single rival purchase]
+\label{prop:planning-separation}
+For \(0\le \rho\le1\), one grouped knapsack identifies a world
+maximizing the violation \(\rho O_\omega-V_\omega(C)\). Its value
+including the constant term is
+\[
+\begin{aligned}
+ &(\rho-1)a+\max_{D\in\mathcal C_b}\sum_g L_{g,D_g},\\
+ &L_{gj}=\max_{\omega_g}
+   \bigl\{\rho \gamma_{gj}(\omega_g)-\gamma_{g,C_g}(\omega_g)\bigr\}.
+\end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Expand \(O_\omega\) and interchange the two finite maxima over rival
+carts and worlds. For each rival the remaining maximization separates
+by family. Keep an attaining schedule for each local option, including
+the rival's skip, which still incurs the incumbent subtraction. Read
+off the witness world from the optimal rival.
+\end{proof}
+
+For a fixed \(C\), initialize \(\rho\) at its ratio in the base
+world. A positive violation supplies a world with a strictly smaller
+ratio. Recompute the oracle there, replace \(\rho\) by that ratio
+and repeat. This fractional-programming update~\cite{planning-Dinkelbach}
+terminates at the worst ratio: each strict update descends through a
+finite set, and zero violation certifies the current witness.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{algorithmic}[1]
+\State \(\Omega'\gets\{\text{base world}\}\), \(L_*\gets -1\)
+\Loop
+  \State Solve \(\max_C\min_{\omega\in\Omega'} V_\omega(C)/O_\omega\)
+  \State Let \(C'\) and \(H_*\) be its optimizer and value
+  \State Find worst ratio \(\rho\) and witness \(\omega'\) for \(C'\)
+  \If{\(\rho>L_*\)}
+     \State \((C_*,L_*)\gets(C',\rho)\)
+  \EndIf
+  \If{\(H_*\le L_*\)}
+     \State \Return \(C_*,L_*\)
+  \EndIf
+  \State \(\Omega'\gets\Omega'\cup\{\omega'\}\)
+\EndLoop
+\end{algorithmic}
+\end{minipage}\par
+
+The restricted master can branch by family. At each prefix, use the
+fee--gain chain for each revealed world to optimize its remaining
+families separately at the remaining budget. The minimum of these
+best ratios bounds every common continuation. The master optimum
+is an upper bound because it tests fewer worlds. A strict gap adds
+a new world, proving finite optimality. Across 848 panel, budget,
+eligibility and schedule comparisons, at most three worlds entered
+any master.
+
+For example, on science at \(\$40\) among ChatGPT, Claude and Google
+AI subscriptions with a direct API residual, 40 calibrated worlds
+give two useful choices. Plus with Claude Pro guarantees \(42.71\)
+weekly SPI. Plus with Google AI Pro guarantees \(42.53\) but raises
+the worst retained share of informed value from \(97.20\%\) to
+\(98.47\%\). The former protects a production target; the latter
+protects the value of the purchasing decision.

@@ -1,0 +1,117 @@
+\section{From a charge to a rate}\label{sec:primitives}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/meters}
+\caption{An hour and a budget. On 23 paired tasks, every measured setting
+passes. The optimum is still a mixture. The dashed line of constant total
+starts touches the feasible polygon where cash and time run out together.
+Source: VulcanBench~\cite{practice-Sol62,practice-Astra62}.}
+\label{fig:meters}
+\Description{Sol Low alone can complete 21.78 jobs in one hour. Astra Low alone can complete 19.18 on ten dollars. The two resource lines intersect at a combination delivering 26.70.}
+\end{figure}
+
+\input{sections/figure-geometry}
+
+\subsection{The unit is a newly admitted job}
+Fix a workload: a distribution of tasks, an execution environment,
+and a rule for accepting a result. A \emph{route} specifies the model,
+effort setting, tools, retry policy and payment channel. Assigning a fresh
+job to route $i$ produces a grade $Y_i\in\{0,1\}$ and a nonnegative vector
+of charges. Write $p_i=\E Y_i$. A verified retry belongs to the same job:
+we count one eventual grade and all charges incurred on its behalf.
+Section~\ref{sec:field} shows what this convention lets us learn from a
+second attempt.
+
+A purchase $C$ is an admissible set of subscriptions and pay-as-you-go
+credits. It determines which routes are available and how much each of them draws from each resource. Let $a_{ri}$ be the mean fraction of resource
+$r$ used by a fresh job on route $i$. Use a common base period, here a
+week. With mean API cost $c_i$ and a monthly cash budget $b$,
+$a_{\mathrm{cash},i}=Wc_i/b$, where $W=365.2425/84$ weeks per month.
+With a metered seat, 12 weekly percentage points for 30 fresh jobs give
+an estimated debit $0.12/30=0.004$ per job. Several models can draw on
+this same balance at different rates.
+
+\paragraph{Why a sustained rate?}
+With one replenishable allowance $B$ and a positive mean charge $c_i$,
+a route on its own buys $N_i=B/c_i$ starts and $S_i=N_i p_i$ passes
+per week. This is the renewal-reward rate~\cite{literature-Gallager2013}:
+divide cumulative passes by cumulative charges and take the limit.
+An expensive failure contributes to the denominator. The argument
+allows the cost and grade of a run to be correlated. If a board already
+reports total cost per pass, divide $B$ by that number to obtain $S_i$.
+
+We study the regime in which a fresh task is always waiting.
+A stationary ergodic stream with integrable costs, one chargeable resource per
+route at minimum, and resumable work gives the mean-rate interpretation.
+In this regime, mixing jobs in stable proportions mixes their charges
+and grades by the same proportions. Recurring restrictions enter through
+sustainable flows. An execution clock, a weekly token balance, and
+reviewer time can bind simultaneously. Appendix~\ref{app:clocks}
+quantifies the change when a reset actually terminates a job and when
+a team runs out of work or review time.
+
+\subsection{The purchase is a production set}
+
+Let $x_i$ be starts per week on route $i$. Our primitive object is
+\begin{equation}\label{eq:production}
+ \mathcal K_C=\big\{(N,S)=(\mathbf1^\top x,p^\top x):
+                  x\ge0,\; Ax\le\mathbf1\big\}.
+\end{equation}
+$N$ counts starts, $S$ counts passes, and $N-S$ counts failed jobs.
+We call the upper boundary up to its first maximum the
+\emph{production frontier}. Each point has a witness $x$, so a reader can
+recover a dispatch, including on an edge. A general task router can be
+priced as one route by measuring its distribution of outcomes and total
+debits. When the dispatcher can identify task classes before execution,
+one may instead write separate columns and flow conservation equations
+for those classes (Section~\ref{sec:transfer}).
+
+Two operations suffice to explain much of the economics.
+For one shared meter put $d_i=c_i/B$. Allocating a fraction $d_ix_i$
+of the meter to each route gives the convex hull of $(0,0)$ and the
+points $(1/d_i,p_i/d_i)$. A second \emph{independent} meter adds its
+feasible pairs to the first, the Minkowski sum. A binding resource shared
+by both meters goes into~\eqref{eq:production} before projection.
+This distinction separates a choice among models inside one seat from
+the purchase of a complementary seat.
+
+\paragraph{A measured example with two resources.}
+VulcanBench recorded the same 23 code tasks at five effort levels on each
+of GPT-6.2 Sol and Astra. All 230 functional tests passed. Sol Low used
+\$0.233 and 165.3 seconds on average; Astra Low used \$0.521 and 103.2
+seconds. At \$10 per serial agent-hour the faster model leaves time idle
+and the cheaper one leaves money idle. Equating the two consumptions
+gives 49.08\% of starts to Astra. Figure~\ref{fig:meters} shows how this
+mix delivers 26.70 passes per hour against 21.78 for the best pure
+route, a 22.61\% improvement. Holding the mix fixed across paired task
+resamples gives a central 95\% range of 12.69--25.90\% for the improvement
+(Appendix~\ref{app:practice}). All of this gain comes from using
+complementary resources.
+
+\subsection{Two questions a buyer can ask}
+
+A success can save a maintainer an hour; a failure might take fifteen
+minutes to diagnose. Let $\lambda$ be the cost of a failure in units of
+one success, here $1/4$. The net return is $S-\lambda(N-S)$.
+Rescale by $1+\lambda$ and put $t=\lambda/(1+\lambda)$, here $0.2$.
+The resulting \emph{admission price} is a debit on every start in units
+of accepted work. The best weekly surplus is
+\begin{equation}\label{eq:support}
+ U_C(t)=\max_{(N,S)\in\mathcal K_C}(S-tN),\qquad 0\le t\le1 .
+\end{equation}
+Multiplying by $1+\lambda$ recovers net return. The inference bill has
+already entered the resource constraint.
+
+A service agreement asks a different question. At least a fraction
+$q$ of all admitted jobs should pass, counting every admitted job once:
+\begin{equation}\label{eq:floor}
+ F_C(q)=\max_{(N,S)\in\mathcal K_C}\{S:S\ge qN\}.
+\end{equation}
+At $q=0$ this gives $R_C$, maximum raw throughput. At positive $q$
+the individual contributions $x_i(p_i-q)$ may have either sign.
+Their sum must be nonnegative. This simple accounting allows a few
+high-quality completions to support many economical starts.
+A requirement on each task class instead gives one such inequality
+per class. The observables $U$ and $F$ will travel together through
+the rest of the paper.

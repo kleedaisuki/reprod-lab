@@ -1,0 +1,146 @@
+\subsection{How much can pooling add on a finite frontier?}
+\label{sec:steps}
+
+How close can a finite menu come to the factor of two in
+Theorem~\ref{thm:pooling}? Fix the number $h$ of positive edges of $s$
+after merging equal slopes. We vary both their widths and their yields.
+
+\begin{theorem}[Sharp pooling premium]\label{thm:steps-premium}
+Let $\beta_h$ be the largest $A_{\rm pool}/I-1$ with $h$ such edges.
+Then $\beta_1=0$, $\beta_2=W(1/e)$, and
+\[
+  \beta_h=1-\frac3h+\frac{9\log h}{10h^2}+O(h^{-2}).
+\]
+Up to rescaling volume and yield, the maximizing staircase is unique
+and self-dual under $s(n)\mapsto n s(1/n)$.
+For $h=2,3,4,8$ the respective premia, rounded to six places, are
+$0.278465$, $0.429715$, $0.526601$, $0.715131$.
+\end{theorem}
+
+\begin{proof}
+\emph{Two edges.}
+Scale the first endpoint to $(1,1)$. Write $r=N_f/N_1>1$ and let
+$u$ be the second slope. Integrating on the second edge gives
+\[
+ \frac{A_{\rm pool}}I-1
+ =\frac{u(1-u)\log r}{1+(r-1)u^2}
+ \le\frac{\log\sqrt r}{1+\sqrt r}.
+\]
+Equality holds exactly at $u=1/(1+\sqrt r)$ by differentiation.
+The second endpoint then has mean $1/\sqrt r$: the two routes
+have equal standalone SPI. Maximizing over $\sqrt r$ gives
+$\log\sqrt r=1+1/\sqrt r$, hence $\beta_2=1/\sqrt r=W(1/e)$.
+Here $W$ denotes the Lambert function.
+
+\emph{The state is the current mean.}
+Test a proposed premium $\gamma$ by maximizing
+$A_{\rm pool}-(1+\gamma)I$. For now allow any ordering of the slopes
+and use the integral in Theorem~\ref{thm:pooling} as the objective's
+first term. After reaching $(n,s)$, doubling all subsequent widths
+and $n,s$ doubles the remaining value; multiplying every yield and
+$s$ by a factor multiplies it by the square of that factor. Thus with
+$j$ more edges the best continuation is $c_j s^2/n$, with $c_0=0$.
+
+Write the next endpoint volume as $ne^{2x}$, $x>0$, and the new slope
+as $u s/n$. Put $c=c_{j-1}$. On this edge the difference between
+the running mean and the slope at volume $y$ is $(1-u)s/y$.
+Integrating and adding the continuation, in units of $s^2/n$, gives
+\[
+ 2xu(1-u)-\gamma u^2(e^{2x}-1)
+       +ce^{-2x}[1+u(e^{2x}-1)]^2 .
+\]
+For $0\le c<\gamma\le1$ maximize this quadratic in $u$ first. With
+$D=2x+(\gamma-c)(e^{2x}-1)+c(1-e^{-2x})$ this gives
+\[
+ \begin{aligned}
+ u&=[x+c(1-e^{-2x})]/D,\\
+ c_j&=c+\max_{x>0}
+       \frac{x^2-4c(\gamma-c)\sinh^2 x}{D}.
+ \end{aligned}
+\]
+The first edge, from zero to $(n,s)$, contributes $-\gamma s^2/n$.
+Hence the sharp premium solves $c_{h-1}(\gamma)=\gamma$.
+
+\emph{Finding the root.}
+For $\gamma<1$ the gain is positive near zero and nonpositive in the
+limit at infinity. The maximum is attained and continuous since these
+endpoint limits are locally uniform for $c<\gamma$. By the quadratic
+above the update decreases with $\gamma$ and increases with $c$.
+At $\gamma=1$, the update fixes
+$c=1/2$ in the supremum sense since $\sinh x\ge x$; starting below
+$1/2$ keeps the result strictly below $1/2$ by comparison at the attained
+maximum. Starting with $\beta_1=0$, as $\gamma$ decreases from one toward $\beta_{h-1}$,
+$c_{h-2}$ approaches $\gamma$ from below. At equality the gain is
+unbounded as $x$ grows. Thus $c_{h-1}$ crosses $\gamma$ exactly once,
+giving $\beta_{h-1}<\beta_h<1$.
+
+All chosen $u$ lie in $(0,1)$, so an initial slope of one suffices.
+The optimal slopes are decreasing: integration by parts gives
+\[
+ \int_0^{N_f}m(n)\frac{s(n)}n\,dn
+ =\frac{R^2}{2N_f}+\frac12\int_0^{N_f}\left(\frac{s(n)}n\right)^2 dn .
+\]
+Sorting slopes in decreasing order preserves $I,R,N_f$ and increases
+every prefix total weakly, strictly on an interval for any inversion.
+Adjacent equal slopes would attain the same premium with fewer edges.
+Every resulting staircase is feasible: use its successive endpoints
+as solo output points of routes on one meter.
+
+\emph{Symmetry and uniqueness.}
+For a step from $c$ to $c'=c_j$ put $v=c'-c$, $z=c+c'-\gamma$,
+$\delta=1-\gamma^2$ and $a=\delta+z^2$. Multiplying the gain inequality
+by $D$ and dividing by $\sinh^2x$ gives
+\[
+ a=\min_{x>0}\left\{1-\frac{x^2}{\sinh^2x}
+    +2v\left(\frac{x}{\sinh^2x}+\gamma\coth x\right)+v^2\right\}.
+\]
+The optimizing $x$ is unchanged. Differentiating gives
+\[
+ v=\frac{x(x\coth x-1)}{2x\coth x-1+\gamma}.
+\]
+The right side increases strictly from zero to infinity, giving
+uniqueness. To compute each step one can equate this expression for
+$v$ to the gain in the recursion and solve in $x$ alone.
+Reversing the step to $\gamma-c',\gamma-c$ negates $z$ and preserves
+$v$. At the root this reverses the whole recursion, so the log ratios
+of consecutive positive endpoint volumes form a palindrome.
+
+In fact, the perspective transformation preserves $I$ by
+Theorem~\ref{thm:geometry} and $A_{\rm pool}$ by substituting $n=1/d$
+in $\tfrac12\int_0^\infty (s(n)/n)^2\,dn$.
+Uniqueness therefore gives self-duality after rescaling. The solo
+scores $S_j^2/N_j$ of the successive vertices also form a palindrome:
+the transformation reverses them and rescaling multiplies them by
+a common factor, necessarily one by comparing maxima.
+
+\emph{Counting the steps.}
+Now $\gamma=\beta_h$. The $h-1$ intervals $[z-v,z+v]$ partition
+$[-\gamma,\gamma]$. The minimum formula forces $a\to0$ whenever
+$v\to0$ (test any fixed small $x$), so $\gamma\to1$.
+For small $a$, both $x$ and $v$ tend to zero. Expanding the last two
+equations gives $a=x^2+O(x^4)$, hence $1-\gamma=O(x^2)$, and then
+\[
+ \begin{aligned}
+ a&=x^2-x^4/3+O(x^6),\\
+ v&=\frac{x^3}{3(1+\gamma)}(1-2x^2/5+O(x^4))\\
+  &=\frac{a^{3/2}}{3(1+\gamma)}(1+a/10+O(a^2)).
+ \end{aligned}
+\]
+Thus the steps concentrate near zero. To count them put
+$b(y)=\delta+y^2$ and integrate the reciprocal width
+\[
+ f(y)=\tfrac32(1+\gamma)\,[b(y)^{-3/2}-b(y)^{-1/2}/10].
+\]
+On each interval the midpoint estimate $2vf(z)$ is $1+O(a^2)$.
+The integration error is $O(v^3 a^{-5/2})=O(a^2)$ since
+$b(y)$ is comparable to $a$ there: $\sqrt b$ is $1$-Lipschitz and
+$v\le a/(2\gamma)$ by the minimum formula. These bounds extend to
+$a$ away from zero by compactness. The errors sum to $O(1)$ since
+$a^2=O(v)$ and $\sum v=\gamma$. Consequently
+\[
+ h-1=\int_{-\gamma}^{\gamma} f(y)\,dy+O(1)
+ =\frac{3\gamma}{1-\gamma}
+    -\frac3{10}\log\frac1{1-\gamma}+O(1).
+\]
+Inverting gives the stated expansion.
+\end{proof}

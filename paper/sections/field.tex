@@ -1,0 +1,103 @@
+\section{When measurements have to travel}\label{sec:field}
+
+Two empirical links deserve tests on work held out from the decision.
+Does a dollar of observed token use specify a stable fraction of the
+actual meter? And if a row is built from several attempts, which
+statistics predict the work that reaches its second stage?
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/field}
+\caption{Two tests of the measurement model. (a) A pooled exchange
+rate matches the total debit on 45 graded runs yet misprices individual
+models. Model-specific probe estimates recover all five debits.
+(b) Frozen March rules lose 28.7\% (independent), 4.1\% (pass@2),
+and 3.8\% (paired) of the April--May oracle value. Curves integrate
+loss through admission price $t$, normalized by the full oracle area.}
+\label{fig:field}
+\Description{At left, overcharges and undercharges almost cancel,
+leaving an aggregate difference of 0.0024 weekly percentage points.
+At right the pass-at-two and paired curves almost coincide, while
+the independence approximation loses value at low and high prices.}
+\end{figure*}
+
+\subsection{A meter can be right in total and wrong by model}
+
+A public account study recorded balance changes on Google AI Pro
+and again after upgrading the same account to Ultra $5\times$
+with a fresh balance~\cite{field-Pro,field-Ultra}.
+Estimate the ratio of weekly depletion to API-priced spend on
+earlier probes. Apply this rate to the later observed bills. In the
+Ultra pool the 45 graded JavaScript runs drew 2.24724 percentage
+points; the common exchange rate predicts 2.24966. This is a
+0.108\% error on the total.
+
+For selection the useful error is the sum of absolute discrepancies
+\emph{by model}, divided by total observed debit. It is 52.94\%.
+Estimating a separate rate per model reduces it to 0.00472\%
+(Figure~\ref{fig:field}a). With the later bill still unknown, using the
+first six graded calls per model to predict its next three gives 50.39\%
+versus 16.56\% error. The first calculation isolates conversion of
+a known bill; the second includes variation in the bill itself.
+This difference suggests a practical measurement protocol. Estimate
+the exchange rate on each route, then measure how much work the route
+uses on the intended tasks.
+
+\subsection{What a leaderboard's second attempt buys}
+
+A verifier makes a two-stage policy into a new route. Try $i$, and
+after a failed grade try $j$ afresh on the same input. Charge both
+attempts when the second runs. The job passes once if either succeeds.
+Failures of the first route select a different population of tasks.
+Write $p_{ij}$ for the probability of at least one success. The gain
+$p_{ij}-p_i$ counts rescues by the second solver per newly admitted job.
+
+There is information about this quantity in the repeat performance
+of each solver alone. For route $i$ let $\theta_i$ be its success
+probability conditional on the task. Assume fresh random draws given
+the task. If $u_i$ is the probability of at least one success in two
+draws (pass@2), then
+\[
+     \sigma_i^2=\operatorname{Var}(\theta_i)=2p_i-u_i-p_i^2 .
+\]
+This measures variation in difficulty \emph{across} tasks.
+Using the covariance bound for bounded random variables
+\cite{field-Covariance} gives the sharp pairwise lower bound
+\begin{equation}\label{eq:pass2}
+ p_{ij}\ge\max\{p_i,p_j,p_i+p_j-p_ip_j-\sigma_i\sigma_j\}.
+\end{equation}
+For $i=j$ the bound returns $u_i$. For the positive-variance rows put
+$a=\min_i p_i/\sigma_i$, $b=\min_i(1-p_i)/\sigma_i$. When $ab\ge1$,
+a common two-point difficulty distribution attains all bounds
+simultaneously. The fitted March moments below give $ab=1.017$.
+At fixed charges the diagonal repeat rates then identify a maximin
+dispatch (Proposition~\ref{prop:field-pass2}).
+
+\paragraph{An issue-month holdout.}
+We take 6,050 costed SWE-rebench trajectories from eleven configurations,
+five executions each on 110 issues~\cite{SWERebenchBib,NebiusTrajectories}.
+Use the 46 March issues to choose a price-indexed rule among eleven
+single runs and 121 verified retries. Freeze it. Evaluate its chosen
+routes, with their actual joint grades and charges, on the 64
+April--May issues. The reference oracle knows that block's empirical
+joint distribution and optimizes the same menu.
+
+Approximating success by unconditional independence retains 71.26\%
+of oracle value. With the same marginal cost approximation, substituting
+the repeat bound~\eqref{eq:pass2} retains 95.93\%; measuring the full
+paired grades and charges retains 96.24\%. Under repository-level
+resampling, the middle 95\% of the lift from using repeat information
+over independence spans 10.2 to 41.3 percentage points.
+On a second family, a five-fold task holdout of 7,920 native terminal
+runs, the respective retentions are 70.19\%, 80.82\%, and 80.34\%
+(Appendix~\ref{app:field}). The expensive measurement here is the
+matrix of cross-model outcomes. Its diagonal already reveals much of
+the variation relevant to a purchase.
+
+\paragraph{A decision in natural units.}
+With failure cost equal to the value of one success, the paired rule
+selects a fresh second try of GPT-5.4 Medium after failure. The
+held-out net return rises from 0.0868 to 0.2177 success units per
+dollar as raw passes fall from 0.8148 to 0.6136. A second attempt
+is productive in this regime because the scarce good is the
+maintainer's time lost to unresolved jobs.

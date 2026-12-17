@@ -1,0 +1,155 @@
+\section{Which advice should travel?}\label{sec:discussion}
+
+\paragraph{From a setting recommendation to a prediction.}
+A September practitioner discussion proposed replacing GPT-5.6 Sol High
+with GPT-6 Astra Low~\cite{practice-Forum,practice-OpenAI}.
+That comparison concerns an earlier release pair than the one in
+Table~\ref{tab:effort}. On the twelve matched panels for the earlier
+pair, Astra Low raises accuracy on nine and single-setting SPI per
+dollar on eight. An independent coding study gives it a $1.44\times$
+advantage per dollar in single-setting SPI and a $3.13\times$ advantage
+in passes per serial hour~\cite{practice-VulcanOpenAI}.
+The advice has two different exchange rates depending on the scarce
+resource.
+
+The query that prompted our Opus study was similarly specific:
+which single setting should one keep? Across twelve matched panels
+High beats Medium in accuracy far more often, yet Medium wins on
+single-setting value per dollar on ten. Against the preceding Opus 5
+Max, Opus 5.5 Medium improves that value on all eleven shared panels,
+with a median ratio of 5.48. This gives content to a release claim
+about using less effort~\cite{practice-Opus}. Appendix~\ref{app:practice}
+reconstructs the comparisons, including a separate account observation
+of shared depletion. The useful part of a community recommendation is
+the measurement it suggests making next.
+
+\subsection{Connections to earlier work}
+
+\paragraph{The frontier as a resource contract.}
+Cost-aware evaluations of agents and of software engineering systems
+motivate comparing accuracy at matched cost
+\cite{literature-Kapoor2024,literature-Srinivasan2026}.
+RouterBench's Zero Router already interpolates neighboring points
+of a cost--quality hull, and its AIQ averages the height of that hull
+over an allowed cost range~\cite{literature-Hu2024}.
+R2-Router makes the reasoning budget part of the routing action
+\cite{literature-Xue2026}; recent studies investigate when routing
+signals capture the gains available to a selector
+\cite{literature-Shihab2026,literature-Wang2026}.
+Disjoint monetary cost ranges pose a comparison problem for area
+statistics~\cite{literature-Zellinger2025}. Measuring weekly surplus
+on the common price domain $[0,1]$ lets us put two such menus on the
+same scale. Their difference in value can then be allocated exactly
+to the intervals in which each route wins.
+
+\paragraph{Routing inside a production point.}
+Cascading, learned routing and test-time compute allocation use
+information about individual inputs or previous answers
+\cite{literature-Chen2023,literature-Ong2025,literature-Dekoninck2025,literature-Snell2025}.
+A shadow price can allocate a token budget across questions
+\cite{literature-Wan2026}. A reference price here values admitting
+an additional \emph{job}. The two prices coexist: optimizing internal
+computation changes a point's resource vector and grade; the outer
+problem then asks how many copies of that policy the buyer can afford.
+Recent pricing studies distinguish quotas from credit-native
+pricing~\cite{literature-Gupta2026}, track the cost of reaching a fixed
+capability over time~\cite{literature-Gundlach2026}, and describe reserve
+needs for sellers of capped subscriptions~\cite{literature-Gomes2026}.
+We study the buyer's feasible decisions, including indivisible seats
+and the right to switch them.
+
+\paragraph{An exact bridge to scoring theory.}
+The support geometry is related to ROC hulls, threshold losses
+and decision curves~\cite{literature-Provost2001,literature-Vickers2006,literature-Millard2026}.
+Sample $n$ uniformly over start volume $[0,N_f]$, set $M=m(n)$,
+and construct a Bernoulli outcome $Y$ with probability $M$.
+This auxiliary experiment is calibrated by construction. At threshold
+$t$ the false-positive and missed-success masses give weighted error
+\[
+  t(N-S)+(1-t)(R-S)=(1-t)R-U(t).
+\]
+Its one-coordinate Brier risk and resolution satisfy
+\[
+  \E(Y-M)^2=\frac{R-I}{N_f},\qquad
+  I=\frac{R^2}{N_f}+N_f\operatorname{Var}(M).
+\]
+Under the same construction, $s(n)/n$ is precision and $s(n)/R$ is
+recall. The area under the precision--recall curve, using the
+interpolation induced by the production polygon~\cite{pool-PR}, is
+therefore $\int (s/n)\,ds/R=A_{\rm pool}/R$. The pooling premium
+compares this average precision with the centroid quality $I/R$.
+
+The quadratic identity follows from the scoring decomposition
+\cite{literature-Brier1950,literature-Murphy1973} and the integration
+of elementary decision losses~\cite{literature-Schervish1989}.
+Hern\'andez-Orallo et al.~\cite[Theorem~29 and Corollary~30]{literature-Hernandez2012}
+relate optimal thresholding under uniformly weighted costs to the
+refinement loss on hull segments. Here the population size $N_f$, its
+total success mass $R$, and the marginal bins all come from a purchase.
+The constructed $M$ describes returns to production. An estimate of
+individual task difficulty is unnecessary. After zero-padding two
+staircases to the same horizontal length, support dominance is also the
+increasing convex order on their marginal yields~\cite{literature-Shaked2007}.
+
+\subsection{What changes the decision boundary?}
+
+\paragraph{What a pass is worth.}
+Binary acceptance values all solved jobs equally within a panel.
+If a team values saved expert work, outcomes should be weighted \emph{before}
+they are averaged. In the native terminal trials, the premium justified
+by comparing GPT-6.3 Astra Max with 6.2 Sol Max falls from 10.8\% for
+completed tasks to 2.2\% for completed expert-hours. Appendix~\ref{app:clocks}
+prices these units separately. On a multiple-choice panel, an outside
+option such as guessing suggests measuring marginal quality above that
+reservation level (Appendix~\ref{app:geometry}).
+
+\paragraph{Where a rate comes from.}
+A weekly limit and a five-hour cap can describe the same pool on
+two clocks. When work can resume, the sustainable flow controls the
+charge. At a hard cut the job in progress is length-biased. Its
+expected lost grade and the saved overshoot determine which settings
+benefit from continuation. On 194 sufficiently long tranche scenarios,
+an overshoot correction reduces median relative error from 1.42\% to
+0.093\% against a numerical renewal bracket
+(Appendix~\ref{app:clocks}). With few arrivals, finite service and
+review capacity become the quantities to measure.
+
+\paragraph{The next measurement.}
+A particularly useful field record would join a versioned acceptance
+test, actual route-level debits, reviewer minutes and a billing-cycle
+boundary for the \emph{same} stream of new jobs. The purpose of the measurement determines where to spend the next
+observation. To forecast output, measure the terms to which output is
+sensitive. On OpenCode Go, Kimi carries 0.19\% of integrated exposure
+but 96.50\% of the bill at a 60\% requirement. To \emph{choose} between
+plans, measure the terms that could move them across their point of
+indifference. A common error scaling both plans can dominate the volume
+forecast while leaving the decision intact. Observing switching time
+and balance carryover would extend this comparison to renewals in which
+today's use changes tomorrow's feasible set.
+
+\section{Conclusion}\label{sec:conclusion}
+
+A model has a measured pass rate. Its value in a system depends on
+what would be done in its absence. The same setting can be indispensable
+in one menu and idle in another, at the same price and on the same jobs.
+The frontier makes this dependence calculable: it records the trades
+between volume and quality that remain possible after committing to
+a purchase.
+
+This gives a natural stopping rule for selection. Where one frontier
+can reproduce another's work with at most as many failures, the
+decision is settled in physical units. Where frontiers cross, the buyer
+must price the opportunities on either side of the crossing. An index
+does that for a stated distribution of uses; a service commitment does
+it for one use; a uniform guarantee prices the cost of committing before
+the use is known. The enduring choice is which trade-offs to keep available
+until the information needed to resolve them arrives.
+
+\paragraph{Research process and AI assistance.}
+The human researcher supplied the purchasing question, the initial
+interpolation and centroid proposal, and the change to sustained
+demand. OpenAI Codex with collaborating model agents was used for
+literature retrieval, mathematical development, implementation,
+experiments, figure generation, manuscript drafting and revision.
+Appendix~\ref{app:discovery} distinguishes the exploratory record,
+the derived statements and the evidence used to check them.

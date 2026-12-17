@@ -1,0 +1,198 @@
+\section{Discovery record: a human--AI research dialogue}
+\label{app:discovery}
+
+The order of proof in the paper runs from a feasible set to a
+decision. The order of discovery ran the other way. This section
+reconstructs that sequence from the research conversation and
+successive experiments. Short italicized passages translate the
+human researcher's Chinese prompts. The responses summarize the
+work produced at each stage. The distinction matters for replication:
+several interpretations arose \emph{after} we had seen the data.
+
+\subsection{The initial problem: how much work is in a plan?}
+
+\paragraph{Researcher.}
+\emph{``API-equivalent allowance alone cannot measure a model's real
+productivity. Agent time does not quite work either. \ldots\ Each
+reasoning level has a different success rate. \ldots\ Think both in
+the long run, like an expectation, and across levels as a mixing
+strategy. Interpolate, integrate, and find a centroid.''}
+
+\paragraph{First construction.}
+The initial proposal brought together information that was published
+in different places. A benchmark links an execution to a verdict and
+a bill. An account log links a bill or token vector to a balance
+change. The intermediate idea was to use the dollar as a bridge:
+divide a measured weekly equivalent by the average bill. The
+cancellation works when the two records describe the same mixture
+of tokens on the same tariff. A separate exchange rate by configuration
+makes the bridge testable. Figure~\ref{fig:field} gives the later
+account-level check.
+
+A second question arose immediately. What should the numerator
+count? A cheap low-effort run can make the most repairs per week
+while creating the largest queue of failed jobs for a person to
+inspect. The natural accounting records both the number of newly
+admitted tasks and the number passing before applying a preference.
+
+\paragraph{Scope.}
+The researcher asked for the three major vendors and alternatives
+including OpenCode, with public sources to be collected during the
+study. This motivated the distinction between buying a provider's
+own subscription, purchasing access through a gateway, and buying
+cash service directly. A payment channel became part of the route
+identity; one model could now appear at several different rates
+with the same measured grade.
+
+\subsection{The turn from demand to supply}
+
+\paragraph{Researcher.}
+\emph{``The core is measuring the real productivity that a plan
+provides.''} A first weekly model imposed 20 new jobs. The researcher
+then specified the intended idealization: \emph{``A more general
+model has infinitely many tasks, as saturated as possible. \ldots\
+I want a useful indicator so that reading a leaderboard gives a
+qualitative calculation of real productivity for a decision.''}
+
+\paragraph{Change of primitive.}
+With 20 arrivals a perfect service that could process 20 tasks and
+one that could process 200 both deliver 20. The original slice had
+answered the staffing question correctly. For the purchasing question
+the unknown was the supply curve itself. We removed the arrival cap
+and retained the finite-week model for the separate question of
+how much supply a team realizes (Appendix~\ref{app:clocks}).
+
+The first interpolation axis was equally important. Labels such as
+Low, Medium and High tell a user which switch to set. They encode
+neither distance nor cost. A random assignment of jobs to two settings,
+however, gives a literal interpolation of their charges and grades.
+The resulting polygon supplied the missing measure with respect
+to which a centroid could be taken.
+
+\paragraph{From a proposed centroid to a theorem.}
+The original suggestion did not specify which region to integrate.
+We considered the graph of quality against charge, the available
+passes against a required quality, and the return to another start.
+A one-row service is a revealing calibration: its supply is constant
+until the quality floor exceeds its own hit rate. Integrating that
+step gives $Np^2$. The same single-row number follows from twice the
+area of the surplus triangle. With several rows the two operations
+encode different decision rights. The price sweep allows the dispatch
+to change with the value of an additional attempt; the floor sweep
+allows quality surplus to move between tasks. The symmetry argument
+in Theorem~\ref{thm:geometry} selects the former for the reference
+index. The two geometric centroids of Theorem~\ref{thm:centroid}
+then supply a physical recipe. Both original goals---a number and
+a policy---survive the change of representation.
+
+\subsection{A pair of names turned the score into a pricing experiment}
+
+\paragraph{Researcher.}
+\emph{``Let me see 6.2 Sol and 6.2 Astra.''} After the two-model
+calculation the researcher linked its preferred settings to the
+practitioner intuition \emph{``Sol High and Astra Low.''}
+
+\paragraph{What followed.}
+This was a retrospective interpretation of the pair. We could now
+ask a precise question: does a preferred effort travel when the
+purchasing channel changes? The researcher requested four further
+analyses: subscription versus API prices, coverage of current,
+open and older models across efforts, transfer within and across
+leaderboards, and optimal selection with and without constraints.
+
+The division between the best single row and the integrated menu
+became indispensable here. In the 6.2 pair, the best additional
+setting for Sol High under an area objective is Sol Low. A team that
+needs every attainable quality wants Astra XHigh instead. A model
+that looks redundant at the average can buy access to an entire
+region of operation. The path formulation grew out of the question
+of which rows one could afford to omit from a short reference card.
+
+\paragraph{Researcher.}
+\emph{``The subsidy may differ between subscription tiers. You need
+to look at all of them.''}
+
+\paragraph{Revised comparison.}
+We made the family, tier, currency, billing period and measured
+debit separate objects. The OpenCode comparison then supplied a
+particularly legible explanation: increasing a monthly payment
+fourfold increased the capacities of the two decisive routes by
+different factors. This led to three comparators: a fixed execution,
+a price-optimized common menu and the buyer's unrestricted alternative.
+The two distinct frozen rules in Theorem~\ref{thm:exchange} identify
+how much value comes from changing dispatch after a tariff change.
+
+\subsection{An integer purchase and a long-run mixture}
+
+At a fixed monthly budget the next plot was throughput as a function
+of the quality floor. The \$20 frontier switched from A to B, returned
+to A, then jumped to B again. At two thirds, rounding the requirement
+up to 66.67\% even changes the chosen purchase. The lower envelope
+of inverse costs preserves this boundary.
+
+The original request for a long-run mixture now returned at a
+different scale. A subscription is indivisible in one month. It
+can still occupy 35\% of a sequence of months. Naming the horizon
+of the quality agreement made both answers operational: a fixed
+choice yields 3.82 expected passes per week at 67\%, while pooling
+across renewals yields 10.37. The resulting integer scheduling problem
+led to the alignment law in Appendix~\ref{app:renewal}. It also
+raised the question whether the stronger comparator changes the
+best protected purchase. Theorem~\ref{thm:commitment} resolves that
+question by moving from quality rays to price support and back.
+
+\paragraph{An additional lookup.}
+The researcher later asked, \emph{``What is the best single setting
+for Opus 5.5?''} By this point the lookup identified three separate
+choices on the terminal panel: Low for passes per week, Medium for
+single-setting SPI, and High for net value at unit failure loss.
+The exchange motivated a direct comparison with published deployment
+advice, separated in Appendix~\ref{app:practice} from the sources used
+to calibrate the accounts.
+
+\subsection{How the collaboration was organized}
+
+The researcher requested parallel investigation, a reorganization
+of the working material, and a paper that preserves both discovery
+and justification. The research was divided by the variables that
+could change a decision: source identity, tariff, effective meter,
+task distribution, menu constraints, purchase timing and the
+acceptance rule. Model agents collected primary material, developed
+derivations, implemented independent optimizers and constructed
+the figures. A shared definition of a new job allowed those efforts
+to meet at the same pair $(N,S)$.
+
+The writing phase produced additional results. Asking what a reader
+could infer without a full cross-model retry matrix led to
+Proposition~\ref{prop:field-pass2}. Asking how a reader could decide
+how many settings to test led from an exact finite quantizer to the
+range law in Theorem~\ref{thm:slots}. Reconstructing the opening
+purchases directly from the bills led to the exposure calculation
+in Appendix~\ref{app:exposure}. These are analytic developments and
+retrospective experiments. The month and task holdouts identify
+exactly what information was available to each evaluated decision
+rule when it was fitted.
+
+\paragraph{Returning to the first integral.}
+Preparing the paper brought back a question from the original
+proposal. If one item on the leaderboard assigns exactly the same
+score to both integrals, what does their difference measure on a
+whole menu? The answer came from drawing the same frontier twice:
+the accumulated mean $s(n)/n$ beside the marginal yield $m(n)$.
+Their separation accounts for every unit of extra work at a pooled
+floor. Bounding that separation led to the circle in
+Theorem~\ref{thm:pooling} and the two-edge tie condition. We then
+looked for near-equality in the ledger and found the two GLM-5 efforts.
+That order of discovery explains why the empirical example tests the
+geometry so directly.
+
+\paragraph{From a recommendation to a principle.}
+The researcher then asked what the mathematics taught about selection
+in practice. Our first answer named models and subscriptions. The
+researcher clarified: \emph{``I mean the principle of selection. Put
+it where it belongs.''} The distinction changed the exposition.
+We held the proposed model, bill, workload and target fixed and varied
+only the alternatives it could displace. Figure~\ref{fig:displacement}
+records the resulting change in its value. Section~\ref{sec:displacement}
+derives the rule that predicts it. The model names locate the experiment;
+the opportunity cost is what a reader can take to the next market.

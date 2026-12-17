@@ -1,0 +1,224 @@
+\section{Buy once, dispatch often}\label{sec:purchase}
+
+A price comparison acquires a time dimension as soon as the buyer has
+to commit. Let $\mathcal C_b$ contain the whole purchases affordable at
+monthly budget $b$. In the purchasing study we offer at most one tier
+per subscription family and let the residual buy direct API calls. The opportunity
+cost of a \$10 plan at a \$40 budget is thus the work the same \$10
+could have funded elsewhere.
+
+For each purchase, dispatch can respond to the realized price $t$.
+If the purchase must precede that price, its best integrated value is
+$E=\max_C I_C$. A buyer who can also choose the purchase after learning
+$t$ obtains $J=2\int_0^1 U_b^*(t)\,dt$, where
+$U_b^*(t)=\max_{C\in\mathcal C_b}U_C(t)$. A buyer who knows a quality
+floor at purchase instead maximizes
+\[
+           \Fix(q)=\max_{C\in\mathcal C_b} F_C(q).
+\]
+Here ``fixed'' means that the same purchase is renewed. Its routes can
+be mixed freely subject to their own meters.
+
+The position of the maximum tells us what it is worth paying to
+learn. Information received before dispatch can change the route;
+information received before purchase can also change the balances
+available for dispatch. The difference $J-E$ prices that second right
+in units of production. Even wide uncertainty about $t$ costs nothing
+at procurement if the same purchase wins throughout. What matters is whether the information arrives in time to change
+a decision, and how much the displaced choice would have cost.
+
+\subsection{Opening the \$40 purchase}
+
+On Terminal the highest-$I$ purchase is OpenCode Go Plus.
+Ember 1.1 Max passes $107/198$ attempts. At full speed it yields 214.36
+expected passes per week. At a 60\% requirement, Kimi K3.1 Pro Max
+must take 42.14\% of starts, spending 98.22\% of the shared meter.
+The mean clears the floor at 7.33 weekly passes. The large change
+is the price of moving a modest distance along a very steep
+\emph{inverse} debit curve.
+
+The best fixed purchase at that floor combines ChatGPT Plus and
+Google AI Pro with \$0.01 in API cash. One weekly dispatch starts
+84.99 jobs on Astra 6.3 Medium, 23.44 on Gemini 4 Hydrogen High,
+11.26 on Neon High and 0.017 on a direct API. Together they pass
+71.83. Leaving the cent unspent would give 71.82. The two seats have
+independent allowances: their surpluses can be pooled against the
+same quality constraint. Appendix~\ref{app:receipt} reconstructs this
+allocation and prices the pooling itself at 1.05\%.
+
+\paragraph{How stable is that choice?}
+We repeat the optimization over 100 combinations of family-specific
+meter calibrations on Terminal. The two purchases above remain optimal
+for their respective objectives; the gain at 60\% ranges from
+$9.47$ to $10.15$ times. Across five panels with attainable 60\%
+quality, the \$20 and \$40 quality choices persist across all 800
+panel--budget--calibration comparisons, throughout the common interval
+59.59--60.46\%. The count is $2(3\cdot100+2\cdot50)$; schedules are observed or
+documented alternatives, rather than probability draws.
+Appendix~\ref{app:experiments} derives the interval of common seat
+capacity on which each decision persists, and bounds the effect of
+rescoring the underlying runs. Figure~\ref{fig:procurement} reports
+the six-workload comparison at all seven budgets.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/renewal}
+\caption{Quality and time on Terminal at \$20 per month. (a) As the
+requirement rises, the best fixed purchase alternates A--B--A--B, between Plus and
+GOAT with Go.
+(b) At exactly $2/3$, A still achieves 22.99 passes; the open point
+gives the right limit, 3.90. (c) At 67\%, pooling quality over
+renewals raises throughput from 3.82 to 10.37. The first twelve periods
+illustrate the prefix schedule.}
+\label{fig:renewal}
+\Description{The fixed optimum switches at 52.13, 54.15, and 66 and
+two thirds percent. At a 67 percent floor, Plus handles 78 percent
+of starts in 35.01 percent of periods; GOAT plus Go covers the
+remainder. The first twelve periods repeat B, B, A four times.}
+\end{figure*}
+
+\subsection{What exactly can be mixed?}
+
+Consider now a service whose quality agreement covers the ratio of
+total passes to total starts across renewals. Each billing period must
+still respect the same spending cap. Denote the optimal long-run rate
+by $\Rot(q)$. A choice of \emph{when} to enforce the quality constraint
+has a precise geometric meaning.
+
+\begin{theorem}[Renewal and commitment]\label{thm:renewal}
+For a finite family of purchases with stable, independently renewing
+resources and costless switching between equal-length periods, let
+$L_C(q,t)=qU_C(t)/(q-t)$ for $0\le t<q$. For $q>0$,
+\begin{equation}\label{eq:renewal}
+\begin{aligned}
+ \Fix(q)&=\max_{C\in\mathcal C_b}\min_{0\le t<q} L_C(q,t),\\
+ \Rot(q)&=\min_{0\le t<q}\max_{C\in\mathcal C_b} L_C(q,t).
+\end{aligned}
+\end{equation}
+The first value uses the lower envelope of the purchases' inverse
+debits. The second uses its lower convex envelope. At most two whole
+purchases suffice to achieve the latter in the limit.
+\end{theorem}
+
+\begin{proof}
+A fixed purchase gives the first expression by
+Theorem~\ref{thm:order}. Averaging periods makes the long-run production
+set the convex hull of $\bigcup_C\mathcal K_C$: time averages are convex
+combinations and any such combination can be approximated by frequencies
+of whole periods. Its support is $U_b^*$. Applying the price--quality
+transform to that hull gives the second expression. Its upper boundary
+consists of vertices and edges, so a boundary point uses at most two
+vertices, each attainable by a whole purchase. In the debit view, shares
+of tasks interpolate their inverse costs.
+\end{proof}
+
+If every period must separately satisfy the floor, any average of those
+periods is bounded by the best one. Thus \eqref{eq:renewal} locates
+precisely the source of the gain: surplus quality in one period can
+fund starts in another.
+
+\paragraph{From a fractional recommendation to a calendar.}
+In Figure~\ref{fig:renewal}, every month costs \$20. At a 67\% target,
+the best fixed purchase pairs two \$10 subscriptions. Allowing renewals
+recruits a high-volume Plus configuration just below the floor.
+Suppose the two exposed points have qualities $p_L<q<p_H$ and volumes
+$N_L,N_H$. The low-quality point supplies a fraction $u$ of starts
+and a fraction $w$ of periods, where
+\[
+  u=\frac{p_H-q}{p_H-p_L},\qquad
+  w=\frac{u/N_L}{u/N_L+(1-u)/N_H}.
+\]
+In this example $u=78\%$ but $w=35.01\%$. Assign exactly
+$\lfloor nw\rfloor$ of the first $n$ periods to the low-quality
+purchase, for every $n$. Consecutive counts differ by zero or one,
+so this is an executable calendar. Every prefix satisfies the quality
+constraint in expected totals; its weekly throughput is within
+$(S_L-S_H)/n$ of the limit. Replenishment, forfeited balances and switching time determine
+which calendar a particular account can implement.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/certificate}
+\caption{A single guarantee with two witnesses. For the \$40 purchase
+chosen for all targets, the minimum retained surplus occurs at an
+admission price of 39.03\%. The minimum retained volume occurs at
+54.04\% mean quality. Both minima are 64.40\%.}
+\label{fig:certificate}
+\Description{Retained surplus and retained passes trace different
+curves but touch the same horizontal line. The price and the quality
+are the slopes of a support line and a ray through one rival vertex.}
+\end{figure}
+
+\paragraph{A finite horizon has an arithmetic.}
+At twelve periods the rule delivers 10.047 passes per week. Retuning
+the within-period dispatch at the same purchase counts raises this to
+the exact twelve-period optimum of 10.063. The limiting value is
+10.373. More generally, if exactly two distinct exposed points are
+available and every exposed purchase touches the supporting line
+at just one of them, then at a binding floor with a positive multiplier
+the optimal average $F_{b,n}(q)$ over $n$ equal periods satisfies
+\[
+ \Rot(q)-F_{b,n}(q)
+  =\Theta\!\left(\frac{\operatorname{dist}(nw,\mathbb Z)}{n}\right).
+\]
+Neighboring support prices and the value gap to other purchases give
+computable constants.
+A longer horizon improves the approximation envelope while the alignment
+of $nw$ with an integer determines the actual fluctuation.
+Theorem~\ref{thm:renewal-alignment} gives the bounds and an exact
+formula for this example.
+
+\input{sections/figure-transfer}
+
+\subsection{A buyer who must give a guarantee}
+
+One customer wants a specific $q$; another will have to serve many
+different teams. Define the latter buyer's guarantee as the minimum
+fraction of informed throughput retained by one fixed purchase.
+An unexpected simplification is that the benchmark's freedom to
+rotate purchases makes \emph{no change} to this guarantee.
+
+\begin{theorem}[A single certificate for three benchmarks]
+\label{thm:commitment}
+Let $C$ be a fixed purchase. With each infimum restricted to positive
+denominators,
+\begin{equation}\label{eq:uniform}
+ \rho_C=\inf_t\frac{U_C(t)}{U_b^*(t)}
+       =\inf_q\frac{F_C(q)}{\Fix(q)}
+       =\inf_q\frac{F_C(q)}{\Rot(q)} .
+\end{equation}
+One price, one floor and one competing purchase can witness all
+three ratios. Moreover $\rho_C\le I_C/J\le E/J$, and $E=J$ precisely
+when one purchase attains $\rho_C=1$.
+\end{theorem}
+
+\begin{proof}
+A bound against $\Fix$ holds exactly when it holds against each fixed
+competitor. Theorem~\ref{thm:order} transfers those inequalities to
+support values. Taking their maximum gives $U_b^*$, which is also the
+support of the renewal hull. Transform back.
+The joint witness of Corollary~\ref{cor:geometry-ratio} uses a vertex
+of that hull, hence a single affordable purchase. Integrating the
+support bound gives the inequalities. If $E=J$, the continuous
+nonnegative gap above an SPI-maximizing purchase integrates to zero
+and therefore vanishes everywhere.
+\end{proof}
+
+On the opening example, a commitment to ChatGPT Plus, Command Code
+GOAT and OpenCode Go guarantees 64.40\% of the informed optimum across
+all floors and still retains 75.40\% of maximum integrated value. Its binding floor is Ember's 54.04\%:
+138.05 passes against 214.36. The same ratio binds at price $0.39031$
+(Figure~\ref{fig:certificate}).
+The purchase tailored to 60\% leaves only one cent for the API route
+that attains the highest quality. That cent matters little at 60\%
+but controls its guarantee at the peak. Across 42 panel--budget pairs
+the median $E/J$ is 99.48\%, while 22 SPI winners leave a high-quality
+tail to a different purchase. The difference between an average and a guarantee can be written exactly.
+With weight $d\mu=2U_b^*(t)\,dt/J$ on the prices with positive opportunity,
+\[
+  I_C/J=\E_\mu[U_C(t)/U_b^*(t)] .
+\]
+The guarantee is the minimum of the same ratio. The highest quality
+may command very little area.
+Appendix~\ref{app:commitment} gives the certificates and an algorithm
+for buying a chosen level of protection.

@@ -1,0 +1,49 @@
+\subsection{Reproducing the opening purchase}\label{app:receipt}
+
+Here is a short way to recover the 71.83 in Figure~\ref{fig:choices}.
+Buy ChatGPT Plus (\$20), Google AI Pro (\$19.99) and one cent of API
+calls. Table~\ref{tab:receipt} gives the four routes with positive
+traffic: GPT-6.3 Astra Medium, Gemini 4 Hydrogen High and Neon High,
+and Muse Ember 1.1 Max on the API. Write $n_i$ for the weekly start
+capacity if all of a route's own balance goes to it. Only Hydrogen
+and Neon draw on the same balance.
+
+\begin{table}[t]
+\caption{A weekly dispatch at 60\% on Terminal. Hits are out of
+198. Cap is $n_i$; slack is $(p_i-0.60)x_i$ in passes per week.
+Entries are rounded after calculation.}
+\label{tab:receipt}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Route & Hits & Cap & Starts & Passes & Slack\\
+\midrule
+\input{tables/receipt}
+\end{tabular*}
+\end{table}
+
+\paragraph{Recover the price.}
+Equate the two Google surplus lines. Their intersection is
+\[
+ t=\frac{n_Hp_H-n_Np_N}{n_H-n_N}=0.460646 .
+\]
+At this price the largest values of $n_i(p_i-t)$ among the 43 Plus,
+11 Google and 186 direct routes are respectively 12.35896, 4.32177
+and 0.001318. Independent balances add, giving $U(t)=16.68205$.
+The bound $0.6U(t)/(0.6-t)$ is 71.82585.
+
+\paragraph{Recover the quantities.}
+Use the full Plus and API balances on the named routes. Allocate a
+fraction $z$ of Google to Hydrogen, giving $x_H=zn_H$ and
+$x_N=(1-z)n_N$. The slack column sums to zero at $z=0.542231$.
+This dispatch meets the bound, certifying optimality on the purchased
+balances. The switch from Hydrogen to Neon transfers exactly enough
+quality to support the larger volume.
+
+\paragraph{Separate the sources of the gain.}
+If each of the three accounts must pass 60\% on its own, the same
+purchase delivers $52.46859+18.60771+0.00121=71.07751$ passes.
+Joint acceptance adds 1.05\%. The much larger $9.8$-fold comparison
+in the introduction comes primarily from \emph{choosing different
+balances}. The distinction tells a buyer when changing the contract
+has more leverage than retuning a dispatcher.

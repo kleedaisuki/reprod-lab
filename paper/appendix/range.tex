@@ -1,0 +1,133 @@
+\subsection{The exact pooling premium at fixed range}\label{app:range}
+
+Theorem~\ref{thm:pooling} compares the area $A_{\rm pool}$ under the
+quality-floor curve with the SPI $I$. How heterogeneous must a menu be
+to approach the factor two? The range parameter from
+Theorem~\ref{thm:selection-sharp} answers this question. Related Hardy
+problems fix a truncated interval or prescribe integral moments
+\cite{Gadjev2026,Nikolidakis2013}. Here the peak marginal yield caps the
+profile, and the length of the interval on which that cap binds is
+part of the solution.
+
+\begin{theorem}[Range and pooling]\label{thm:range-premium}
+For $I>0$ put $\beta=A_{\rm pool}/I-1$ and
+$\kappa=p_*\sqrt{N_f/I}$, where $N_f$ is the first throughput
+maximizer. For $K\ge1$ choose $0<\theta\le\pi/3$ by
+\[
+ \begin{aligned}
+ L&=2(\pi-3\theta)\cot\theta,\qquad a=e^{-L},\\
+ K^{-2}&=\frac{a}{4\sin^2\theta}
+ \left(3+\frac{\pi-3\theta}{\sin\theta\cos\theta}\right).
+ \end{aligned}
+\]
+The sharp upper bound over finite menus is
+\[
+ \sup_{\kappa\le K}\beta
+  =\cos(2\theta)+\frac{aK^2}{2}
+  =1-\frac{2\pi^2+o(1)}{(\log K)^2}
+\]
+with the expansion as $K\to\infty$. The supremum is unchanged if
+$\kappa=K$ is required.
+\end{theorem}
+
+\begin{proof}
+Normalize $x=n/N_f$, $g(x)=m(N_fx)/p_*$ on $(0,1]$.
+Then $0\le g\le1$, $\int g^2=\kappa^{-2}$ and
+$A_{\rm pool}/I=\langle g,Tg\rangle/\int g^2$, where symmetrizing
+the integral in Theorem~\ref{thm:pooling} gives
+\[
+ (Tg)(x)=\int_0^1\frac{g(y)}{2\max(x,y)}\,dy .
+\]
+Set $\mu=2\cos^2\theta$, $\nu=\tfrac12\tan\theta$. Take $f=1$ on
+$(0,a]$ and, for $0\le u\le L$, put
+\[
+ f(ae^u)=e^{-u/2}\frac{\sin(\nu u+2\theta)}{\sin(2\theta)} .
+\]
+This positive profile joins the cap continuously and decreases thereafter.
+Indeed $(Tf)'(x)=-\int_0^x f(y)\,dy/(2x^2)$, so an eigenfunction
+off the cap must satisfy $2\mu(x^2 f')'=-f$. The displayed sine solves
+this equation with $2\mu a f'(a+)=-1$ and $f'(1)=-f(1)$:
+its phase at $1$ is $\pi-\theta$. Integrating from $a$ and using
+$Tf(1)=\tfrac12\int f$ yields $Tf=\mu f$ off the cap, and hence
+\[
+ Tf(x)=\mu f(x)+\tfrac12\pos{\log(a/x)} .
+\]
+For $a=1$ the same identity follows directly.
+
+The positive kernel makes this stationary profile globally optimal.
+Apply $2vw\le v^2+w^2$ to $v=g(x)/f(x)$, $w=g(y)/f(y)$ and multiply
+by the kernel times $f(x)f(y)$. Integration gives
+\[
+ \langle g,Tg\rangle
+ \le\int g^2\frac{Tf}{f}
+ \le\mu\int g^2+\frac a2 .
+\]
+Equality requires $g/f$ constant almost everywhere and $g=1$ on the cap.
+Direct integration of $f^2$ gives the formula for $K^{-2}$ in the
+theorem. It varies continuously from zero to one as $\theta$ goes
+from zero to $\pi/3$. Two parameters giving the same moment would
+both maximize the ratio, hence have the same profile and the same
+cap length $a$, which fixes $\theta$. Dividing by $\int g^2\ge K^{-2}$
+proves the bound, with equality for $f$.
+
+Keep the cap and replace $f$ on successively finer intervals of $[a,1]$
+by its root mean square on each interval. These decreasing staircases
+preserve peak and second moment exactly. Their cumulative endpoints
+are single-pool routes as in Theorem~\ref{thm:selection-sharp}; convergence
+follows by dominated convergence against the integrable kernel.
+Finally $\log K\sim\pi/\theta$ and $aK^2=O(\theta^3)$ as $\theta\downarrow0$.
+\end{proof}
+
+\paragraph{How many settings does pooling need?}
+Approaching the factor two to within $\epsilon$ thus requires
+$\log\kappa\ge(\sqrt{2}\pi-o(1))/\sqrt\epsilon$. It also constrains
+how much of the SPI a shortlist can capture. For a common meter,
+extend $s$ flat beyond $N_f$ and put $w(v)=e^{-v/2}s(e^v)$ for real $v$.
+This substitution gives the logarithmic-coordinate version of
+Theorem~\ref{thm:pooling}. Integration by parts gives
+$\|w\|_2^2=2A_{\rm pool}$ and
+$I=\|w'+w/2\|_2^2=\|w'\|_2^2+\|w\|_2^2/4$.
+Since $w$ vanishes at both ends, integrating $(w^2)'$ from both sides
+gives the sharp one-dimensional Agmon inequality~\cite{pool-Agmon},
+$\|w\|_\infty^2\le\|w\|_2\|w'\|_2$.
+The maximum of $s(n)^2/n$ occurs at a vertex by convexity along
+each edge, so $\|w\|_\infty^2=I_1$. Summing individual areas yields
+\[
+ \frac{I_k}{I}\le k\,\frac{I_1}{I}\le k\sqrt{1-\beta^2} .
+\]
+Thus retaining a fixed fraction requires at least order
+$\epsilon^{-1/2}$ slots. At the other extreme, if $p_*/p_f\le1.5$,
+the same two observations certify $\beta\le0.2331$ and
+$I_2/I\ge12/13$ by Theorem~\ref{thm:range-premium} and
+Corollary~\ref{cor:selection-finite}.
+
+The single-setting bound is sharp for each $0\le\beta<1$.
+Indeed $w(v)=e^{-b|v|}$ attains equality for
+$b=\tfrac12\sqrt{(1-\beta)/(1+\beta)}$. The associated frontier
+$s(n)=\min(n^{1/2+b},n^{1/2-b})$ is concave. Capping its slope near
+zero, truncating the tail and taking decreasing step approximations
+give convergence of slopes in $L^2$. Both areas converge by Hardy's
+inequality~\cite{pool-Hardy}, and $w$ converges uniformly by Cauchy--Schwarz on
+$(0,n)$. For an interior target $\beta$, approximate two nearby
+profiles bracketing the target and interpolate their slopes to hit
+it exactly by continuity. Rescaling to the unit cap preserves ratios.
+
+The largest pooling premium and the largest compression loss at
+fixed range have different profiles. For the maximizing $f$ with
+$N_f=p_*=1$, integrating $f$ gives
+\[
+ w(\log a+u)=\sqrt a\,\frac{\sin(\nu u+\theta)}{\sin\theta},
+ \qquad 0\le u\le L .
+\]
+Thus $I_1/I\sim4/\log K$ as $K\to\infty$.
+For $k=o(\log K)$ pick $k$ points centered at the crest with log spacing
+$\sqrt{L/k}$. Each retains $(1-o(1))I_1$. Two points at log distance
+$d$ have overlapping area at most $2I_1e^{-d/2}$: multiply the smaller
+throughput by the lower intercept on the price axis and double.
+Summing the geometric series gives total overlap $o(kI_1)$.
+The staircase approximations can include all chosen points as knots.
+Consequently this profile retains $I_k/I\sim4k/\log K$, twice the
+worst fraction in Corollary~\ref{cor:selection-transition}.
+The same spacing argument for $e^{-b|v|}$, replacing $L$ by $1/b$,
+shows that $I_k/I\le k\sqrt{1-\beta^2}$ is asymptotically sharp as
+$\beta\uparrow1$ whenever $k=o((1-\beta)^{-1/2})$.
