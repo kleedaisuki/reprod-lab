@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from math import isfinite
 from pathlib import Path
@@ -9,9 +10,39 @@ from pathlib import Path
 from reprod_lab.catalog import WEEKS_PER_MONTH
 from reprod_lab.market.ledger import PARTIAL, Listing, Shelf
 from reprod_lab.market.sources import market
+from reprod_lab.market.tiers import cards
 from reprod_lab.metering import Scenario
 from reprod_lab.planning.portfolio import Identity, Route
 from reprod_lab.pricing.benefits import GRANTS, Benefit
+
+
+def eligible_seats(
+    data: Path,
+    book: Mapping[Shelf, Sequence[Listing]],
+    *,
+    include_teams: bool = False,
+    include_cny: bool = False,
+    plans: Iterable[str] | None = None,
+    families: Iterable[str] | None = None,
+) -> dict[str, tuple[str, ...]]:
+    """Group current subscriptions, defaulting to the USD personal market.
+
+    An organization and a personal tier of the same family are alternative
+    contracts. A plan seen on several workloads is still purchased once.
+    """
+    selected: set[str] | None = None if plans is None else set(plans)
+    brands: set[str] | None = None if families is None else set(families)
+    groups: defaultdict[str, set[str]] = defaultdict(set)
+    for _, tier, _ in cards(data, book):
+        if (
+            (tier.currency != "USD" and not (include_cny and tier.currency == "CNY"))
+            or (not include_teams and tier.unit != "personal")
+            or (selected is not None and tier.plan not in selected)
+            or (brands is not None and tier.family not in brands)
+        ):
+            continue
+        groups[tier.family.removesuffix(" Business")].add(tier.plan)
+    return {family: tuple(sorted(group)) for family, group in sorted(groups.items())}
 
 
 def from_book(

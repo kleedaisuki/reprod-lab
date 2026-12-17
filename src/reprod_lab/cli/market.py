@@ -7,6 +7,8 @@ import csv
 import json
 import sys
 from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import replace
+from math import fsum
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +26,10 @@ from reprod_lab.market.ledger import (
 )
 from reprod_lab.market.sources import market
 from reprod_lab.metering import Scenario
+from reprod_lab.planning.portfolio import Identity, Request, Route, Solution, solve
+from reprod_lab.planning.quality import QualityBand, at_floor, quality_curve
+from reprod_lab.planning.routes import eligible_seats, from_book
+from reprod_lab.pricing.benefits import GRANTS
 from reprod_lab.saturation import QuoteAtLoss, Spectrum
 
 COMMANDS: tuple[str, ...] = (
@@ -34,6 +40,7 @@ COMMANDS: tuple[str, ...] = (
     "plan",
     "robust",
     "purchase",
+    "quality",
 )
 
 
@@ -66,19 +73,70 @@ def register(steps: Any, rate: Callable[[str], float]) -> None:
         help="Reuse market/ and tiers/ under this root instead of pricing the selected panel from data",
     )
     purchase.add_argument("--panel", default="terminal")
-    purchase.add_argument(
-        "--budget",
-        type=float,
-        default=20.0,
-        help="Total USD per month, with any remainder on direct API",
-    )
-    purchase.add_argument("--family", action="append")
-    purchase.add_argument("--plan", action="append")
     purchase.add_argument("--scenario", action="append")
     purchase.add_argument(
         "--policy", choices=("calibrated", "stress"), default="calibrated"
     )
-    purchase.add_argument("--include-teams", action="store_true")
+    quality: argparse.ArgumentParser = steps.add_parser(
+        "quality",
+        help="Maximize weekly passes over every pooled quality floor at one monthly budget",
+    )
+    for parser in (purchase, quality):
+        parser.add_argument(
+            "--budget",
+            type=float,
+            default=20.0,
+            help="USD per month, including direct API spend (default: 20)",
+        )
+        parser.add_argument(
+            "--family",
+            action="append",
+            help="Allow this subscription family (repeatable)",
+        )
+        parser.add_argument(
+            "--plan",
+            action="append",
+            help="Allow this subscription; retain direct API (repeatable)",
+        )
+        parser.add_argument("--include-teams", action="store_true")
+    quality.add_argument(
+        "--floor",
+        type=rate,
+        help="Show the allocation at one pooled pass-rate requirement, e.g. 60%%; omit to list all intervals",
+    )
+    quality.add_argument(
+        "--max-plans", type=int, help="Maximum subscriptions; 0 selects only the API"
+    )
+    quality.add_argument(
+        "--realization",
+        type=rate,
+        default=1.0,
+        help="Fraction of every benchmark pass probability that transfers, e.g. 90%%",
+    )
+    quality.add_argument(
+        "--usd-per-cny",
+        type=float,
+        help="Also consider CNY subscriptions at this USD value of one yuan",
+    )
+    quality.add_argument(
+        "--rotation",
+        action="store_true",
+        help="Allow cart changes at renewal: enforce the monthly budget each month and the pass-rate floor over all jobs",
+    )
+    quality.add_argument(
+        "--channel",
+        choices=("api", "none"),
+        default="api",
+        help="Use direct API for residual dollars, or only subscription allowances",
+    )
+    quality.add_argument(
+        "--api-method", action="append", help="Restrict API price evidence (repeatable)"
+    )
+    quality.add_argument(
+        "--grants",
+        action="store_true",
+        help="Include claimed provider-specific API credits",
+    )
     rank: argparse.ArgumentParser = steps.add_parser(
         "prices",
         help="Compare actual access channels; normalize to the same monthly spend",
@@ -122,7 +180,7 @@ def register(steps: Any, rate: Callable[[str], float]) -> None:
     )
     pair.add_argument("left")
     pair.add_argument("right")
-    for p in (rank, pick, pair):
+    for p in (rank, pick, pair, quality):
         p.add_argument("--panel", default="terminal")
         p.add_argument("--peak-share", type=rate, default=0.0)
         p.add_argument(
@@ -141,8 +199,9 @@ def register(steps: Any, rate: Callable[[str], float]) -> None:
             p.add_argument(
                 "--weights", choices=("open", "closed", "unknown"), action="append"
             )
-            p.add_argument("--method", action="append")
-        if p is not rank:
+            if p is not quality:
+                p.add_argument("--method", action="append")
+        if p in (pick, pair):
             p.add_argument("--plan", default="API")
     plan: argparse.ArgumentParser = steps.add_parser(
         "plan", help="Select and operate subscriptions plus API from a JSON contract"
@@ -221,10 +280,6 @@ def _conditions(values: Mapping[str, Any]) -> Scenario:
 
 def solve_spec(data: Path, spec: Mapping[str, Any]) -> Record:
     """Parse the single JSON contract used by both the atlas and CLI."""
-    from reprod_lab.planning.portfolio import Identity, Request, Route, solve
-    from reprod_lab.planning.routes import from_book
-    from reprod_lab.pricing.benefits import GRANTS
-
     raw: Record = dict(spec)
     custom: object = raw.pop("routes", None)
     opts: Record = {
@@ -287,9 +342,16 @@ def solve_spec(data: Path, spec: Mapping[str, Any]) -> Record:
         }
     result: Record = solve(routes, req).as_dict()
     result["pricing"] = basis
+    _attach_evidence(result["choices"], audit)
+    return result
+
+
+def _attach_evidence(
+    choices: Iterable[Record], audit: Mapping[Identity, Listing]
+) -> None:
     # Return the actual price evidence with the allocation; a catalog can
     # contain legacy alternatives even for a currently active provider.
-    for choice in result["choices"]:
+    for choice in choices:
         row: Listing | None = audit.get(
             (
                 choice["panel"],
@@ -306,13 +368,13 @@ def solve_spec(data: Path, spec: Mapping[str, Any]) -> Record:
                 {
                     "channel": row.channel,
                     "method": row.method,
+                    "benchmark_p": row.obs.p,
                     "status": row.status,
                     "source": row.source,
                     "benchmark": row.obs.source,
                     "evidence_id": row.meter,
                 }
             )
-    return result
 
 
 def _print(value: Any, path: Path | None = None) -> None:
@@ -487,6 +549,195 @@ def _bounds(items: Sequence[str]) -> dict[str, float]:
     return result
 
 
+def _operate(
+    panel: str,
+    band: QualityBand,
+    floor: float,
+    routes: Sequence[Route],
+    audit: Mapping[Identity, Listing],
+) -> Solution:
+    # The envelope has already paid for these seats. Recover the operating
+    # recipe with one continuous solve, never by relaxing the purchase.
+    request: Request = Request(
+        workload={panel: 1.0},
+        budget=band.api_budget,
+        owned=band.plans,
+        plans=(*band.plans, "API"),
+        floor=floor,
+    )
+    allocation: Solution = solve(routes, request)
+    _attach_evidence(allocation.choices, audit)
+    return allocation
+
+
+def _renewals(
+    panel: str,
+    bands: Sequence[QualityBand],
+    floor: float | None,
+    routes: Sequence[Route],
+    audit: Mapping[Identity, Listing],
+) -> Record:
+    from reprod_lab.planning.rotation import Rotation, rotation_at, rotation_hull
+
+    if floor is None:
+        hull: tuple[QualityBand, ...] = rotation_hull(bands)
+        return {
+            "intervals": "Use the first vertex up to its q. Between adjacent vertices, mix weekly starts and passes by time; q is passes divided by starts.",
+            "vertices": [
+                {
+                    "q": b.stop,
+                    "plans": list(b.plans),
+                    "subscriptions": b.fee,
+                    "api": b.api_budget,
+                    "passes": b.value(b.stop),
+                    "starts": 1 / b.cost_stop,
+                }
+                for b in hull
+            ],
+        }
+    fixed: QualityBand | None = at_floor(bands, floor)
+    if fixed is None:
+        return {"floor": floor, "attainable": False, "passes": None, "phases": []}
+    if fixed.stop == 0:
+        # A priced zero-pass row attains zero utility at zero floor.
+        # Idling ties it, so there is no positive-output renewal to schedule.
+        return {
+            "floor": floor,
+            "attainable": True,
+            "passes": 0.0,
+            "fixed_passes": 0.0,
+            "starts": 0.0,
+            "quality": None,
+            "spend": 0.0,
+            "phases": [],
+            "first_twelve_phase_indices": [],
+        }
+    rotation: Rotation | None = rotation_at(bands, floor)
+    assert rotation is not None
+    record: Record = rotation.record()
+    for row, phase in zip(record["phases"], rotation.phases, strict=True):
+        allocation: Solution = _operate(panel, phase.band, phase.q, routes, audit)
+        row.update(
+            spend=phase.band.fee + allocation.spend,
+            api_spend=allocation.costs.get("api", 0.0),
+            choices=allocation.choices,
+        )
+    return {
+        **record,
+        "floor": floor,
+        "attainable": True,
+        "fixed_passes": fixed.value(floor),
+        "spend": fsum(row["time_share"] * row["spend"] for row in record["phases"]),
+    }
+
+
+def _quality(
+    data: Path, book: Mapping[Shelf, Sequence[Listing]], args: argparse.Namespace
+) -> Record:
+    """Choose one indivisible cart at a time; only its routes may be mixed."""
+
+    if args.panel in PARTIAL:
+        raise ValueError(f"{args.panel}: quality requires a binary pass-rate panel")
+    groups: dict[str, tuple[str, ...]] = eligible_seats(
+        data,
+        book,
+        include_teams=args.include_teams,
+        include_cny=args.usd_per_cny is not None,
+        plans=args.plan,
+        families=args.family,
+    )
+    allowed: set[str] = {plan for seats in groups.values() for plan in seats}
+    if args.channel == "api":
+        allowed.add("API")
+    if missing := set(args.plan or ()) - allowed:
+        raise ValueError(f"{args.panel}: no eligible plan: {sorted(missing)}")
+    families: set[str] = {v.removesuffix(" Business") for v in args.family or ()}
+    if missing := families - groups.keys():
+        raise ValueError(f"{args.panel}: no eligible family: {sorted(missing)}")
+    audit: dict[Identity, Listing] = {}
+    # Keep the direct price card to value grants even for a seat-only purchase.
+    selected: dict[Shelf, Sequence[Listing]] = {
+        key: menu for key, menu in book.items() if key[2] in allowed or key[1] == "api"
+    }
+    offers: list[Route] = from_book(
+        selected,
+        channel=args.channel,
+        usd_per_cny=args.usd_per_cny,
+        weights=args.weights,
+        api_methods=args.api_method,
+        grants=args.grants,
+        evidence=audit,
+    )
+    routes: list[Route] = [
+        r if args.realization == 1 else replace(r, p=r.p * args.realization)
+        for r in offers
+        if (not args.model or r.model in args.model)
+        and (not args.effort or r.effort in args.effort)
+    ]
+    for label, requested, actual in (
+        ("model", args.model, {r.model for r in routes}),
+        ("effort", args.effort, {r.effort for r in routes}),
+    ):
+        if missing := set(requested or ()) - actual:
+            raise ValueError(f"{args.panel}: no matching {label}: {sorted(missing)}")
+    bands: tuple[QualityBand, ...] = quality_curve(
+        routes, args.budget, exclusive=groups.values(), max_plans=args.max_plans
+    )
+    result: Record = {
+        "panel": args.panel,
+        "budget": args.budget,
+        "unit": "expected passes per saturated week; USD per month",
+        "rotation": args.rotation,
+        "max_floor": bands[-1].stop if bands else None,
+        "pricing": {
+            "channel": args.channel,
+            "usd_per_cny": args.usd_per_cny,
+            "realization": args.realization,
+            "max_plans": args.max_plans,
+            "one_tier_per_family": True,
+            "include_teams": args.include_teams,
+            "grants": args.grants,
+            "families": args.family,
+            "plans": args.plan,
+            "models": args.model,
+            "efforts": args.effort,
+            "weights": args.weights,
+            "api_methods": args.api_method,
+            "calibration": args.calibration,
+            "peak_share": args.peak_share,
+            "claude_mode": args.claude_mode,
+            "openai_source": args.openai_source,
+        },
+    }
+    if args.rotation:
+        return {**result, **_renewals(args.panel, bands, args.floor, routes, audit)}
+    if args.floor is None:
+        return {
+            **result,
+            "intervals": "(q_lo, q_hi], including zero on the first piece; passes_lo is the right limit",
+            "breakpoints": sorted({q for b in bands for q in (b.start, b.stop)}),
+            "segments": [b.record() for b in bands],
+        }
+    band: QualityBand | None = at_floor(bands, args.floor)
+    result.update(floor=args.floor, attainable=band is not None)
+    if band is None:
+        return {**result, "passes": None, "choices": []}
+    allocation: Solution = _operate(args.panel, band, args.floor, routes, audit)
+    return {
+        **result,
+        "plans": list(band.plans),
+        "subscriptions": band.fee,
+        "api_budget": band.api_budget,
+        "api_spend": allocation.costs.get("api", 0.0),
+        "spend": band.fee + allocation.spend,
+        "starts": allocation.starts,
+        "passes": allocation.passes,
+        "quality": allocation.quality,
+        "choices": allocation.choices,
+        "segment": band.record(),
+    }
+
+
 def dispatch(args: argparse.Namespace, data: Path) -> None:
     if args.command == "purchase":
         from reprod_lab.planning import robust_purchase
@@ -567,17 +818,13 @@ def dispatch(args: argparse.Namespace, data: Path) -> None:
         claude_mode=args.claude_mode,
         openai_source=args.openai_source,
     )
-    groups: list[list[Listing]] = list(
-        _filter(
-            market(
-                data,
-                panels=[args.panel],
-                scenario=scenario,
-                calibration=args.calibration,
-            ),
-            args,
-        )
+    book: dict[Shelf, list[Listing]] = market(
+        data, panels=[args.panel], scenario=scenario, calibration=args.calibration
     )
+    if args.command == "quality":
+        _print(_quality(data, book, args))
+        return
+    groups: list[list[Listing]] = list(_filter(book, args))
     if args.command == "prices":
         _ranking(groups, args)
         return

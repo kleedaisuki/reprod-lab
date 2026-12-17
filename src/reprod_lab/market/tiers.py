@@ -307,7 +307,8 @@ def _upgrade(
     }
 
 
-def _cards(data: Path, book: Ledger) -> Iterator[tuple[str, Card, Menu]]:
+def cards(data: Path, book: Ledger) -> Iterator[tuple[str, Card, Menu]]:
+    """Resolve the same billing family and unit for pricing and procurement."""
     terms: dict[str, Row] = {
         r["plan"]: r
         for r in rows(data / "market/subscriptions/plans.csv")
@@ -321,7 +322,7 @@ def _cards(data: Path, book: Ledger) -> Iterator[tuple[str, Card, Menu]]:
 def plan_levels(data: Path, book: Ledger) -> Iterator[Record]:
     """Project whole seats without materializing model and effort comparisons."""
     direct: dict[str, Direct] = {}
-    for panel, tier, menu in _cards(data, book):
+    for panel, tier, menu in cards(data, book):
         if panel not in direct:
             direct[panel] = Direct.of(book.get((panel, "api", "API"), ()))
         yield _level(tier, ("plan", "", ""), Featured.of(menu), direct[panel])
@@ -329,7 +330,7 @@ def plan_levels(data: Path, book: Ledger) -> Iterator[Record]:
 
 def main_tables(data: Path, book: Ledger, out: Path) -> None:
     tables: defaultdict[tuple[str, str], list[Card]] = defaultdict(list)
-    for panel, card, _ in _cards(data, book):
+    for panel, card, _ in cards(data, book):
         tables[(panel, card.family)].append(card)
     levels: list[Record] = []
     upgrades: list[Record] = []
@@ -363,7 +364,7 @@ def main_tables(data: Path, book: Ledger, out: Path) -> None:
 def scenarios(data: Path, book: Ledger) -> Iterator[Record]:
     from reprod_lab.pricing.calibration import lookup, reprice, rule_sets
 
-    offers: tuple[tuple[str, Card, Menu], ...] = tuple(_cards(data, book))
+    offers: tuple[tuple[str, Card, Menu], ...] = tuple(cards(data, book))
     for scenario, rules in rule_sets(data).items():
         plans: set[str] = {plan for plan, _, _ in rules}
         for panel, tier, menu in offers:
