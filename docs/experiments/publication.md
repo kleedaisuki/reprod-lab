@@ -41,6 +41,10 @@ and [OpenBLAS runtime settings](https://www.openmathlib.org/OpenBLAS/docs/runtim
 
 ## Measurement on the 45-panel snapshot
 
+The matched timing experiment below uses the 56-file pipeline at
+`e46742b`. The expanded edition adds two readers and three procurement
+tables. Its separate installed-wheel measurement follows the table.
+
 Windows x64, i9-12900H (14 cores, 20 logical processors), 32 GiB RAM,
 CPython 3.14.7, NumPy 2.5.5, SciPy 1.18.1. Each row is one fresh Python
 process invoking the full publisher, with an empty destination on local
@@ -63,3 +67,19 @@ serial and parallel execution motivates the default; small differences
 between parallel runs also depend on background work and CPU power limits.
 Use `--jobs 1` on memory-constrained hosts or when nesting in another
 process-level scheduler.
+
+## Installed-wheel reconstruction
+
+The expanded build also generates the [cross-board reader](../../results/properties/index.html),
+[robust menu browser](../../results/robust/chooser.html) and three
+[quality procurement tables](../planning/quality.md), with the latter
+feeding the existing [budget page](../../results/portfolio/chooser.html).
+On the same machine, installing the wheel in a new Python 3.14 environment
+and running `reprod-lab market --studies --output "Full Market"` from an
+empty directory took **56.65 s** and **1,188 MiB** peak aggregate RSS.
+All **61** output files matched the repository publication by SHA-256.
+The CLI also reproduced the published USD 100 purchase from the package
+alone, fixed and rotating recipes, a 90% pass-probability scenario and a
+converted yuan offer with a USD API balance. The two PDFs use the
+separate [print tools](../../scripts/publication/); the home page and the
+earlier calculator live outside this build.
