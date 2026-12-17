@@ -6,11 +6,11 @@ leaderboard panels. The main model saturates the sustainable subscription
 budget. A separate finite-queue study limits demand, time and review.
 
 - [Open the offline calculator](results/calculator.html) · [Print the one-page desk card](results/saturation-card.pdf) (Simplified Chinese). Use the default saturated tab, inspect a model inside a plan, paste a leaderboard or change the relative cost of a failed job.
-- [Compare two models on a shared allowance](results/calculator.html#pair) · [GPT-6.2 Sol vs Astra](docs/saturation-results.md#11-when-the-cheaper-model-wins-gpt-62-sol-and-gpt-62-astra). The model-pair tab opens this example. Move the minimum mean pass rate to inspect standalone and joint allocations.
-- [The formula and proofs](docs/saturation.md) · [worked experiments](docs/saturation-results.md) · [all plan scores](results/saturation.csv) · [per-model scores](results/saturation_models.csv).
-- [Operating decisions and robust effort mixes](docs/saturated-choice.md) · [task difficulty vs expert work](docs/saturated-work.md) · [renewal and interruption](docs/saturated-clocks.md).
-- [Finite-demand slice](docs/experiments.md) · [scorecard](results/scorecard.csv) · [clock and queue](docs/model.md) · [service-curve proof](docs/policy-theory.md).
-- [Check actual subscription measurements](docs/end-to-end-evidence.md) · [benchmark ledger](docs/leaderboards.md) · [saturated study inputs](results/saturation.json) · [full study metadata](results/study.json).
+- [Compare two models on a shared allowance](results/calculator.html#pair) · [GPT-6.2 Sol vs Astra](docs/experiments/saturation-results.md#11-when-the-cheaper-model-wins-gpt-62-sol-and-gpt-62-astra). The model-pair tab opens this example. Move the minimum mean pass rate to inspect standalone and joint allocations.
+- [The formula and proofs](docs/theory/saturation.md) · [worked experiments](docs/experiments/saturation-results.md) · [all plan scores](results/baseline/saturation/saturation.csv) · [per-model scores](results/baseline/saturation/saturation_models.csv).
+- [Operating decisions and robust effort mixes](docs/theory/saturated-choice.md) · [task difficulty vs expert work](docs/theory/saturated-work.md) · [renewal and interruption](docs/theory/saturated-clocks.md).
+- [Finite-demand slice](docs/experiments/experiments.md) · [scorecard](results/baseline/replay/scorecard.csv) · [clock and queue](docs/theory/model.md) · [service-curve proof](docs/theory/policy-theory.md).
+- [Check actual subscription measurements](docs/sources/end-to-end-evidence.md) · [benchmark ledger](docs/sources/leaderboards.md) · [saturated study inputs](results/baseline/saturation/saturation.json) · [full study metadata](results/baseline/workload/study.json).
 
 **Desk rule.** For pass fraction p, charge c averaged over all attempts,
 and sustainable allowance B, physical throughput is Bp/c. The single-row
@@ -22,7 +22,7 @@ predicted passes or human hours. Evidence combines measured public
 trajectories with subscription-specific debits and documented transfer
 assumptions.
 
-![From a leaderboard to a saturation index](results/figures/saturation-inputs.png)
+![From a leaderboard to a saturation index](results/baseline/figures/saturation-inputs.png)
 
 ## Run from the checkout
 
@@ -39,9 +39,9 @@ uv run reprod-lab compare --panel terminal --plan "ChatGPT Plus" --plan "Google 
 uv run reprod-lab compare --panel native --personal --tries 2 --format json
 uv run reprod-lab compare --panel vals --personal --atomic-windows --floor 0.60
 uv run reprod-lab compare --panel terminal --unlimited --floor 0.60 --exclude "Muse Ember 1.1"
-uv run reprod-lab observed results/measured_example.csv --floor 80%
+uv run reprod-lab observed results/baseline/workload/measured_example.csv --floor 80%
 uv run reprod-lab study --seed 117
-uv run scripts/figures.py
+uv run scripts/publication/figures.py
 ```
 
 `saturate` is the default bare command. It accepts a reproducible panel,
@@ -68,7 +68,7 @@ different. The calculator makes this separation visible.
   for more effort settings on a common harness, and `vals` for another
   implementation of the same suite. `science`, `documents`, `automation`
   and `rebench` have their own job populations. `frontier` and `agents`
-  give partial-credit equivalents, not binary deliveries. [Panel definitions](docs/leaderboards.md).
+  give partial-credit equivalents, not binary deliveries. [Panel definitions](docs/sources/leaderboards.md).
 - `--unlimited` removes the demand cap. `--floor` is a minimum mean on
   admitted jobs. `--integer` limits counts to whole jobs at mean charges;
   `--atomic-windows` additionally requires whole policies to fit individual
@@ -81,7 +81,7 @@ different. The calculator makes this separation visible.
   calculator. `calculator --output <file>` builds the calculator alone,
   including the weekly view when a sibling `replay.csv` exists or is passed
   via `--replay`. Figures have a separate, pinned Matplotlib dependency.
-  On Windows with Microsoft YaHei installed, `uv run scripts/reader_card.py`
+  On Windows with Microsoft YaHei installed, `uv run scripts/publication/reader_card.py`
   prints the one-page reference from the saturation tables.
 - `uv build` packages the CSV snapshot, documentation and calculator
   template inside the wheel. An installed `reprod-lab` works from outside
@@ -90,7 +90,7 @@ different. The calculator makes this separation visible.
 
 ## Measure a different account directly
 
-Use the [historical example](results/measured_example.csv) as the CSV
+Use the [historical example](results/baseline/workload/measured_example.csv) as the CSV
 template for `observed`. Each row is a non-overlapping account block for
 one workload and one policy. Required fields: `workload,plan,policy,admitted,accepted`
 and at least one metered resource. `admitted` counts new jobs (not calls),
@@ -125,27 +125,27 @@ bugfixes,example,reviewed,2026-11-09,20,14,USD,20
 The mean is 12, half the weeks reach 12, and the expected gap to 12 is one
 job. The expected lower of two independent draws is 11, while the observed
 adjacent pair has a lower week of 10. Dates with gaps count only in the
-marginal distribution. A [derivation](docs/policy-theory.md#6-a-centroid-with-an-interpretation-in-completed-work)
+marginal distribution. A [derivation](docs/theory/policy-theory.md#6-a-centroid-with-an-interpretation-in-completed-work)
 relates these quantities to the area and centroid of the service curve.
 
 ## Evidence and output map
 
 | Question | Results | Derivation and sources |
 |---|---|---|
-| What is the sustainable supply? | [Plan](results/saturation.csv), [model](results/saturation_models.csv), [raw settings](results/saturation_rows.csv), [marginal bands](results/saturation_bands.csv) | [Two equivalent integrals](docs/saturation.md) |
-| How much does a short lookup miss? | [Optimal shortlists](results/saturation_shortlist.csv), [compression errors](results/saturation_compression.csv), [held-out decisions](results/saturation_holdout.csv) | [Saturated experiments](docs/saturation-results.md) |
-| What changes a purchasing decision? | [Thresholds](results/saturation_pairs.csv), [meter assumptions](results/saturation_stress.csv), [implementation effects](results/saturation_transfer.csv), [task resampling](results/saturation_resampling.csv) | [Net benefit and robust mixes](docs/saturated-choice.md) |
-| What counts as useful work? | [Value by plan](results/saturation_value.csv), [difficulty calibration](results/saturated_work.csv), [renewal corrections](results/saturated_clocks.csv) | [Workload](docs/saturated-work.md), [clocks](docs/saturated-clocks.md) |
-| What was measured? | [Configurations](data/observations/leaderboards.csv), [trials](data/observations/native_trials.csv), [audit](data/observations/native_audit.csv) | [Leaderboard ledger](docs/leaderboards.md), [expert weights and corrections](docs/expert-hours.md) |
-| What does one attempt debit? | [Charge ledger](results/charges.csv), [matched meter checks](results/meter_check.csv) | [Codex](docs/weekly-quota-evidence.md), [Claude](docs/claude-quota-evidence.md), [Google](docs/google-evidence.md), [other plans](docs/opencode-evidence.md) |
-| What is the feasible mix? | [Plan summaries](results/plans.csv), [knots](results/knots.csv), [policies](results/policies.csv), [demand switches](results/breakpoints.csv) | [Model](docs/model.md), [analytic results](docs/policy-theory.md) |
-| Can I count on 12 successes? | [Every threshold](results/service.csv), [minimum monthly fee by currency](results/service_cost.csv) | [Service curves](docs/policy-theory.md#6-a-centroid-with-an-interpretation-in-completed-work) |
-| What does a second model rescue? | [Paired same-task rescues](results/rescue_pairs.csv), [redraws and deployment shifts](results/recovery_stress.csv) | [Recovery policy](docs/model.md#6-the-finite-week-experiment) |
-| Does a centroid work? | [Fitted ladders](results/ladders.csv), [held-out comparison](results/centroid_holdout.csv), [figure](results/figures/centroid.png) | [Method and findings](docs/experiments.md) |
-| Can the same jobs be delivered on time? | [Clock stress](results/week.csv), [weekly policies](results/replay.csv), [paired differences](results/replay_differences.csv), [calibration](results/calibration.csv) | [Replay design](docs/model.md#6-the-finite-week-experiment), [choices](results/replay_choices.csv) |
-| What changes a ranking? | [Renewals](results/calendar.csv), [volume](results/volume.csv), [domain shift](results/domain_shift.csv), [sensitivity](results/sensitivity.csv), [upgrade attribution](results/upgrades.csv) | [Empirical interpretation](docs/experiments.md) |
-| How transferable are the numbers? | [Cross-harness](results/transfer.csv), [robust plans](results/implementation_risk.csv), [class routing](results/routing.csv), [workload bounds](results/vals_work_bounds.csv) | [Evidence bridge](docs/leaderboards.md) |
-| Which failures are recovered? | [Histograms](results/reliability.csv), [paired policies](results/paired/policies.csv), [verifier sensitivity](results/paired/gates.csv), [weekly queues](results/paired/weeks.csv) | [SWE-rebench and Zapier](docs/benchmark-evidence.md), [paired study](docs/paired-study.md) |
+| What is the sustainable supply? | [Plan](results/baseline/saturation/saturation.csv), [model](results/baseline/saturation/saturation_models.csv), [raw settings](results/baseline/saturation/saturation_rows.csv), [marginal bands](results/baseline/saturation/saturation_bands.csv) | [Two equivalent integrals](docs/theory/saturation.md) |
+| How much does a short lookup miss? | [Optimal shortlists](results/baseline/saturation/saturation_shortlist.csv), [compression errors](results/baseline/saturation/saturation_compression.csv), [held-out decisions](results/baseline/saturation/saturation_holdout.csv) | [Saturated experiments](docs/experiments/saturation-results.md) |
+| What changes a purchasing decision? | [Thresholds](results/baseline/saturation/saturation_pairs.csv), [meter assumptions](results/baseline/saturation/saturation_stress.csv), [implementation effects](results/baseline/saturation/saturation_transfer.csv), [task resampling](results/baseline/saturation/saturation_resampling.csv) | [Net benefit and robust mixes](docs/theory/saturated-choice.md) |
+| What counts as useful work? | [Value by plan](results/baseline/saturation/saturation_value.csv), [difficulty calibration](results/baseline/saturation/saturated_work.csv), [renewal corrections](results/baseline/saturation/saturated_clocks.csv) | [Workload](docs/theory/saturated-work.md), [clocks](docs/theory/saturated-clocks.md) |
+| What was measured? | [Configurations](data/observations/leaderboards.csv), [trials](data/observations/native_trials.csv), [audit](data/observations/native_audit.csv) | [Leaderboard ledger](docs/sources/leaderboards.md), [expert weights and corrections](docs/sources/expert-hours.md) |
+| What does one attempt debit? | [Charge ledger](results/baseline/workload/charges.csv), [matched meter checks](results/baseline/workload/meter_check.csv) | [Codex](docs/pricing/weekly-quota-evidence.md), [Claude](docs/pricing/claude-quota-evidence.md), [Google](docs/pricing/google-evidence.md), [other plans](docs/pricing/opencode-evidence.md) |
+| What is the feasible mix? | [Plan summaries](results/baseline/workload/plans.csv), [knots](results/baseline/workload/knots.csv), [policies](results/baseline/workload/policies.csv), [demand switches](results/baseline/workload/breakpoints.csv) | [Model](docs/theory/model.md), [analytic results](docs/theory/policy-theory.md) |
+| Can I count on 12 successes? | [Every threshold](results/baseline/replay/service.csv), [minimum monthly fee by currency](results/baseline/replay/service_cost.csv) | [Service curves](docs/theory/policy-theory.md#6-a-centroid-with-an-interpretation-in-completed-work) |
+| What does a second model rescue? | [Paired same-task rescues](results/baseline/replay/rescue_pairs.csv), [redraws and deployment shifts](results/baseline/replay/recovery_stress.csv) | [Recovery policy](docs/theory/model.md#6-the-finite-week-experiment) |
+| Does a centroid work? | [Fitted ladders](results/baseline/workload/ladders.csv), [held-out comparison](results/baseline/workload/centroid_holdout.csv), [figure](results/baseline/figures/centroid.png) | [Method and findings](docs/experiments/experiments.md) |
+| Can the same jobs be delivered on time? | [Clock stress](results/baseline/workload/week.csv), [weekly policies](results/baseline/replay/replay.csv), [paired differences](results/baseline/replay/replay_differences.csv), [calibration](results/baseline/replay/calibration.csv) | [Replay design](docs/theory/model.md#6-the-finite-week-experiment), [choices](results/baseline/replay/replay_choices.csv) |
+| What changes a ranking? | [Renewals](results/baseline/replay/calendar.csv), [volume](results/baseline/replay/volume.csv), [domain shift](results/baseline/replay/domain_shift.csv), [sensitivity](results/baseline/workload/sensitivity.csv), [upgrade attribution](results/baseline/workload/upgrades.csv) | [Empirical interpretation](docs/experiments/experiments.md) |
+| How transferable are the numbers? | [Cross-harness](results/baseline/workload/transfer.csv), [robust plans](results/baseline/workload/implementation_risk.csv), [class routing](results/baseline/workload/routing.csv), [workload bounds](results/baseline/workload/vals_work_bounds.csv) | [Evidence bridge](docs/sources/leaderboards.md) |
+| Which failures are recovered? | [Histograms](results/baseline/workload/reliability.csv), [paired policies](results/baseline/paired/policies.csv), [verifier sensitivity](results/baseline/paired/gates.csv), [weekly queues](results/baseline/paired/weeks.csv) | [SWE-rebench and Zapier](docs/sources/benchmark-evidence.md), [paired study](docs/experiments/paired-study.md) |
 
 Empty result cells denote unsupported or infeasible scenarios where indicated.
 Product families share inputs; treat plan counts as coverage, not an
@@ -165,6 +165,6 @@ uvx ty@1.4.0 check src
 Tests compare the projected frontier with direct linear programs, pack
 integer jobs, replay the raw Plus token ledger independently, and check
 the browser implementation against Python when Node is available. The
-data include numeric derivatives from the [Nebius CC BY 4.0 release](docs/benchmark-evidence.md)
+data include numeric derivatives from the [Nebius CC BY 4.0 release](docs/sources/benchmark-evidence.md)
 and public benchmark/provider observations; attribution, extraction dates
 and known changes are documented per source.

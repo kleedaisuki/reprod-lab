@@ -8,8 +8,8 @@ from dataclasses import dataclass, field
 from math import fsum, isclose, isfinite
 from typing import Literal
 
-from .capacity import Action
-from .catalog import (
+from reprod_lab.capacity import Action
+from reprod_lab.catalog import (
     PARTIAL_CREDIT,
     WEEKS_PER_MONTH,
     Catalog,

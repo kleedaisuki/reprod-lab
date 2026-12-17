@@ -43,6 +43,15 @@ def canonical(model: str) -> str:
     return ALIASES.get(name, name)
 
 
+def market_table(data: Path, stem: str) -> Path:
+    """Resolve a benchmark table in grouped and pre-migration snapshots."""
+    root: Path = data / "market"
+    grouped: Path = root / stem.partition("_")[0] / f"{stem}.csv"
+    # Resolve each table separately so an in-progress migration preserves
+    # observations, headline selection and API reference cards together.
+    return grouped if grouped.is_file() else root / grouped.name
+
+
 def rows(path: Path) -> Iterator[Row]:
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader: csv.DictReader = csv.DictReader(stream)

@@ -3,7 +3,7 @@
 The derivative of the concave (starts, successes) frontier is a decreasing
 spectrum of marginal successes per additional admission. Its moments, the
 net-benefit envelope and all pencil-and-paper shortcuts share one geometry.
-See docs/saturation.md for assumptions, operational semantics and proofs.
+See docs/theory/saturation.md for assumptions, operational semantics and proofs.
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ from dataclasses import dataclass
 from itertools import combinations, pairwise
 from math import fsum, isclose, isfinite
 
-from .capacity import Action, Allocation, Curve, allocation, project
-from .frontier import Point
+from reprod_lab.capacity import Action, Allocation, Curve, allocation, project
+from reprod_lab.frontier import Point
 
 
 def board_row(
@@ -84,7 +84,7 @@ def sparse_paths(
     """Best k-point paths through an already efficient chain, in debit order.
 
     The gain matrix is anti-Monge. Each interval's middle endpoint bounds
-    the optimal predecessor indices on both sides (docs/sparse-spi.md).
+    the optimal predecessor indices on both sides (docs/planning/sparse-spi.md).
     """
     size: int = len(vertices)
     if limit is not None and limit < 1:

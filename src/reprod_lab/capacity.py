@@ -2,7 +2,7 @@
 
 Vertices remember the allocation that realizes them. Sweeping a quality
 floor or workload therefore never interpolates a score into an imaginary
-reasoning setting. See docs/model.md for the two equivalent questions.
+reasoning setting. See docs/theory/model.md for the two equivalent questions.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from numpy.typing import NDArray
 from scipy.optimize import Bounds, LinearConstraint, OptimizeResult, linprog, milp
 from scipy.sparse import block_diag, csr_array, hstack
 
-from .frontier import Mix, Point, at_floor, hull
+from reprod_lab.frontier import Mix, Point, at_floor, hull
 
 type Vector = NDArray[np.float64]
 

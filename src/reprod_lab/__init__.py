@@ -2,6 +2,6 @@
 
 
 def main() -> None:
-    from .cli import main as cli
+    from reprod_lab.cli.app import main as cli
 
     cli()
