@@ -53,8 +53,7 @@ def register(steps: Any, rate: Callable[[str], float]) -> None:
     purchase.add_argument(
         "--results",
         type=Path,
-        default=Path("results"),
-        help="Parent of market/ and tiers/ (built by market)",
+        help="Reuse market/ and tiers/ under this root instead of pricing the selected panel from data",
     )
     purchase.add_argument("--panel", default="terminal")
     purchase.add_argument(
@@ -484,8 +483,8 @@ def dispatch(args: argparse.Namespace, data: Path) -> None:
 
         _print(
             robust_purchase.choose(
-                args.results / "market",
-                args.results / "tiers",
+                args.results / "market" if args.results else data,
+                args.results / "tiers" if args.results else None,
                 panel=args.panel,
                 budget=args.budget,
                 families=args.family,

@@ -9,17 +9,15 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from math import fsum, isclose, isfinite, prod
 from pathlib import Path
-from typing import Any
 
-from reprod_lab.catalog import Row, rows
-from reprod_lab.market.ledger import encode, write
+from reprod_lab.catalog import rows
+from reprod_lab.market.ledger import Listing, Record, Shelf, encode, summary, write
 
-type Record = dict[str, Any]
 type Chain = dict[int, tuple[float, Cart]]
 type Cart = tuple[int, ...]
 type World = tuple[int, ...]
@@ -65,22 +63,46 @@ class _Family:
 @dataclass(frozen=True, slots=True)
 class _Book:
     rates: dict[str, float]
-    levels: dict[str, list[Row]]
-    cases: dict[str, list[Row]]
+    levels: dict[str, list[Record]]
+    cases: dict[str, list[Record]]
 
     @classmethod
     def load(cls, market: Path, tiers: Path) -> _Book:
+        return cls._from_records(
+            rows(market / "plans.csv"),
+            rows(tiers / "levels.csv"),
+            rows(tiers / "scenarios.csv"),
+        )
+
+    @classmethod
+    def project(cls, data: Path, panel: str) -> _Book:
+        """Use the installed snapshot and only the requested panel's menus."""
+        from reprod_lab.market.sources import market
+        from reprod_lab.market.tiers import plan_levels, scenarios
+
+        book: dict[Shelf, list[Listing]] = market(data, panels=[panel])
+        direct: list[Listing] = book.get((panel, "api", "API"), [])
+        return cls._from_records(
+            [summary(direct, whole=True)] if direct else [],
+            plan_levels(data, book),
+            scenarios(data, book),
+        )
+
+    @classmethod
+    def _from_records(
+        cls, plans: Iterable[Record], seats: Iterable[Record], cases: Iterable[Record]
+    ) -> _Book:
         rates: dict[str, float] = {
             r["panel"]: float(r["spi"]) / float(r["monthly_fee"])
-            for r in rows(market / "plans.csv")
+            for r in plans
             if r["channel"] == "api" and r["metric"] == "binary" and float(r["spi"]) > 0
         }
-        levels: defaultdict[str, list[Row]] = defaultdict(list)
-        for r in rows(tiers / "levels.csv"):
+        levels: defaultdict[str, list[Record]] = defaultdict(list)
+        for r in seats:
             if r["scope"] == "plan" and r["currency"] == "USD":
                 levels[r["panel"]].append(r)
-        scenarios: defaultdict[str, list[Row]] = defaultdict(list)
-        for r in rows(tiers / "scenarios.csv"):
+        scenarios: defaultdict[str, list[Record]] = defaultdict(list)
+        for r in cases:
             scenarios[r["panel"]].append(r)
         return cls(rates, dict(levels), dict(scenarios))
 
@@ -122,7 +144,8 @@ class _Book:
                 or (plans is not None and plan not in plans)
             ):
                 continue
-            cost: Decimal = Decimal(row["fee"]) * 100
+            # Native floats and exported decimal strings must buy the same seats.
+            cost: Decimal = Decimal(str(row["fee"])) * 100
             if cost != int(cost):
                 raise ValueError(f"{plan}: fee is not in whole cents")
             if cost <= capacity:
@@ -466,7 +489,7 @@ def _switches(p: _Problem) -> list[Record]:
 
 def choose(
     market: Path,
-    tiers: Path,
+    tiers: Path | None = None,
     *,
     panel: str = "terminal",
     budget: float = 20.0,
@@ -478,6 +501,8 @@ def choose(
 ) -> Record:
     """Compare optimizing the base schedule with protecting a fixed purchase.
 
+    Pass one data directory to project this panel directly, or the two
+    published market and tier directories to reuse an audited snapshot.
     The return ratio compares the same purchased menu under each realized
     regime to an oracle that could purchase after observing that regime.
     Alternative calibrations are scenarios, not confidence quantiles.
@@ -491,7 +516,9 @@ def choose(
             isinstance(selection, str) or not all(isinstance(s, str) for s in selection)
         ):
             raise ValueError(f"{key}: supply a list of names")
-    book: _Book = _Book.load(market, tiers)
+    book: _Book = (
+        _Book.project(market, panel) if tiers is None else _Book.load(market, tiers)
+    )
     p: _Problem = book.problem(
         panel,
         budget,

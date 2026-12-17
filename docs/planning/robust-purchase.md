@@ -11,12 +11,18 @@ before observing the actual calibration, then dispatch against that
 calibration's SPI curve. This is uncertainty about *billing*, separate from
 [uncertainty about workload](robust-menu.md).
 
-Run the published ledgers directly from the checkout:
+By default, `purchase` prices just the requested panel in memory using
+the data installed with the wheel (or the global `--data DIR` override).
+This works from an empty directory and writes only the JSON result to
+standard output. To replay a specific publication, pass `--results DIR`
+where `DIR` is the same parent supplied to `market --output`.
 
 ```powershell
 uv run reprod-lab purchase --panel terminal --budget 200
 uv run reprod-lab purchase --panel terminal --budget 200 --policy stress
 uv run reprod-lab purchase --panel science --budget 40 --family ChatGPT --family Claude --family "Google AI"
+uv run reprod-lab market --output results
+uv run reprod-lab purchase --results results --panel terminal --budget 200
 ```
 
 ## Evidence and scope
@@ -143,10 +149,12 @@ snapshot:
 
 ```python
 from pathlib import Path
+from typing import Any
 from reprod_lab.planning.robust_purchase import choose, run
 
 market: Path = Path("results/market")
 tiers: Path = Path("results/tiers")
 run(market, tiers)
-print(choose(market, tiers, panel="terminal", budget=200, policy="stress"))
+published: dict[str, Any] = choose(market, tiers, panel="terminal", budget=200, policy="stress")
+assert published == choose(Path("data"), panel="terminal", budget=200, policy="stress")
 ```

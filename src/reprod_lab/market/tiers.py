@@ -307,17 +307,29 @@ def _upgrade(
     }
 
 
-def main_tables(data: Path, book: Ledger, out: Path) -> None:
+def _cards(data: Path, book: Ledger) -> Iterator[tuple[str, Card, Menu]]:
     terms: dict[str, Row] = {
         r["plan"]: r
         for r in rows(data / "market/subscriptions/plans.csv")
         if r["tag"] == "active"
     }
-    tables: defaultdict[tuple[str, str], list[Card]] = defaultdict(list)
     for (panel, lane, plan), menu in book.items():
-        if lane != "subscription":
-            continue
-        card: Card = Card.of(menu[0], terms.get(plan))
+        if lane == "subscription":
+            yield panel, Card.of(menu[0], terms.get(plan)), menu
+
+
+def plan_levels(data: Path, book: Ledger) -> Iterator[Record]:
+    """Project whole seats without materializing model and effort comparisons."""
+    direct: dict[str, Direct] = {}
+    for panel, tier, menu in _cards(data, book):
+        if panel not in direct:
+            direct[panel] = Direct.of(book.get((panel, "api", "API"), ()))
+        yield _level(tier, ("plan", "", ""), Featured.of(menu), direct[panel])
+
+
+def main_tables(data: Path, book: Ledger, out: Path) -> None:
+    tables: defaultdict[tuple[str, str], list[Card]] = defaultdict(list)
+    for panel, card, _ in _cards(data, book):
         tables[(panel, card.family)].append(card)
     levels: list[Record] = []
     upgrades: list[Record] = []
@@ -351,15 +363,11 @@ def main_tables(data: Path, book: Ledger, out: Path) -> None:
 def scenarios(data: Path, book: Ledger) -> Iterator[Record]:
     from reprod_lab.pricing.calibration import lookup, reprice, rule_sets
 
-    terms: dict[str, Row] = {
-        r["plan"]: r
-        for r in rows(data / "market/subscriptions/plans.csv")
-        if r["tag"] == "active"
-    }
+    offers: tuple[tuple[str, Card, Menu], ...] = tuple(_cards(data, book))
     for scenario, rules in rule_sets(data).items():
         plans: set[str] = {plan for plan, _, _ in rules}
-        for (panel, lane, plan), menu in book.items():
-            if lane != "subscription" or plan not in plans:
+        for panel, tier, menu in offers:
+            if tier.plan not in plans:
                 continue
             candidates: list[tuple[Listing, Row | None]] = [
                 (x, lookup(rules, x)) for x in menu
@@ -367,14 +375,13 @@ def scenarios(data: Path, book: Ledger) -> Iterator[Record]:
             matched: list[Row] = [r for _, r in candidates if r]
             if not matched:
                 continue
-            tier: Card = Card.of(menu[0], terms.get(plan))
             base: Featured = Featured.of(menu)
             adjusted: Featured = Featured.of([reprice(x, r) for x, r in candidates])
             distinct: dict[str, Row] = {r["id"]: r for r in matched}
             yield {
                 "panel": panel,
                 "family": tier.family,
-                "plan": plan,
+                "plan": tier.plan,
                 "scenario": scenario,
                 "base_spi": base.spi,
                 "spi": adjusted.spi,
