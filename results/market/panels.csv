@@ -1,0 +1,46 @@
+panel,metric,label,unit
+native,binary,终端 · 原生,Terminal-Bench 4.1 · 原生智能体 · 66 题 × 5
+vals,binary,终端 · Vals,Terminal-Bench 4.1 · Vals AI · 66 题 × 3
+terminal,binary,终端 · AA,Terminal-Bench 4.1 · mini-swe-agent · 66 题 × 3
+science,binary,科研 · AA,Terminal-Bench-Science 0.1 · 70 题 × 3
+documents,binary,长文档 · AA,GDP.pdf · 全部评分条件达标 · 100 题 × 5
+frontier,partial,代码 · FrontierCode,FrontierCode-AA 2.0 · 部分得分
+agents,partial,编程智能体 · AA,Coding Agent Index 2.1 · 组合得分
+automation,binary,业务自动化 · Zapier,AutomationBench 1.5.3 · 100 题 × 5
+rebench,binary,代码修复 · SWE-rebench,Python 春季 · swelike-py · 110 题
+critpt,binary,理论物理 · CritPt,CritPt · 按榜单评分
+gpqa,binary,科学选择题 · GPQA,GPQA Diamond · 4 选 1 · 随机基线 25%
+hle,binary,综合难题 · HLE,HLE-Diamond · 答案命中
+hle_text,binary,综合难题 · HLE 文字,HLE · 纯文字子集
+ifbench,binary,指令遵从 · IFBench,IFBench · 通过
+lcr,binary,长上下文 · AA-LCR,AA-LCR v1.1
+mmmu,binary,多模态 · MMMU,MMMU Pro · 10 选 1 · 随机基线 10%
+physics,binary,物理 · FrontierPhysics,FrontierPhysics · 单次通过率
+scicode,binary,科研代码 · SciCode,SciCode · 子题命中 · AA 复审中
+tau3,binary,银行代理 · τ³,τ³-Banking · 工作流程通过
+tb21,binary,终端 · 2.1 AA,Terminal-Bench 2.1 · AA
+tb40,binary,终端 · 4.0 AA,Terminal-Bench 4.0 · AA
+vials,binary,视觉 · VIALS-AA,VIALS-AA · 平均通过率
+aider,binary,多语言代码 · Aider,Polyglot · 整题含反馈
+aider_duo,binary,双模型 · Aider,架构师与编辑器合计
+aider_edit,binary,代码编辑 · Aider,Aider Edit
+aider_edit_duo,binary,双模型编辑 · Aider,Aider Edit · 架构师与编辑器合计
+aider_refactor,binary,重构 · Aider,Aider Refactor
+native21,binary,终端 · 2.1 原生,Terminal-Bench 2.1 · 原生智能体
+native21_terminus,binary,终端 · 2.1 Terminus,Terminal-Bench 2.1 · Terminus 2
+native30,binary,终端 · 3.0 原生,Terminal-Bench 3.0 · 原生智能体
+native40,binary,终端 · 4.0 原生,Terminal-Bench 4.0 · 原生智能体
+native_science,binary,科研 · 原生,Terminal-Bench-Science 0.1 · 原生智能体
+rebench_claude,binary,代码修复 · Claude,SWE-rebench · Claude 框架
+rebench_claude47,binary,代码修复 · Claude 4.7,SWE-rebench · Claude 4.7 框架
+rebench_codex,binary,代码修复 · Codex,SWE-rebench · Codex
+rebench_glm47,binary,代码修复 · GLM-4.7,SWE-rebench · 春季 · 105 题
+rebench_july,binary,代码修复 · 七月,SWE-rebench · 七月
+rebench_july_claude,binary,代码修复 · 七月 Claude,SWE-rebench · 七月 Claude
+rebench_july_codex,binary,代码修复 · 七月 Codex,SWE-rebench · 七月 Codex
+rebench_junie,binary,代码修复 · Junie,SWE-rebench · Junie
+swe_multilingual,binary,多语言修复 · SWE,SWE-bench Multilingual · 300 题
+swe_verified_v0,binary,修复 · SWE Verified v0,SWE-bench Verified · 500 题
+swe_verified_v1,binary,修复 · SWE Verified v1,SWE-bench Verified · 500 题
+swe_verified_v2,binary,修复 · SWE Verified v2,SWE-bench Verified · 500 题
+automation_legacy,binary,业务自动化 · 旧版,AutomationBench 1.0.6 · 历史任务集

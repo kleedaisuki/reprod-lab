@@ -1,0 +1,163 @@
+{
+  "snapshot": "2026-12-17",
+  "panels": 45,
+  "binary_panels": 43,
+  "measurements": 5506,
+  "measured_labels": 593,
+  "priced_measurements": 4870,
+  "priced_labels": 438,
+  "shelves": 2174,
+  "rows": 53443,
+  "channels": {
+    "api": {
+      "rows": 2708,
+      "plans": 1,
+      "panels": 33,
+      "models": 114,
+      "open_weight_models": 35,
+      "by_method": {
+        "benchmark_proxy": 594,
+        "list_price": 2114
+      }
+    },
+    "archive": {
+      "rows": 1009,
+      "plans": 1,
+      "panels": 34,
+      "models": 225,
+      "open_weight_models": 80,
+      "by_method": {
+        "historical_price": 225,
+        "historical_proxy": 784
+      }
+    },
+    "board": {
+      "rows": 4387,
+      "plans": 1,
+      "panels": 45,
+      "models": 337,
+      "open_weight_models": 155,
+      "by_method": {
+        "reconstructed": 25,
+        "reported": 4362
+      }
+    },
+    "hosted": {
+      "rows": 930,
+      "plans": 1,
+      "panels": 21,
+      "models": 118,
+      "open_weight_models": 115,
+      "by_method": {
+        "third_party_proxy": 930
+      }
+    },
+    "retired": {
+      "rows": 1795,
+      "plans": 22,
+      "panels": 30,
+      "models": 16,
+      "open_weight_models": 0,
+      "by_method": {
+        "measured-allowance-board-proxy": 6,
+        "plan-proportional-card": 181,
+        "plan-token-argon": 24,
+        "plan-token-fable-half": 150,
+        "plan-token-proxy": 1020,
+        "plan-tokens": 414
+      }
+    },
+    "subscription": {
+      "rows": 42614,
+      "plans": 78,
+      "panels": 42,
+      "models": 214,
+      "open_weight_models": 118,
+      "by_method": {
+        "api-equivalent": 1306,
+        "cached-list-proxy": 1631,
+        "claude-token-fit": 485,
+        "gateway-tokens-base": 7907,
+        "plan-benchmark_proxy": 3646,
+        "plan-list_price": 5741,
+        "plan-proportional-card": 333,
+        "plan-token-mini-flash": 104,
+        "plan-token-mini-m4": 136,
+        "plan-token-proxy": 519,
+        "plan-tokens": 4770,
+        "proportional-card": 15723,
+        "router-reported-price": 6,
+        "three-class-proxy": 62,
+        "token-credits": 213,
+        "token-windows-fit": 32
+      }
+    }
+  },
+  "studies": true,
+  "units": {
+    "spi": "reference success-equivalents per saturated week",
+    "spi20": "week normalized to USD 20 per month, not fractional purchase",
+    "weeks_per_month": 4.3481250000000005,
+    "api_budget": 20.0
+  },
+  "assumptions": {
+    "windows": "sufficient",
+    "peak_share": 0.0,
+    "claude_mode": "headless",
+    "grant": "separate opt-in resource",
+    "monthly": "standard recurring price",
+    "tier_comparison_usd_per_cny": 0.1489915510209763,
+    "reference_fx_date": "2026-12-16",
+    "availability": "all listed routes, conditional on client, workspace and region"
+  },
+  "sha256": {
+    "api/challengers.csv": "f6f6bfbf8735eefa9cb0e47e1c7475dc38608bea965ff963d44da7e354cd71cd",
+    "api/historical.csv": "def770089b5df3d880ea89a61c838ddf0f83d963eaa70aad64b78050f6566176",
+    "api/hosted.csv": "02a2513351b40864bffb91e2e5711a45c8b5cb762248d9f3485e6bc15ad83330",
+    "api/major.csv": "e063e548c6436ea70d445454e4fee1c42ef5f5b5a69c76accbeccc8acea550ce",
+    "api/serverless.csv": "bfce264181f1faed61fae8aae65307b8c1f31da2d8e170fd3296e8f920e949dd",
+    "api/supplement.csv": "d8221d0139e2f8cf7c1fb1f2672c358d1bee5c38acb638b742b575067647555b",
+    "benchmarks/automation.csv": "24cd0dcbf4f4c2acf12b69670424fbcf0203079e29da5fc50a3499014f1e07ca",
+    "benchmarks/trials.csv": "33a0499de59aab24175434f2e1423c5789788fe44890f985200346d96f2c5906",
+    "field/cycles.csv": "145d7e86d71d84ad415bc194a93bc840e7073276b19a7cf1008a11570e52fc54",
+    "field/js.csv": "563de6a55f151edb627c5799efd760438ecb21f017a3723ebfaa167afd42aa7c",
+    "field/overlapping_meters.csv": "57ac321eb943366279bf7cbacfe65274bea78f5c88aa559c82e07ed8ef52b6fe",
+    "market/aa/aa.csv": "22b3bda5c1342b6ced3f6f27870e3f1dcb3f88992afb3ad2d5a22d55673e4a8c",
+    "market/aa/aa_archive.csv": "e795481faf2e3e8b81df755a0129e27696629d3e8afa9ae9d192790821216294",
+    "market/aa/aa_coverage.csv": "f77055b44cb607f5b4a87854525f29c3298c80e7ef732b1d6c0132f77254e35b",
+    "market/aa/aa_models.csv": "116b828ebdaad545ebb1506e4b801fd0cf93e76188c1f3302643467dae305393",
+    "market/aa/aa_panels.csv": "4eff63a24dd40e7483c50eb1144901aec9b0a97a6f7f2b1450043ac25fcba23c",
+    "market/aa/aa_sources.csv": "ea609d2e4646df1bcb673477fb6e1357641a8e3aeec88ea997d1a3c4c59298ca",
+    "market/aa/aa_tokens.csv": "7e02dab0c179199ec3f288d9b7c822090d838687767d5e782f2ea95c272f8411",
+    "market/aa/aa_unpriced.csv": "e05e2ebfc9d88bf1737945445da4acac1db7af97c61d0e483b275b3bd388e175",
+    "market/automation/automation_legacy.csv": "c2839945e684f3fc3b2f2707c38fdfced69954f37e98491d67caace19f620311",
+    "market/automation/automation_legacy_audit.csv": "b90e473388e870cfe21acf1e68fa5490bd41bdb007fa7cc90b81af30871546db",
+    "market/legacy/legacy.csv": "6804354a86556ab14d0d99252c9481c5c41d02f83150091913bc595a967b7c1c",
+    "market/legacy/legacy_coverage.csv": "124770e9404786e6a0de4d41091bbb04ace02371b30032d137f4b4604aefc6f6",
+    "market/legacy/legacy_panels.csv": "f76b40223690dd2675f9fd8e323b6b7e4b84685e9c8edc83e88b09cd3dbe60fe",
+    "market/legacy/legacy_sources.csv": "619d5c4fcc993240f0b513ffc2f65624ff6a1d5d30a06e7c5184b22b8cfa1df2",
+    "market/legacy/legacy_unpriced.csv": "81d80722f702960f01e017a245a662da359b0f862cd77513450249c012eba923",
+    "market/subscriptions/calibrations.csv": "2c28df57ca19a4bac0e9678f41de3acee66ad9f16bc0995f56e30546d1fc975a",
+    "market/subscriptions/cards.csv": "7dc2400fce119cad9b6b5cbae8ed0c0257cc4656a1807617f8f63d6c2b6d1459",
+    "market/subscriptions/plans.csv": "1b288b15bde9bff04f9725b01ed79a838ee19b03cdbebcb47be62e2296734432",
+    "observations/expert_hours.csv": "e0fbfc0b7e7f0ceb456c52d256d86f9127d0237280ab55a40aea3a1f9e4a6a1b",
+    "observations/leaderboards.csv": "eddf3e77c79c5d01254d5b4439a7b31d665a401abf8f78844d196458cbcb6273",
+    "observations/native_audit.csv": "27c8002c27c70dbcc2155c179243a5f02adab77b147989e8cc53919db71a1f07",
+    "observations/native_trials.csv": "1c67b9ba425e10789f880859cd87d0a6363ea31ba7fe24df74e49e6bb4837cc1",
+    "observations/sources.csv": "64cf97723e6de1550fab7c282cf054af2b680ced4603cc0eaebc4ebe46959319",
+    "observations/vals_categories.csv": "7a263d0386c27c0b7bef3d9255f69469a2fd0c53fb87d7717928ae8f9caa299b",
+    "quotas/bundle_bounds.csv": "db6d4e0f130bc2bdb4f99e8d6001170f10ae97b614de62866488a46481230239",
+    "quotas/claude.csv": "63e7ee82171b178254f8c79c470cd4599a6132b253287945c8de27e0191dd629",
+    "quotas/claude_rates.csv": "3cc7b359d117bcf33cd3514ab54e66baa3ea9f347401fb2bad051f63b2d6ac5e",
+    "quotas/effort_probes.csv": "25b26dbae17a0290f5e7e661c1b3caf74b2deaf0d559e75b4ee940523724deb0",
+    "quotas/google.csv": "06a1d33c9d1e69e4cf0d7268a2f0f024060cbd6898da1430a574b59dc10f2e29",
+    "quotas/others.csv": "58bac5ec1b33e4cafcbece404ee1afeab5a18d061242c006dc531bb1f866a375",
+    "quotas/probe_calibrations.csv": "0f9adfdb699f4b3ffa1cc1085571589ca19a965ba34374c9f1b951ea97d075f2",
+    "quotas/weekly.csv": "07edd1a95208e4dbd5dafc42fbb6a2c038a85fc8d019e28ba0acab73cdac497f",
+    "tier/aggregator_routes.csv": "d6f113bdf4c9d36e18b8664f4832632c6812a4ec75edda7687b17da397053e34",
+    "tier/aggregators.csv": "b42d81af926635ddb5b22f7562a37632003fbfe2f7a21bcfa1d03ba24ba4649c",
+    "tier/claude.csv": "25caf23ba41b4deda7e886058fd484e9e6c6a1ed3297d8ddcdef679b7afd2f02",
+    "tier/google.csv": "84110d75b24aac498774f46125876547321ad3bffaa1a24ff00d04bd92732934",
+    "tier/openai.csv": "6e5fc9f1583cf274774b1530d3831ed878c00b7589819b55f355ffbf279a938c"
+  }
+}
