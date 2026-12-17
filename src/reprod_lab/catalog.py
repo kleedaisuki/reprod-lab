@@ -99,12 +99,21 @@ class Observation:
         float, ...
     ] = ()  # pass@2 ... pass@K, NOT repeated independent draws.
     source_id: str = ""
+    # Older snapshots only had tokens for the headline variant. Newer
+    # exports carry that UI fact separately from token availability.
+    headline: bool | None = None
+    # A missing bill can still have complete token telemetry. Only an
+    # independent price card can turn such a run into a priced route.
+    token_only: bool = False
 
     def __post_init__(self) -> None:
         if (
-            self.panel not in PANELS
+            not self.panel.strip()
             or not 0 <= self.p <= 1
-            or not (0 < self.usd < float("inf"))
+            or not (
+                0 < self.usd < float("inf")
+                or (self.token_only and self.usd == 0 and self.tokens is not None)
+            )
         ):
             raise ValueError(f"Invalid observation: {self}")
 
@@ -142,7 +151,8 @@ class Meter:
         return "USD", float(self.row["monthly_fee_usd"])
 
 
-def _benchmark(row: Row) -> Observation:
+def benchmark(row: Row) -> Observation:
+    """Parse a board row. The owning snapshot supplies its panel registry."""
     tokens: Tokens | None = None
     if row["read_m"]:
         tokens = Tokens(
@@ -157,12 +167,13 @@ def _benchmark(row: Row) -> Observation:
         row["effort"],
         row["harness"],
         float(row["reward"]),
-        float(row["api_usd"]),
+        float(row["api_usd"] or 0),
         row["source_url"],
         tokens,
         number(row, "agent_seconds"),
         tuple(float(row[f"pass_at_{k}"]) for k in range(2, 6) if row[f"pass_at_{k}"]),
         row["observation_id"],
+        token_only=not row["api_usd"],
     )
 
 
@@ -230,7 +241,7 @@ def _rebench(path: Path) -> Iterator[Observation]:
         )
 
 
-def _usd_rates(r: Row) -> Tokens | None:
+def usd_rates(r: Row) -> Tokens | None:
     if not r.get("input_per_m") or not r.get("output_per_m"):
         return None
     fresh: float = float(r["input_per_m"])
@@ -280,7 +291,7 @@ class Catalog:
             else {}
         )
         for r in rows(data / "observations/leaderboards.csv"):
-            x: Observation = _benchmark(r)
+            x: Observation = benchmark(r)
             if x.panel == "native" and x.source_id in original_time:
                 x = replace(x, seconds=original_time[x.source_id])
             obs[x.panel].append(x)
@@ -326,6 +337,6 @@ class Catalog:
                     )
                     grants[meter.plan] = float(rate["monthly_api_credit_usd"])
                 else:
-                    meter = Meter(r, _usd_rates(r))
+                    meter = Meter(r, usd_rates(r))
                 meters[meter.key] = meter
         return cls(obs, meters, reference, grants)

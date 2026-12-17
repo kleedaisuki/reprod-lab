@@ -1,0 +1,18 @@
+panel,label,tasks,repeats,metric,source_url,notes,random_baseline
+terminal,Terminal-Bench 4.1,66,3,pass_at_1,https://artificialanalysis.ai/evaluations/terminalbench-4-1,All checks must pass. Same tasks as tb40; revised verifiers.,
+science,Terminal-Bench-Science 0.1,70,3,pass_at_1,https://artificialanalysis.ai/evaluations/terminal-bench-science,Research tasks.,
+documents,GDP.pdf,100,5,pass_at_1,https://artificialanalysis.ai/evaluations/gdp-pdf,Pass all criteria on an individual run.,
+frontier,FrontierCode-AA 2.0,132,3,partial_credit,https://artificialanalysis.ai/evaluations/frontiercode-2-0,Partial credit; workload equivalents only.,
+hle,HLE-Diamond,1000,1,pass_at_1,https://artificialanalysis.ai/evaluations/hle-diamond,No tools; official matching prompt. Includes image questions.,
+critpt,CritPt v2 Hard,40,5,pass_at_1,https://artificialanalysis.ai/evaluations/critpt-v2,40-task hard subset; see the second chart on the full v2 page.,
+tb21,Terminal-Bench 2.1,89,3,pass_at_1,https://artificialanalysis.ai/evaluations/terminalbench-2-1,Legacy suite. E2B sandbox.,
+tb40,Terminal-Bench 4.0,66,3,pass_at_1,https://artificialanalysis.ai/evaluations/terminalbench-4-0,Earlier verifiers for the 4.1 task panel. Dependent evidence.,
+tau3,τ³-Banking,97,5,pass_at_1,https://artificialanalysis.ai/evaluations/tau3-banking,"Simulated banking customer service, outcome-verified.",
+scicode,SciCode,288,3,pass_at_1,https://artificialanalysis.ai/evaluations/scicode,Subproblem unit. Under review at AA. 3-repeat-compatible grid.,
+ifbench,IFBench,294,5,pass_at_1,https://artificialanalysis.ai/evaluations/ifbench,Single-turn loose prompt-level accuracy.,
+gpqa,GPQA Diamond,198,5,pass_at_1,https://artificialanalysis.ai/evaluations/gpqa-diamond,Four choices: random baseline 0.25. 5-repeat-compatible grid except GPT-5 Medium (3).,0.25
+mmmu,MMMU Pro,1730,1,pass_at_1,https://artificialanalysis.ai/evaluations/mmmu-pro,Ten choices: random baseline 0.10. One-run-compatible grid.,0.1
+lcr,AA-LCR v1.1,100,3,pass_at_1,https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning,Long-document reasoning. 3-repeat-compatible grid.,
+hle_text,HLE text (May 2025),2158,1,pass_at_1,https://artificialanalysis.ai/evaluations/humanitys-last-exam,Text subset. One-run-compatible grid. Compare with HLE-Diamond as dependent evidence.,
+physics,FrontierPhysics · pass@1,54,3,pass_at_1,https://artificialanalysis.ai/evaluations/frontierphysics,"Pass verifier plus all blocking criteria, not the partial headline rating.",
+vials,VIALS-AA · mean pass,161,3,pass_at_1,https://artificialanalysis.ai/evaluations/vials-aa,Single-run average; header score requires success in all three repetitions.,
