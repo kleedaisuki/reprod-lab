@@ -1,0 +1,217 @@
+# Titles and observations at the table's grain. The generator appends the
+# exact headers, row count, byte length and digest of the published snapshot.
+
+["data/api"]
+challengers = "Additional first-party tariffs | Provider, endpoint, model family, weight access and token-class prices."
+historical = "Historical token prices | Price cards used to reconstruct earlier experiments, indexed by release and effort."
+hosted = "Third-party hosted tariffs | Route-specific inference prices, kept separate from first-party endpoints."
+major = "Major API tariffs | First-party model, lifecycle, price sources and short/long-context prices."
+serverless = "Serverless endpoints | Additional hosted provider cards and endpoint evidence."
+supplement = "Additional endpoint matches | Verified model identities, weights and availability for the expanded panel."
+
+["data/benchmarks"]
+automation = "AutomationBench 1.5.3 | Model-effort summaries: 100 workflows with five repeats, including any-five and all-five outcomes."
+trials = "SWE-rebench trajectories | Per-issue, per-configuration trials, accepted outcomes, costs, token classes and durations."
+
+["data/field"]
+cycles = "Metered verification cycles | One plan, meter and observed group of valid attempts. Percentage-point burn and extrapolated solved jobs."
+js = "Metered JavaScript work | Independent graded traces with observed weekly utilization and timing."
+overlapping_meters = "Concurrent work and meters | Per-task pass and account-level meter extrema; overlapping observations share a meter."
+
+["data/market/aa"]
+aa = "Expanded Artificial Analysis measurements | Additional priced model-effort observations with panel-specific scoring, cost and token fields."
+aa_archive = "Historical AA comparison | Published totals and hypothetical divisors for archival checks."
+aa_coverage = "AA selection register | Source identity, inclusion status, cost and headline flag, including omitted variants."
+aa_models = "AA release identities | Variant identifiers, release dates, weight classification and original price card."
+aa_panels = "AA task populations | Panel key, task and repetition counts, grading rule and benchmark source."
+aa_sources = "AA source fingerprints | Public source references and digests for recorded pages."
+aa_tokens = "AA metering join | Token vectors for original rows; enriches rather than adds attempts."
+aa_unpriced = "AA token-only measurements | Scores and usage vectors lacking a reliable aggregate benchmark charge."
+
+["data/market/automation"]
+automation_legacy = "AutomationBench 1.0.6 | Strict end-state reward and reported spend on 657 older workflow tasks per setting."
+automation_legacy_audit = "Automation archive reconciliation | Configuration status, counts and source references, including fallback handling."
+
+["data/market/legacy"]
+legacy = "Earlier benchmark measurements | Price-bearing configurations, including identified token reconstructions."
+legacy_coverage = "Earlier benchmark selection | Original model name, disposition, reason and source per candidate."
+legacy_panels = "Earlier workload definitions | Sample sizes, repetition counts, scoring and original references by panel."
+legacy_sources = "Earlier source fingerprints | Harbor, SWE, Aider and price source digests including shard manifests."
+legacy_unpriced = "Earlier token-only measurements | Usage with missing benchmark price, eligible for independent repricing."
+
+["data/market/subscriptions"]
+calibrations = "Reference meter prices | Token prices underlying the transfer of a measured allowance."
+cards = "Subscription rate cards | Billing group and model, pricing method, token classes and temporal adjustments."
+plans = "Subscription product terms | Fee, currency, windows, eligibility, timing, promotion and billing unit per SKU."
+
+["data/observations"]
+expert_hours = "Expert work estimates | Reference task duration by task identity and category."
+leaderboards = "Initial benchmark measurements | Panel, model, effort, harness, outcome and mean cost for the initial population."
+native_audit = "Native-run reconciliation | Counts and elapsed time matched back to each original board entry."
+native_trials = "Native Terminal-Bench trials | Trial-level rewards, time, cost and usage, keyed by submission and task."
+sources = "Initial source fingerprints | Public leaderboard references and recorded HTML digests."
+vals_categories = "Vals category counts | Per-task-category population, attempts and successes."
+
+["data/quotas"]
+bundle_bounds = "Effort-bundle bounds | Attainable ranges and reference allocations under an aggregate measurement."
+claude = "Claude allowance records | Plan, model, observation interval, measurement basis and inferred allowances."
+claude_rates = "Claude debit coefficients | Fitted rates for each token class by model, plan, billing window and client mode."
+effort_probes = "Effort meter probes | Call counts, usage vectors, meter increments and implied allowance intervals."
+google = "Google allowance records | Product, model, meter period, estimates and pricing evidence."
+others = "Gateway allowance records | Model-specific usage or credit rules for alternative coding plans."
+probe_calibrations = "Meter-probe calibration | Alignment, lag, call windows and feasible price intervals."
+weekly = "Codex allowance records | Plan-model estimates, dates, source identity and measurement basis."
+
+["data/tier"]
+aggregator_routes = "Gateway routes | Product-model availability and independent pricing inputs by meter."
+aggregators = "Gateway evidence | Product-specific observations, billing changes and scenario multipliers."
+claude = "Claude tier evidence | Measured windows, adjacent-tier comparisons and alternative transfer rules."
+google = "Google tier evidence | Product windows, model-specific credits, measurements and projections."
+openai = "OpenAI tier evidence | Model and effort availability, observed quota ratios and alternative calibrations."
+
+["results/market"]
+api_pairs = "API pair thresholds | Relative budget needed for two model menus to tie on SPI, volume or all quality targets."
+break_even = "Service break-even | Quality-specific seat and direct usage, with the utilization needed for parity."
+cache = "Cache sensitivity | SPI after changing the fraction of previously cached reads charged at another rate."
+cache_switches = "Cache switch points | Intervals over which an individual route wins after changing cache reuse."
+conditional = "Conditional offers | Alternative access assumptions and the resulting plan scores."
+coverage = "Measurement coverage | One row per evaluated panel, model and effort, including every explicit pricing gap."
+economics = "Matched price effects | Common-access decomposition and equivalent spend against the whole API menu."
+manifest = "Market manifest | Snapshot, input SHA-256 digests, populations, pricing methods, units and conventions."
+models = "Model menus | One model's eligible efforts within one panel and purchase; frontier, SPI and operating recipes."
+panels = "Panel register | Short panel identifiers, localized task units and binary versus partial scoring."
+plans = "Purchase menus | All eligible model-effort choices for a panel, access channel and plan."
+rows = "Priced settings | One panel, access channel, product, model and effort, with outcome, cost, resource use and sources."
+shocks = "Tariff and access sensitivity | Repriced or restricted menus under named alternative conditions."
+sparse = "Compressed menus | Cardinality-limited route choices, retained value and critical floors."
+sparse_summary = "Compression summary | Retention and selection quality by access channel and route count."
+
+["results/portfolio"]
+budgets = "Budget intervals | Optimal cart per monthly spend interval, remaining API slope and gain over direct calls."
+dispatch = "Dispatch allocations | Model, effort, purchased lane and task shares for each solved request."
+frontier = "Dispatch support intervals | Price intervals and weekly flows contributing to each optimized SPI."
+lanes = "Purchase support intervals | Piecewise opportunity prices, throughput and routes for each reusable purchase."
+panels = "Achieved workload targets | Per-panel quality, task share, starts and passes in the selected allocation."
+quality = "Quality-optimal purchases | Best fixed cart on each closed-right interval of pooled success requirements."
+quality_spi = "SPI-selected purchase at each floor | Response to the same quality requirements after choosing access by SPI."
+quality_summary = "Fixed and rotating decisions | Six workloads by seven cash budgets; switches, peaks, rotation gains and value retained."
+scenarios = "Procurement requests | Complete objective, workload and constraint records behind the published examples."
+summary = "Optimization outcomes | Method, bound, status, spend, score and allocation summaries by objective."
+
+["results/properties"]
+across = "Across-panel comparisons | Rank agreement, retained value and reversals on matched model sets."
+balanced = "Balanced comparisons | Same intersections across a block of workloads; controls for changing participation."
+billing = "Billing effects | Changes in within-panel rankings, effort and scaling when the payment route changes."
+bridges = "Matched model bridges | Per-release common efforts and the associated SPI on each of two panels."
+exchange = "Effort exchange rates | Within-model API and subscription scores for overlapping settings."
+factors = "Efficiency decomposition | Relative contribution of release, workload and interactions in complete panels."
+native_clusters = "Task-cluster resampling | Native trial resamples, model-level score range and frequency of leading."
+pilots = "Two-anchor estimates | Prediction of a new workload using two reference models and matched alternatives."
+profiles = "Balanced model profiles | Disaggregated model and panel values within a comparison block."
+swaps = "Price and quality swaps | Matched comparisons changing one of outcome or cost at a time."
+third_probe = "Additional measurement | Value of a third observed model when transferring menu scores."
+within = "Within-panel comparisons | Same-board association of peak performance, cost and SPI by channel."
+
+["results/robust"]
+coverage = "Robust selection population | Availability, baseline and selection coverage for each workload suite."
+menus = "Fixed model sets | Selection under workload uncertainty, benchmark policies and attained guarantee."
+panels = "Per-workload witnesses | Attained value and retention on each panel for a selected fixed set."
+
+["results/tiers"]
+evidence = "Tier evidence | Unified register of billing observations, source references and alternative scenarios."
+interactions = "Plan-by-model interactions | Spread of effective upgrade ratios and bounds on a common multiplier."
+levels = "Product, model and effort levels | Distinct fee-normalized benefits of a whole product, matched model or identical effort."
+purchases = "Purchases under meter uncertainty | Fixed access and adaptive routing under nominal, relative and absolute criteria."
+purchases_switches = "Critical product values | Reoptimized alternatives and score thresholds for including a product."
+scenarios = "Repriced product menus | Complete plan SPI under named changes to the underlying effort debits."
+topups = "Upgrade versus API top-up | Equal-budget comparison between a higher tier and a lower tier plus residual direct API."
+upgrades = "Adjacent-tier economics | Cost, capacity, access and quality-adjusted changes between products."
+
+["results/baseline/paired"]
+gates = "Failure detection | Retry and verification outcomes under imperfect gates."
+mixtures = "Fallback mixtures | Reliability targets, routing probabilities and effective mean bill."
+policies = "Paired policies | Policy-specific passes and resource use on shared issue identities."
+weeks = "Paired weekly replay | Delivery distribution for a finite task stream and checking budget."
+
+["results/baseline/replay"]
+calendar = "Calendar replay | Weekly and monthly delivery under pacing and billing-window alignment."
+calibration = "Held-out prediction | Forecast bias and errors relative to simulated finite-service delivery."
+domain_shift = "Shifted task distribution | Out-of-domain replay results for a fixed decision."
+recovery_stress = "Recovery stress | Metering and retry policy sensitivity under failed starts."
+replay = "Service replay | Simulated weeks by plan, workload scenario and allocation method."
+replay_choices = "Replay action diagnostics | Outcome and agent-error profile of candidate actions."
+replay_differences = "Paired weekly differences | Same-demand comparisons of finite-week service outcomes."
+rescue_pairs = "Conditional rescues | Successful retries after a first failure on the same task."
+scorecard = "Finite-week scorecard | Predicted completed jobs per plan for the finite-arrival baseline."
+service = "Service targets | Probability and expected shortfall of a weekly delivery target."
+service_cost = "Price of service | Lowest fee meeting a delivery and reliability criterion."
+volume = "Arrival sensitivity | Simulation by arrival rate, available slots, review and calendar."
+
+["results/baseline/saturation"]
+saturated_clocks = "Time-limited saturation | Outcomes after imposing execution and meter reset constraints."
+saturated_work = "Work-size calibration | Task weights, sample clusters and model fit for heterogeneous jobs."
+saturation = "Original saturated menus | Initial product population under an infinite queue; JSON records run conditions."
+saturation_bands = "Original support bands | Width, passes and marginal contributions of each active band."
+saturation_compression = "Original compression summary | Gaps to smaller menus across workloads and options."
+saturation_holdout = "Original holdouts | Out-of-sample choices by split and policy on the initial population."
+saturation_models = "Original model menus | Per-model frontier and outcomes by initial plan and panel."
+saturation_pairs = "Original pair comparisons | Pairwise retained performance over ranges of failure costs."
+saturation_resampling = "Original uncertainty analysis | Resampled statistics and quantile endpoints by plan."
+saturation_rows = "Original offers | Measured effort rows transferred to the original subscription set."
+saturation_shortlist = "Original shortlists | Performance attainable with limited effort settings."
+saturation_stress = "Original meter alternatives | Product sensitivity to changed billing and allowance assumptions."
+saturation_transfer = "Original transfer | Value retained by settings chosen on another workload."
+saturation_value = "Original task-value alternatives | Scores under different weighting and selection rules."
+
+["results/baseline/workload"]
+breakpoints = "Demand switches | Arrival counts at which two plans exchange the lead."
+centroid_holdout = "Centroid holdouts | Realized application of integrated mixtures on held-out tasks."
+charges = "Resource charges | Model and effort billing vectors in the original sample."
+implementation_risk = "Cross-implementation transfer | Value retained when applying a choice to another execution system."
+knots = "Feasible vertices | Attainable starts, successes and recipes on the original service curve."
+ladders = "Effort ladders | Alternative interpolation summaries of reasoning settings."
+measured_example = "Observed weekly policy | Example allocation under reported weekly charges."
+meter_check = "Observed meter check | Meter increments compared with the acceptance record."
+plans = "Finite-workload menus | Original service summary at product and workload level."
+policies = "Finite-workload policies | Allocations for particular demand and quality targets."
+reliability = "Task-level repeatability | Counts of repeated outcomes by configuration."
+routing = "Task-class routing | Outcomes of allocation before and after using a task label."
+sensitivity = "Finite-workload scenarios | Service capacity under alternative prices and limits."
+study = "Baseline settings | Input hashes, simulation settings, versions and random seed."
+transfer = "Harness transfer | Quality and cost differences across execution systems."
+upgrades = "Initial upgrade analysis | Effects of changing menus or billing under a finite task arrival rate."
+vals_work_bounds = "Task-weighted bounds | Delivery measured in estimated expert hours under partial information."
+week = "Weekly service slice | Original finite-demand decisions at a selected operating condition."
+
+["paper/data"]
+pooling = "Pooled floor area | Model and purchase menus: area A under optimized output by quality floor, SPI I, pooling premium A/I − 1, shape parameter κ, best-point ratio H/I and frontier knots."
+commitment = "Value of advance commitment | Objective values, critical prices, quality thresholds and retention by procurement rule."
+commitment-cover = "Coverage policies | Fixed-quality intervals and supporting purchases for each retained policy."
+exposure = "Redispatch gains | Changes in price efficiency with the original routing held fixed or reoptimized on shared routes."
+exposure-weights = "Route exposures | Per-route price ratios and weights in the original and revised policies."
+experiments-calibrations = "Calibration experiments | Effects of changing measured allowance assumptions on the reported comparisons."
+experiments-rescoring = "Rescoring experiments | Lower bounds on retained output and purchase stability under changes to pass counts."
+field-blocks = "Issue blocks | Observations, passes and reported spend in each issue and repository split."
+field-calls = "Metered requests | Request counts, time span, bills and graded work by plan, pool, model and phase."
+field-cycles = "Measured cycle transfer | Effective pool value, per-pool throughput and matched fixed-dollar comparison."
+field-meter = "Meter predictions | Observed usage versus pooled and model-specific estimates by stage."
+field-policies = "Out-of-sample policies | Predicted and realized production with route and retry diagnostics by split."
+field-pools = "Pool calibration errors | Absolute and net errors against measured pool utilization by stage."
+field-routes = "Retry route economics | Measured and independence-based success and cost under training and test conditions."
+field-stability = "Resampling stability | Replicates, random seeds, quantiles and frequency of positive effects."
+field-terminal-cohort = "Terminal cohort | Native model-effort identities, measured acceptance and agreement with board costs."
+field-terminal-folds = "Terminal held-out decisions | Predicted and realized value for each policy in each split."
+field-terminal = "Terminal policy summary | Attained and oracle values by cohort and decision rule."
+finite-alignment = "Renewal alignment | Quality surplus, task and time shares, and neighboring supporting prices."
+finite-cycles = "Finite renewal horizons | Optimal allocations and attained output over a specified whole number of cycles."
+finite-dispatch = "Finite renewal dispatch | Phase-specific operating choices supporting the finite-horizon comparison."
+finite-scale = "Procurement scale | Eligible seats, candidate carts, surviving choices and exposed pieces by budget."
+practice-effort = "Effort economics in practice | Per-setting attempts, passes, solver costs, time and productivity."
+practice-hours = "Task hours and value | Sample estimates and resampled intervals for time-weighted work."
+practice-panels = "Effort contrasts | Matched pairs across workloads with outcomes, prices and single-setting efficiency ratios."
+transfer_radius = "Transfer error radii | Calibration bounds and examples for workload transfer."
+
+["paper/data/practice-vulcan"]
+september = "VulcanBench September | Selected release totals by model and effort, with fallback counts."
+november = "VulcanBench November | Task and issue hashes, measured functional pass, elapsed time, cost and usage."
+sources = "VulcanBench provenance | Pinned upstream tables and notices with revision identifiers and digests."

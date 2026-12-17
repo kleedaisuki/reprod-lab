@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Atlas · Saturated productivity</title>
+<style>
+:root{--ink:#162f38;--muted:#526a72;--line:#d5e0e0;--accent:#00796f;--wash:#e0f3ef;--indigo:#344f89;--orange:#ac4819;--gray:#f3f6f5;--paper:#fff;--plum:#804372}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--gray);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}a{color:var(--indigo);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;max-width:100%;border:1px solid #b9c9cc;background:var(--paper);border-radius:7px;min-height:37px;padding:7px 11px}button,.pick{cursor:pointer}button{font-weight:550;white-space:normal}button:hover,.pick:hover{background:#e5efee}button:disabled{opacity:.42;cursor:default}input[type=search]{width:100%}select{width:100%;text-overflow:ellipsis}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.pick:focus-within{outline:3px solid #e8a647;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(25px,3vw,34px)/1.1 Georgia,serif;letter-spacing:-.7px}h2{font:600 clamp(23px,2.4vw,31px)/1.21 Georgia,serif;letter-spacing:-.5px}h3{font-size:17px}p+p{margin-top:.7em}small,.small,.muted{color:var(--muted);font-size:13px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase}.strong{font-weight:700;color:var(--ink)}.wrap{width:min(1480px,96%);margin:0 auto;padding:0 12px}.mast{background:var(--ink);color:white}.mast .cap{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px 0 20px}.mast .eyebrow{color:#a8d7ce;margin-bottom:6px}.mast .aux{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}.mast a{color:#d8eeec;font-size:13px}.nav{display:flex;gap:7px;overflow:auto;scrollbar-width:thin}.nav button{background:transparent;color:#dae6e8;border:none;border-radius:8px 8px 0 0;padding:11px 18px;font-size:14px;white-space:nowrap}.nav button:hover{background:#2c4b54}.nav [aria-current=true]{background:var(--gray);color:var(--ink)}
+main{padding-bottom:32px!important}section{margin-top:24px}section:focus{outline:none}.line{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.intro{margin-bottom:19px}.intro p{margin-top:8px;color:var(--muted);max-width:92ch}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.card{background:white;border:1px solid var(--line);border-radius:11px;padding:18px;margin:12px 0}.card.tight{padding:0;overflow:hidden}.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;color:var(--ink);background:white;text-decoration:none}.btn:hover{border-color:var(--accent);color:var(--accent)}button.primary,.pick.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover,.pick.primary:hover{background:#026258}.bottom{border-bottom:1px solid var(--line)}.mode{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:15px}.mode button{background:transparent;font-size:14px;border:1px solid var(--line)}.mode [aria-pressed=true]{background:var(--wash);color:#075c55;border-color:#82b8af}.mode b{font-size:12px;margin-left:6px;font-weight:500;opacity:.85}
+.controls{display:grid;grid-template-columns:1.3fr .8fr 1.15fr 1.35fr .8fr;gap:12px;align-items:end}.controls.slim{grid-template-columns:1fr 1fr 1fr 0.6fr}.controls.simple{grid-template-columns:1fr 2fr auto}.controls label,.field{display:flex;flex-direction:column;gap:6px;font-size:13px;min-width:0;font-weight:600}.controls label>*{font-weight:400;font-size:14px}.shortcuts{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 15px;align-items:baseline}.text{color:var(--indigo);background:none;border:none;padding:0;min-height:1em;font-size:13px;font-weight:600;text-align:left}.text:hover{text-decoration:underline;background:none}.hint{margin-top:12px;font-size:13px;padding:10px 13px;background:#f2f7f6;border-radius:6px}.hint b{margin-right:6px}
+.toolbar{padding:14px 16px}.scroll{overflow:auto;max-height:72vh;overscroll-behavior:contain}.scroll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}table{border-collapse:separate;border-spacing:0;font-size:13px;text-align:left;width:100%;line-height:1.41}th,td{font-variant-numeric:tabular-nums;border-bottom:1px solid #e2e8e8;vertical-align:top;padding:11px 13px}th{position:sticky;z-index:1;top:0;background:#e8efef;font-size:12px;font-weight:650;color:#385761;white-space:nowrap}td.num,th.num{text-align:right;white-space:nowrap}td small{font-size:12px;display:block;margin-top:3px}td .text{font-size:13px;color:var(--ink)}tbody tr:hover{background:#f2faf8}.nowrap{white-space:nowrap}.maincell{min-width:160px}.metric{font-weight:700;color:#00665d}.badge{display:inline-flex;align-items:center;justify-content:center;line-height:1.4;padding:2px 6px;font-size:11px;border-radius:4px;background:#e8f4f2;color:#006357;font-weight:600;white-space:nowrap}.badge.api{background:#e8edf8;color:#344f89}.badge.retired,.badge.archive,.badge.warn{color:#93400f;background:#fff0df}.badge.board{color:#4d646b;background:#e8eded}.badge.hosted{color:#804372;background:#f7ecf5}.empty{padding:26px;text-align:center;color:var(--muted)}.pager{display:flex;align-items:center;gap:10px;justify-content:end;padding:12px 16px;flex-wrap:wrap}.pager button{font-size:13px;padding:5px 13px;min-height:31px}.pager span{font-size:13px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.tile{background:white;border:1px solid var(--line);border-radius:9px;padding:15px}.tile b{display:block;font:600 26px/1.2 Georgia,serif;margin:3px 0;font-variant-numeric:lining-nums tabular-nums}.tile .eyebrow{color:var(--muted);letter-spacing:1px}.tile:first-child{background:var(--ink);color:white;border:1px solid var(--ink)}.tile:first-child :is(small,.eyebrow){color:#c1dfdc}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}.grid>*{min-width:0}.grid .card{margin:0}.plot{width:100%;margin-top:4px;display:block}.note{font-size:13px;color:var(--muted);max-width:95ch}.formula{font:18px/1.4 Georgia,serif}.audit{border-left:4px solid var(--accent)}.audit .result{font-size:13px;padding:12px 0 0;white-space:pre-line}.path{font:12px/1.4 Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}.pick{display:inline-block;font-size:13px;font-weight:600;border-radius:7px;border:1px solid #bacacc;padding:8px 12px}.pick input{height:1px;width:1px;opacity:0;position:absolute;padding:0;min-height:0}.wide{width:100%}.stack{display:flex;flex-direction:column;gap:10px}.widecells td{min-width:108px;max-width:380px;overflow-wrap:anywhere}.widecells td div{max-width:45ch;max-height:143px;overflow:auto}.refs td:nth-child(2){min-width:260px;max-width:510px;overflow-wrap:anywhere}dialog{border:none;background:white;color:var(--ink);border-radius:14px;max-width:min(96vw,1040px);max-height:92vh;padding:0;width:900px;box-shadow:0 18px 90px #122c385c}dialog::backdrop{background:#13262e80}dialog .header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:white;border-bottom:1px solid var(--line)}dialog h2{font-size:23px;overflow-wrap:anywhere}dialog .content{padding:18px}dialog .scroll{max-height:53vh}dl{display:grid;grid-template-columns:minmax(135px,24%) 1fr;font-size:13px;margin:12px 0}dl>*{padding:8px 12px;border-top:1px solid var(--line);overflow-wrap:anywhere}dt{font-weight:600;color:#395764}dd{margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--gray);padding:12px;border-radius:8px;font-size:13px}.foot{padding:18px 0 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:25px}code{font:13px Consolas,monospace;color:#305466}.error{color:#87331d}.dots{font-size:18px}.accent{color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:980px){.controls,.controls.slim{grid-template-columns:repeat(2,minmax(0,1fr))}.controls>label:nth-child(4):not(:last-child){grid-column:1/2}.controls.simple{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.mast .cap{align-items:flex-start}.mast .aux{justify-content:end}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.wrap{padding:0 9px;width:100%}.mast .cap{display:block;padding:18px 6px 12px}.mast .aux{margin-top:12px;justify-content:start;gap:7px 14px}.nav button{padding:10px 11px}.controls,.controls.slim,.controls.simple{grid-template-columns:1fr}.intro{padding:0 4px}.card{padding:13px}.tile{padding:10px}.tiles{gap:7px}.tile b{font-size:23px}.mode button{font-size:13px}.tools{gap:6px}.pager{justify-content:center}th,td{padding:9px 10px}.maincell{min-width:138px}dl{grid-template-columns:1fr}dd{border-top:none;padding-top:1px}dialog .content{padding:11px}.scroll{max-height:65vh}section{margin-top:17px}}
+@media print{.nav,.aux,.controls,.pick,.shortcuts,button{display:none!important}.scroll{max-height:none;overflow:visible}body{background:white}.mast{background:white;color:var(--ink)}.grid{grid-template-columns:1fr}.card{break-inside:avoid}th,td{padding:5px}}
+@media(max-width:660px){
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-bottom:8px}
+  .nav button{border-radius:6px;padding:8px}.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mode button{padding:7px}.mode b{display:block;margin-left:0}.controls{gap:9px}
+}
+#pool-stats .tile:last-child .eyebrow{text-transform:none}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<div class="cap">
+  <div><div class="eyebrow">Evidence Companion &nbsp; / &nbsp; 17 Dec 2026</div><h1>Evidence Atlas</h1></div>
+  <div class="aux"><a href="README.txt">Guide</a><a href="DATA_DICTIONARY.md">Data dictionary</a><a href="PANELS.csv">Panel register</a><a href="SHA256SUMS">Checksums</a></div>
+</div>
+<nav id="nav" class="nav" aria-label="Atlas sections">
+  <button data-tab="ledger" aria-current="true">Priced records</button><button data-tab="proof">Rebuild a menu</button>
+  <button data-tab="catalog">Data catalog</button><button data-tab="sources">Source register</button>
+</nav>
+</div></header>
+<main class="wrap">
+<div id="status" role="status" class="card">Opening the local snapshot…<noscript> Enable JavaScript for the interactive views. All numerical tables remain available as CSV and JSON.</noscript></div>
+<section id="ledger" hidden>
+  <div class="intro"><h2>Same work, different prices</h2><p id="lead"></p></div>
+  <div class="card">
+    <div class="mode" id="modes"></div>
+    <div class="controls">
+      <label>Workload<select id="panel"></select></label>
+      <label id="channel-wrap">Payment channel<select id="channel"></select></label>
+      <label id="plan-wrap">Product<select id="plan"></select></label>
+      <label>Find a setting<input id="search" type="search" placeholder="Model, effort, method…" autocomplete="off"></label>
+      <label>Order by<select id="order"></select></label>
+    </div>
+    <div class="shortcuts" id="presets"><span class="muted">Examples</span>
+      <button class="text" data-preset="pair">Direct vs Plus</button><button class="text" data-preset="sol">Sol · all efforts</button><button class="text" data-preset="seat">Plus · models</button>
+      <button class="text" data-preset="go">Go · product tiers</button><button class="text" data-preset="open">Open weights · API</button>
+      <button class="text" data-preset="pooled">Pooling premiums</button><button class="text" data-preset="archive">Historical pricing</button><button class="text" data-preset="gaps">Pricing gaps</button>
+      <button class="text" data-preset="all">All priced settings</button>
+    </div><div id="panel-note" class="hint"></div>
+  </div>
+  <div class="card tight">
+    <div class="line toolbar"><b id="matches" aria-live="polite"></b><div class="tools">
+      <button class="btn" id="export-ledger">Export matching rows</button><a id="raw-link" class="btn" download>Full source CSV</a>
+    </div></div>
+    <div class="scroll" tabindex="0"><table id="ledger-table" aria-label="Selection from the ledger"></table></div>
+    <div class="pager" id="ledger-pages"></div>
+  </div>
+  <p class="note" id="ledger-key"></p>
+</section>
+<section id="proof" hidden>
+  <div class="intro"><h2>From measured debits to productivity</h2><p>Rebuild the frontier from outcomes and resource vectors. Compare the result with the published score, then set a minimum mean quality to see how to run it.</p></div>
+  <div class="card">
+    <div class="controls slim">
+      <label>Workload<select id="proof-panel"></select></label>
+      <label>Purchase / tariff<select id="proof-plan"></select></label>
+      <label>Active menu<select id="proof-model"></select></label>
+      <label>Quality floor (%)<input id="floor" type="number" step="any" min="0" max="100" value="55"></label>
+    </div>
+    <div class="shortcuts"><span class="muted">Compare</span><button class="text" id="example-api">Sol · API</button>
+    <button class="text" id="example-plus">Sol · Plus</button><button class="text" id="example-seat">Complete Plus plan</button>
+    <button class="text" id="example-two">Two-resource plan</button></div>
+  </div>
+  <div class="tiles" id="stats"></div>
+  <div class="grid">
+    <div class="card"><div class="line"><h3 id="chart-title">Efficient settings</h3><label class="note" id="scope-wrap"><input type="checkbox" style="min-height:auto" id="show-all"> Full debit range</label></div><div id="plot"></div><p class="note" id="chart-note"></p></div>
+    <div class="card stack"><h3 id="recipe-title">Operating allocation</h3><div id="recipe"></div><p class="note">A higher-quality setting can offset a lower-quality one. Shares refer to admitted jobs, including those that fail. Every resource is charged once.</p></div>
+  </div>
+  <div class="card stack">
+    <div class="line"><h3>What does pooling add?</h3><a href="paper/data/pooling.csv" download class="btn">Full pooled floor area ledger</a></div>
+    <p class="note">SPI integrates optimal net output over admission prices. The pooled floor area A averages attainable weekly output F(q) over all mean quality floors q from 0 to 1. Both use the same resource allowance.</p>
+    <div class="tiles" id="pool-stats"></div>
+    <div class="grid">
+      <div>
+        <h3>Output at each quality floor</h3>
+        <div id="floor-plot"></div>
+        <p class="note">The shaded area is A. Output stays at R while the requirement is slack, falls as the requirement binds, and vanishes above the highest attainable mean. The orange marker follows the chosen floor.</p>
+      </div>
+      <div>
+        <h3>Best-point share and pooling premium</h3>
+        <div id="quarter"></div>
+        <p class="note" id="quarter-key"></p>
+      </div>
+    </div>
+  </div>
+  <div class="card stack">
+    <div class="line"><h3>Contribution by frontier segment</h3><span class="formula">I = Σ (Δp)² / Δd &nbsp; · &nbsp; A = ∫ F(q) dq</span></div>
+    <p class="note">Starting at the origin, each segment gives an affine debit d(q) in weeks per start. For the area column we integrate q / d(q) on that segment. On a two-resource plan a single vertex can already mix two routes.</p>
+    <div class="scroll"><table id="steps"></table></div>
+  </div>
+  <div class="card audit"><div class="line"><div><h3>Check every published menu</h3><p class="note">Recompute SPI, raw output, pooled floor area, κ and H/I from the resource vectors. The published recipes and scores play no role in this computation.</p></div><button id="audit" class="primary">Rebuild all menus</button></div><div class="result" id="audit-result" role="status"></div></div>
+</section>
+<section id="catalog" hidden>
+  <div class="intro"><h2>All observations and experiments</h2><p>Search by table name, meaning or column. Each entry includes its first record, complete field list, digest and original file. Smaller paper exhibits, quality decisions and tier evidence are ready to inspect immediately. The Pooled floor area view covers every model and purchase menu.</p></div>
+  <div class="card">
+    <div class="controls simple"><label>Collection<select id="collection"></select></label>
+    <label>Find a table or variable<input id="table-search" type="search" placeholder="weekly_share_per_start, exposure, transfer…"></label>
+    <a class="btn" href="datapackage.json" download>Machine-readable catalog</a></div>
+    <div class="hint line"><p id="local-info">To read full tables here, select the extracted Evidence Companion folder. The browser reads the chosen files locally.</p>
+      <label class="pick">Connect extracted folder<input id="folder" type="file" webkitdirectory multiple></label>
+    </div>
+  </div>
+  <div class="card tight"><div class="toolbar line"><b id="catalog-count"></b><span class="small">Original bytes · CSV row counts exclude headers</span></div>
+    <div class="scroll" tabindex="0"><table id="catalog-table" aria-label="Available tables"></table></div><div class="pager" id="catalog-pages"></div>
+  </div>
+</section>
+<section id="sources" hidden>
+  <div class="intro"><h2>Trace a result to its source</h2><p>References are preserved alongside the measurements and price cards. A benchmark tells us what was attempted and scored. A tariff or meter explains how the attempt consumes a budget.</p></div>
+  <div class="card"><div class="controls simple">
+    <label>Publisher domain<select id="domain"></select></label>
+    <label>Search source or table<input id="source-search" type="search" placeholder="Claude, Artificial Analysis, trials.csv…"></label>
+    <a class="btn" href="SOURCES.csv" download>Full citation register</a></div>
+    <div class="hint">See <a href="DATA_DICTIONARY.md">Reuse and attribution</a> for modifications and source terms, including the Nebius, Wokey and tokenusage.dev compilations. Links open the original publisher.</div></div>
+  <div class="card tight"><div class="toolbar" id="source-count"></div><div class="scroll"><table id="source-table" class="refs"></table></div><div class="pager" id="source-pages"></div></div>
+</section>
+<footer class="foot line"><span>Evidence Companion &nbsp;·&nbsp; Numerical records, 17 December 2026</span><span>Offline reader &nbsp;·&nbsp; UTF-8 &nbsp;·&nbsp; SHA-256</span></footer>
+</main>
+<dialog id="detail"><div class="header"><h2 id="detail-title"></h2><button id="dismiss" aria-label="Close detail">Close</button></div><div class="content" id="detail-body"></div></dialog>
+<script id="data" type="application/octet-stream">{{PAYLOAD}}</script>
+<script>
+{{KERNEL}}
+</script>
+<script>
+"use strict";
+
+/** @typedef {Record<string, any>} Item */
+/** @param {string} id @returns {any} */
+const $ = id => document.getElementById(id);
+/** @param {unknown} s @returns {string} */
+const esc = s => String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+/** @param {unknown} n @param {number} [digits] @returns {string} */
+function fmt(n,digits=4) {
+  if (n==="" || n==null || !Number.isFinite(Number(n))) return "—";
+  if (+n!==0 && Math.abs(+n)<Math.pow(10,-digits)) return (+n).toExponential(3);
+  return Number(n).toLocaleString("en-US",{maximumFractionDigits:digits});
+}
+/** @param {number} p @returns {string} */
+const percent = p => fmt(100*p,3)+"%";
+/** @param {number} n @returns {string} */
+const bytes = n => n>1e6 ? fmt(n/1e6,2)+" MB" : n>1000 ? fmt(n/1000,1)+" KB" : n+" B";
+/** @param {string} content @returns {string} */
+const link = content => /^https?:\/\//.test(content) ? '<a target="_blank" rel="noopener noreferrer" href="'+esc(content)+'">'+esc(content)+'</a>' : esc(content);
+/** @param {string} q @returns {string[]} */
+const words = q => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+/** @param {string} s @param {string[]} w @returns {boolean} */
+const match = (s,w) => w.every(word=>s.includes(word));
+/** @param {string} id @param {[string,string][]} options @param {string} [value] */
+function choose(id,options,value="") {
+  const box=$(id);
+  box.replaceChildren(...options.map(([v,t])=>new Option(t,v)));
+  box.value=options.some(o=>o[0]===value)?value:options[0]?.[0]??"";
+}
+/** @param {Iterable<string>} values @returns {string[]} */
+const unique = values => [...new Set(values)].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
+/** @param {string} id @param {string} text */
+function say(id,text) {$(id).textContent=text}
+/** @param {string} id @param {string[]} titles @param {string[]} rows @param {string[]} [align] */
+function draw(id,titles,rows,align=[]) {
+  $(id).innerHTML='<thead><tr>'+titles.map(t=>'<th scope="col" class="'+(align.includes(t)?"num":"")+'">'+esc(t)+'</th>').join("")+'</tr></thead><tbody>'+
+    (rows.length?rows.join(""):'<tr><td class="empty" colspan="'+titles.length+'">No matching records. Adjust the filters to see other entries.</td></tr>')+'</tbody>';
+  $(id).parentElement.scrollTop=0;
+}
+/** @param {string} id @param {number} page @param {number} length @param {Function} action */
+function pager(id,page,length,action) {
+  const last=Math.max(0,Math.ceil(length/PAGE)-1);
+  const el=$(id);
+  el.innerHTML='<button data-go="0">First</button><button data-go="'+(page-1)+'">Previous</button><span>Page '+fmt(page+1)+' of '+fmt(last+1)+'</span><button data-go="'+(page+1)+'">Next</button><button data-go="'+last+'">Last</button>';
+  for (const b of el.querySelectorAll("button")) {
+    const n=+b.dataset.go;b.disabled=n<0||n>last||n===page;
+    b.onclick=()=>action(n);
+  }
+  el.hidden=last===0;
+}
+/** @param {string} title @param {string} content */
+function dialog(title,content) {
+  say("detail-title",title);$("detail-body").innerHTML=content;
+  if(!$("detail").open)$("detail").showModal();
+  $("detail").scrollTop=0;
+}
+/** @param {Item} record @returns {string} */
+function details(record) {
+  return "<dl>"+Object.entries(record).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+(v===""||v==null?"—":link(String(v)))+'</dd>').join("")+"</dl>";
+}
+/** @param {string} tab */
+function show(tab) {
+  document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==tab);
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===tab)));
+  window.scrollTo(0,0);
+}
+const PAGE=20, week=365.2425/84;
+const channelNames={api:"Direct API",subscription:"Subscription",board:"Board",hosted:"Hosted",archive:"Archive",retired:"Retired"};
+const labels={rows:"Priced settings",models:"Model menus",plans:"Purchase menus",pooling:"Pooled floor area",coverage:"Measurement coverage"};
+const poolColumns="scope panel channel plan model currency monthly_fee choices h R I A A_over_I premium kappa best_over_I pooling_record".split(" ");
+const sourceFile=kind=>kind==="pooling"?"paper/data/pooling.csv":"results/market/"+kind+".csv";
+const fieldsFor=kind=>kind==="pooling"?poolColumns:data.ledgers[kind].fields;
+const ratioText=v=>v===""||v==null?"—":percent(Math.abs(+v)<1e-14?0:+v);
+const orderLabels={spi20:"SPI per $20",spi:"Weekly SPI",raw_passes:"Weekly output",p:"Mean reward",peak_p:"Peak reward",monthly_fee:"Lowest fee",model:"Model name",plan:"Product name",priced:"Unpriced first"};
+Object.assign(orderLabels,{A:"Pooled area",premium:"Pooling premium",best_over_I:"Best point H/I",kappa:"Shape κ"});
+const sorts={rows:["spi20","spi","raw_passes","p","monthly_fee","model","plan"],models:["spi20","spi","raw_passes","peak_p","monthly_fee","model","plan"],plans:["spi20","spi","raw_passes","peak_p","monthly_fee","plan"],coverage:["model","p","priced"],pooling:["premium","A","best_over_I","kappa","spi","raw_passes","plan"]};
+/** @type {Item} */
+let data;
+/** @type {Record<string,Item[]>} */
+const rowsByMode={};
+/** @type {Map<string,Item>} */
+const panels=new Map();
+/** @type {Map<string,Item[]>} */
+const menuSets=new Map();
+/** @type {Map<string,Item>} */
+const published=new Map();
+/** @type {Record<string,number>} */
+const pages={ledger:0,catalog:0,source:0,raw:0};
+let mode="models", gaps=false, openOnly=false, directPair=false;
+/** @type {Item[]} */
+let found=[];
+/** @type {Map<string,File>} */
+const attached=new Map();
+/** @param {Item} r @param {boolean} model @returns {string} */
+const key=(r,model)=>[r.panel,r.channel,r.plan,model?r.model:""].join("\u001F");
+/** @param {Item} pack */
+function setup(pack) {
+  data=pack;
+  for (const p of pack.panels) panels.set(p.panel,p);
+  for (const [type,table] of Object.entries(pack.ledgers)) {
+    const fields=table.fields;
+    rowsByMode[type]=table.rows.map((a,i)=>{
+      const r={_record:i+1};
+      fields.forEach((f,j)=>r[f]=a[j]);
+      if(type==="rows") {
+        r.starts=1/+r.weekly_share_per_start;
+        r.raw_passes=+r.p*r.starts;
+        for(const m of [true,false]){
+          const k=key(r,m);
+          if(!menuSets.has(k))menuSets.set(k,[]);
+          menuSets.get(k).push(r);
+        }
+      } else if(type!=="coverage") {
+        r.scope=type==="models"?"model":"plan";r.I=r.spi;r.R=r.raw_passes;
+        published.set(key(r,type==="models"),r);
+      }
+      if(type!=="coverage")r.spi20=r.currency==="USD"?20*+r.spi/+r.monthly_fee:null;
+      r._terms=[r.panel,r.channel,r.plan,r.model,r.effort,r.provider,r.weights,r.harness,r.method,r.status,r.best_row,r.benchmark_id,r.meter_id].join(" ").toLowerCase();
+      return r;
+    });
+    table.rows=null;
+  }
+  rowsByMode.pooling=[...rowsByMode.models,...rowsByMode.plans];
+  const opts=pack.panels.map(p=>[p.panel,p.label]);
+  choose("panel",[["","All workloads"],...opts],"terminal");
+  choose("proof-panel",opts,"terminal");
+  choose("channel",[["","All channels"],...Object.entries(channelNames)],"api");
+  choose("collection",[["","All collections"],...unique(data.tables.map(r=>r.collection)).map(k=>[k,k])]);
+  choose("domain",[["","All domains"],...unique(data.sources.map(r=>r.domain)).map(k=>[k,k])]);
+  say("lead",fmt(rowsByMode.coverage.length)+" measured settings across "+panels.size+" workloads generate "+fmt(rowsByMode.rows.length)+" price assignments. Choose a record for its evidence or inspect a complete menu.");
+  $("nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)};
+  $("dismiss").onclick=()=>$("detail").close();
+  $("modes").innerHTML=Object.entries(labels).map(([k,label])=>'<button data-mode="'+k+'">'+label+'<b>'+fmt(rowsByMode[k].length)+'</b></button>').join("");
+  $("modes").onclick=e=>{const b=e.target.closest("button");if(b){gaps=openOnly=directPair=false;setMode(b.dataset.mode)}};
+  $("panel").onchange=$("channel").onchange=()=>{products();filter()};
+  $("search").oninput=$("plan").onchange=$("order").onchange=()=>filter();
+  $("presets").onclick=e=>{const b=e.target.closest("button");if(b)preset(b.dataset.preset)};
+  $("ledger-table").onclick=e=>{const b=e.target.closest("[data-row]");if(b)inspect(found[+b.dataset.row])};
+  $("export-ledger").onclick=exportSelection;
+  $("proof-panel").onchange=()=>rebuildPlans();
+  $("proof-plan").onchange=()=>rebuildModels();
+  $("proof-model").onchange=$("floor").oninput=$("show-all").onchange=renderProof;
+  $("example-api").onclick=()=>goProof("terminal","api","API","GPT-6.2 Sol",55);
+  $("example-plus").onclick=()=>goProof("terminal","subscription","ChatGPT Plus","GPT-6.2 Sol",55);
+  $("example-seat").onclick=()=>goProof("terminal","subscription","ChatGPT Plus","",60);
+  $("example-two").onclick=()=>{
+    const r=rowsByMode.plans.find(x=>x.panel==="terminal"&&x.single_pool==="0"&&x.channel==="subscription")||rowsByMode.plans.find(x=>x.single_pool==="0");
+    if (r)goProof(r.panel,r.channel,r.plan,"",50);
+  };
+  $("audit").onclick=verify;
+  $("collection").onchange=$("table-search").oninput=()=>catalog(0);
+  $("catalog-table").onclick=e=>{const b=e.target.closest("[data-file]");if(b)browse(data.tables[+b.dataset.file])};
+  $("folder").onchange=connect;
+  $("domain").onchange=$("source-search").oninput=()=>sources(0);
+  $("status").hidden=true;
+  setMode("models");rebuildPlans("api","API","GPT-6.2 Sol");catalog(0);sources(0);show("ledger");
+}
+/** @param {string} name */
+function preset(name) {
+  const presets={
+    pair:["models","terminal","","",""],
+    sol:["rows","terminal","api","GPT-6.2 Sol",""],
+    seat:["models","terminal","subscription","","ChatGPT Plus"],
+    go:["plans","terminal","subscription","OpenCode Go",""],
+    open:["models","terminal","api","",""],
+    pooled:["pooling","","api","",""],
+    archive:["models","","archive","",""],
+    gaps:["coverage","","","",""],
+    all:["rows","","","",""]
+  };
+  const [kind,p,c,q,plan]=presets[name];
+  gaps=name==="gaps";openOnly=name==="open";directPair=name==="pair";
+  $("panel").value=p;$("channel").value=c;$("search").value=q;
+  setMode(kind,plan);
+}
+/** @param {string} kind @param {string} [plan] */
+function setMode(kind,plan="") {
+  mode=kind;
+  $("modes").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+  $("channel-wrap").hidden=$("plan-wrap").hidden=mode==="coverage";
+  $("raw-link").href=sourceFile(mode);
+  choose("order",sorts[mode].map(v=>[v,orderLabels[v]]));
+  products(plan);filter();
+}
+/** @param {string} [picked] */
+function products(picked=""){
+  const p=$("panel").value,c=$("channel").value;
+  const plans=unique(rowsByMode.plans.filter(r=>(!p||r.panel===p)&&(!c||r.channel===c)).map(r=>r.plan));
+  choose("plan",[["","All products"],...plans.map(k=>[k,k])],picked);
+}
+/** @param {Item} r @returns {string} */
+const fieldName=r=>r.model||r.plan||r.panel;
+/** @param {string} name @param {string} [label] @returns {string} */
+const badge=(name,label=channelNames[name])=>'<span class="badge '+esc(name)+'">'+esc(label)+'</span>';
+function filter() {
+  const p=$("panel").value,c=$("channel").value,b=$("plan").value;
+  const q=words($("search").value),sort=$("order").value;
+  const gap=mode==="coverage";
+  const terms=panels.get(p);
+  const info=!terms?"Multiple workload populations. Use a single workload for an economic comparison.":terms.label+" · "+(terms.tasks?terms.tasks+" tasks × "+terms.repeats+" run"+(terms.repeats==="1"?"":"s"):"composite measure")+" · "+(terms.metric==="binary"?"binary acceptance":"partial credit")+". "+terms.notes;
+  $("panel-note").innerHTML=(gaps||openOnly||directPair?'<button class="text" id="clear-kind">'+(gaps?"Pricing gaps only":openOnly?"Open weights only":"Sol 6.2 vs Astra 6.3 · API/Plus")+' ×</button> &nbsp; ':"")+esc(info);
+  if($("clear-kind"))$("clear-kind").onclick=()=>{openOnly=gaps=directPair=false;filter()};
+  found=rowsByMode[mode].filter(r=>(!p||p===r.panel)&&(gap||((!c||c===r.channel)&&(!b||b===r.plan)))&&(!gaps||r.priced==="0")&&(!openOnly||r.weights==="open")&&match(r._terms,q));
+  if(directPair)found=found.filter(r=>["GPT-6.2 Sol","GPT-6.3 Astra"].includes(r.model)&&["API","ChatGPT Plus"].includes(r.plan));
+  const alphabetical=sort==="model"||sort==="plan";
+  const asc=sort==="monthly_fee"||sort==="priced";
+  found.sort((a,b)=>alphabetical?a[sort].localeCompare(b[sort],"en",{numeric:true}):
+    a[sort]==null||a[sort]===""?(b[sort]==null||b[sort]===""?0:1):b[sort]==null||b[sort]===""?-1:(asc?1:-1)*(+a[sort]- +b[sort]));
+  say("matches",fmt(found.length)+" "+(mode==="pooling"?"pooled menus":labels[mode].toLowerCase())+" · "+(terms?terms.label:"all panels"));
+  $("export-ledger").disabled=!found.length;
+  say("ledger-key",mode==="pooling"?"A = pooled floor area. I = SPI. The pooling premium is A/I − 1. H/I measures the best single operating point relative to I. κ is the dimensionless shape parameter. Ratios are blank when output is zero. Select a record to rebuild both areas.":gap?"Each row is one measured setting. An unavailable charge is distinct from a measured zero reward.":
+    "Output = binary passes or credit equivalents per saturated week. SPI = reliability-adjusted capacity per week. SPI / $20 rescales USD monthly spend; compare within one workload and market. CNY fees stay in their quoted currency. Historical channels preserve the economics of their observation date.");
+  ledger(0);
+}
+/** @param {number} n */
+function ledger(n) {
+  pages.ledger=n;
+  const coverage=mode==="coverage",solo=mode==="rows",whole=mode==="plans";
+  const headings=mode==="pooling"?["Workload","Menu","Channel","Product","Edges","R","I","A","A/I","Premium","H/I","κ"]:coverage?["Workload","Setting","Mean","Priced","Direct API","Hosted","Board","Archive","Seats","Retired"]:
+    ["Workload",whole?"Product":"Setting","Channel",...(whole?["Models"]:["Product"]),solo?"Mean":"Peak","Fee / mo",...(solo?["Cost / start","Starts"]:["Settings"]),"Output","SPI","SPI / $20"];
+  const items=found.slice(n*PAGE,(n+1)*PAGE).map((r,i)=>{
+    const choice='<button class="text" data-row="'+(i+n*PAGE)+'">'+esc(fieldName(r))+'</button>';
+    let row='<td>'+esc(r.panel)+'<small>'+esc(panels.get(r.panel).metric)+'</small></td><td class="maincell">'+choice+'<small>'+esc(r.effort||r.best_row||"")+'</small></td>';
+    if(mode==="pooling"){
+      row+='<td>'+badge(r.channel)+'<small>'+esc(r.scope)+'</small></td><td>'+esc(r.plan)+'</td>';
+      row+=[r.h,r.R,r.I,r.A,r.A_over_I].map(x=>'<td class="num">'+fmt(x)+'</td>').join("");
+      row+='<td class="num metric">'+ratioText(r.premium)+'</td><td class="num">'+ratioText(r.best_over_I)+'</td><td class="num">'+fmt(r.kappa)+'</td>';
+    }else if(coverage){
+      row+='<td class="num">'+percent(+r.p)+'</td>'+["priced","api","hosted","board","archive"].map(k=>'<td>'+(r[k]==="1"?"Yes":"—")+'</td>').join("")+'<td class="num">'+r.subscription_count+'</td><td class="num">'+r.historical_plans+'</td>';
+    }else{
+      row+='<td>'+badge(r.channel)+'<small>'+esc(r.method||r.status||"")+'</small></td><td class="'+(whole?"num":"")+'">'+esc(whole?r.models:r.plan)+'</td>';
+      row+='<td class="num">'+percent(+(solo?r.p:r.peak_p))+'</td><td class="num">'+r.currency+" "+fmt(r.monthly_fee,2)+'</td>';
+      row+=solo?'<td class="num">'+fmt(r.cost_per_attempt,6)+'</td><td class="num">'+fmt(r.starts)+'</td>':'<td class="num">'+r.choices+'</td>';
+      row+='<td class="num">'+fmt(r.raw_passes)+'</td><td class="num">'+fmt(r.spi)+'</td><td class="num metric">'+fmt(r.spi20)+'</td>';
+    }
+    return "<tr>"+row+"</tr>";
+  });
+  draw("ledger-table",headings,items,["Mean","Peak","Fee / mo","Cost / start","Starts","Output","SPI","SPI / $20","Models","Settings","Seats","Retired","Edges","R","I","A","A/I","Premium","H/I","κ"]);
+  pager("ledger-pages",n,found.length,ledger);
+}
+/** @param {Item} r */
+function inspect(r){
+  const filename=sourceFile(mode);
+  const keys=fieldsFor(mode);
+  const shown=Object.fromEntries(keys.map(k=>[k,r[k]]));
+  const actions=mode==="coverage"?"":'<button id="point-rebuild" class="primary">Rebuild this '+(r.model?"model":"purchase")+'</button>';
+  const switcher=r.scope?'<button id="point-expand">Inspect settings</button>':"";
+  const main=r.scope?(r.scope==="model"?"models":"plans"):mode;
+  const origin=labels[main]+" #"+fmt(r._record)+(r.scope?" · Pooled floor area #"+fmt(r.pooling_record):"");
+  dialog(fieldName(r)+(r.effort?" · "+r.effort:""),
+    '<div class="tools">'+actions+switcher+'<a class="btn" href="'+filename+'" download>Complete CSV</a></div>'+
+    '<p class="hint">Data records: '+origin+' (header excluded). Values are shown at source precision.</p>'+details(shown));
+  if($("point-rebuild"))$("point-rebuild").onclick=()=>{$("detail").close();goProof(r.panel,r.channel,r.plan,r.model||"",50)};
+  if($("point-expand"))$("point-expand").onclick=()=>{
+    $("detail").close();gaps=openOnly=directPair=false;$("panel").value=r.panel;$("channel").value=r.channel;$("search").value=r.model||"";setMode("rows",r.plan);
+  };
+}
+function exportSelection(){
+  const columns=fieldsFor(mode);
+  const csvCell=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+  const lines=[columns.join(",")+"\n",...found.map(row=>columns.map(f=>csvCell(row[f])).join(",")+"\n")];
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(lines,{type:"text/csv;charset=utf-8"}));
+  a.download="evidence-"+mode+"-selection.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/** @param {string} panel @param {string} channel @param {string} plan @param {string} model @param {number} floor */
+function goProof(panel,channel,plan,model,floor){
+  show("proof");$("proof-panel").value=panel;$("floor").value=floor;
+  rebuildPlans(channel,plan,model);
+}
+/** @param {string} [channel] @param {string} [plan] @param {string} [model] */
+function rebuildPlans(channel="api",plan="API",model=""){
+  const p=$("proof-panel").value;
+  const opts=rowsByMode.plans.filter(r=>r.panel===p)
+    .map(r=>[key(r,false),channelNames[r.channel]+" · "+r.plan]).sort((a,b)=>a[1].localeCompare(b[1]));
+  choose("proof-plan",opts,key({panel:p,channel,plan},false));
+  rebuildModels(model);
+}
+/** @param {string} [model] */
+function rebuildModels(model=""){
+  const r=published.get($("proof-plan").value);
+  const names=unique(menuSets.get(key(r,false)).map(x=>x.model));
+  choose("proof-model",[["","All models · complete purchase"],...names.map(n=>[n,n])],model);
+  renderProof();
+}
+/** @param {Vertex} vertex @returns {string} */
+const vertexName=vertex=>vertex.recipe.map(v=>v.row.model+" / "+v.row.effort).join(" + ");
+/** @param {string} label @param {string} value @param {string} note @returns {string} */
+const tile=(label,value,note)=>'<div class="tile"><div class="eyebrow">'+esc(label)+'</div><b>'+esc(value)+'</b><small>'+esc(note)+'</small></div>';
+function renderProof(){
+  const model=$("proof-model").value, whole=published.get($("proof-plan").value);
+  const id=key({...whole,model},Boolean(model));
+  const terms=menuSets.get(id), ref=published.get(id);
+  const projection=rebuild(terms);
+  const {hull,index,raw,single}=projection;
+  const q=Number($("floor").value)/100;
+  const valid=$("floor").value!==""&&q>=0&&q<=1;
+  const point=valid?dispatchAt(hull,q):null;
+  const unit=panels.get(whole.panel).metric==="binary"?"passes":"credits";
+  const delta=discrepancy(index,+ref.spi);
+  $("stats").innerHTML=tile("Rebuilt SPI",fmt(index,6),"Weekly perfect-job equivalents")+
+    tile("Published SPI",fmt(ref.spi,6),"Normalized error "+delta.toExponential(2))+
+    tile("Maximum output",fmt(raw,5),unit+" per saturated week")+
+    tile("At this floor",point?fmt(point.passes,5):valid&&q===0?"0":"—",point?unit+" / week, mean "+percent(point.p):valid?"Peak "+percent(hull.at(-1).p):"Use 0–100%");
+  say("chart-title",terms.length+" setting"+(terms.length===1?"":"s")+" · "+(hull.length-1)+" efficient vertices");
+  const beyond=terms.filter(r=>+r.weekly_share_per_start>hull.at(-1).d*1.12).length;
+  $("scope-wrap").hidden=!beyond||hull.length<2;
+  say("chart-note",(single?"A single pool limits every setting.":"Two resource constraints. Feasible pair intersections supplement the individual settings.")+" Pale dots mark quoted settings. Teal shows the upper hull; the orange marker is the operating point."+(beyond&&!$("show-all").checked&&hull.length>1?" Dominated settings to the right of this view: "+beyond+".":""));
+  $("plot").innerHTML=chart(hull,terms,point);
+  poolingView(projection,ref,q,point);
+  say("recipe-title",valid?"Operating allocation · "+percent(q)+" floor":"Operating allocation");
+  if(point){
+    $("recipe").innerHTML='<p class="hint">'+fmt(point.starts,5)+' starts / week at '+esc(ref.currency)+' '+fmt(ref.monthly_fee,2)+' per month.</p><div class="scroll"><table id="recipe-table"></table></div>';
+    draw("recipe-table",["Setting","Job share","Starts",unit],point.recipe.map(({row,x})=>'<tr><td>'+esc(row.model)+'<small>'+esc(row.effort)+'</small></td><td class="num">'+percent(x/point.starts)+'</td><td class="num">'+fmt(x)+'</td><td class="num">'+fmt(+row.p*x)+'</td></tr>'),["Job share","Starts",unit]);
+  }else{
+    $("recipe").innerHTML='<p class="hint">'+(!valid?"Enter a quality target from 0 to 100.":hull.length===1?"All measured rewards are zero.":"The highest quoted mean is "+percent(hull.at(-1).p)+". Select a lower target or change the purchase.")+'</p>';
+  }
+  draw("steps",["Vertex","d · weeks / start","p","Δp","Δd","SPI added","A added"],hull.slice(1).map((b,j)=>{
+    const a=hull[j],dp=b.p-a.p,dd=b.d-a.d;
+    return '<tr><td>'+esc(vertexName(b))+'</td>'+[b.d,b.p,dp,dd,dp*dp/dd,segmentArea(a,b)].map(n=>'<td class="num">'+fmt(n,8)+'</td>').join("")+'</tr>';
+  }),["d · weeks / start","p","Δp","Δd","SPI added","A added"]);
+}
+
+/** @param {Projection} m @param {Item} ref @param {number} q @param {Item|null} point */
+function poolingView(m,ref,q,point){
+  $("pool-stats").innerHTML=tile("Pooled floor area A",fmt(m.area,6),"Published "+fmt(ref.A,6))+
+    tile("Pooling premium",ratioText(m.premium),"A / I = "+(m.index>0?fmt(m.area/m.index,6):"—"))+
+    tile("Best point H / I",ratioText(m.bestOverI),"H = maximum S² / N")+
+    tile("Shape κ",fmt(m.kappa,5),"Peak mean × √(Nf / I)");
+  if(m.index===0){
+    $("floor-plot").innerHTML='<p class="hint">A = I = 0. No positive height contributes area.</p>';
+    $("quarter").innerHTML='<p class="hint">The ratios require positive SPI.</p>';
+    say("quarter-key","");return;
+  }
+  $("floor-plot").innerHTML=floorPlot(m,q,point);
+  $("quarter").innerHTML=quarterPlot(m);
+  say("quarter-key","Each dot locates a positive-output menu; coincident points overlap. The arc bounds (H/I)² + (A/I − 1)² by 1. "+(m.single?"H is the best fixed setting’s SPI.":"H is the best fixed operating point’s score; this point may itself mix settings.")+" Nf is the fewest starts attaining maximum output R.");
+}
+
+/** @param {Projection} m @param {number} floor @param {Item|null} operating @returns {string} */
+function floorPlot(m,floor,operating){
+  const X=q=>78+451*q,Y=y=>260-219*y/m.raw;
+  let svg='<svg class="plot" viewBox="0 0 550 318" role="img" aria-label="Area under the maximum weekly output at each pooled quality floor."><g font-family="system-ui,sans-serif" font-size="12" fill="#526a72"><text x="78" y="23">Weekly output F(q)</text>';
+  for(let i=0;i<5;i++){
+    const u=i/4,x=X(u),y=Y(m.raw*u),value=m.raw*u;
+    svg+='<path d="M78 '+y+' H529 M'+x+' 41 V260" stroke="#d4e2e4" fill="none"/>';
+    svg+='<text x="70" y="'+(y+4)+'" text-anchor="end">'+(value>9999?value.toExponential(2):fmt(value,3))+'</text>';
+    svg+='<text x="'+x+'" y="281" text-anchor="middle">'+percent(u)+'</text>';
+  }
+  svg+='<text x="304" y="308" text-anchor="middle">Minimum mean reward q</text></g>';
+  const mark=(q,v)=>X(q)+","+Y(v);
+  const line=[mark(0,m.raw),mark(m.hull[1].p,m.raw)];
+  for(let j=2;j<m.hull.length;j++){
+    const a=m.hull[j-1], b=m.hull[j];
+    // Sample in log debit only for the drawing; the table uses the exact integral.
+    const r=(b.d-a.d)/a.d;
+    for(let i=1;i<=40;i++){
+      const w=Math.expm1(i/40*Math.log1p(r))/r;
+      const q=a.p+w*(b.p-a.p);
+      line.push(mark(q,q/(a.d+w*(b.d-a.d))));
+    }
+  }
+  svg+='<polygon points="'+mark(0,0)+' '+line.join(" ")+' '+mark(m.hull.at(-1).p,0)+'" fill="#d2eee9"/>';
+  svg+='<polyline fill="none" stroke="#00796f" stroke-width="2.6" points="'+line.join(" ")+'"/>';
+  svg+='<path d="M'+line.at(-1)+' V260" stroke="#00796f" stroke-dasharray="4 4"/>';
+  if(operating)svg+='<circle cx="'+X(floor)+'" cy="'+Y(operating.passes)+'" r="6" stroke="white" stroke-width="2" fill="#c45d22"/>';
+  return svg+'</svg>';
+}
+let quarterBase="";
+/** @param {Projection} m @returns {string} */
+function quarterPlot(m){
+  const X=x=>50+222*x,Y=y=>260-222*y;
+  if(!quarterBase){
+    let svg='<svg class="plot" viewBox="0 0 550 318" role="img" aria-label="Best operating point divided by SPI, plotted against the pooling premium; both are bounded by a unit quarter circle."><g font-family="system-ui,sans-serif" font-size="12" fill="#526a72"><text x="50" y="21">Pooling premium · A/I − 1</text>';
+    for(let i=0;i<5;i++){
+      const u=i/4,x=X(u),y=Y(u);
+      svg+='<path d="M50 '+y+' H272 M'+x+' 38 V260" stroke="#d4e2e4" fill="none"/>';
+      svg+='<text x="42" y="'+(y+4)+'" text-anchor="end">'+fmt(u,2)+'</text>';
+      svg+='<text x="'+x+'" y="281" text-anchor="middle">'+fmt(u,2)+'</text>';
+    }
+    svg+='<text x="161" y="308" text-anchor="middle">Best point · H/I</text></g><path d="M50 38 A222 222 0 0 1 272 260" stroke="#293e4d" fill="none" stroke-width="1.8"/>';
+    for(const [kind,color,y,label] of [["models","#00796f",78,"Model menus"],["plans","#344f89",104,"Purchase menus"]]){
+      const pts=new Set();
+      let n=0;
+      for(const row of rowsByMode[kind]){
+        if(row.premium==="")continue;
+        pts.add("M"+X(+row.best_over_I).toFixed(2)+" "+Y(+row.premium).toFixed(2)+"h.01");n++;
+      }
+      svg+='<path d="'+[...pts].join("")+'" fill="none" stroke="'+color+'" stroke-linecap="round" stroke-width="3" opacity=".58"/>';
+      svg+='<circle cx="314" cy="'+y+'" r="4" fill="'+color+'"/><text x="325" y="'+(y+4)+'" font-size="14" font-family="system-ui,sans-serif" fill="#385761">'+label+' · '+fmt(n)+'</text>';
+    }
+    quarterBase=svg;
+  }
+  const x=X(m.bestOverI),y=Y(m.premium);
+  return quarterBase+'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#c45d22" stroke="white" stroke-width="1.8"/>'+
+    '<g fill="#7e3a1c" font-family="system-ui,sans-serif" font-size="14"><circle cx="314" cy="155" r="4" fill="#c45d22"/><text x="325" y="160">Selected menu</text>'+
+    '<text x="325" y="185">H/I = '+fmt(m.bestOverI,5)+'</text><text x="325" y="210">A/I − 1 = '+fmt(m.premium,5)+'</text>'+
+    '<text x="325" y="235">Sum of squares: '+fmt(m.bestOverI**2+m.premium**2,5)+'</text></g></svg>';
+}
+/** @param {Vertex[]} hull @param {Route[]} terms @param {Item|null} point @returns {string} */
+function chart(hull,terms,point){
+  const upper=hull.at(-1);
+  if(!upper.d)return '<p class="hint">No positive-reward operating point.</p>';
+  const dx=$("show-all").checked?Math.max(upper.d*1.12,...terms.map(r=>+r.weekly_share_per_start*1.03)):upper.d*1.12,dy=Math.min(1.05,Math.max(upper.p*1.18,0.10));
+  const X=d=>54+465*d/dx,Y=p=>240-211*p/dy;
+  let s='<svg class="plot" viewBox="0 0 550 292" role="img" aria-label="Increasing concave frontier of reward versus debit. Exact coordinates are listed below."><g font-family="system-ui,sans-serif" font-size="12" fill="#526a72"><text x="54" y="15">Mean reward</text>';
+  for (let i=0;i<5;i++){
+    const u=i/4,x=X(u*dx),y=Y(u*dy);
+    s+='<path d="M54 '+y+' H519 M'+x+' 29 V240" stroke="#d4e2e4" fill="none"/>';
+    s+='<text x="45" y="'+(y+4)+'" text-anchor="end">'+fmt(u*dy,2)+'</text>';
+    s+='<text x="'+x+'" y="260" text-anchor="middle">'+fmt(u*dx,4)+'</text>';
+  }
+  s+='<text x="286" y="284" text-anchor="middle">Normalized debit d · weeks per start</text></g>';
+  for (const r of terms){
+    const d=+r.weekly_share_per_start;
+    if(d>dx)continue;
+    s+='<circle cx="'+X(d)+'" cy="'+Y(+r.p)+'" r="4" fill="#8ca7b4" opacity="0.75"><title>'+esc(r.model+" / "+r.effort)+'</title></circle>';
+  }
+  s+='<polyline fill="none" stroke="#00796f" stroke-width="2.6" points="'+hull.map(b=>X(b.d)+","+Y(b.p)).join(" ")+'"/>';
+  for(const b of hull.slice(1))s+='<circle cx="'+X(b.d)+'" cy="'+Y(b.p)+'" r="4" fill="#00796f"><title>'+esc(vertexName(b))+'</title></circle>';
+  if(point){
+    const x=X(1/point.starts),y=Y(point.p);
+    s+='<path d="M54 '+y+' H'+x+' V240" stroke="#b6551c" stroke-dasharray="4 4" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="6" stroke="white" stroke-width="2" fill="#c45d22"/>';
+  }
+  return s+"</svg>";
+}
+function verify(){
+  const start=performance.now();$("audit").disabled=true;
+  say("audit-result","Rebuilding from unrounded outcome and resource records…");
+  requestAnimationFrame(()=>{
+    try{
+      const lines=[];
+      for (const kind of ["models","plans"]){
+        let eI=0,eR=0,eA=0,eK=0,eH=0,eP=0,positive=0,common=0,other=0;
+        for(const ref of rowsByMode[kind]){
+          const m=rebuild(menuSets.get(key(ref,kind==="models")));
+          eI=Math.max(eI,discrepancy(m.index,+ref.spi));
+          eR=Math.max(eR,discrepancy(m.raw,+ref.raw_passes));
+          eA=Math.max(eA,discrepancy(m.area,+ref.A));
+          if(m.index>0){
+            positive++;
+            eK=Math.max(eK,discrepancy(m.kappa,+ref.kappa));
+            eH=Math.max(eH,discrepancy(m.bestOverI,+ref.best_over_I));
+            eP=Math.max(eP,discrepancy(m.premium,+ref.premium));
+          }
+          if(m.single)common++;else other++;
+        }
+        lines.push(labels[kind]+": "+fmt(common+other)+" rebuilt · "+fmt(common)+" common pool · "+fmt(other)+" two-resource. Maximum error: I "+eI.toExponential(4)+", R "+eR.toExponential(4)+", A "+eA.toExponential(4)+".");
+        lines.push("Positive output ("+fmt(positive)+"): A/I − 1 "+eP.toExponential(4)+", κ "+eK.toExponential(4)+", H/I "+eH.toExponential(4)+".");
+      }
+      lines.push("Error = |rebuilt − published| / max(1, |published|). Local computation: "+fmt(performance.now()-start,0)+" ms.");
+      say("audit-result",lines.join("\n"));
+    }catch(error){say("audit-result",String(error))}finally{$("audit").disabled=false}
+  });
+}
+/** @param {number} n */
+function catalog(n){
+  pages.catalog=n;
+  const query=words($("table-search").value),collection=$("collection").value;
+  const items=data.tables.filter(r=>(!collection||r.collection===collection)&&match([r.title,r.description,r.path,...r.columns].join(" ").toLowerCase(),query));
+  say("catalog-count",fmt(items.length)+" resources · "+bytes(items.reduce((s,t)=>s+t.bytes,0)));
+  draw("catalog-table",["Collection","Table · open details","Content","Records","Size","File"],items.slice(n*PAGE,(n+1)*PAGE).map(r=>{
+    const ready=attached.has(r.path)||r.path in data.inline;
+    return '<tr><td>'+badge("board",r.collection)+'</td><td class="maincell"><button class="text" data-file="'+data.tables.indexOf(r)+'">'+esc(r.title)+'</button><small class="path">'+esc(r.path)+'</small></td><td>'+esc(r.description)+(ready?'<small class="accent">Full table ready</small>':'')+'</td><td class="num">'+fmt(r.rows)+'</td><td class="num">'+bytes(r.bytes)+'</td><td><a href="'+esc(r.path)+'" download>'+r.format.toUpperCase()+'</a></td></tr>';
+  }),["Records","Size"]);
+  pager("catalog-pages",n,items.length,catalog);
+}
+function connect(){
+  const locations=new Map(data.tables.map(r=>[r.path,r]));
+  attached.clear();
+  for(const f of $("folder").files){
+    const localName=f.webkitRelativePath.split("/").slice(1).join("/");
+    if(locations.has(localName))attached.set(localName,f);
+  }
+  say("local-info",fmt(attached.size)+" of "+fmt(data.tables.length)+" resources connected. "+(attached.size?"The reader checks SHA-256 on opening each file.":"Select the extracted folder containing the index and data."));
+  catalog(pages.catalog);
+}
+/** @param {number} n */
+function sources(n){
+  pages.source=n;
+  const query=words($("source-search").value),domain=$("domain").value;
+  const inventory=data.sources.filter(r=>(!domain||r.domain===domain)&&match([r.url,r.resources,r.attribution].join(" ").toLowerCase(),query));
+  say("source-count",fmt(inventory.length)+" distinct source links");
+  draw("source-table",["Publisher","Source","Associated tables"],inventory.slice(n*PAGE,(n+1)*PAGE).map(r=>
+    '<tr><td>'+esc(r.domain)+'</td><td>'+link(r.url)+(r.attribution?'<small>'+esc(r.attribution)+'</small>':"")+'</td><td>'+r.resources.split(" | ").map(p=>'<a class="path" href="'+esc(p)+'" download>'+esc(p)+'</a>').join("<br>")+'</td></tr>'
+  ));
+  pager("source-pages",n,inventory.length,sources);
+}
+
+/** @param {string} source @returns {string[][]} */
+function parseCSV(source){
+  // Quoted JSON and embedded line breaks are common in the source files.
+  const text=source.replace(/^\uFEFF/,""), records=[];
+  let row=[],start=0,quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'){
+      if(quoted && text[i+1]==='"'){i++;continue}
+      quoted=!quoted;
+    }else if(!quoted && (c===","||c==="\n"||c==="\r")){
+      const cell=text.slice(start,i);
+      row.push(cell.startsWith('"')?cell.slice(1,-1).replaceAll('""','"'):cell);
+      if(c!==","){
+        if(row.length>1 || row[0]!=="")records.push(row);
+        row=[];
+        if(c==="\r"&&text[i+1]==="\n") i++;
+      }
+      start=i+1;
+    }
+  }
+  if(start<text.length||row.length){
+    const cell=text.slice(start);
+    row.push(cell.startsWith('"')?cell.slice(1,-1).replaceAll('""','"'):cell);
+    records.push(row);
+  }
+  return records;
+}
+/** @param {Item} entry */
+async function browse(entry){
+  const file=attached.get(entry.path);
+  const inline=data.inline[entry.path];
+  const info='<div class="stack"><p>'+esc(entry.description)+'</p><div class="line"><span class="path">'+esc(entry.path)+'</span><a class="btn" href="'+esc(entry.path)+'" download>Download original</a></div>'+
+    '<small class="path">'+esc(entry.hash)+'</small></div>';
+  if(file||inline!==undefined){
+    dialog(entry.title,info+'<div class="hint" id="file-progress">Reading table…</div>');
+    try{
+      let content=inline;
+      if(file){
+        const buffer=await file.arrayBuffer();
+        if (crypto.subtle){
+          const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",buffer));
+          const value=Array.from(digest,x=>x.toString(16).padStart(2,"0")).join("");
+          if(entry.hash!=="sha256:"+value)throw Error("The selected file differs from the dated snapshot. Select the corresponding file from this release.");
+        }else if(buffer.byteLength!==entry.bytes)throw Error("This file has a different byte length. Select the file from the same release.");
+        content=new TextDecoder().decode(buffer);
+      }
+      if(!$("detail").open||$("detail-title").textContent!==entry.title)return;
+      if(entry.format==="json"){
+        dialog(entry.title,info+'<pre>'+esc(JSON.stringify(JSON.parse(content),null,2))+'</pre>');
+      }else{
+        const rows=parseCSV(content);
+        if(rows.length!==entry.rows+1)throw Error("The row count differs from the catalog.");
+        const columns=rows.shift();
+        dialog(entry.title,info+'<div class="hint line"><label class="field wide">Filter all cells<input type="search" id="cell-search" placeholder="Find rows by any value"></label><span id="cell-count"></span></div><div class="scroll"><table class="widecells" id="raw-table"></table></div><div class="pager" id="raw-pages"></div>');
+        let visible=rows;
+        function render(n){
+          say("cell-count",fmt(visible.length)+" rows · "+columns.length+" columns");
+          draw("raw-table",columns,visible.slice(n*PAGE,(n+1)*PAGE).map(row=>"<tr>"+row.map(v=>'<td><div>'+link(v)+'</div></td>').join("")+"</tr>"));
+          pager("raw-pages",n,visible.length,render);
+        }
+        let timer;
+        $("cell-search").oninput=()=>{
+          clearTimeout(timer);
+          timer=setTimeout(()=>{
+            if(!$("cell-search"))return;
+            const q=words($("cell-search").value);
+            visible=q.length?rows.filter(r=>match(r.join(" ").toLowerCase(),q)):rows;render(0);
+          },100);
+        };
+        render(0);
+      }
+    }catch(error){
+      attached.delete(entry.path);catalog(pages.catalog);
+      dialog(entry.title,info+'<div class="hint line error">'+esc(String(error))+'<button id="retry-file">Choose again</button></div>');
+      $("retry-file").onclick=()=>browse(entry);
+    }
+  }else{
+    const preview=data.samples[entry.path]||[];
+    dialog(entry.title,info+
+      '<div class="hint line"><span>First record · text previews limited to 200 characters.</span><label class="pick primary">Open full '+entry.format.toUpperCase()+'<input id="open-one" type="file" accept=".'+esc(entry.format)+'"></label></div>'+
+      '<p class="small">Choose this extracted file, or connect the entire evidence folder in the Data catalog.</p>'+
+      details(Object.fromEntries(entry.columns.map((k,i)=>[k,preview[i]]))));
+    $("open-one").onchange=()=>{
+      const f=$("open-one").files[0];
+      if(f){attached.set(entry.path,f);browse(entry);catalog(pages.catalog)}
+    };
+  }
+}
+$("detail").addEventListener("close",()=>{$("detail-body").replaceChildren()});
+async function openAtlas(){
+  try{
+    const encoded=$("data").textContent.trim();
+    const raw=atob(encoded), zipped=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)zipped[i]=raw.charCodeAt(i);
+    const stream=new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const snapshot=await new Response(stream).json();
+    $("data").remove();setup(snapshot);
+  }catch(error){
+    $("status").hidden=false;
+    say("status","The Atlas needs a current browser with Compression Streams support. The original CSV and JSON records are available in the extracted folders. "+String(error));
+    console.error(error);
+  }
+}
+openAtlas();
+</script>
+</body>
+</html>
