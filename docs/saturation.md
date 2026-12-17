@@ -391,10 +391,14 @@ same index along a $k$-vertex subsequence. In debit order the dynamic
 program initializes $L_1(j)=p_j^2/d_j$, then uses
 $L_k(j)=\max_{i<j}\{L_{k-1}(i)+(p_j-p_i)^2/(d_j-d_i)\}$.
 Take the best terminal vertex and reconstruct the path. With $h$ efficient
-rows this costs $O(kh^2)$ scalar transitions. Merging adjacent
+rows a direct scan costs $O(kh^2)$ scalar transitions. The
+[Monge implementation](sparse-spi.md) uses monotone predecessors to
+reduce this to $O(kh\log(h+1))$ after hull construction. Merging adjacent
 bands loses the width times their width-weighted variance; omitting the
 tail loses its remaining quadratic mass. This explains why two well-spaced
-choices work well on many menus.
+choices work well on many menus. For capped model identities, or to protect
+the worst performance over every failure price and quality floor, use the
+[fixed-menu algorithms](sparse-spi.md) and [priced shelf results](../results/market/sparse.csv).
 
 ## 7. Ecology of the measurement
 

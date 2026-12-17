@@ -78,6 +78,51 @@ def _gain(a: Point, b: Point) -> float:
     return (b.p - a.p) ** 2 / (b.cost - a.cost)
 
 
+def sparse_paths(
+    vertices: tuple[Point, ...], limit: int | None = None
+) -> Iterator[Selection]:
+    """Best k-point paths through an already efficient chain, in debit order.
+
+    The gain matrix is anti-Monge. Each interval's middle endpoint bounds
+    the optimal predecessor indices on both sides (docs/sparse-spi.md).
+    """
+    size: int = len(vertices)
+    if limit is not None and limit < 1:
+        raise ValueError("A shortlist needs a positive limit")
+    previous: list[float] = [p.p * p.rate for p in vertices]
+    parents: list[list[int]] = []
+    for level in range(min(limit or size, size)):
+        if level:
+            scores: list[float] = [0.0] * size
+            parent: list[int] = [0] * size
+            stack: list[tuple[int, int, int, int]] = [
+                (level, size, level - 1, size - 1)
+            ]
+            while stack:
+                lo, hi, begin, end = stack.pop()
+                j: int = (lo + hi) // 2
+                right: Point = vertices[j]
+                best: float = -1.0
+                for i in range(begin, min(j, end)):
+                    candidate: float = previous[i] + _gain(vertices[i], right)
+                    if candidate >= best:
+                        best, parent[j] = candidate, i
+                scores[j] = best
+                if lo < j:
+                    stack.append((lo, j, begin, parent[j] + 1))
+                if j + 1 < hi:
+                    stack.append((j + 1, hi, parent[j], end))
+            parents.append(parent)
+            previous = scores
+        last: int = max(range(level, size), key=previous.__getitem__)
+        path: list[Point] = [vertices[last]]
+        at: int = last
+        for layer in reversed(parents):
+            at = layer[at]
+            path.append(vertices[at])
+        yield Selection(previous[last], tuple(reversed(path)))
+
+
 @dataclass(frozen=True, slots=True)
 class QuoteAtLoss:
     """An operating point in successful-job units; net already charges for failures."""
@@ -186,28 +231,13 @@ class Spectrum:
             )
             p, d = k.p, k.cost
 
-    def shortlist(self) -> Iterator[Selection]:
+    def shortlist(self, limit: int | None = None) -> Iterator[Selection]:
         """Best index using exactly k modes, for k=1,...,frontier size.
 
         A path starts at zero and pays the squared pass gain divided by
         the added meter share on each edge. Every subpath stays concave.
         """
-        vertices: tuple[Point, ...] = self.curve.knots
-        prev: dict[int, Selection] = {
-            i: Selection(p.p * p.rate, (p,)) for i, p in enumerate(vertices)
-        }
-        yield max(prev.values(), key=lambda x: x.score)
-        for length in range(2, len(vertices) + 1):
-            step: dict[int, Selection] = {}
-            for j in range(length - 1, len(vertices)):
-                right: Point = vertices[j]
-                score, left = max(
-                    (prev[i].score + _gain(vertices[i], right), i)
-                    for i in range(length - 2, j)
-                )
-                step[j] = Selection(score, (*prev[left].points, right))
-            yield max(step.values(), key=lambda x: x.score)
-            prev = step
+        yield from sparse_paths(self.curve.knots, limit)
 
     def center(self) -> Center | None:
         """Turn the marginal centroid into jobs and improve it at the same hit rate.
